@@ -144,10 +144,10 @@ function openAcad(plan){
   if(S.acad){m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">You are subscribed to the Academy</h2><p class="muted">'+esc(ACAD_PLANS[S.acad.cycle].name)+'. Manage it from your account page.</p><button class="btn btn-primary" data-act="mclose">Close</button></div></div>';return;}
   var plans=['acad_month','acad_year'].map(function(p){var x=ACAD_PLANS[p];
     return '<button class="plan" data-act="apick" data-v="'+p+'" aria-pressed="'+(chosenAcad===p)+'"><span><b>'+(p==='acad_year'?'Yearly':'Monthly')+'</b><br><span class="muted" style="font-size:.9rem">'+(p==='acad_year'?'Two months free, level certificates':'Cancel any time')+'</span></span><span class="p">$'+x.price+'<span class="muted" style="font-size:.85rem"> / '+x.per+'</span></span></button>';}).join('');
-  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">Test checkout · subscription</span><h2 id="mt1">Standard Amazigh Academy</h2><p class="muted" style="font-size:.95rem">'+acadCount()+' academic lessons, grammar library, verb lab and Tifinagh keyboard. Separate from the spoken course.</p>'+plans+
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">'+(payLive()?'Secure checkout · subscription':'Test checkout · subscription')+'</span><h2 id="mt1">Standard Amazigh Academy</h2><p class="muted" style="font-size:.95rem">'+acadCount()+' academic lessons, grammar library, verb lab and Tifinagh keyboard. Separate from the spoken course.</p>'+plans+
     '<div><label>Pay with</label><div class="seg" role="group" aria-label="Payment method"><button data-act="amethod" data-v="card" aria-pressed="'+(chosenMethod==='card')+'">Card (Stripe)</button><button data-act="amethod" data-v="paypal" aria-pressed="'+(chosenMethod==='paypal')+'">PayPal</button></div></div>'+
-    '<p class="muted" style="font-size:.9rem">In production this opens a Stripe or PayPal subscription. Here, no payment is taken.</p>'+
-    '<button class="btn btn-primary btn-lg" data-act="apay" id="paybtn">Start test subscription · $'+ACAD_PLANS[chosenAcad].price+' / '+ACAD_PLANS[chosenAcad].per+'</button><button class="btn" data-act="mclose">Cancel</button></div></div>';
+    '<p class="muted" style="font-size:.9rem">'+(payLive()?'You will finish on Stripe or PayPal. Access opens as soon as the payment is confirmed.':'In production this opens a Stripe or PayPal subscription. Here, no payment is taken.')+'</p>'+
+    '<button class="btn btn-primary btn-lg" data-act="apay" id="paybtn">'+(payLive()?'Subscribe · $':'Start test subscription · $')+ACAD_PLANS[chosenAcad].price+' / '+ACAD_PLANS[chosenAcad].per+'</button><button class="btn" data-act="mclose">Cancel</button></div></div>';
   var b=$('#paybtn');if(b)b.focus();
 }
 function openCheckout(plan){
@@ -158,10 +158,27 @@ function openCheckout(plan){
   if(S.plan==='full'){m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">You have the complete course</h2><button class="btn btn-primary" data-act="mclose">Close</button></div></div>';return;}
   var plans=['tourist','full'].filter(function(p){return !(S.plan==='tourist'&&p==='tourist');}).map(function(p){var x=PLANS[p];
     return '<button class="plan" data-act="pick" data-v="'+p+'" aria-pressed="'+(chosenPlan===p)+'"><span><b>'+x.name+'</b><br><span class="muted" style="font-size:.9rem">'+(p==='tourist'?'10 survival lessons':'All 48 lessons, 4 tracks')+'</span></span><span class="p">$'+x.price+(x.was?' <s class="muted" style="font-size:.9rem">$'+x.was+'</s>':'')+'</span></button>';}).join('');
-  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">Test checkout</span><h2 id="mt1">Choose your plan</h2>'+plans+
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">'+(payLive()?'Secure checkout':'Test checkout')+'</span><h2 id="mt1">Choose your plan</h2>'+plans+
     '<div><label>Pay with</label><div class="seg" role="group" aria-label="Payment method"><button data-act="method" data-v="card" aria-pressed="'+(chosenMethod==='card')+'">Card (Stripe)</button><button data-act="method" data-v="paypal" aria-pressed="'+(chosenMethod==='paypal')+'">PayPal</button></div></div>'+
-    '<p class="muted" style="font-size:.9rem">In production this opens Stripe Checkout or PayPal. Here, no payment is taken.</p>'+
-    '<button class="btn btn-primary btn-lg" data-act="pay" id="paybtn">Complete test purchase · $'+PLANS[chosenPlan].price+'</button><button class="btn" data-act="mclose">Cancel</button></div></div>';
+    '<p class="muted" style="font-size:.9rem">'+(payLive()?'You will finish on Stripe or PayPal. Access opens as soon as the payment is confirmed.':'In production this opens Stripe Checkout or PayPal. Here, no payment is taken.')+'</p>'+
+    '<button class="btn btn-primary btn-lg" data-act="pay" id="paybtn">'+(payLive()?'Pay · $':'Complete test purchase · $')+PLANS[chosenPlan].price+'</button><button class="btn" data-act="mclose">Cancel</button></div></div>';
   var b=$('#paybtn');if(b)b.focus();
+}
+function startPay(plan,btn){
+  var r=API.cfg.pay||{},prov=chosenMethod==='paypal'?'paypal':'stripe';
+  if(!r[prov]&&r.demo)prov='demo';
+  if(!r[prov]){toast((prov==='paypal'?'PayPal':'Card')+' payments are not open yet. Please check back soon.');return;}
+  btn.disabled=true;var old=btn.textContent;btn.textContent='Processing...';
+  api('/api/checkout',{plan:plan,provider:prov}).then(function(x){
+    if(x.ok&&x.data&&x.data.url){location.href=x.data.url;return;}
+    if(x.ok&&x.data&&x.data.ok){syncAccess().then(function(){welcome(plan);});return;}
+    btn.disabled=false;btn.textContent=old;toast('Payment could not be started. Nothing was charged.');
+  }).catch(function(){btn.disabled=false;btn.textContent=old;toast('No connection. Nothing was charged.');});
+}
+function welcome(plan){
+  var ac=plan.indexOf('acad')===0,m=$('#modal');m.hidden=false;
+  if(ac&&!isAcad(S.track))S.track='sa1';else if(plan==='tourist')S.track='tourist';save();
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>'+(ac?'Welcome to the Academy':'You are in')+'</h2><p class="muted">'+(ac?'All academic lessons, the grammar library and the verb lab are open.':esc(PLANS[plan].name)+' is unlocked.')+'</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';
+  render();var b=m.querySelector('button');if(b)b.focus();
 }
 function closeModal(){var m=$('#modal');m.hidden=true;m.innerHTML='';}

@@ -10,10 +10,21 @@ function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('sta
 var AUD={}; /* uploaded audio blob URLs, this session only */
 
 /* ---------- server: accounts and progress sync ---------- */
-var API={cfg:{auth:false,google:false,apple:false}};
+var API={cfg:{auth:false}};
+var SOCIALS=[['google','Google'],['apple','Apple'],['facebook','Facebook'],['microsoft','Microsoft']];
 function api(path,body){var o={credentials:'same-origin',headers:{}};
   if(body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
   return fetch(path,o).then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {ok:r.ok,status:r.status,data:j};});});}
+/* What the member has paid for is decided by the server; the browser only mirrors it. */
+function payLive(){var p=API.cfg.pay||{};return !!(p.stripe||p.paypal);}
+function syncAccess(){
+  if(!S.user||!S.user.real)return Promise.resolve();
+  return api('/api/access').then(function(r){
+    if(!r.ok||!r.data)return;
+    S.plan=r.data.plan||null;
+    S.acad=r.data.acad?{cycle:r.data.acad.cycle,since:(S.acad&&S.acad.since)||Date.now(),renews:r.data.acad.renews||null}:null;
+    save();if(S.view==='app')render();
+  }).catch(function(){});}
 function syncProgress(){
   if(!S.user||!S.user.real)return Promise.resolve();
   return api('/api/progress').then(function(r){

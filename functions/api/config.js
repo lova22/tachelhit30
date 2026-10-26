@@ -1,8 +1,10 @@
-// GET /api/config: tells the app which sign-in options are switched on (no secrets).
+// GET /api/config: tells the app which sign-in and payment options are switched on (no secrets).
+import { PROVIDERS, enabledProviders } from '../_lib/providers.js';
+import { paymentRoutes } from '../_lib/billing.js';
+
 export function onRequestGet({ env }) {
-  return Response.json({
-    auth: !!env.BETTER_AUTH_SECRET,
-    google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
-    apple: !!(env.APPLE_CLIENT_ID && env.APPLE_CLIENT_SECRET),
-  });
+  const on = new Set(enabledProviders(env));
+  const out = { auth: !!env.BETTER_AUTH_SECRET, pay: paymentRoutes(env) };
+  for (const k of Object.keys(PROVIDERS)) out[k] = on.has(k);
+  return Response.json(out);
 }

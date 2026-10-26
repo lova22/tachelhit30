@@ -64,7 +64,7 @@ document.addEventListener('click',function(ev){
   else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.view='auth';render();window.scrollTo(0,0);}}
   else if(a==='demo'){login('demo@learner.test');}
   else if(a==='authmode'){S.authMode=S.authMode==='in'?'up':'in';render();}
-  else if(a==='social'){var pv=v,pn=pv==='apple'?'Apple':'Google';
+  else if(a==='social'){var pv=v,pn=SOCIALS.filter(function(s){return s[0]===pv;})[0][1];
     if(!API.cfg[pv]){toast(pn+' sign-in is not connected yet. Use your email, or the demo learner, for now.');return;}
     api('/api/auth/sign-in/social',{provider:pv,callbackURL:'/app/'}).then(function(r){if(r.data&&r.data.url)location.href=r.data.url;else toast(pn+' sign-in is not available right now.');}).catch(function(){toast('No connection. Try again.');});}
   else if(a==='hero'){heroI=i;render();}
@@ -73,15 +73,18 @@ document.addEventListener('click',function(ev){
   else if(a==='pick'){chosenPlan=v;openCheckout();}
   else if(a==='method'){chosenMethod=v;openCheckout();}
   else if(a==='mclose'){closeModal();}
+  else if(a==='pay'&&S.user&&S.user.real){startPay(chosenPlan,t);}
   else if(a==='pay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var amt=PLANS[chosenPlan].price;
       S.plan=chosenPlan;S.receipts.unshift({at:Date.now(),plan:PLANS[chosenPlan].name,amount:amt,method:chosenMethod==='card'?'Stripe · card':'PayPal'});if(chosenPlan==='tourist')S.track='tourist';save();
       var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>You are in</h2><p class="muted">'+PLANS[S.plan].name+' unlocked. A receipt is in your account. In production the Stripe or PayPal webhook unlocks access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
   else if(a==='mdone'){closeModal();toApp('home');}
   else if(a==='apick'){chosenAcad=v;openAcad();}
   else if(a==='amethod'){chosenMethod=v;openAcad();}
+  else if(a==='apay'&&S.user&&S.user.real){startPay(chosenAcad,t);}
   else if(a==='apay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var x=ACAD_PLANS[chosenAcad],rn=new Date();if(chosenAcad==='acad_year')rn.setFullYear(rn.getFullYear()+1);else rn.setMonth(rn.getMonth()+1);
       S.acad={cycle:chosenAcad,since:Date.now(),renews:rn.getTime()};S.receipts.unshift({at:Date.now(),plan:x.name,amount:x.price,method:chosenMethod==='card'?'Stripe · subscription':'PayPal · subscription'});if(!isAcad(S.track))S.track='sa1';save();
       var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>Welcome to the Academy</h2><p class="muted">All academic lessons, the grammar library and the verb lab are open. In production the subscription webhook grants and renews access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
+  else if(a==='acadcancel'&&S.user&&S.user.real){toast('Cancel from your Stripe or PayPal account. Write to us if you need help.');}
   else if(a==='acadcancel'){S.acad=null;save();render();toast('Test subscription cancelled.');}
   else if(a==='kb'||a==='kbsp'||a==='kbdel'){var el=$('#'+t.getAttribute('data-t'));if(!el||el.disabled)return;var st0=el._caret!=null?Math.min(el._caret,el.value.length):el.value.length,en0=el._caretEnd!=null&&el._caret!=null?Math.min(el._caretEnd,el.value.length):st0,val=el.value;
     if(a==='kbdel'){if(st0===en0&&st0>0){var cut=val.charAt(st0-1)==='ⵯ'?2:1;el.value=val.slice(0,st0-cut)+val.slice(en0);st0-=cut;}else{el.value=val.slice(0,st0)+val.slice(en0);}en0=st0;}
@@ -135,6 +138,7 @@ document.addEventListener('click',function(ev){
   else if(a==='epreview'){collectDraft();startLesson(S.editId,true);}
 });
 function play(){}
+var PLAN_IDS=['tourist','full','acad_month','acad_year'];
 function bootAuth(){
   api('/api/config').then(function(c){
     if(c.ok&&c.data)API.cfg=c.data;
@@ -142,7 +146,10 @@ function bootAuth(){
     if(!API.cfg.auth)return;
     return api('/api/auth/get-session').then(function(s){
       var u=s.ok&&s.data&&s.data.user;
-      if(u){S.user={email:u.email,name:u.name,real:true};if(S.view==='landing'||S.view==='auth')S.view='app';save();render();syncProgress();}
+      if(u){S.user={email:u.email,name:u.name,real:true};if(S.view==='landing'||S.view==='auth')S.view='app';save();render();syncProgress();
+        var qs=new URLSearchParams(location.search),paid=qs.get('paid');
+        syncAccess().then(function(){if(paid&&PLAN_IDS.indexOf(paid)>-1)welcome(paid);else if(qs.get('canceled'))toast('Payment canceled. Nothing was charged.');});
+        if(paid||qs.get('canceled'))history.replaceState(null,'','/app/');}
       else if(S.user&&S.user.real){S.user=null;S.view='landing';save();render();}
     });
   }).catch(function(){});

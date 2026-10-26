@@ -41,13 +41,14 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
   plan TEXT NOT NULL,               -- tourist | full | acad_month | acad_year
-  provider TEXT NOT NULL CHECK (provider IN ('stripe','paypal')),
+  provider TEXT NOT NULL CHECK (provider IN ('stripe','paypal','demo')),
   provider_ref TEXT,                -- stripe subscription id / paypal id
   status TEXT NOT NULL CHECK (status IN ('active','past_due','canceled')),
   renews_at INTEGER,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_subs_user ON subscriptions(user_id, status);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_subs_provider_ref ON subscriptions(provider, provider_ref);
 
 CREATE TABLE IF NOT EXISTS payment_events (  -- idempotency for webhooks
   event_id TEXT PRIMARY KEY,
