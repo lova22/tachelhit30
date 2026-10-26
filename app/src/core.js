@@ -15,7 +15,7 @@ var ADMIN=false;
 function checkAdmin(){
   if(!(S.user&&S.user.real)){ADMIN=false;return Promise.resolve();}
   return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-    ADMIN=!!(j&&j.admin);if(!ADMIN&&S.role==='teacher'){S.role='learner';}render();}).catch(function(){ADMIN=false;});}
+    ADMIN=!!(j&&j.admin);hydrate();if(!ADMIN&&S.role==='teacher'){S.role='learner';}render();}).catch(function(){ADMIN=false;});}
 function akey(k){return k.replace(':','_');} /* lessonId:index -> lessonId_index */
 function admKey(){try{return localStorage.getItem('t30c_admkey')||'';}catch(e){return '';}}
 /* PUT a recording to the server. Resolves true only if the server answered 200. */
@@ -43,7 +43,7 @@ function syncAccess(){
     if(!r.ok||!r.data)return;
     S.plan=r.data.plan||null;
     S.acad=r.data.acad?{cycle:r.data.acad.cycle,since:(S.acad&&S.acad.since)||Date.now(),renews:r.data.acad.renews||null}:null;
-    save();if(S.view==='app')render();
+    save();if(S.view==='app')render();hydrate();
   }).catch(function(){});}
 function syncProgress(){
   if(!S.user||!S.user.real)return Promise.resolve();
@@ -68,6 +68,21 @@ function applyEdits(){LESSONS.forEach(function(L,i){var o=JSON.parse(JSON.string
   for(var k2 in o)L[k2]=o[k2];BY[L.id]=L;});
   LESSONS.forEach(function(L,i){L.n=LESSONS.filter(function(x,j){return x.track===L.track&&j<=i;}).length;});}
 applyEdits();
+/* ---------- paid lesson text lives on the server ----------
+   The page only carries lesson titles and the free lessons. A member's plan is checked by /api/lesson, /api/lessons
+   and /api/ref; these helpers fetch what the member owns. */
+var TL={};            /* track -> promise: each track is fetched once */
+var REFLOADED=false;
+function nv(L){return L.loaded===false?L.nv:L.vocab.length;}
+function applyBody(b){var O=ORIGINAL[b.id];if(!O)return;for(var k in b)O[k]=b[k];O.loaded=true;O.nv=O.vocab.length;O.pid=O.vocab.map(function(v,i){return 'p'+i;});}
+function ownedFetch(url){return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e;}return r.json();});}
+function loadTrack(t){if(!TL[t]){TL[t]=ownedFetch('/api/lessons?track='+encodeURIComponent(t)).then(function(j){(j.lessons||[]).forEach(applyBody);applyEdits();render();}).catch(function(){delete TL[t];});}return TL[t];}
+function ensureLesson(id){var L=BY[id];if(!L)return Promise.reject({status:404});if(L.loaded!==false)return Promise.resolve(L);
+  return ownedFetch('/api/lesson/'+encodeURIComponent(id)).then(function(b){applyBody(b);applyEdits();return BY[id];});}
+function loadRef(){if(REFLOADED)return;REFLOADED=true;
+  ownedFetch('/api/ref').then(function(j){GRAMMAR.forEach(function(g){var x=j.grammar&&j.grammar[g.id];if(x){g.rules=x.rules;if(x.table)g.table=x.table;}});
+    VERBS.forEach(function(v){var x=j.verbs&&j.verbs[v.v];if(x){for(var k in x)v[k]=x[k];}});render();}).catch(function(){REFLOADED=false;});}
+function hydrate(){if(!(S.user&&S.user.real))return;TRACKS.forEach(function(t){if(ADMIN||ownedTrack(t.id))loadTrack(t.id);});if(ADMIN||S.acad)loadRef();}
 function trackLessons(t){return LESSONS.filter(function(L){return L.track===t;});}
 function trackOf(id){for(var i=0;i<TRACKS.length;i++)if(TRACKS[i].id===id)return TRACKS[i];}
 var PLANS={tourist:{name:'Tourist Express',price:19,was:null,covers:['tourist']},full:{name:'Complete course',price:29,was:49,covers:['tourist','beg','int','adv']}};
@@ -86,7 +101,7 @@ var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free")
 function ownedTrack(t){return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;
   return TRACKS.filter(function(t){return !t.acad&&trackLessons(t.id).some(isFree);});}
-function totalItems(){var n=0;LESSONS.forEach(function(L){n+=L.vocab.length;});return n;}
+function totalItems(){var n=0;LESSONS.forEach(function(L){n+=nv(L);});return n;}
 function audioCount(L){var n=0;L.vocab.forEach(function(v,i){if(S.audioNames[L.id+':'+L.pid[i]])n++;});return n;}
 function statusOf(L){return S.status[L.id]||'draft';}
 

@@ -32,6 +32,13 @@ function startLesson(id,preview){
   var L=BY[id];
   if(!S.user){S.next='lesson:'+id;S.view='auth';render();return;}
   if(!preview&&!unlocked(L)){openCheckout(isAcad(L.track)?'acad_year':(L.track==='tourist'?'tourist':'full'));return;}
+  if(L.loaded===false){ /* paid text is fetched on demand; the server checks the plan */
+    toast('Loading the lesson…');
+    ensureLesson(id).then(function(){startLesson(id,preview);}).catch(function(e){
+      if(e&&e.status===401){S.next='lesson:'+id;S.view='auth';render();toast('Please sign in again.');}
+      else if(e&&e.status===403){toast('This lesson is not in your plan.');openCheckout(isAcad(L.track)?'acad_year':(L.track==='tourist'?'tourist':'full'));}
+      else toast('Could not load the lesson. Check your connection and try again.');});
+    return;}
   ACAD=isAcad(L.track);AR=isAr(L.track);
   P={id:id,step:0,ex:buildEx(L),i:0,first:0,state:{},done:false,preview:!!preview};
   S.view='lesson';render();window.scrollTo(0,0);
@@ -101,7 +108,10 @@ function finishLesson(){
 
 /* ---------- final test ---------- */
 var T=null;
-function startTest(track){
+function startTest(track,again){
+  if(trackLessons(track).some(function(L){return L.loaded===false;})){
+    if(again){toast('Could not load the lessons for this test.');return;}
+    toast('Loading the lessons…');loadTrack(track).then(function(){startTest(track,true);});return;}
   ACAD=isAcad(track);AR=isAr(track);var pool=[];trackLessons(track).forEach(function(L){if(L.letters)return;L.vocab.forEach(function(v,i){pool.push([L,i]);});});
   var qs=shuffle(pool).slice(0,12).map(function(p,j){var idx=p[0].vocab.map(function(v,i){return i;});return j%2?mcRev(p[0],p[1],idx):mcFwd(p[0],p[1],idx);});
   var real=doneIn(track)===trackLessons(track).length;ACAD=isAcad(track);AR=isAr(track);

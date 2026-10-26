@@ -157,13 +157,14 @@ function kbHTML(target){return '<div class="kbwrap"><div class="kb" role="group"
 function acadLock(what){return '<div class="lock"><span style="flex:1;min-width:200px"><b>Part of the Academy subscription.</b> '+what+'</span><button class="btn btn-primary btn-sm" data-act="buy" data-plan="acad_year">See Academy plans</button></div>';}
 function lGrammar(){
   var chips='<div class="chips">'+GRAMMAR.map(function(g){return '<button class="chip" data-act="gopen" data-v="'+g.id+'" aria-pressed="'+(S.gopen===g.id)+'">'+g.ch+'. '+esc(g.title)+'</button>';}).join('')+'</div>';
-  var cards=GRAMMAR.map(function(g){var open=g.free||!!S.acad,body='';
+  var cards=GRAMMAR.map(function(g){var open=g.free||(!!S.acad&&!!g.rules),body='';
     if(open){ACAD=true;
       var tbl='';if(g.table){if(g.id==='g1'){tbl='<div class="alpha">'+g.table.reduce(function(a,r){return a.concat(r);},[]).filter(Boolean).map(function(c){var p=c.split(' ');return '<div><span class="tif">'+p[0]+'</span>'+esc(p[1])+'</div>';}).join('')+'</div>';}
         else{tbl='<div class="tablewrap"><table><thead><tr>'+g.table[0].map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+g.table.slice(1).map(function(r){return '<tr>'+r.map(function(c,i){return i===0?'<td>'+esc(c)+'</td>':'<td class="wrap">'+(/[a-zɣɛḍṛṣṭẓḥ]/.test(c)?ts(c):esc(c))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}}
       ACAD=false;
       body='<p>'+esc(g.sum)+'</p><ul class="ruleslist">'+g.rules.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+tbl;
-    }else body='<p>'+esc(g.sum)+'</p>'+acadLock('The full chapter with its rules and tables opens with a plan.');
+    }else if(S.acad)body='<p>'+esc(g.sum)+'</p><p class="muted">Loading the chapter…</p>';
+    else body='<p>'+esc(g.sum)+'</p>'+acadLock('The full chapter with its rules and tables opens with a plan.');
     var ls='<div class="row">'+g.lessons.map(function(id){var L=BY[id];return '<button class="btn btn-sm" data-act="lesson" data-id="'+id+'">'+esc(trackOf(L.track).short)+' · '+L.n+'. '+esc(L.title)+'</button>';}).join('')+'</div>';
     return '<div class="card stack acad" id="gr-'+g.id+'"><div class="row"><span class="eyebrow" style="flex:1">Chapter '+g.ch+' · grammar pp. '+esc(g.pages)+'</span>'+(open?(g.free?'<span class="pill free">Free</span>':''):'<span class="pill">Locked</span>')+'</div><h2>'+esc(g.title)+'</h2>'+body+'<span class="src">Practise it in:</span>'+ls+'</div>';}).join('');
   return '<div class="ph"><div class="t"><span class="acadmark">Academy</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Grammar library</h1></div></div>'+
@@ -175,8 +176,8 @@ function vform(stem,pi){var st=Array.isArray(stem)?(pi<=1?stem[0]:stem[1]):stem,
   if(pre==='t'&&st.indexOf('tt')===0)pre='te';
   return (pre+st+suf).replace(/^(.)\1\1/,'$1e$1$1');}
 function lVerbs(){
-  var V=VERBS.filter(function(x){return x.v===S.vlab;})[0]||VERBS[0];if(!V.free&&!S.acad)V=VERBS[0];
-  var chips='<div class="chips">'+VERBS.map(function(x){var lk=!x.free&&!S.acad;return '<button class="chip" data-act="vpick" data-v="'+x.v+'" aria-pressed="'+(x.v===V.v)+'">'+esc(x.v)+' · '+esc(x.en)+(lk?' 🔒':'')+'</button>';}).join('')+'</div>';
+  var V=VERBS.filter(function(x){return x.v===S.vlab;})[0]||VERBS[0];if(!V.free&&!(S.acad&&V.aor))V=VERBS[0];
+  var chips='<div class="chips">'+VERBS.map(function(x){var lk=!x.free&&!(S.acad&&x.aor);return '<button class="chip" data-act="vpick" data-v="'+x.v+'" aria-pressed="'+(x.v===V.v)+'">'+esc(x.v)+' · '+esc(x.en)+(lk?' 🔒':'')+'</button>';}).join('')+'</div>';
   ACAD=true;
   var rows=PERS.map(function(p,i){return '<tr><td><b>'+p[0]+'</b></td><td class="wrap">'+ts('ad '+vform(V.aor,i))+'</td><td class="wrap">'+ts(vform(V.acc,i))+'</td><td class="wrap">'+ts('ur '+vform(V.neg,i))+'</td><td class="wrap">'+ts('ar '+vform(V.ina,i))+'</td></tr>';}).join('');
   var vow=/[aiu]$/.test(V.aor),acc3=Array.isArray(V.acc)?V.acc[1]:V.acc,ina=V.ina;
@@ -223,7 +224,7 @@ function tOverview(){
   var ti=totalItems(),ai=0;LESSONS.forEach(function(L){ai+=audioCount(L);});
   var appr=LESSONS.filter(function(L){return statusOf(L)==='approved';}).length,rev=LESSONS.filter(function(L){return statusOf(L)==='review';}).length;
   var todo=LESSONS.filter(function(L){return statusOf(L)!=='approved';}).slice(0,5).map(function(L){var a=audioCount(L);
-    return '<div class="lrow"><div class="t"><b>'+esc(L.title)+'</b><span class="muted">'+esc(trackOf(L.track).name)+' · '+a+'/'+L.vocab.length+' recordings</span></div>'+pillStatus(statusOf(L))+'<button class="btn btn-sm" data-act="edit" data-id="'+L.id+'">Open</button></div>';}).join('');
+    return '<div class="lrow"><div class="t"><b>'+esc(L.title)+'</b><span class="muted">'+esc(trackOf(L.track).name)+' · '+a+'/'+nv(L)+' recordings</span></div>'+pillStatus(statusOf(L))+'<button class="btn btn-sm" data-act="edit" data-id="'+L.id+'">Open</button></div>';}).join('');
   return '<div class="ph"><div class="t"><span class="eyebrow">Content manager</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Overview</h1></div></div>'+
    '<div class="card stack"><div class="row"><h3 style="flex:1">Course content</h3><span class="src">Live from this prototype</span></div>'+
    '<div class="grid3"><div class="stack"><div class="row"><b class="num" style="font-size:1.5rem">'+ai+' / '+ti+'</b><span class="muted">phrases recorded</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(ai/ti*100)+'%"></div></div></div>'+
@@ -239,7 +240,7 @@ function tLessons(){
   var tf=S.ttrack;
   var segs='<div class="seg" role="tablist" aria-label="Filter by track"><button data-act="ttrack" data-v="all" aria-pressed="'+(tf==='all')+'">All</button>'+TRACKS.map(function(x){return '<button data-act="ttrack" data-v="'+x.id+'" aria-pressed="'+(tf===x.id)+'">'+esc(x.name)+'</button>';}).join('')+'</div>';
   var rows=LESSONS.filter(function(L){return tf==='all'||L.track===tf;}).map(function(L){var a=audioCount(L),s=statusOf(L);
-    return '<tr><td class="num">'+L.n+'</td><td>'+esc(trackOf(L.track).name)+'</td><td class="wrap"><b>'+esc(L.title)+'</b>'+(S.edits[L.id]?' <span class="pill gold">Edited</span>':'')+'</td><td class="num">'+esc(L.pages)+'</td><td class="num">'+L.vocab.length+'</td><td class="num">'+(a?'<b>'+a+'</b>':'0')+' / '+L.vocab.length+'</td>'+
+    return '<tr><td class="num">'+L.n+'</td><td>'+esc(trackOf(L.track).name)+'</td><td class="wrap"><b>'+esc(L.title)+'</b>'+(S.edits[L.id]?' <span class="pill gold">Edited</span>':'')+'</td><td class="num">'+esc(L.pages)+'</td><td class="num">'+nv(L)+'</td><td class="num">'+(a?'<b>'+a+'</b>':'0')+' / '+nv(L)+'</td>'+
      '<td><select class="field" data-act="setstatus" data-id="'+L.id+'" aria-label="Status of '+esc(L.title)+'" style="padding:6px 8px"><option value="draft"'+(s==='draft'?' selected':'')+'>Draft</option><option value="review"'+(s==='review'?' selected':'')+'>In review</option><option value="approved"'+(s==='approved'?' selected':'')+'>Approved</option></select></td>'+
      '<td>'+(isFree(L)?'<span class="pill free">Free</span>':'<span class="src">Paid</span>')+'</td><td><button class="btn btn-sm" data-act="edit" data-id="'+L.id+'">Edit</button></td></tr>';}).join('');
   return '<div class="ph"><div class="t"><span class="eyebrow">Content</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Lessons</h1></div></div>'+segs+
@@ -249,6 +250,7 @@ function tLessons(){
 var draft=null;
 function tEditor(){
   var L=BY[S.editId]||LESSONS[0];
+  if(L.loaded===false){ensureLesson(L.id).then(function(){render();}).catch(function(){});return '<p class="muted">Loading the lesson…</p>';}
   if(!draft||draft.id!==L.id)draft={id:L.id,title:L.title,can:L.can,pattern:L.pattern,culture:L.culture,mission:L.mission,vocab:L.vocab.map(function(v){return v.slice();}),pid:L.pid.slice()};
   var opts=TRACKS.map(function(t){return '<optgroup label="'+esc(t.name)+'">'+trackLessons(t.id).map(function(x){return '<option value="'+x.id+'"'+(x.id===L.id?' selected':'')+'>'+x.n+'. '+esc(x.title)+'</option>';}).join('')+'</optgroup>';}).join('');
   var vrows=draft.vocab.map(function(v,i){var k=L.id+':'+draft.pid[i],has=!!S.audioNames[k];

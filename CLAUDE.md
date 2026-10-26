@@ -39,7 +39,14 @@ R2 for audio (later) · Better Auth for member login (NOT Cloudflare Access) · 
 
 ## Audio (recordings by the content manager)
 - The only back-office role is the **Content manager** (internal role id `teacher`, kept so saved browser state keeps working). Lesson editor: Record / Stop / play / Upload per phrase.
-- `GET /api/audio` lists recorded keys; `GET /api/audio/<lessonId>_<phraseIndex>` streams one; `PUT` needs `Authorization: Bearer <ADMIN_TOKEN>`, audio only, max 2 MB. Stored in R2 bucket `tachelhit30-audio` (binding `AUDIO`).
+- `GET /api/audio` lists recorded keys; `GET /api/audio/<lessonId>_<phraseId>` streams one (old `t1_0` position keys still read); `PUT` needs `Authorization: Bearer <ADMIN_TOKEN>`, audio only, max 2 MB. Stored in R2 bucket `tachelhit30-audio` (binding `AUDIO`).
 - `ADMIN_TOKEN` is a Pages secret (`wrangler pages secret put ADMIN_TOKEN`), never committed. The admin key is typed once in the editor and kept in localStorage (`t30c_admkey`) on that device only. Phase 3 replaces it with the Better Auth admin role.
-- Known limit: keys use the phrase position. Reordering or deleting phrases moves recordings. Next step: stable phrase ids.
+- Phrase ids are stable (`pid` next to `vocab`; originals are p0, p1, ...; new phrases get n+random). Reordering or deleting phrases keeps each recording. `POST /api/audio/migrate` (Bearer ADMIN_TOKEN) copies old `t1_0` objects to `t1_p0`.
 - The Content manager area (and the "View as" switch) is only for emails in `ADMIN_EMAILS` (`wrangler.toml` [vars]), checked on the server by `GET /api/me`; the email must be verified. Everyone else only sees the learner app.
+
+## Paid content is served by the server (not shipped in the page)
+- `content/*.js` stays the single source. `scripts/split-content.mjs` (run by `npm run build`) writes the PUBLIC data into the page (tracks, lesson titles and goals, the 9 `free:true` lessons in full, free grammar chapters and verbs) and the PRIVATE bodies into `functions/_lib/paid-content.js` (generated, committed as a fallback).
+- `GET /api/lesson/<id>` (one paid lesson), `GET /api/lessons?track=<id>` (a whole track) and `GET /api/ref` (paid grammar rules/tables and verb forms): 401 no session, 403 plan does not cover it, 404 unknown or free. Admin = verified email in `ADMIN_EMAILS`.
+- The app calls `hydrate()` after sign-in and after the access sync; lesson stubs have `loaded:false` and `nv` (phrase count). Use `nv(L)` for counts in lists.
+- To change a lesson: edit `content/*.js`, run `npm run build`. Never put paid text into `app/src` or the public bundle.
+- Security headers live in `public/_headers` (CSP keeps `unsafe-inline` until the inline script and styles move to files).
