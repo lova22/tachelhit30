@@ -149,11 +149,12 @@ document.addEventListener('click',function(ev){
     if(b2.join('|')===e4.ans.join('|'))exOk();else{P.state.built=[];exMiss(tx('The answer is: ','الجواب: ')+(e4.raw?'<span class="tif">'+e4.ans.join('')+'</span>':ts(e4.ans.join(' '))));}}
   else if(a==='exnext'){if(P.i===P.ex.length-1){P.step++;P.state={};}else{P.i++;P.state={};}render();window.scrollTo(0,0);}
   else if(a==='review'){startReview();}
+  else if(a==='goal'){S.goal=+v;save();render();}
   else if(a==='reveal'){R.show=true;render();}
   else if(a==='grade'){var k2=R.q[R.i],c=S.cards[k2];
     if(v==='good'){c.box=Math.min(c.box+1,5);c.due=Date.now()+INTERVAL[c.box]*86400000;toast(INTERVAL[c.box]?'Next review in '+INTERVAL[c.box]+' day'+(INTERVAL[c.box]===1?'':'s')+'.':'Back later today.');}
     else{c.box=1;c.due=Date.now();}
-    c.at=Date.now();save();R.graded++;R.i++;R.show=false;render();}
+    c.at=Date.now();bumpStreak();save();R.graded++;R.i++;R.show=false;render();}
   else if(a==='edit'){collectDraft();S.editId=id;draft=null;S.tpage='editor';render();window.scrollTo(0,0);}
   else if(a==='vadd'){collectDraft();draft.vocab.push(['','']);draft.pid.push(newPid(BY[draft.id],draft.pid));NOCOLLECT=true;render();}
   else if(a==='vmove'){collectDraft();var d=+t.getAttribute('data-d'),j=i+d;if(j<0||j>=draft.vocab.length)return;[draft.vocab,draft.pid].forEach(function(arr){var x=arr[i];arr[i]=arr[j];arr[j]=x;});NOCOLLECT=true;render();}

@@ -2,7 +2,7 @@ var mem={};
 var store={get:function(k,d){try{var v=localStorage.getItem('t30c_'+k);return v?JSON.parse(v):d;}catch(e){return k in mem?mem[k]:d;}},
   set:function(k,v){mem[k]=v;try{localStorage.setItem('t30c_'+k,JSON.stringify(v));}catch(e){}}};
 function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n:0,last:''},script:'latin',rate:{},track:'tourist',
-  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
+  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,goal:0,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
 var S=store.get('state',null)||fresh();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
@@ -62,17 +62,17 @@ function syncProgress(){
   }).catch(function(){});}
 
 /* ---------- study state (cards, certificates, points, streak, activity) follows the member to every device ---------- */
-var STATE_KEYS=['cards','certs','activity','rate','xp','streak'],SYNCED=false,PUSHED='',PUSHT=0;
+var STATE_KEYS=['cards','certs','activity','rate','xp','streak','goal'],SYNCED=false,PUSHED='',PUSHT=0;
 function stateSlice(){var o={};STATE_KEYS.forEach(function(k){o[k]=S[k];});return o;}
 function mergeState(a,b){ /* a = this device, b = server; the result keeps the newest card, best certificate and busiest day */
-  var o={cards:{},certs:{},activity:{},rate:{},xp:Math.max(a.xp||0,b.xp||0),streak:{n:0,last:''}},k;
+  var o={cards:{},certs:{},activity:{},rate:{},xp:Math.max(a.xp||0,b.xp||0),streak:{n:0,last:''},goal:a.goal||b.goal||0},k;
   [a.cards||{},b.cards||{}].forEach(function(src){for(var k in src){var c=src[k],d=o.cards[k];
     if(!d||(c.at||0)>(d.at||0)||((c.at||0)===(d.at||0)&&(c.box||0)>(d.box||0)))o.cards[k]=c;}});
   [a.certs||{},b.certs||{}].forEach(function(src){for(var k in src){if(!o.certs[k]||src[k].score>o.certs[k].score)o.certs[k]=src[k];}});
   [a.activity||{},b.activity||{}].forEach(function(src){for(k in src){o.activity[k]=Math.max(o.activity[k]||0,src[k]||0);}});
   [a.rate||{},b.rate||{}].forEach(function(src){for(k in src)o.rate[k]=src[k];});
   var sa=a.streak||{n:0,last:''},sb=b.streak||{n:0,last:''};
-  o.streak=(sa.last>sb.last||(sa.last===sb.last&&sa.n>=sb.n))?{n:sa.n||0,last:sa.last||''}:{n:sb.n||0,last:sb.last||''};
+  o.streak=(dnum(sa.last)>dnum(sb.last)||(sa.last===sb.last&&sa.n>=sb.n))?{n:sa.n||0,last:sa.last||''}:{n:sb.n||0,last:sb.last||''};
   return o;}
 function applyState(m){STATE_KEYS.forEach(function(k){S[k]=m[k];});}
 function syncState(){
@@ -152,6 +152,11 @@ function $$(s,el){return Array.prototype.slice.call((el||document).querySelector
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function skel(s){return String(s).toLowerCase().replace(/gh/g,'ġ').replace(/sh/g,'š').replace(/kh/g,'x').replace(/ɣ/g,'g').replace(/[ɛʷⵯ]/g,'').replace(/c/g,'s').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ġ/g,'g').replace(/š/g,'s').replace(/[ε3']/g,'').replace(/[^a-zⴰ-⵿]/g,'');}
 function dkey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function dnum(k){var a=String(k||'').split('-');return a.length===3?new Date(+a[0],+a[1]-1,+a[2]).getTime():0;}
+/* A day counts when a lesson is finished or a review card is graded. The streak is shown as 0 once a whole day has been missed. */
+function bumpStreak(){var t=dkey();if(S.streak.last!==t){var y=new Date();y.setDate(y.getDate()-1);S.streak.n=(S.streak.last===dkey(y))?S.streak.n+1:1;S.streak.last=t;}}
+function streakNow(){var l=S.streak.last;if(!l)return 0;var y=new Date();y.setDate(y.getDate()-1);return(l===dkey()||l===dkey(y))?S.streak.n:0;}
+function goalN(){return S.goal>=1&&S.goal<=3?S.goal:1;}
 function fmtDate(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show');},2600);}
 var PLAYSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>';

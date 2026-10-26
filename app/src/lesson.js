@@ -102,7 +102,7 @@ function finishLesson(){
   var added=0,now=Date.now();
   L.vocab.forEach(function(v,i){var k=cardKey(L,i);if(!S.cards[k]){added++;var easy=S.rate[k]==='easy';S.cards[k]={box:easy?2:1,due:easy?now+86400000:now,at:now};}});
   var t=dkey();S.activity[t]=(S.activity[t]||0)+1;
-  if(S.streak.last!==t){var y=new Date();y.setDate(y.getDate()-1);S.streak.n=(S.streak.last===dkey(y))?S.streak.n+1:1;S.streak.last=t;}
+  bumpStreak();
   P.result={score:score,xp:xp,cards:added};P.done=true;save();if(S.user&&S.user.real)api('/api/progress',{lessonId:P.id,score:score}).catch(function(){});render();window.scrollTo(0,0);
 }
 
