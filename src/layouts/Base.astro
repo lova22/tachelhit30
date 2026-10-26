@@ -45,7 +45,8 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
     <nav class="bar" style="padding:0" aria-label="Main">
       {nav.map(n => <a class="btn btn-sm" href={n.href} aria-current={(path.startsWith(n.href) || (n.href === '/tools/' && (path.startsWith('/dictionary') || path.startsWith('/phrases')))) ? 'page' : undefined}>{n.label}</a>)}
       <button class="btn btn-sm" id="themebtn" type="button" aria-label="Switch light or dark theme">Dark</button>
-      <a class="btn btn-sm" id="authlink" href="/">Sign in</a>
+      <a class="btn btn-sm" id="managelink" href="/manage/dictionary/" hidden>Manage</a>
+      <a class="btn btn-sm" id="authlink" href="/" style="visibility:hidden">Sign in</a>
     </nav>
   </header>
   <main id="main" class={narrow ? 'narrow' : ''}>
@@ -66,11 +67,17 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
       b.addEventListener('click',function(){var t=dark()?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('t30_theme',t);}catch(e){}label();});})();
   </script>
   <script is:inline>
-    /* Show "My space" when the visitor already has a session, so the site and the app feel like one place. */
-    (function(){var a=document.getElementById('authlink');if(!a||!window.fetch)return;
+    /* Show "My space" when the visitor already has a session. The last known state is remembered so there is no flash of "Sign in". */
+    (function(){var a=document.getElementById('authlink'),m=document.getElementById('managelink');if(!a)return;
+      function show(inn){a.textContent=inn?'My space':'Sign in';a.classList.toggle('btn-primary',!!inn);a.style.visibility='visible';}
+      var hint='';try{hint=localStorage.getItem('t30_in')||'';}catch(e){}
+      if(hint)show(true);
+      if(!window.fetch){show(false);return;}
       fetch('/api/auth/get-session',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(s){
-        if(s&&s.user){a.textContent='My space';a.classList.add('btn-primary');a.setAttribute('title',s.user.email||'');}
-      }).catch(function(){});})();
+        var inn=!!(s&&s.user);show(inn);if(inn)a.setAttribute('title',s.user.email||'');
+        try{inn?localStorage.setItem('t30_in','1'):localStorage.removeItem('t30_in');}catch(e){}
+        if(inn)return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.admin&&m)m.hidden=false;});
+      }).catch(function(){show(!!hint);});})();
   </script>
 </body>
 </html>
