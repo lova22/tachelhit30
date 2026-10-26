@@ -9,6 +9,12 @@ S.view=S.user?'app':'landing';
 function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
 var AUD={}; /* audio URLs: blob URLs (this tab) or /api/audio/<key> (server) */
 var REC=null,SERVER_AUDIO=false;
+/* Content manager access: decided by the server (/api/me checks the signed-in email against ADMIN_EMAILS). Never stored in the browser. */
+var ADMIN=false;
+function checkAdmin(){
+  if(!(S.user&&S.user.real)){ADMIN=false;return Promise.resolve();}
+  return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    ADMIN=!!(j&&j.admin);if(!ADMIN&&S.role==='teacher'){S.role='learner';}render();}).catch(function(){ADMIN=false;});}
 function akey(k){return k.replace(':','_');} /* lessonId:index -> lessonId_index */
 function admKey(){try{return localStorage.getItem('t30c_admkey')||'';}catch(e){return '';}}
 /* PUT a recording to the server. Resolves true only if the server answered 200. */

@@ -11,6 +11,9 @@ export function getAuth(env, request) {
     secret: env.BETTER_AUTH_SECRET,
     trustedOrigins: [origin, 'https://appleid.apple.com'],
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    // Google verifies the email address, so a Google sign-in may attach to an existing account with the same email
+    // (fixes ?error=account_not_linked for people who first registered with email and password).
+    account: { accountLinking: { enabled: true, trustedProviders: ['google'] } },
     socialProviders: socialConfig(env),
   });
 }

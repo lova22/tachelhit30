@@ -2,7 +2,7 @@
 function scriptSeg(){return '<div class="seg" role="group" aria-label="Script"><button data-act="script" data-v="latin" aria-pressed="'+(S.script==='latin')+'">Latin</button><button data-act="script" data-v="tifinagh" aria-pressed="'+(S.script==='tifinagh')+'"><span class="tif">ⵜⵉⴼⵉⵏⴰⵖ</span></button></div>';}
 function topbar(){
   var tt=document.documentElement.getAttribute('data-theme');
-  var role=S.user?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Content manager</button></div></div>':'';
+  var role=(S.user&&ADMIN)?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Content manager</button></div></div>':'';
   return '<header class="bar"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+role+scriptSeg()+
     '<button class="btn btn-sm" data-act="theme" aria-label="Switch light or dark theme">'+(tt==='dark'?'Light':'Dark')+'</button>'+(S.user?'':'<button class="btn btn-sm" data-act="auth">Sign in</button>')+'</header>';
 }
@@ -57,7 +57,7 @@ function vAuth(){
     fields+='<div><label for="pw">Password</label><input class="field" id="pw" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="'+(up?'new-password':'current-password')+'"></div>';
   }
   return topbar()+'<div class="stage" style="max-width:420px;margin-top:20px"><div class="card stack"><h2>'+head+'</h2><p class="muted">'+sub+'</p>'+
-  (real?'<div class="stack">'+SOCIALS.map(function(s){return '<button class="btn btn-lg" data-act="social" data-v="'+s[0]+'">Continue with '+s[1]+'</button>';}).join('')+'</div><div class="muted" style="text-align:center">or use your email</div>':'')+
+  (real&&SOCIALS.some(function(s){return API.cfg[s[0]];})?'<div class="stack">'+SOCIALS.filter(function(s){return API.cfg[s[0]];}).map(function(s){return '<button class="btn btn-lg" data-act="social" data-v="'+s[0]+'">'+(up?'Sign up with ':'Sign in with ')+s[1]+'</button>';}).join('')+'</div><div class="muted" style="text-align:center">or use your email</div>':'')+
   '<form id="authform" class="stack">'+fields+
   '<button class="btn btn-primary btn-lg" type="submit">'+(real?(up?'Create account':'Sign in'):'Continue')+'</button></form>'+
   (real?'<button class="btn btn-sm" data-act="authmode">'+(up?'I already have an account':'Create a new account')+'</button>':'')+

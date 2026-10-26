@@ -42,3 +42,4 @@ R2 for audio (later) · Better Auth for member login (NOT Cloudflare Access) · 
 - `GET /api/audio` lists recorded keys; `GET /api/audio/<lessonId>_<phraseIndex>` streams one; `PUT` needs `Authorization: Bearer <ADMIN_TOKEN>`, audio only, max 2 MB. Stored in R2 bucket `tachelhit30-audio` (binding `AUDIO`).
 - `ADMIN_TOKEN` is a Pages secret (`wrangler pages secret put ADMIN_TOKEN`), never committed. The admin key is typed once in the editor and kept in localStorage (`t30c_admkey`) on that device only. Phase 3 replaces it with the Better Auth admin role.
 - Known limit: keys use the phrase position. Reordering or deleting phrases moves recordings. Next step: stable phrase ids.
+- The Content manager area (and the "View as" switch) is only for emails in `ADMIN_EMAILS` (`wrangler.toml` [vars]), checked on the server by `GET /api/me`; the email must be verified. Everyone else only sees the learner app.

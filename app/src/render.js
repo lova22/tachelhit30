@@ -5,11 +5,11 @@ function fixDir(){var rx=/[؀-ۿ]/;
     if(el.querySelector('div,p,ul,ol,table,h1,h2,h3,button,li,td'))return;
     el.setAttribute('dir','auto');el.classList.add('rtl');});}
 function render(){
-  if(S.view==='app'&&S.role==='teacher'&&S.tpage==='editor')collectDraft();
+  if(S.view==='app'&&S.role==='teacher'&&ADMIN&&S.tpage==='editor')collectDraft();
   var h;ACAD=(S.view==='lesson'&&P&&isAcad(BY[P.id].track))||(S.view==='test'&&T&&isAcad(T.track));AR=!!((S.view==='lesson'&&P&&isAr(BY[P.id].track))||(S.view==='test'&&T&&isAr(T.track)));
   if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
   else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
-  else h=S.role==='teacher'?vTeacher():vLearner();
+  else h=(S.role==='teacher'&&ADMIN)?vTeacher():vLearner();
   $('#app').innerHTML=h;fixDir();
   var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();authSubmit();});
   var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
@@ -36,7 +36,7 @@ function authSubmit(){
   api(up?'/api/auth/sign-up/email':'/api/auth/sign-in/email',up?{name:nm||em.split('@')[0],email:em,password:pw}:{email:em,password:pw}).then(function(r){
     if(!r.ok||!r.data||!r.data.user){toast((r.data&&r.data.message)||'Could not sign in. Check your details and try again.');return;}
     S.user={email:r.data.user.email,name:r.data.user.name,real:true};S.role='learner';S.lpage='home';save();
-    syncProgress();afterLogin();
+    syncProgress();checkAdmin();afterLogin();
   }).catch(function(){toast('No connection. Try again.');});
 }
 function login(email){if(!email)return;S.user={email:email,name:email.split('@')[0]};S.role='learner';S.lpage='home';toast('Signed in. In production a magic link is emailed.');afterLogin();}
@@ -71,7 +71,7 @@ document.addEventListener('click',function(ev){
   if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
   else if(a==='script'){S.script=v;render();}
   else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');render();}
-  else if(a==='role'){S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
+  else if(a==='role'){if(v==='teacher'&&!ADMIN)return;S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
   else if(a==='lnav'){if(v==='review'){if(!Object.keys(S.cards).length){toast('Finish a lesson first: its phrases come here for review.');return;}startReview();return;}S.lpage=v;wTrack='all';toApp();}
   else if(a==='tnav'){collectDraft();S.tpage=v;render();window.scrollTo(0,0);}
   else if(a==='opentrack'){S.track=v;toApp('courses');}
@@ -108,7 +108,7 @@ document.addEventListener('click',function(ev){
   else if(a==='kbclear'){var o3=$('#kbout');if(o3)o3.value='';}
   else if(a==='vpick'){var vb=VERBS.filter(function(x){return x.v===v;})[0];if(vb&&!vb.free&&!S.acad){openCheckout('acad_year');return;}S.vlab=v;render();}
   else if(a==='gopen'){S.gopen=v;render();var ge=document.getElementById('gr-'+v);if(ge)ge.scrollIntoView({behavior:'smooth',block:'start'});}
-  else if(a==='logout'){if(S.user&&S.user.real)api('/api/auth/sign-out',{}).catch(function(){});S.user=null;S.role='learner';closeModal();S.view='landing';render();}
+  else if(a==='logout'){if(S.user&&S.user.real)api('/api/auth/sign-out',{}).catch(function(){});S.user=null;ADMIN=false;S.role='learner';closeModal();S.view='landing';render();}
   else if(a==='reset'){var sc=S.script;S=fresh();S.script=sc;S.view='landing';applyEdits();draft=null;closeModal();render();toast('Demo data cleared.');}
   else if(a==='track'){S.track=v;render();}
   else if(a==='ttrack'){S.ttrack=v;render();}
@@ -160,7 +160,7 @@ function bootAuth(){
     if(!API.cfg.auth)return;
     return api('/api/auth/get-session').then(function(s){
       var u=s.ok&&s.data&&s.data.user;
-      if(u){S.user={email:u.email,name:u.name,real:true};if(S.view==='landing'||S.view==='auth')S.view='app';save();render();syncProgress();
+      if(u){S.user={email:u.email,name:u.name,real:true};if(S.view==='landing'||S.view==='auth')S.view='app';save();render();syncProgress();checkAdmin();
         var qs=new URLSearchParams(location.search),paid=qs.get('paid');
         syncAccess().then(function(){if(paid&&PLAN_IDS.indexOf(paid)>-1)welcome(paid);else if(qs.get('canceled'))toast('Payment canceled. Nothing was charged.');});
         if(paid||qs.get('canceled'))history.replaceState(null,'','/app/');}
