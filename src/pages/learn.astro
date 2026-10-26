@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content.mjs';
+import { SITE_URL } from '../site.config.mjs';
+const { TRACKS, LESSONS } = loadContent();
+const rows = TRACKS.map(t => {
+  const ls = LESSONS.filter(l => l.track === t.id);
+  return { id: t.id, name: t.acad ? t.short || t.name : t.name, level: t.level, blurb: t.blurb, n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad };
+});
+const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Spoken Tashelhit for travel and daily life, and Standard Amazigh (IRCAM) with Tifinagh.',
+  provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
+  hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
+---
+<Base title="Learn Tashelhit and Standard Amazigh: courses | Tachelhit 30"
+  description="Spoken Tashelhit from Tourist Express to Advanced, and Standard Amazigh in Tifinagh with IRCAM grammar. Short lessons with audio and review cards. Free preview."
+  breadcrumbs={[{ name: 'Learn', path: '/learn/' }]} jsonld={[course]}>
+  <h1>Learn Tashelhit and Standard Amazigh</h1>
+  <p class="lead">Short lessons with exercises and spaced-repetition review. Start with the free preview, no card needed.</p>
+
+  <h2>Spoken Tashelhit, in Latin letters</h2>
+  <p>For travel and daily life in southern Morocco. Based on the Peace Corps Morocco <em>Tashlheet Textbook</em> with original explanations and exercises.</p>
+  <div class="grid">{spoken.map(r => <div class="card"><span class="pill">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p><b>{r.n} lessons</b>{r.free > 0 && <> · {r.free} free</>}</p></div>)}</div>
+
+  <h2>Standard Amazigh, in Tifinagh</h2>
+  <p>The standardised language taught in Moroccan schools, written in Tifinagh-IRCAM. Follows the structure of IRCAM's grammar with original explanations.</p>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>{r.blurb}</p><p><b>{r.n} lessons</b>{r.free > 0 && <> · {r.free} free</>}</p></div>)}</div>
+
+  {bridge.length > 0 && <>
+    <h2>For Moroccan Arabic speakers</h2>
+    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>Explained in Arabic for speakers of Darija.</p><p><b>{r.n} lessons</b></p></div>)}</div>
+  </>}
+
+  <p><a class="btn" href="/app/">Start the free preview</a> <a class="btn ghost" href="/tools/alphabet/">Free: Tifinagh alphabet</a></p>
+</Base>

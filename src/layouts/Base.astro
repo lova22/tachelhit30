@@ -1,5 +1,16 @@
 ---
-const { title, description } = Astro.props;
+import '../styles/site.css';
+import { SITE_URL, SITE_NAME, NAV, FEATURES, CONTACT_EMAIL } from '../site.config.mjs';
+const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE_URL).href;
+const og = new URL('/icons/icon-512.png', SITE_URL).href;
+const nav = NAV.filter(n => !n.feature || FEATURES[n.feature]);
+const crumbList = breadcrumbs.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, SITE_URL).href })),
+} : null;
+const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
 ---
 <!doctype html>
 <html lang="en">
@@ -8,21 +19,44 @@ const { title, description } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#2641A6" />
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-  <style>
-    body{font-family:system-ui,sans-serif;margin:0;background:#f4f5fa;color:#161a33;line-height:1.6}
-    main{max-width:760px;margin:0 auto;padding:48px 20px}
-    a.btn{display:inline-block;background:#2440a8;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600}
-    footer{max-width:760px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:#555b7a}
-    footer a{color:#2440a8}
-    h2{margin-top:2rem}
-  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary" />
+  {blocks.map(b => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
 </head>
-<body><main><slot /></main>
-<footer><a href="/about">About</a> · <a href="/terms">Terms of use</a> · <a href="/refunds">Refund policy</a> · <a href="/privacy">Privacy policy</a> · <a href="/contact">Contact</a></footer>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr"><div class="in">
+    <a class="brand" href="/"><img src="/icons/favicon-32.png" width="32" height="32" alt="" />{SITE_NAME}</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="menubtn">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      {nav.map(n => <a href={n.href} aria-current={path === n.href || path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a class="cta" href="/app/">Sign in</a>
+    </nav>
+  </div></header>
+  <main id="main" class={narrow ? 'narrow' : ''}>
+    {breadcrumbs.length > 0 && <div class="crumbs"><a href="/">Home</a>{breadcrumbs.map((b, i) => <> / {i === breadcrumbs.length - 1 ? <span>{b.name}</span> : <a href={b.path}>{b.name}</a>}</>)}</div>}
+    <slot />
+  </main>
+  <footer class="ftr"><div class="cols">
+    <div><h4>Learn</h4><a href="/app/">Open the course</a><a href="/learn/">Courses</a></div>
+    <div><h4>Free tools</h4><a href="/tools/alphabet/">Tifinagh alphabet</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>
+    <div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div>
+  </div><div>{SITE_NAME} is an independent project. Contact: <a style="display:inline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div></footer>
+  <script is:inline>
+    (function(){var b=document.getElementById('menubtn'),n=document.getElementById('nav');
+      b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});})();
+  </script>
 </body>
 </html>
