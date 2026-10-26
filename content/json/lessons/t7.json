@@ -1,0 +1,75 @@
+{
+  "id": "t7",
+  "track": "tourist",
+  "title": "Finding your way",
+  "pages": "62–64",
+  "can": "Ask where a place is and understand simple directions.",
+  "vocab": [
+    [
+      "maniġ illa ... εafak?",
+      "Where is ... please? (m)"
+    ],
+    [
+      "maniġ tlla ... εafak?",
+      "Where is ... please? (f)"
+    ],
+    [
+      "sir nišan",
+      "Go straight"
+    ],
+    [
+      "gllb f ufasi",
+      "Turn right"
+    ],
+    [
+      "gllb f uzlmaḍ",
+      "Turn left"
+    ],
+    [
+      "zayd šwiya s l-gddam",
+      "Go ahead a bit"
+    ],
+    [
+      "ġid",
+      "Here"
+    ],
+    [
+      "l-banka",
+      "Bank"
+    ],
+    [
+      "l-frmasyan",
+      "Pharmacy"
+    ]
+  ],
+  "scene": [
+    [
+      "You",
+      "samḥiyyi, maniġ tlla l-banka εafak?",
+      "Excuse me, where is the bank please?"
+    ],
+    [
+      "Man",
+      "sir nišan, gllb f ufasi",
+      "Go straight, turn right."
+    ],
+    [
+      "You",
+      "lla yrḥm l-walidin",
+      "God bless your parents."
+    ],
+    [
+      "Man",
+      "walidina u walidik",
+      "Our parents and yours."
+    ]
+  ],
+  "tiles": [
+    "sir nišan, gllb f ufasi",
+    "Go straight, turn right."
+  ],
+  "pattern": "Masculine places use illa, feminine places use tlla: maniġ illa s-sbiṭar? / maniġ tlla l-banka?",
+  "culture": "“lla yrḥm l-walidin” (God bless your parents) is the warmest way to thank someone for help. (p. 34)",
+  "mission": "Ask a passer-by for one place and thank them with lla yrḥm l-walidin.",
+  "position": 7
+}

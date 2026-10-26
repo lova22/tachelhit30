@@ -1,0 +1,70 @@
+{
+  "id": "y2",
+  "track": "sa4",
+  "title": "Adverbs and question words",
+  "pages": "123–129",
+  "can": "Ask where, when and how much, and answer with adverbs.",
+  "vocab": [
+    [
+      "da",
+      "here"
+    ],
+    [
+      "dinn",
+      "there"
+    ],
+    [
+      "ass a",
+      "today"
+    ],
+    [
+      "azkka",
+      "tomorrow"
+    ],
+    [
+      "iḍnnaṭ",
+      "yesterday"
+    ],
+    [
+      "mani",
+      "where"
+    ],
+    [
+      "mlmi",
+      "when"
+    ],
+    [
+      "drus",
+      "a little"
+    ],
+    [
+      "aṭṭaṣ",
+      "a lot"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "mani tllid?",
+      "Where are you?"
+    ],
+    [
+      "B",
+      "wi dinn?",
+      "Who is there?"
+    ],
+    [
+      "A",
+      "mlmi ɣa d tas?",
+      "When will she come?"
+    ]
+  ],
+  "tiles": [
+    "mani tllid",
+    "Where are you?"
+  ],
+  "pattern": "Place: da here, dinn there. Time: ass a today, azkka tomorrow, iḍnnaṭ yesterday. Quantity: drus a little, aṭṭaṣ a lot. Questions: mani where, mlmi when, mcḥal how many. Manner is usually s + noun: s tazzla “quickly”.",
+  "culture": "Many adverbs have several regional synonyms; standard texts often pick one, but you will hear the others.",
+  "mission": "Ask a partner three questions with mani, mlmi and mcḥal.",
+  "position": 68
+}

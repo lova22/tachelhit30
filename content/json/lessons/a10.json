@@ -1,0 +1,61 @@
+{
+  "id": "a10",
+  "track": "adv",
+  "title": "Causative, passive, “used to”",
+  "pages": "212–216",
+  "can": "Make verbs causative or passive and talk about past habits.",
+  "vocab": [
+    [
+      "sfhmiyyi",
+      "Explain it to me"
+    ],
+    [
+      "snkr gmak",
+      "Wake up your brother"
+    ],
+    [
+      "sxdm t-tlfaza",
+      "Turn on the TV"
+    ],
+    [
+      "d-drs ityara",
+      "The lesson was written"
+    ],
+    [
+      "l-ktub tyakarn",
+      "The books were stolen"
+    ],
+    [
+      "kkiġtin ar tεumġ bzzaf",
+      "I used to swim a lot"
+    ],
+    [
+      "ikkattin ar itxdam",
+      "He used to work"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "From the supplementary lessons:"
+    ],
+    [
+      "Teacher",
+      "sxdm t-tlfaza, εafak",
+      "Turn on the TV, please."
+    ],
+    [
+      "Teacher",
+      "yukr umxxar l-ktub → l-ktub tyakarn",
+      "The thief stole the books → the books were stolen."
+    ]
+  ],
+  "tiles": [
+    "sfhmiyyi εafak",
+    "Explain it to me, please."
+  ],
+  "pattern": "s- makes someone do something (fhm → sfhm). t- makes a verb passive (sġ → itwasġa).",
+  "culture": "These forms are common in everyday requests: sfhmiyyi is how you ask for an explanation.",
+  "mission": "Ask someone to explain a word with sfhmiyyi.",
+  "position": 45
+}

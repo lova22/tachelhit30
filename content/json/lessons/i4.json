@@ -1,0 +1,61 @@
+{
+  "id": "i4",
+  "track": "int",
+  "title": "Negation and “have you ever”",
+  "pages": "78–80",
+  "can": "Make negative sentences and ask about experiences.",
+  "vocab": [
+    [
+      "ur gnġ iḍgam",
+      "I didn’t sleep yesterday"
+    ],
+    [
+      "ur iddi s s-suq",
+      "He didn’t go to the souk"
+    ],
+    [
+      "walu",
+      "Nothing"
+    ],
+    [
+      "ḥtta yan",
+      "No one"
+    ],
+    [
+      "ur ssnġ walu",
+      "I knew nothing"
+    ],
+    [
+      "is jju tššit ...?",
+      "Have you ever eaten ...?"
+    ],
+    [
+      "ur jju ...",
+      "I have never ..."
+    ],
+    [
+      "la ... wala",
+      "Neither ... nor"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "is jju tddit s mirikan?",
+      "Have you ever gone to America?"
+    ],
+    [
+      "B",
+      "uhu, ur jju ddiġ",
+      "No, I have never gone."
+    ]
+  ],
+  "tiles": [
+    "ur ššiġ walu",
+    "I ate nothing."
+  ],
+  "pattern": "In the negative, final a often becomes i: idda → ur iddi, ššan → ur ššin.",
+  "culture": "In some regions people keep the a in the negative. You will hear both. (p. 78)",
+  "mission": "Ask someone “is jju ...?” about a Moroccan dish.",
+  "position": 27
+}

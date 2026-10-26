@@ -1,0 +1,66 @@
+{
+  "id": "b2",
+  "track": "beg",
+  "free": true,
+  "title": "I, you, he, she",
+  "pages": "10",
+  "can": "Use the ten independent pronouns.",
+  "vocab": [
+    [
+      "nkki",
+      "I"
+    ],
+    [
+      "kyyi",
+      "You (man)"
+    ],
+    [
+      "kmmi",
+      "You (woman)"
+    ],
+    [
+      "ntta",
+      "He"
+    ],
+    [
+      "nttat",
+      "She"
+    ],
+    [
+      "nkni",
+      "We"
+    ],
+    [
+      "knni",
+      "You (men, plural)"
+    ],
+    [
+      "ntni",
+      "They (men)"
+    ],
+    [
+      "ntnti",
+      "They (women)"
+    ]
+  ],
+  "scene": [
+    [
+      "Brahim",
+      "nkki giġ amġribi. imma kyyi?",
+      "I am Moroccan. And you?"
+    ],
+    [
+      "Steve",
+      "nkki giġ amirikani",
+      "I am American."
+    ]
+  ],
+  "tiles": [
+    "nkki giġ amġribi",
+    "I am Moroccan."
+  ],
+  "pattern": "Tashelhit separates you (m), you (f), you (m pl) and you (f pl): kyyi, kmmi, knni, knninti.",
+  "culture": "Using the right form for a man or a woman is noticed and appreciated, but people will understand you either way.",
+  "mission": "Point at people around you and name the right pronoun.",
+  "position": 12
+}

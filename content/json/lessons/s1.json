@@ -1,0 +1,96 @@
+{
+  "id": "s1",
+  "track": "sa1",
+  "letters": true,
+  "free": true,
+  "title": "Tifinagh I: vowels and first consonants",
+  "pages": "15–17, 25",
+  "can": "Read and write 14 Tifinagh letters, including the three vowels.",
+  "vocab": [
+    [
+      "a",
+      "ⴰ"
+    ],
+    [
+      "i",
+      "ⵉ"
+    ],
+    [
+      "u",
+      "ⵓ"
+    ],
+    [
+      "e",
+      "ⴻ"
+    ],
+    [
+      "b",
+      "ⴱ"
+    ],
+    [
+      "d",
+      "ⴷ"
+    ],
+    [
+      "f",
+      "ⴼ"
+    ],
+    [
+      "l",
+      "ⵍ"
+    ],
+    [
+      "m",
+      "ⵎ"
+    ],
+    [
+      "n",
+      "ⵏ"
+    ],
+    [
+      "r",
+      "ⵔ"
+    ],
+    [
+      "s",
+      "ⵙ"
+    ],
+    [
+      "t",
+      "ⵜ"
+    ],
+    [
+      "z",
+      "ⵣ"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Read each word letter by letter, left to right."
+    ],
+    [
+      "Word",
+      "ⴰⵎⴰⵏ",
+      "aman · water"
+    ],
+    [
+      "Word",
+      "ⴰⴷⵍⵉⵙ",
+      "adlis · book"
+    ],
+    [
+      "Word",
+      "ⵜⴰⵎⵓⵔⵜ",
+      "tamurt · country"
+    ]
+  ],
+  "tiles": [
+    "ⴰⵎⴰⵏ",
+    "aman"
+  ],
+  "pattern": "Tifinagh-IRCAM is written left to right, one letter per sound. Full vowels are ⴰ a, ⵉ i and ⵓ u. The neutral vowel ⴻ e is written only where the spelling rules require it (lesson 6).",
+  "culture": "Morocco adopted Tifinagh-IRCAM in 2003 to teach Amazigh in schools, and the 2011 constitution made Amazigh an official language.",
+  "mission": "Write your own name in Tifinagh with the keyboard in the Tools section.",
+  "position": 49
+}

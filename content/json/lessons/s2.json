@@ -1,0 +1,76 @@
+{
+  "id": "s2",
+  "track": "sa1",
+  "letters": true,
+  "free": true,
+  "title": "Tifinagh II: emphatic and rounded consonants",
+  "pages": "15–21",
+  "can": "Read the five emphatic letters and the rounded ⴳⵯ and ⴽⵯ.",
+  "vocab": [
+    [
+      "ḍ",
+      "ⴹ"
+    ],
+    [
+      "ṛ",
+      "ⵕ"
+    ],
+    [
+      "ṣ",
+      "ⵚ"
+    ],
+    [
+      "ṭ",
+      "ⵟ"
+    ],
+    [
+      "ẓ",
+      "ⵥ"
+    ],
+    [
+      "g",
+      "ⴳ"
+    ],
+    [
+      "gʷ",
+      "ⴳⵯ"
+    ],
+    [
+      "k",
+      "ⴽ"
+    ],
+    [
+      "kʷ",
+      "ⴽⵯ"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Emphatic letters spread their sound to neighbours, and the spelling shows it."
+    ],
+    [
+      "Word",
+      "ⴰⴹⴰⵕ",
+      "aḍaṛ · foot"
+    ],
+    [
+      "Word",
+      "ⴰⵏⵥⴰⵕ",
+      "anẓaṛ · rain"
+    ],
+    [
+      "Word",
+      "ⴰⵙⴳⴳⵯⴰⵙ",
+      "asggʷas · year"
+    ]
+  ],
+  "tiles": [
+    "ⴰⵎⴰⵏ",
+    "aman"
+  ],
+  "pattern": "A dot under a Latin letter marks an emphatic sound, and Tifinagh gives each emphatic its own letter. Emphasis spreads to nearby t, d, s, z and r, and both are written: aḍaṛ, anẓaṛ (p. 21). The small ⵯ after ⴳ or ⴽ marks rounded lips.",
+  "culture": "IRCAM writes every emphatic, including those that are only coloured by a neighbour. This keeps one spelling for all regional pronunciations.",
+  "mission": "Find a word with an emphatic letter on a sign or in a newspaper and copy it.",
+  "position": 50
+}

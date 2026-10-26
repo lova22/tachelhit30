@@ -1,0 +1,71 @@
+{
+  "id": "a1",
+  "track": "adv",
+  "title": "Body and health",
+  "pages": "143–145",
+  "can": "Describe pain and common illnesses to a doctor or pharmacist.",
+  "vocab": [
+    [
+      "mak yaġn?",
+      "What’s wrong with you? (m)"
+    ],
+    [
+      "udnġ agayunu",
+      "I have a headache"
+    ],
+    [
+      "udnġ imzganinu",
+      "My ear hurts"
+    ],
+    [
+      "llant gi timlillay",
+      "I feel dizzy"
+    ],
+    [
+      "tlla gi l-ḥasasiya",
+      "I have an allergy"
+    ],
+    [
+      "ar traraġ",
+      "I’m vomiting"
+    ],
+    [
+      "briġ",
+      "I’m injured"
+    ],
+    [
+      "illa gi zkum",
+      "I have a cold"
+    ]
+  ],
+  "scene": [
+    [
+      "Latifa",
+      "makm yaġn, yam labas?",
+      "What’s wrong with you?"
+    ],
+    [
+      "Amy",
+      "udnġ aḥliginu",
+      "My stomach hurts."
+    ],
+    [
+      "Latifa",
+      "rad am snuġ yan l-kas n izri",
+      "I’ll make you a glass of herbs."
+    ],
+    [
+      "Amy",
+      "uhu, akm isrbḥ rbbi",
+      "No, thank you."
+    ]
+  ],
+  "tiles": [
+    "udnġ agayunu",
+    "I have a headache."
+  ],
+  "pattern": "udnġ + body part + possessive = my ... hurts: udnġ agayunu.",
+  "culture": "Hosts often offer herbal remedies. Declining politely with thanks is fine. (p. 145)",
+  "mission": "Learn to say where it hurts in three body parts.",
+  "position": 36
+}

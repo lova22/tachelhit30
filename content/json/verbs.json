@@ -1,0 +1,137 @@
+[
+  {
+    "v": "ini",
+    "en": "say",
+    "aor": "ini",
+    "acc": [
+      "nni",
+      "nna"
+    ],
+    "neg": "nni",
+    "ina": "ttini",
+    "free": true,
+    "ref": "88–93"
+  },
+  {
+    "v": "ffɣ",
+    "en": "go out",
+    "aor": "ffɣ",
+    "acc": "ffɣ",
+    "neg": "ffiɣ",
+    "ina": "ttffɣ",
+    "free": true,
+    "der": [
+      [
+        "ssufɣ",
+        "causative: take out"
+      ],
+      [
+        "ttusufɣ",
+        "passive of the causative: be taken out"
+      ]
+    ],
+    "ref": "89, 96–104"
+  },
+  {
+    "v": "sɣ",
+    "en": "buy",
+    "aor": "sɣ",
+    "acc": [
+      "sɣi",
+      "sɣa"
+    ],
+    "neg": "sɣi",
+    "ina": "ssaɣ",
+    "ref": "91, 94"
+  },
+  {
+    "v": "ẓṛ",
+    "en": "see",
+    "aor": "ẓṛ",
+    "acc": [
+      "ẓṛi",
+      "ẓṛa"
+    ],
+    "neg": "ẓṛi",
+    "ina": "ẓṛṛa",
+    "der": [
+      [
+        "mmẓṛ",
+        "reciprocal: see each other"
+      ]
+    ],
+    "ref": "90, 94, 103"
+  },
+  {
+    "v": "af",
+    "en": "find",
+    "aor": "af",
+    "acc": [
+      "ufi",
+      "ufa"
+    ],
+    "neg": "ufi",
+    "ina": "ttafa",
+    "ref": "91, 95"
+  },
+  {
+    "v": "ddu",
+    "en": "go, leave",
+    "aor": "ddu",
+    "acc": [
+      "ddi",
+      "dda"
+    ],
+    "neg": "ddi",
+    "ina": "ttddu",
+    "ref": "93, 105"
+  },
+  {
+    "v": "kcm",
+    "en": "come in",
+    "aor": "kcm",
+    "acc": "kcm",
+    "neg": "kcim",
+    "ina": "ttkcam",
+    "der": [
+      [
+        "sskcm",
+        "causative: bring in"
+      ]
+    ],
+    "ref": "87, 95"
+  },
+  {
+    "v": "lmd",
+    "en": "learn",
+    "aor": "lmd",
+    "acc": "lmd",
+    "neg": "lmid",
+    "ina": "lmmd",
+    "der": [
+      [
+        "sslmd",
+        "causative: teach"
+      ]
+    ],
+    "ref": "49, 93"
+  },
+  {
+    "v": "awi",
+    "en": "carry, take",
+    "aor": "awi",
+    "acc": "iwi",
+    "neg": "iwi",
+    "ina": "ttawi",
+    "ref": "87, 90, 93"
+  },
+  {
+    "v": "mun",
+    "en": "accompany",
+    "aor": "mun",
+    "acc": "mun",
+    "neg": "mun",
+    "ina": "ttmun",
+    "ref": "89, 92–93"
+  }
+]

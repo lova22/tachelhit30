@@ -1,0 +1,81 @@
+{
+  "id": "t6",
+  "track": "tourist",
+  "title": "Bargaining in the souk",
+  "pages": "108–111, 114",
+  "can": "Say a price is too high, ask for a better one and close the deal.",
+  "vocab": [
+    [
+      "iġla bzzaf",
+      "It’s too expensive"
+    ],
+    [
+      "naqs šwiya",
+      "Lower the price a bit"
+    ],
+    [
+      "εdl didi t-taman",
+      "Give me a good price"
+    ],
+    [
+      "ma ygan t-taman amggaru?",
+      "What’s the last price?"
+    ],
+    [
+      "urad ak zaydġ walu",
+      "I won’t add anything"
+    ],
+    [
+      "ġayad ad dari!",
+      "That’s all I have!"
+    ],
+    [
+      "waxxa",
+      "OK"
+    ],
+    [
+      "bslama",
+      "Goodbye (leaving)"
+    ]
+  ],
+  "scene": [
+    [
+      "Dan",
+      "mnšk?",
+      "How much?"
+    ],
+    [
+      "Msεud",
+      "8000 ryal",
+      "8000 ryals."
+    ],
+    [
+      "Dan",
+      "tġla bzzaf",
+      "It’s too expensive."
+    ],
+    [
+      "Msεud",
+      "awit s 7000 ryal",
+      "Take it for 7000 ryals."
+    ],
+    [
+      "Dan",
+      "uhu, bslama",
+      "No, goodbye."
+    ],
+    [
+      "Msεud",
+      "aškid, aškid!",
+      "Come back, come back!"
+    ]
+  ],
+  "tiles": [
+    "naqs šwiya",
+    "Lower the price a bit."
+  ],
+  "pattern": "Bargaining is a ritual. Walking away politely is a normal move, and the seller often calls you back.",
+  "culture": "Clothing, crafts and anything in the souk is bargained. Bread, mint, staples and pharmacy items are not. Don’t start bargaining for something you won’t buy. (pp. 108–110)",
+  "mission": "Ask “ma ygan t-taman amggaru?” for one item, even if you don’t buy.",
+  "position": 6
+}

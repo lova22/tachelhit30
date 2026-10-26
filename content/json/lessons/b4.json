@@ -1,0 +1,90 @@
+{
+  "id": "b4",
+  "track": "beg",
+  "title": "Where are you from?",
+  "pages": "18–20",
+  "can": "Ask and answer about nationality, city, age and marital status.",
+  "vocab": [
+    [
+      "g mani tgit?",
+      "Where are you from? (m)"
+    ],
+    [
+      "ult mani tgit?",
+      "Where are you from? (f)"
+    ],
+    [
+      "nkki giġ amirikani",
+      "I am American (m)"
+    ],
+    [
+      "nkki giġ tamġribit",
+      "I am Moroccan (f)"
+    ],
+    [
+      "tamdint",
+      "City"
+    ],
+    [
+      "mnnaw isggasn dark?",
+      "How old are you?"
+    ],
+    [
+      "is tahlt?",
+      "Are you married?"
+    ],
+    [
+      "uhu, urta",
+      "No, not yet"
+    ],
+    [
+      "walaynni",
+      "But"
+    ]
+  ],
+  "scene": [
+    [
+      "Steve",
+      "samḥiyyi, umani tgit?",
+      "Excuse me, where are you from?"
+    ],
+    [
+      "Brahim",
+      "nkki giġ amġribi",
+      "I am Moroccan."
+    ],
+    [
+      "Steve",
+      "mani ġ l-mġrib?",
+      "Where in Morocco?"
+    ],
+    [
+      "Brahim",
+      "nkki giġ g tata, imma kyyi?",
+      "I am from Tata, and you?"
+    ],
+    [
+      "Steve",
+      "nkki giġ amirikani",
+      "I am American."
+    ],
+    [
+      "Brahim",
+      "is tahlt?",
+      "Are you married?"
+    ],
+    [
+      "Steve",
+      "uhu, urta",
+      "No, not yet."
+    ]
+  ],
+  "tiles": [
+    "uhu, urta",
+    "No, not yet."
+  ],
+  "pattern": "giġ = I am (state, origin): nkki giġ amġribi. A woman says ult mani instead of g mani.",
+  "culture": "Religion and money can be sensitive topics; people may not volunteer details about work or family unless asked. (p. 18)",
+  "mission": "Tell someone where you are from in Tashelhit.",
+  "position": 14
+}

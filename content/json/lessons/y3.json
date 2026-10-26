@@ -1,0 +1,77 @@
+{
+  "id": "y3",
+  "track": "sa4",
+  "title": "Negation and yes/no questions",
+  "pages": "142–148",
+  "can": "Ask yes/no questions and answer them in full.",
+  "vocab": [
+    [
+      "is ccan?",
+      "Have they eaten?"
+    ],
+    [
+      "ma raḥn?",
+      "Have they left?"
+    ],
+    [
+      "yyih",
+      "yes"
+    ],
+    [
+      "uhu",
+      "no"
+    ],
+    [
+      "ur ffiɣn",
+      "they did not go out"
+    ],
+    [
+      "is t iswa?",
+      "Did he drink it?"
+    ],
+    [
+      "ur t iswi",
+      "he did not drink it"
+    ],
+    [
+      "ur jjin",
+      "never (in the past)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "is t iswa?",
+      "Did he drink it?"
+    ],
+    [
+      "B",
+      "uhu, ur t iswi.",
+      "No, he did not drink it."
+    ],
+    [
+      "A",
+      "is d azkka?",
+      "Is it tomorrow?"
+    ]
+  ],
+  "tiles": [
+    "is t iswa",
+    "Did he drink it?"
+  ],
+  "pattern": "Yes/no questions use rising intonation alone, or is or ma at the start. is pulls object pronouns in front of the verb (is t iswa?); ma does not. Answer with yyih or uhu, or repeat the verb: ur ffiɣn.",
+  "culture": "Before a noun, the questions add d “it is”: is d azkka? “is it tomorrow?” (p. 30).",
+  "mission": "Write three is-questions and their negative answers.",
+  "drill": [
+    {
+      "q": "“Did he drink it?” is…",
+      "a": "is t iswa?",
+      "o": [
+        "is iswa t?",
+        "ma t iswa t?",
+        "is iswa?"
+      ]
+    }
+  ],
+  "position": 69
+}

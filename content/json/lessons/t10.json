@@ -1,0 +1,71 @@
+{
+  "id": "t10",
+  "track": "tourist",
+  "title": "Hotel, health and help",
+  "pages": "144, 159–160, 189",
+  "can": "Ask for a room, say you are sick and ask for help or the police.",
+  "vocab": [
+    [
+      "is darun kra n l-bit?",
+      "Do you have a room?"
+    ],
+    [
+      "mnšk t-taman?",
+      "What is the price?"
+    ],
+    [
+      "maniġ tlla bitlma?",
+      "Where is the toilet?"
+    ],
+    [
+      "mriḍġ",
+      "I’m sick"
+    ],
+    [
+      "riġ ad zrġ aḍbib",
+      "I need to see a doctor"
+    ],
+    [
+      "εawniyyi",
+      "Help me"
+    ],
+    [
+      "jliġ l-ppaspurinu",
+      "I lost my passport"
+    ],
+    [
+      "maniġ tlla l-kumisariya?",
+      "Where is the police station?"
+    ]
+  ],
+  "scene": [
+    [
+      "Chad",
+      "is tlla kra n l-bit?",
+      "Is there a room?"
+    ],
+    [
+      "Owner",
+      "yah",
+      "Yes."
+    ],
+    [
+      "Chad",
+      "mnšk i l-lila?",
+      "How much per night?"
+    ],
+    [
+      "Owner",
+      "130 drhm",
+      "130 dirhams."
+    ]
+  ],
+  "tiles": [
+    "riġ ad zrġ aḍbib",
+    "I need to see a doctor."
+  ],
+  "pattern": "riġ ad + verb = I want to ...: riġ ad zrġ aḍbib (I want to see a doctor).",
+  "culture": "Keep these phrases saved. “εtqu r-ruḥ!” (help!) is only for real danger. (p. 189)",
+  "mission": "Save the emergency phrases on your phone.",
+  "position": 10
+}

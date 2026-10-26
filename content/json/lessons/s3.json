@@ -1,0 +1,74 @@
+{
+  "id": "s3",
+  "track": "sa1",
+  "letters": true,
+  "title": "Tifinagh III: consonants from the back of the mouth",
+  "pages": "15–20",
+  "can": "Read the last ten letters and complete the 33-letter alphabet.",
+  "vocab": [
+    [
+      "ɣ",
+      "ⵖ"
+    ],
+    [
+      "x",
+      "ⵅ"
+    ],
+    [
+      "q",
+      "ⵇ"
+    ],
+    [
+      "ḥ",
+      "ⵃ"
+    ],
+    [
+      "ɛ",
+      "ⵄ"
+    ],
+    [
+      "h",
+      "ⵀ"
+    ],
+    [
+      "c",
+      "ⵛ"
+    ],
+    [
+      "j",
+      "ⵊ"
+    ],
+    [
+      "w",
+      "ⵡ"
+    ],
+    [
+      "y",
+      "ⵢ"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Two words you will see everywhere:"
+    ],
+    [
+      "Word",
+      "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+      "tamaziɣt · the Amazigh language"
+    ],
+    [
+      "Word",
+      "ⵜⴰⵛⵍⵃⵉⵜ",
+      "taclḥit · Tashelhit"
+    ]
+  ],
+  "tiles": [
+    "ⴰⵎⴰⵏ",
+    "aman"
+  ],
+  "pattern": "In IRCAM Latin, ɣ is the gh sound, x is kh, c is sh, j is the French j, ɛ is the Arabic ayn and ḥ is the deep h. The spoken course writes some of these differently: ġ = ɣ, š = c, ε = ɛ.",
+  "culture": "Of the 33 letters, ⴳⵯ and ⴽⵯ are written with the rounding sign; the rest are single letters. The official table is on p. 25 of the grammar.",
+  "mission": "Type tamaziɣt in Tifinagh with the on-screen keyboard.",
+  "position": 51
+}

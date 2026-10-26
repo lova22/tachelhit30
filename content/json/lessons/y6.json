@@ -1,0 +1,77 @@
+{
+  "id": "y6",
+  "track": "sa4",
+  "title": "Complex sentences",
+  "pages": "165–181",
+  "can": "Join two clauses for purpose, cause, time, condition and wishes.",
+  "vocab": [
+    [
+      "riɣ ad iddu",
+      "I want him to leave"
+    ],
+    [
+      "ḥuma",
+      "so that"
+    ],
+    [
+      "acku",
+      "because"
+    ],
+    [
+      "maca",
+      "but"
+    ],
+    [
+      "llig",
+      "when (past)"
+    ],
+    [
+      "mr",
+      "if (unreal)"
+    ],
+    [
+      "mqqar",
+      "even if"
+    ],
+    [
+      "ɣas",
+      "as soon as"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "la nttazzl ḥuma ad nlkm zik.",
+      "We are hurrying so that we arrive early."
+    ],
+    [
+      "B",
+      "isusm llig as ucan amur nns.",
+      "He fell silent when they gave him his share."
+    ],
+    [
+      "A",
+      "mr issin, is d idda.",
+      "If he had known, he would have come."
+    ]
+  ],
+  "tiles": [
+    "riɣ ad iddu",
+    "I want him to leave."
+  ],
+  "pattern": "A clause after a verb of wanting takes ad + aorist: riɣ ad iddu. Subordinators set the meaning: ḥuma purpose, acku cause, llig time, mr unreal condition, mqqar concession. Many of them pull object pronouns and d/nn in front of the verb: llig as ucan.",
+  "culture": "Several subordinators carry more than one meaning, so the grammar groups them by use, not by form (p. 175).",
+  "mission": "Write a short paragraph about your day with acku, maca and llig.",
+  "drill": [
+    {
+      "q": "“I want him to leave”: riɣ …",
+      "a": "ad iddu",
+      "o": [
+        "iddu",
+        "ar ittddu",
+        "ur iddi"
+      ]
+    }
+  ],
+  "position": 72
+}

@@ -1,0 +1,94 @@
+{
+  "id": "n4",
+  "track": "sa2",
+  "title": "Numbers",
+  "pages": "55–58",
+  "can": "Count from one to ten and say how many people or things.",
+  "vocab": [
+    [
+      "yan",
+      "one (m.) · f. yat"
+    ],
+    [
+      "sin",
+      "two (m.) · f. snat"
+    ],
+    [
+      "kṛaḍ",
+      "three (m.) · f. kṛaṭt"
+    ],
+    [
+      "kkuẓ",
+      "four (m.) · f. kkuẓt"
+    ],
+    [
+      "smmus",
+      "five (m.) · f. smmust"
+    ],
+    [
+      "ṣḍiṣ",
+      "six"
+    ],
+    [
+      "sa",
+      "seven"
+    ],
+    [
+      "tam",
+      "eight"
+    ],
+    [
+      "tẓa",
+      "nine"
+    ],
+    [
+      "mraw",
+      "ten"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Counting people:"
+    ],
+    [
+      "Example",
+      "kkuẓ n irgazn",
+      "four men"
+    ],
+    [
+      "Example",
+      "kkuẓt n tmɣarin",
+      "four women"
+    ],
+    [
+      "Example",
+      "sin d mraw n urgaz",
+      "twelve men"
+    ],
+    [
+      "Example",
+      "kṛaḍ id mraw",
+      "thirty"
+    ]
+  ],
+  "tiles": [
+    "kkuẓ n irgazn",
+    "Four men."
+  ],
+  "pattern": "From one to ten the noun follows in the plural: kkuẓ n irgazn. From eleven to nineteen it is singular: sin d mraw n urgaz. The feminine adds -t: smmus → smmust. Tens use id: kṛaḍ id mraw = 30, and timiḍi = 100.",
+  "culture": "Many speakers use Arabic numbers in daily life; the Amazigh series is taught in school and used in standard texts and the media.",
+  "mission": "Say the ages of three people you know in standard Amazigh.",
+  "drill": [
+    {
+      "q": "“Four women” is…",
+      "a": "kkuẓt n tmɣarin",
+      "o": [
+        "kkuẓ n tmɣarin",
+        "kkuẓt n tamɣart",
+        "kkuẓ n tmɣart"
+      ]
+    }
+  ],
+  "position": 58
+}

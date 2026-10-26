@@ -1,0 +1,76 @@
+{
+  "id": "a4",
+  "track": "adv",
+  "title": "At the hotel; if ...",
+  "pages": "159–162",
+  "can": "Book a room and make conditional sentences.",
+  "vocab": [
+    [
+      "yat l-bit dubl",
+      "A double room"
+    ],
+    [
+      "is illa d-duš irġan?",
+      "Is there a hot shower?"
+    ],
+    [
+      "izd waxxa zriġ l-bit?",
+      "Can I see the room?"
+    ],
+    [
+      "is ikšm l-fḍur ġ l-ḥsab?",
+      "Is breakfast included?"
+    ],
+    [
+      "rad gawrġ snat l-lilat",
+      "I’ll stay two nights"
+    ],
+    [
+      "snkriyyi ġ ... afak",
+      "Wake me up at ... please"
+    ],
+    [
+      "iġ",
+      "If (possible)"
+    ],
+    [
+      "mtadis",
+      "If (impossible / unreal)"
+    ]
+  ],
+  "scene": [
+    [
+      "Chad",
+      "is tlla kra n l-bit?",
+      "Is there a room?"
+    ],
+    [
+      "Owner",
+      "yah, tlla tin yat n-namusya",
+      "Yes, there’s one with one bed."
+    ],
+    [
+      "Christine",
+      "is ḥman waman?",
+      "Is the water hot?"
+    ],
+    [
+      "Owner",
+      "yah a lalla",
+      "Yes, madam."
+    ],
+    [
+      "Christine",
+      "waxxa. fkaġ l-bit",
+      "OK. Give us the room."
+    ]
+  ],
+  "tiles": [
+    "iġ iḥla l-ḥal askka, rad dduġ s laplaj",
+    "If the weather is nice tomorrow, I’ll go to the beach."
+  ],
+  "pattern": "iġ + past, then future: iġ t zriġ, rad as t nniġ. mtadis for unreal: mtadis dari l-xrita ...",
+  "culture": "Classified hotels give residents of Morocco a 25% reduction from the second night. (p. 159)",
+  "mission": "Write one real and one unreal “if” sentence about your trip.",
+  "position": 39
+}

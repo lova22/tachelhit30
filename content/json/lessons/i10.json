@@ -1,0 +1,61 @@
+{
+  "id": "i10",
+  "track": "int",
+  "title": "Comparing things",
+  "pages": "119–120",
+  "can": "Say something is bigger, better or the same.",
+  "vocab": [
+    [
+      "ġzzifġ f John",
+      "I am taller than John"
+    ],
+    [
+      "ṭ-ṭajin immim f sksu",
+      "Tajine is tastier than couscous"
+    ],
+    [
+      "yuf",
+      "It is better than"
+    ],
+    [
+      "utin",
+      "They are more than"
+    ],
+    [
+      "ugrġ ultma",
+      "I am older than my sister"
+    ],
+    [
+      "zund zund",
+      "The same"
+    ],
+    [
+      "kif kif",
+      "The same"
+    ],
+    [
+      "a ynqqin",
+      "The cleanest"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ma yufn: l-qamija tazrqit nġd txḍrit?",
+      "Which is better: a blue or a green shirt?"
+    ],
+    [
+      "B",
+      "zund zund",
+      "They’re the same."
+    ]
+  ],
+  "tiles": [
+    "zund zund",
+    "The same."
+  ],
+  "pattern": "Comparative = adjective + f: imqqur f ... Superlative = a + adjective + n: a ynqqin (the cleanest).",
+  "culture": "af (better), ati (more in number) and agr (bigger, older) are separate comparison verbs. (p. 119)",
+  "mission": "Compare two dishes you ate this week.",
+  "position": 33
+}

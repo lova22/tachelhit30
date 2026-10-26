@@ -1,0 +1,75 @@
+{
+  "id": "i12",
+  "track": "int",
+  "title": "Likes, loves and needs",
+  "pages": "131–140",
+  "can": "Say what you like, love and need.",
+  "vocab": [
+    [
+      "iεjbiyyi sksu",
+      "I like couscous"
+    ],
+    [
+      "ar iyyi itεjab š-šklat",
+      "I like chocolate"
+    ],
+    [
+      "ur iyyi iεjb",
+      "I don’t like it"
+    ],
+    [
+      "tεzza dari",
+      "I love her (not romantic)"
+    ],
+    [
+      "ixṣṣayyi d-dwa",
+      "I need medicine"
+    ],
+    [
+      "ixṣṣak a tddut",
+      "You have to go"
+    ],
+    [
+      "ar ttiriġ atay",
+      "I like tea"
+    ],
+    [
+      "l-fḍur",
+      "Breakfast"
+    ],
+    [
+      "imnsi",
+      "Dinner"
+    ]
+  ],
+  "scene": [
+    [
+      "Waiter",
+      "is kn tεjb l-makla?",
+      "Did you like the food?"
+    ],
+    [
+      "Amy",
+      "tmmim, tεjbaġ bzzaf",
+      "Delicious, we liked it a lot."
+    ],
+    [
+      "Waiter",
+      "bṣḥḥa u r-raḥa",
+      "Enjoy."
+    ],
+    [
+      "Amy",
+      "lla yεṭik ṣ-ṣḥḥa",
+      "And to your health."
+    ]
+  ],
+  "tiles": [
+    "ixṣṣayyi d-dwa",
+    "I need medicine."
+  ],
+  "pattern": "With εjb the thing you like is the subject: “couscous pleases me” = iεjbiyyi sksu.",
+  "culture": "You should not eat in the street during Ramadan: ur k ixssa a tššt ġ uzniq ġ rmdan. (p. 140)",
+  "mission": "Tell someone three Moroccan foods you like.",
+  "position": 35
+}

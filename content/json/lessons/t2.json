@@ -1,0 +1,81 @@
+{
+  "id": "t2",
+  "track": "tourist",
+  "free": true,
+  "title": "Names and where you are from",
+  "pages": "8, 18–19",
+  "can": "Say your name, ask someone’s name and say where you are from.",
+  "vocab": [
+    [
+      "isminu ...",
+      "My name is ..."
+    ],
+    [
+      "madak ism?",
+      "What is your name? (to a man)"
+    ],
+    [
+      "madam ism?",
+      "What is your name? (to a woman)"
+    ],
+    [
+      "mtšrfin",
+      "Nice to meet you"
+    ],
+    [
+      "g mani tgit?",
+      "Where are you from? (to a man)"
+    ],
+    [
+      "nkki giġ g mirikan",
+      "I am from the US (man)"
+    ],
+    [
+      "is tgit turist?",
+      "Are you a tourist?"
+    ],
+    [
+      "yah",
+      "Yes"
+    ],
+    [
+      "uhu",
+      "No"
+    ]
+  ],
+  "scene": [
+    [
+      "Amina",
+      "madak ism?",
+      "What is your name?"
+    ],
+    [
+      "Chris",
+      "isminu Chris",
+      "My name is Chris."
+    ],
+    [
+      "Amina",
+      "mtšrfin",
+      "Nice to meet you."
+    ],
+    [
+      "Amina",
+      "is tgit turist?",
+      "Are you a tourist?"
+    ],
+    [
+      "Chris",
+      "yah",
+      "Yes."
+    ]
+  ],
+  "tiles": [
+    "isminu Chris",
+    "My name is Chris."
+  ],
+  "pattern": "Questions to a man end in -k (madak), to a woman in -m (madam). You will hear this k/m switch everywhere.",
+  "culture": "Avoid asking about salary, and often about age, especially with women. (p. 18)",
+  "mission": "Introduce yourself with isminu ... to one person today.",
+  "position": 2
+}

@@ -1,0 +1,57 @@
+{
+  "id": "a13",
+  "track": "adv",
+  "title": "Holidays and festivals",
+  "pages": "220–225",
+  "can": "Talk about Moroccan religious and national holidays.",
+  "vocab": [
+    [
+      "mbruk l-εid",
+      "Happy holiday"
+    ],
+    [
+      "l-εid mzzin",
+      "The small feast (after Ramadan)"
+    ],
+    [
+      "l-εid mqqurn / tafaska",
+      "The great feast"
+    ],
+    [
+      "l-mulud",
+      "The Prophet’s birthday"
+    ],
+    [
+      "rmdan",
+      "Ramadan"
+    ],
+    [
+      "tašurt",
+      "Ashura (10th of Muharram)"
+    ],
+    [
+      "mbruk!",
+      "Congratulations!"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "mbruk l-εid!",
+      "Happy holiday!"
+    ],
+    [
+      "B",
+      "lla ybark fik",
+      "May God bless you."
+    ]
+  ],
+  "tiles": [
+    "mbruk l-εid",
+    "Happy holiday."
+  ],
+  "pattern": "Answer congratulations with lla ybark fik.",
+  "culture": "For tafaska every family tries to have its own sheep; visitors, sweets and mint tea fill the holiday. (p. 223)",
+  "mission": "Find the date of the next holiday and learn its greeting.",
+  "position": 48
+}

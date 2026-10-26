@@ -1,0 +1,71 @@
+{
+  "id": "a2",
+  "track": "adv",
+  "title": "Future plans",
+  "pages": "149–151",
+  "can": "Talk about plans and say what you will never do.",
+  "vocab": [
+    [
+      "askka ṣbaḥ",
+      "Tomorrow morning"
+    ],
+    [
+      "naf askka",
+      "The day after tomorrow"
+    ],
+    [
+      "rad dduġ",
+      "I will go"
+    ],
+    [
+      "ra tsafrt?",
+      "Will you travel?"
+    ],
+    [
+      "urad safrġ",
+      "I won’t travel"
+    ],
+    [
+      "ursar kmiġ",
+      "I will never smoke"
+    ],
+    [
+      "urta ra tahlġ",
+      "I won’t get married yet"
+    ],
+    [
+      "kra n was",
+      "Some day"
+    ]
+  ],
+  "scene": [
+    [
+      "Hind",
+      "ma ra tskrt s-simana yad yuškan?",
+      "What will you do next week?"
+    ],
+    [
+      "Dave",
+      "riġ ad safrġ s mrrakš",
+      "I want to travel to Marrakech."
+    ],
+    [
+      "Hind",
+      "mamnk as ra tsafrt?",
+      "How will you travel?"
+    ],
+    [
+      "Dave",
+      "t-tran nġd s-satyam",
+      "The train or CTM."
+    ]
+  ],
+  "tiles": [
+    "rad dduġ s mrrakš",
+    "I will go to Marrakech."
+  ],
+  "pattern": "Future = rad + verb + past endings: rad safrġ, ra tsafrt, ra ysafr. Never = ursar + past.",
+  "culture": "People often add inšallah (God willing) to plans.",
+  "mission": "Say three things you will do this weekend.",
+  "position": 37
+}

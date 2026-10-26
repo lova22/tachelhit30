@@ -1,0 +1,57 @@
+{
+  "id": "a11",
+  "track": "adv",
+  "title": "Participles: who did it?",
+  "pages": "216–218",
+  "can": "Ask “who did it?” and use verbs as adjectives.",
+  "vocab": [
+    [
+      "ma yukrn l-banka?",
+      "Who robbed the bank?"
+    ],
+    [
+      "ma yrzan j-jaj?",
+      "Who broke the glass?"
+    ],
+    [
+      "manwa igan wink?",
+      "Which one is yours?"
+    ],
+    [
+      "sġiġ yat tzrbit iḥlan",
+      "I bought a nice rug"
+    ],
+    [
+      "fkiyyi yat kuka ibrrdn",
+      "Give me a cold coke"
+    ],
+    [
+      "iḥlan",
+      "Nice (participle)"
+    ],
+    [
+      "imqqurn",
+      "Big (participle)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ma yššan l-ppitzanu?",
+      "Who ate my pizza?"
+    ],
+    [
+      "B",
+      "ur ssnġ!",
+      "I don’t know!"
+    ]
+  ],
+  "tiles": [
+    "manwa igan wink?",
+    "Which one is yours?"
+  ],
+  "pattern": "Participle = 3rd person past + n: iskr → iskrn, ifka → ifkan. Plural adds -in: skrnin.",
+  "culture": "Participles appear after question words: ma yfġn? (who went out?).",
+  "mission": "Describe two things you bought using participles.",
+  "position": 46
+}

@@ -1,0 +1,81 @@
+{
+  "id": "t5",
+  "track": "tourist",
+  "title": "At the corner shop",
+  "pages": "50–51",
+  "can": "Ask if a shop has something and ask for it politely.",
+  "vocab": [
+    [
+      "is dark ...?",
+      "Do you have ...?"
+    ],
+    [
+      "yah, dari",
+      "Yes, I have"
+    ],
+    [
+      "uhu, ur dari",
+      "No, I don’t have"
+    ],
+    [
+      "fkiyyi ... εafak",
+      "Give me ... please"
+    ],
+    [
+      "taqrεit n waman",
+      "A bottle of water"
+    ],
+    [
+      "aġrum",
+      "Bread"
+    ],
+    [
+      "atay",
+      "Tea"
+    ],
+    [
+      "ṣ-ṣrf",
+      "Change (money)"
+    ]
+  ],
+  "scene": [
+    [
+      "Shopkeeper",
+      "ma trit a lalla?",
+      "What would you like, madam?"
+    ],
+    [
+      "Kate",
+      "is dark šklat?",
+      "Do you have chocolate?"
+    ],
+    [
+      "Shopkeeper",
+      "yah",
+      "Yes."
+    ],
+    [
+      "Kate",
+      "fkiyyi snat l-bakiyat. mnšk?",
+      "Give me two packets. How much?"
+    ],
+    [
+      "Shopkeeper",
+      "13 n drhm",
+      "13 dirhams."
+    ],
+    [
+      "Kate",
+      "hak",
+      "Here you are."
+    ]
+  ],
+  "tiles": [
+    "fkiyyi aġrum εafak",
+    "Give me bread, please."
+  ],
+  "pattern": "fkiyyi means “give me”. Add εafak (please) to a man, εafakm to a woman.",
+  "culture": "Prices are fixed at the taḥanut (corner shop): no bargaining there. The shopkeeper is a good source of local information. (p. 49)",
+  "mission": "Buy a bottle of water using “fkiyyi taqrεit n waman εafak”.",
+  "position": 5
+}

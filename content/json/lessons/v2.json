@@ -1,0 +1,77 @@
+{
+  "id": "v2",
+  "track": "sa3",
+  "title": "The accompli",
+  "pages": "89–92",
+  "can": "Say what happened with the accompli stem.",
+  "vocab": [
+    [
+      "iffɣ",
+      "he went out"
+    ],
+    [
+      "nniɣ",
+      "I said"
+    ],
+    [
+      "inna",
+      "he said"
+    ],
+    [
+      "nnan",
+      "they said"
+    ],
+    [
+      "sɣiɣ",
+      "I bought"
+    ],
+    [
+      "isɣa",
+      "he bought"
+    ],
+    [
+      "ufiɣ",
+      "I found"
+    ],
+    [
+      "iẓṛa",
+      "he saw"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "isɣa uslmad adlis.",
+      "The teacher bought the book."
+    ],
+    [
+      "B",
+      "nniɣ asn t.",
+      "I told it to them."
+    ],
+    [
+      "A",
+      "iẓṛa mama.",
+      "He saw Mama."
+    ]
+  ],
+  "tiles": [
+    "isɣa uslmad adlis",
+    "The teacher bought the book."
+  ],
+  "pattern": "Some verbs keep the aorist stem in the accompli (ffɣ → iffɣ). Most change a vowel: af → ufiɣ, ẓṛ → iẓṛa. Many verbs end in -i in the 1st and 2nd singular and in -a elsewhere: sɣiɣ, tsɣid, but isɣa, nsɣa, sɣan.",
+  "culture": "ili “be” and iri “want” are accompli in form but present in meaning: illa “he is”, ira “he wants”.",
+  "mission": "Say three things you did yesterday with the accompli.",
+  "drill": [
+    {
+      "q": "“They bought” is…",
+      "a": "sɣan",
+      "o": [
+        "sɣin",
+        "isɣan",
+        "sɣiɣn"
+      ]
+    }
+  ],
+  "position": 62
+}

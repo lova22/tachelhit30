@@ -1,0 +1,77 @@
+{
+  "id": "y4",
+  "track": "sa4",
+  "title": "Relative clauses",
+  "pages": "159–164",
+  "can": "Say “the person who …” and “the thing that …”.",
+  "vocab": [
+    [
+      "argaz nni iffɣn",
+      "the man who went out"
+    ],
+    [
+      "wawal lli tnnid",
+      "the words you said"
+    ],
+    [
+      "tafruxt nna tẓṛid",
+      "the girl you saw"
+    ],
+    [
+      "aydi lli ittaɣn",
+      "the dog that barks"
+    ],
+    [
+      "arba lli d yusan",
+      "the boy who came (here)"
+    ],
+    [
+      "aqrab nni tsɣa",
+      "the bag she bought"
+    ],
+    [
+      "ssnɣ",
+      "I know"
+    ],
+    [
+      "lli",
+      "who, that (relative)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ssnɣ argaz nni iffɣn.",
+      "I know the man who went out."
+    ],
+    [
+      "B",
+      "ur iṣḥi wawal lli tnnid.",
+      "What you said is not true."
+    ],
+    [
+      "A",
+      "aydi lli ittaɣn ur ar ittbbi.",
+      "A dog that barks does not bite."
+    ]
+  ],
+  "tiles": [
+    "ssnɣ argaz nni iffɣn",
+    "I know the man who went out."
+  ],
+  "pattern": "Relatives are introduced by lli, nna, nni or da, and these can be left out. When the relative is the subject, the verb takes the participle (iffɣn, ittaɣn). When it is the object, the verb keeps its normal endings (tnnid, tẓṛid).",
+  "culture": "The relative words never change for gender or number: tamɣart nna, tmɣarin lli (p. 160).",
+  "mission": "Describe three people in a photo with lli and a participle.",
+  "drill": [
+    {
+      "q": "“The man who went out”: argaz nni …",
+      "a": "iffɣn",
+      "o": [
+        "iffɣ",
+        "tffɣd",
+        "ffɣn"
+      ]
+    }
+  ],
+  "position": 70
+}

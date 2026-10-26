@@ -1,0 +1,85 @@
+{
+  "id": "b11",
+  "track": "beg",
+  "title": "Directions and prepositions",
+  "pages": "62–64",
+  "can": "Say where things are and follow directions in town.",
+  "vocab": [
+    [
+      "ġ",
+      "In / at"
+    ],
+    [
+      "s",
+      "To (direction)"
+    ],
+    [
+      "d",
+      "With (someone)"
+    ],
+    [
+      "tama n",
+      "Next to"
+    ],
+    [
+      "l-gddam n",
+      "In front of"
+    ],
+    [
+      "tiġrḍin n",
+      "Behind"
+    ],
+    [
+      "ibaεεd",
+      "Far"
+    ],
+    [
+      "iqrrb",
+      "Close"
+    ],
+    [
+      "zri z-znqt tamzwarut",
+      "Pass the first street"
+    ]
+  ],
+  "scene": [
+    [
+      "Alethea",
+      "samḥiyyi, riġ a km saqsaġ",
+      "Excuse me, I want to ask you something."
+    ],
+    [
+      "Saïda",
+      "iyyah, marḥba",
+      "Yes, welcome."
+    ],
+    [
+      "Alethea",
+      "is tssnt tigmmi n kawtar?",
+      "Do you know Kawtar’s house?"
+    ],
+    [
+      "Saïda",
+      "zayd nišan, gllb f ufasi",
+      "Go straight, turn right."
+    ],
+    [
+      "Alethea",
+      "lla yrḥm l-walidin",
+      "God bless your parents."
+    ],
+    [
+      "Saïda",
+      "waldina u waldik",
+      "Our parents and yours."
+    ]
+  ],
+  "tiles": [
+    "illa ġ tama n l-banka",
+    "It is next to the bank."
+  ],
+  "pattern": "Many place words take n (of): tama n s-sbiṭar (next to the hospital).",
+  "culture": "Landmarks matter more than street names: people will say “past the café, by the phone shop”.",
+  "mission": "Describe the route from your door to the nearest shop.",
+  "position": 21
+}

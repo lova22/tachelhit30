@@ -1,0 +1,62 @@
+{
+  "id": "a7",
+  "track": "adv",
+  "title": "Staying safe: unwanted attention",
+  "pages": "183–184",
+  "can": "Refuse unwanted attention firmly and say you will call the police.",
+  "vocab": [
+    [
+      "ma trit?",
+      "What do you want?"
+    ],
+    [
+      "zayd s šġalnk",
+      "Go away"
+    ],
+    [
+      "fkiyyi s t-tisaε",
+      "Get away from me"
+    ],
+    [
+      "rzmiyyi",
+      "Let go of me"
+    ],
+    [
+      "awr iyyi tslit",
+      "Don’t touch me"
+    ],
+    [
+      "ra tiniġ i l-bulis",
+      "I will tell the police"
+    ],
+    [
+      "ḥtarm ixfnk",
+      "Respect yourself"
+    ]
+  ],
+  "scene": [
+    [
+      "Man",
+      "ġli a z-zin, akm slkmġ",
+      "Get in, beautiful, I’ll drive you."
+    ],
+    [
+      "Jen",
+      "zayd s šġlnk",
+      "Go away."
+    ],
+    [
+      "Jen",
+      "iġ sul iyyi tabεt, rad diklariġ dar l-bulis",
+      "If you follow me again, I’ll report you to the police."
+    ]
+  ],
+  "tiles": [
+    "zayd s šġalnk",
+    "Go away."
+  ],
+  "pattern": "A firm tone and a short phrase work best. Don’t start a conversation.",
+  "culture": "In the book’s story, Jen reports the car’s number to the police and the man is stopped. (p. 184)",
+  "mission": "Practise the three key phrases aloud until you can say them without thinking.",
+  "position": 42
+}

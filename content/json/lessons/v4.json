@@ -1,0 +1,77 @@
+{
+  "id": "v4",
+  "track": "sa3",
+  "title": "The inaccompli and aspect particles",
+  "pages": "93–96, 105",
+  "can": "Talk about habits and actions in progress.",
+  "vocab": [
+    [
+      "ar ittddu",
+      "he usually leaves"
+    ],
+    [
+      "da issaɣ islman",
+      "he buys fish"
+    ],
+    [
+      "aqqa sawaln",
+      "they are talking"
+    ],
+    [
+      "ttini",
+      "say, habitual stem (aorist ini)"
+    ],
+    [
+      "lmmd",
+      "learn, habitual stem (aorist lmd)"
+    ],
+    [
+      "ssaɣ",
+      "buy, habitual stem (aorist sɣ)"
+    ],
+    [
+      "skar",
+      "do, habitual stem (aorist skr)"
+    ],
+    [
+      "kkat",
+      "hit, habitual stem (aorist wwt)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "da issaɣ islman.",
+      "He buys fish."
+    ],
+    [
+      "B",
+      "aqqa sawaln.",
+      "They are talking."
+    ],
+    [
+      "A",
+      "da iṭṭaṛ udfl g tgrst.",
+      "It snows in winter."
+    ]
+  ],
+  "tiles": [
+    "da issaɣ islman",
+    "He buys fish."
+  ],
+  "pattern": "ad or rad + aorist gives the future or a wish. ar, da, la or aqqa + inaccompli gives a habit or an ongoing action. The inaccompli adds tt- (ini → ttini), doubles a consonant (lmd → lmmd), inserts a vowel (skr → skar), or does several of these at once (sɣ → ssaɣ).",
+  "culture": "Each region prefers one particle: ar in Tashelhit, da in the Atlas, la in the Rif. The standard accepts all four.",
+  "mission": "Describe your morning routine in three sentences with ar or da.",
+  "drill": [
+    {
+      "q": "Inaccompli stem of {{lmd}} (learn)?",
+      "a": "lmmd",
+      "o": [
+        "ttlmd",
+        "lmad",
+        "lumd"
+      ]
+    }
+  ],
+  "position": 64
+}

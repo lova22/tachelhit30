@@ -1,0 +1,61 @@
+{
+  "id": "b12",
+  "track": "beg",
+  "title": "Commands: the imperative",
+  "pages": "65",
+  "can": "Tell someone to do or not to do something.",
+  "vocab": [
+    [
+      "sawl",
+      "Speak! (to one person)"
+    ],
+    [
+      "sawlat",
+      "Speak! (to men)"
+    ],
+    [
+      "ini",
+      "Say!"
+    ],
+    [
+      "iniyat",
+      "Say! (to men)"
+    ],
+    [
+      "adur tddut!",
+      "Don’t go!"
+    ],
+    [
+      "adur tsawlt!",
+      "Don’t speak!"
+    ],
+    [
+      "gawr",
+      "Sit!"
+    ],
+    [
+      "aškid s ġid!",
+      "Come here!"
+    ]
+  ],
+  "scene": [
+    [
+      "Teacher",
+      "sawl!",
+      "Speak!"
+    ],
+    [
+      "Teacher",
+      "adur tsawlt!",
+      "Don’t speak!"
+    ]
+  ],
+  "tiles": [
+    "adur tddut",
+    "Don’t go."
+  ],
+  "pattern": "The imperative is also the dictionary form of a verb. Negate it with adur + the verb: adur tddut!",
+  "culture": "Soften commands with εafak (please): sawl imik εafak.",
+  "mission": "Give two polite commands with εafak.",
+  "position": 22
+}

@@ -1,0 +1,81 @@
+{
+  "id": "s6",
+  "track": "sa1",
+  "title": "When to write the neutral vowel e",
+  "pages": "31–32",
+  "can": "Write the neutral vowel ⴻ e in the cases the rules require.",
+  "vocab": [
+    [
+      "dllel",
+      "sell at auction"
+    ],
+    [
+      "dmmem",
+      "implore"
+    ],
+    [
+      "ttu",
+      "forget"
+    ],
+    [
+      "tettu",
+      "she forgot"
+    ],
+    [
+      "ttawi",
+      "carry (habitual stem)"
+    ],
+    [
+      "tettawi",
+      "she carries (habitually)"
+    ],
+    [
+      "ttyakr",
+      "be stolen"
+    ],
+    [
+      "tettyakr",
+      "she was robbed"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Without e you would write three identical letters, or a confusing ttt."
+    ],
+    [
+      "Text",
+      "dllel",
+      "not dlll"
+    ],
+    [
+      "Text",
+      "tettu",
+      "she forgot: t- + ttu → tettu"
+    ],
+    [
+      "Text",
+      "tettawi",
+      "she carries: t- + ttawi → tettawi"
+    ]
+  ],
+  "tiles": [
+    "tettawi",
+    "She carries."
+  ],
+  "pattern": "Write e (1) to avoid three identical consonants in a row (dllel), (2) when the person marker t- meets a stem that starts with tt (tettu, tettawi), and (3) between two identical final consonants of a verb stem.",
+  "culture": "Everywhere else the neutral vowel is heard but not written, which is why standard texts look full of consonant clusters.",
+  "mission": "Find three verbs starting with tt in this course and write their “she” form.",
+  "drill": [
+    {
+      "q": "“She forgot” (t- + {{ttu}}) is written…",
+      "a": "tettu",
+      "o": [
+        "tttu",
+        "ttu",
+        "tetu"
+      ]
+    }
+  ],
+  "position": 54
+}

@@ -1,0 +1,81 @@
+{
+  "id": "t1",
+  "track": "tourist",
+  "free": true,
+  "title": "Hello, thanks, goodbye",
+  "pages": "8, 30",
+  "can": "Greet people politely, thank them and say goodbye.",
+  "vocab": [
+    [
+      "s-salamu εalaykum",
+      "Peace be upon you (hello)"
+    ],
+    [
+      "wa εalaykum s-salam",
+      "And peace be upon you (reply)"
+    ],
+    [
+      "manzakin?",
+      "How are you? (to a man)"
+    ],
+    [
+      "labas",
+      "Fine"
+    ],
+    [
+      "l-ḥamdullah",
+      "Thanks be to God"
+    ],
+    [
+      "šukran",
+      "Thank you"
+    ],
+    [
+      "ak isrbḥ rbbi",
+      "Thank you (to a man)"
+    ],
+    [
+      "ayεawn rbbi",
+      "Goodbye"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "A shop owner greets you at the door."
+    ],
+    [
+      "Owner",
+      "s-salamu εalaykum",
+      "Peace be upon you."
+    ],
+    [
+      "You",
+      "wa εalaykum s-salam",
+      "And peace be upon you."
+    ],
+    [
+      "Owner",
+      "manzakin?",
+      "How are you?"
+    ],
+    [
+      "You",
+      "labas, l-ḥamdullah",
+      "Fine, thanks be to God."
+    ],
+    [
+      "You",
+      "šukran, ayεawn rbbi",
+      "Thank you, goodbye."
+    ]
+  ],
+  "tiles": [
+    "labas, l-ḥamdullah",
+    "Fine, thanks be to God."
+  ],
+  "pattern": "Answer “how are you?” with a short, standard reply: labas, l-ḥamdullah. A long answer is not expected.",
+  "culture": "Greetings take time in Morocco. If you greet a group, greet everyone the same way you greeted the first person. (p. 7)",
+  "mission": "Greet one shopkeeper with s-salamu εalaykum before you ask for anything.",
+  "position": 1
+}

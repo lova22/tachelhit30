@@ -1,0 +1,86 @@
+{
+  "id": "y1",
+  "track": "sa4",
+  "title": "Prepositions",
+  "pages": "111–122",
+  "can": "Link nouns with the main prepositions and attach pronouns to them.",
+  "vocab": [
+    [
+      "awal n tmazirt",
+      "the language of the country"
+    ],
+    [
+      "i umnay",
+      "to the rider"
+    ],
+    [
+      "s ufus",
+      "by hand"
+    ],
+    [
+      "g taddart",
+      "at home"
+    ],
+    [
+      "zg ṭanja",
+      "from Tangier"
+    ],
+    [
+      "ɣr uxxam",
+      "to the house"
+    ],
+    [
+      "xf ugrtil",
+      "on the mat"
+    ],
+    [
+      "bla aman",
+      "without water"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "tusa d zg ṭanja.",
+      "She came from Tangier."
+    ],
+    [
+      "B",
+      "ddan s uḍaṛ.",
+      "They went on foot."
+    ],
+    [
+      "A",
+      "ddiɣ ɣurs.",
+      "I went to his place."
+    ]
+  ],
+  "tiles": [
+    "tusa d zg ṭanja",
+    "She came from Tangier."
+  ],
+  "pattern": "After a preposition the noun takes the annexed state (s afus → s ufus), except after ar/al “until” and bla “without”. With a pronoun, short prepositions grow: ɣr → ɣurs, g → gis, xf → xafs, s → sis or srs; dar stays dars.",
+  "culture": "The table on p. 118 lists every simple preposition before a noun and before a pronoun.",
+  "mission": "Describe where five objects in your room are with g, xf and zdat n.",
+  "drill": [
+    {
+      "q": "“At his place” (ɣr + him) is…",
+      "a": "ɣurs",
+      "o": [
+        "ɣr ns",
+        "ɣr s",
+        "ɣrs nns"
+      ]
+    },
+    {
+      "q": "“Until the well”: {{ar}} …",
+      "a": "anu",
+      "o": [
+        "wanu",
+        "unu",
+        "tanu"
+      ]
+    }
+  ],
+  "position": 67
+}

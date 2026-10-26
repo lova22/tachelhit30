@@ -1,0 +1,74 @@
+{
+  "id": "a12",
+  "track": "adv",
+  "title": "Tashelhit numbers and proverbs",
+  "pages": "27, 33, 88, 101, 124, 210–211",
+  "can": "Count in Tashelhit numbers and quote a proverb.",
+  "vocab": [
+    [
+      "kuz",
+      "Four"
+    ],
+    [
+      "smmus",
+      "Five"
+    ],
+    [
+      "sḍis",
+      "Six"
+    ],
+    [
+      "sa",
+      "Seven"
+    ],
+    [
+      "tam",
+      "Eight"
+    ],
+    [
+      "tza",
+      "Nine"
+    ],
+    [
+      "mraw",
+      "Ten"
+    ],
+    [
+      "εšrin d yan",
+      "Twenty-one"
+    ],
+    [
+      "sin ida εšrin",
+      "Forty (two twenties)"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Berber wisdom from the book:"
+    ],
+    [
+      "Proverb",
+      "imik s imik ar ikššm aram s ugdur",
+      "Little by little the camel enters the pot."
+    ],
+    [
+      "Proverb",
+      "aynna tkrzt, tmgrt",
+      "As you sow, you reap."
+    ],
+    [
+      "Proverb",
+      "yuf yan ak imlan yan ank ifkan",
+      "The one who teaches you is better than the one who gives you."
+    ]
+  ],
+  "tiles": [
+    "imik s imik",
+    "Little by little."
+  ],
+  "pattern": "Tashelhit counts in twenties above 20: sin ida εšrin (40), kraḍ ida εšrin (60).",
+  "culture": "Some areas use Arabic and Tashelhit numbers interchangeably, so learn both. (p. 210)",
+  "mission": "Learn one proverb by heart and use it this week.",
+  "position": 47
+}

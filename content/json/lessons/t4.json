@@ -1,0 +1,79 @@
+{
+  "id": "t4",
+  "track": "tourist",
+  "title": "Numbers and money",
+  "pages": "37–40, 49",
+  "can": "Ask the price and understand prices in dirhams and ryals.",
+  "vocab": [
+    [
+      "yan",
+      "One (m)"
+    ],
+    [
+      "sin",
+      "Two (m)"
+    ],
+    [
+      "kraḍ",
+      "Three (m)"
+    ],
+    [
+      "xmsa",
+      "Five"
+    ],
+    [
+      "εšra",
+      "Ten"
+    ],
+    [
+      "εšrin",
+      "Twenty"
+    ],
+    [
+      "miya",
+      "One hundred"
+    ],
+    [
+      "mnšk?",
+      "How much?"
+    ],
+    [
+      "drhm",
+      "Dirham"
+    ],
+    [
+      "ryal",
+      "Ryal (1 dirham = 20 ryals)"
+    ]
+  ],
+  "scene": [
+    [
+      "You",
+      "mnšk?",
+      "How much?"
+    ],
+    [
+      "Seller",
+      "εšrin drhm",
+      "Twenty dirhams."
+    ],
+    [
+      "You",
+      "mnšk?",
+      "How much?"
+    ],
+    [
+      "Seller",
+      "miya ryal",
+      "One hundred ryals (5 dirhams)."
+    ]
+  ],
+  "tiles": [
+    "εšrin drhm",
+    "Twenty dirhams."
+  ],
+  "pattern": "Tashelhit speakers count 1 to 3 in Tashelhit (yan, sin, kraḍ) and usually use Arabic numbers above that.",
+  "culture": "Prices are often given in ryals. Divide by 20 to get dirhams: 100 ryals = 5 dirhams. (p. 49)",
+  "mission": "Ask “mnšk?” for one item and work out the price in dirhams.",
+  "position": 4
+}

@@ -1,0 +1,69 @@
+{
+  "id": "i7",
+  "track": "int",
+  "title": "Linking ideas",
+  "pages": "95–101",
+  "can": "Join verbs and clauses with ad, baš, lli and conjunctions.",
+  "vocab": [
+    [
+      "riġ ad dduġ",
+      "I want to go"
+    ],
+    [
+      "baš ad",
+      "In order to"
+    ],
+    [
+      "lli",
+      "That / who / which"
+    ],
+    [
+      "ašku",
+      "Because"
+    ],
+    [
+      "walaynni",
+      "But"
+    ],
+    [
+      "nġd",
+      "Or"
+    ],
+    [
+      "waxxa",
+      "Although / even though"
+    ],
+    [
+      "adukan",
+      "As soon as"
+    ],
+    [
+      "kudnna",
+      "Whenever"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "From the book’s examples:"
+    ],
+    [
+      "Teacher",
+      "ddiġ s ugadir baš ad zrġ amddaklinu",
+      "I went to Agadir to see my friend."
+    ],
+    [
+      "Teacher",
+      "tigmmi lli sġiġ tmzzi",
+      "The house I bought is small."
+    ]
+  ],
+  "tiles": [
+    "riġ ad dduġ s s-suq",
+    "I want to go to the souk."
+  ],
+  "pattern": "After a verb like “want”, use ad + the next verb with past endings: riġ ad dduġ, trit a tddut.",
+  "culture": "d + t becomes t and d + n becomes n in speech: ad tddut → a tddut.",
+  "mission": "Say why you are learning Tashelhit using baš ad.",
+  "position": 30
+}

@@ -1,0 +1,90 @@
+{
+  "id": "s5",
+  "track": "sa1",
+  "title": "What counts as one word",
+  "pages": "27–31",
+  "can": "Decide where a written word starts and ends.",
+  "vocab": [
+    [
+      "abrid a",
+      "this road"
+    ],
+    [
+      "abrid nns",
+      "his or her road"
+    ],
+    [
+      "babas",
+      "his or her father"
+    ],
+    [
+      "ẓṛiɣ tn",
+      "I saw them"
+    ],
+    [
+      "ur tn ẓṛiɣ",
+      "I did not see them"
+    ],
+    [
+      "s uḍaṛ",
+      "on foot"
+    ],
+    [
+      "ɣurs",
+      "at his or her place"
+    ],
+    [
+      "dari",
+      "at my place"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "The noun is one word; the words around it are written apart."
+    ],
+    [
+      "Text",
+      "abrid a",
+      "this road: the demonstrative a is a separate word"
+    ],
+    [
+      "Text",
+      "ẓṛiɣ tn",
+      "I saw them: the pronoun tn is a separate word"
+    ],
+    [
+      "Text",
+      "babas",
+      "his father: kinship nouns join their possessive"
+    ]
+  ],
+  "tiles": [
+    "ur tn ẓṛiɣ",
+    "I did not see them."
+  ],
+  "pattern": "Demonstratives, object pronouns, particles and prepositions are written as separate words: abrid a, ẓṛiɣ tn, s uḍaṛ. Two exceptions: kinship nouns join their possessive (babas) and a preposition joins its pronoun (ɣurs, dari).",
+  "culture": "These rules make texts easy to search and to type, which is one reason IRCAM fixed them early for schoolbooks and the press.",
+  "mission": "Write three short phrases with the keyboard and check the spaces against the rules.",
+  "drill": [
+    {
+      "q": "Which spelling is correct for “his father”?",
+      "a": "babas",
+      "o": [
+        "baba s",
+        "baba-s",
+        "babas nns"
+      ]
+    },
+    {
+      "q": "Which spelling is correct for “I saw them”?",
+      "a": "ẓṛiɣ tn",
+      "o": [
+        "ẓṛiɣtn",
+        "ẓṛiɣ-tn",
+        "tn ẓṛiɣ"
+      ]
+    }
+  ],
+  "position": 53
+}

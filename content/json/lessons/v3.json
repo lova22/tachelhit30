@@ -1,0 +1,77 @@
+{
+  "id": "v3",
+  "track": "sa3",
+  "title": "The negative accompli",
+  "pages": "92, 142–144",
+  "can": "Say what did not happen.",
+  "vocab": [
+    [
+      "ur inni",
+      "he did not say"
+    ],
+    [
+      "ur iswi",
+      "he did not drink"
+    ],
+    [
+      "ur umiẓɣ",
+      "I did not take"
+    ],
+    [
+      "ur krizɣ",
+      "I did not plough"
+    ],
+    [
+      "ur rin",
+      "they do not want"
+    ],
+    [
+      "ur ffiɣn",
+      "they did not go out"
+    ],
+    [
+      "ur munɣ",
+      "I did not accompany"
+    ],
+    [
+      "ur sar",
+      "never (in the future)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "is ffɣn?",
+      "Have they gone out?"
+    ],
+    [
+      "B",
+      "ur ffiɣn.",
+      "They have not gone out."
+    ],
+    [
+      "A",
+      "ur iswi aman.",
+      "He did not drink any water."
+    ]
+  ],
+  "tiles": [
+    "ur iswi aman",
+    "He did not drink any water."
+  ],
+  "pattern": "ur comes before the verb, and the accompli takes an i before or after its last consonant: umẓɣ → ur umiẓɣ, inna → ur inni. A few verbs do not change (ur munɣ). ur sar points to the future (“never will”), ur jjin to the past (“never did”).",
+  "culture": "ur sar is common in oaths: ullah ur sar … “by God, never again …” (p. 143).",
+  "mission": "Answer three yes/no questions with a full negative verb rather than uhu.",
+  "drill": [
+    {
+      "q": "Negative of {{inna}} (he said)?",
+      "a": "ur inni",
+      "o": [
+        "ur inna",
+        "ur innu",
+        "inna ur"
+      ]
+    }
+  ],
+  "position": 63
+}

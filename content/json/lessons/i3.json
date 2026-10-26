@@ -1,0 +1,75 @@
+{
+  "id": "i3",
+  "track": "int",
+  "title": "Past tense, pattern 2",
+  "pages": "73–78",
+  "can": "Conjugate pattern-2 verbs, including the irregular stems.",
+  "vocab": [
+    [
+      "zriġ",
+      "I saw"
+    ],
+    [
+      "izra",
+      "He saw"
+    ],
+    [
+      "sġiġ",
+      "I bought"
+    ],
+    [
+      "ddiġ",
+      "I went"
+    ],
+    [
+      "idda",
+      "He went"
+    ],
+    [
+      "nniġ",
+      "I said"
+    ],
+    [
+      "ššiġ",
+      "I ate"
+    ],
+    [
+      "ufiġ",
+      "I found"
+    ],
+    [
+      "tulla",
+      "She cried"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "manis tddit iḍgam?",
+      "Where did you go yesterday?"
+    ],
+    [
+      "B",
+      "ddiġ s ugadir",
+      "I went to Agadir."
+    ],
+    [
+      "A",
+      "ma tššit ġ imkli?",
+      "What did you eat for lunch?"
+    ],
+    [
+      "B",
+      "ššiġ sksu",
+      "I ate couscous."
+    ]
+  ],
+  "tiles": [
+    "ufiġ tisuranu",
+    "I found my keys."
+  ],
+  "pattern": "Pattern 2 endings: -iġ, t-…-it, i-…-a, t-…-a. Verbs ending in u, starting with i or a, or with a in the middle change their stem.",
+  "culture": "“manis tddit?” (where did you go?) is a common, friendly question, not nosiness.",
+  "mission": "Say where you went and what you ate yesterday.",
+  "position": 26
+}

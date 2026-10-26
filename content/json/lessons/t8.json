@@ -1,0 +1,81 @@
+{
+  "id": "t8",
+  "track": "tourist",
+  "title": "Café and restaurant",
+  "pages": "132–134",
+  "can": "Order drinks and food, ask for a meal without meat and ask for the bill.",
+  "vocab": [
+    [
+      "l-kas n watay s n-nεnaε",
+      "A glass of mint tea"
+    ],
+    [
+      "qhwa ns ns",
+      "Half coffee, half milk"
+    ],
+    [
+      "yan l-kas n waman",
+      "A glass of water"
+    ],
+    [
+      "imik n s-skkar, εafak",
+      "A little sugar, please"
+    ],
+    [
+      "is tlla kra n l-makla bla tifiyya?",
+      "Is there food without meat?"
+    ],
+    [
+      "l-ḥsab εafak",
+      "The bill, please"
+    ],
+    [
+      "tirmt tmmim",
+      "The food is delicious"
+    ],
+    [
+      "bṣḥḥa",
+      "Enjoy / to your health"
+    ]
+  ],
+  "scene": [
+    [
+      "Waiter",
+      "mrḥba bikum",
+      "Welcome."
+    ],
+    [
+      "Amy",
+      "nkki riġ š-šlaḍa d sksu",
+      "I want salad and couscous."
+    ],
+    [
+      "Chris",
+      "is tlla kra n l-makla bla tifiyya?",
+      "Is there any food without meat?"
+    ],
+    [
+      "Waiter",
+      "yah, tlla l-lubya",
+      "Yes, there are beans."
+    ],
+    [
+      "Chris",
+      "l-ḥsab εafak",
+      "The bill, please."
+    ],
+    [
+      "Waiter",
+      "bṣḥḥa u r-raḥa",
+      "Enjoy, and rest well."
+    ]
+  ],
+  "tiles": [
+    "l-ḥsab εafak",
+    "The bill, please."
+  ],
+  "pattern": "riġ = I want. Put the thing after it: riġ atay (I want tea).",
+  "culture": "Answer “bṣḥḥa” with “lla yεṭik ṣ-ṣḥḥa” (may God give you health too). (p. 30, 133)",
+  "mission": "Order a glass of mint tea entirely in Tashelhit.",
+  "position": 8
+}

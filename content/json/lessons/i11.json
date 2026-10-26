@@ -1,0 +1,80 @@
+{
+  "id": "i11",
+  "track": "int",
+  "title": "Shopping for food",
+  "pages": "125–129",
+  "can": "Buy fruit, vegetables, spices and meat by weight.",
+  "vocab": [
+    [
+      "l-xḍrt",
+      "Vegetables"
+    ],
+    [
+      "l-fakit",
+      "Fruit"
+    ],
+    [
+      "baṭaṭa",
+      "Potatoes"
+    ],
+    [
+      "l-limun",
+      "Oranges"
+    ],
+    [
+      "ns kilu",
+      "Half a kilo"
+    ],
+    [
+      "fkiyyi kilu n ...",
+      "Give me a kilo of ..."
+    ],
+    [
+      "εbriyyi ...",
+      "Weigh me ..."
+    ],
+    [
+      "mnšk a yskar kilu n ...?",
+      "How much is a kilo of ...?"
+    ],
+    [
+      "uhu, baraka",
+      "No, that’s enough"
+    ]
+  ],
+  "scene": [
+    [
+      "Seller",
+      "ma yra l-xatr a lalla?",
+      "What would you like, madam?"
+    ],
+    [
+      "Susan",
+      "riġ juj kilu n bṭaṭa",
+      "I want two kilos of potatoes."
+    ],
+    [
+      "Susan",
+      "mnšk ayga t-tffaḥ?",
+      "How much are the apples?"
+    ],
+    [
+      "Seller",
+      "xmsṭṭaš n drhm",
+      "Fifteen dirhams."
+    ],
+    [
+      "Susan",
+      "hak a sidi, ak iεawn rbbi",
+      "Here, sir, may God help you."
+    ]
+  ],
+  "tiles": [
+    "fkiyyi kilu n baṭaṭa",
+    "Give me a kilo of potatoes."
+  ],
+  "pattern": "n links a quantity to the food: kilu n baṭaṭa, ns kilu n l-barba.",
+  "culture": "If the price per kilo is posted, vegetables and meat are not bargained. (p. 109)",
+  "mission": "Buy fruit by the kilo using fkiyyi kilu n ...",
+  "position": 34
+}

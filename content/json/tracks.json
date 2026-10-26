@@ -1,0 +1,77 @@
+[
+  {
+    "id": "tourist",
+    "name": "Tourist Express",
+    "ar": "السائح السريع",
+    "blurb": "Ten 5-minute lessons of survival phrases for a trip. No grammar.",
+    "level": "Trip-ready"
+  },
+  {
+    "id": "beg",
+    "name": "Beginner",
+    "ar": "مبتدئ",
+    "blurb": "Greetings, people, numbers, shopping, family and directions, with the grammar that holds them together.",
+    "level": "A1"
+  },
+  {
+    "id": "int",
+    "name": "Intermediate",
+    "ar": "متوسط",
+    "blurb": "Talk about yesterday and every day, bargain, describe and compare, shop for food and say what you like.",
+    "level": "A2"
+  },
+  {
+    "id": "adv",
+    "name": "Advanced",
+    "ar": "متقدم",
+    "blurb": "Plans, travel, hotels, health, renting, safety, advanced verb forms and Moroccan culture.",
+    "level": "B1"
+  },
+  {
+    "id": "sa1",
+    "acad": true,
+    "name": "Standard I · Script & sound",
+    "short": "Script & sound",
+    "blurb": "The 33 letters of Tifinagh-IRCAM, how sounds change in speech, and the spelling rules for writing words.",
+    "level": "Academic A1",
+    "ch": "Ch. 1–2"
+  },
+  {
+    "id": "sa2",
+    "acad": true,
+    "name": "Standard II · Noun & pronoun",
+    "short": "Noun & pronoun",
+    "blurb": "Gender, plural, the free and annexed states, numbers, personal and possessive pronouns.",
+    "level": "Academic A2",
+    "ch": "Ch. 3–4"
+  },
+  {
+    "id": "sa3",
+    "acad": true,
+    "name": "Standard III · The verb",
+    "short": "The verb",
+    "blurb": "Person endings, the four verb stems, aspect particles, imperative, participle and derived verbs.",
+    "level": "Academic B1",
+    "ch": "Ch. 5"
+  },
+  {
+    "id": "sa4",
+    "acad": true,
+    "name": "Standard IV · The sentence",
+    "short": "The sentence",
+    "blurb": "Prepositions, adverbs, negation and questions, relative clauses, focus and subordinate clauses.",
+    "level": "Academic B2",
+    "ch": "Ch. 6–9"
+  },
+  {
+    "id": "sd",
+    "acad": true,
+    "ar": true,
+    "review": true,
+    "name": "Bridge · Standard Amazigh through Darija",
+    "short": "Through Darija",
+    "blurb": "Explained in Arabic for Moroccan Arabic speakers. Learn the 33 letters by their shapes, then everyday situations and the rules behind them.",
+    "level": "Bridge · A0–A2",
+    "ch": "In Arabic"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "id": "a5",
+  "track": "adv",
+  "title": "Post office; prepositions with pronouns",
+  "pages": "165–171",
+  "can": "Send letters and parcels and attach pronouns to prepositions.",
+  "vocab": [
+    [
+      "tabrat",
+      "Letter"
+    ],
+    [
+      "tanbr",
+      "Stamp"
+    ],
+    [
+      "l-kulya",
+      "Parcel"
+    ],
+    [
+      "riġ ad aznġ ...",
+      "I want to send ..."
+    ],
+    [
+      "didi",
+      "With me"
+    ],
+    [
+      "dids",
+      "With him / her"
+    ],
+    [
+      "fllas",
+      "On him / her"
+    ],
+    [
+      "gis",
+      "In it"
+    ],
+    [
+      "srs",
+      "To him / her; with it"
+    ]
+  ],
+  "scene": [
+    [
+      "Judy",
+      "riġ sin t-tnabr, εafak",
+      "I want two stamps, please."
+    ],
+    [
+      "Clerk",
+      "mani s ra taznt tibratin ad?",
+      "Where will you send these letters?"
+    ],
+    [
+      "Judy",
+      "s mirikan",
+      "To America."
+    ],
+    [
+      "Clerk",
+      "darm 22.50 drhm",
+      "That’s 22.50 dirhams."
+    ]
+  ],
+  "tiles": [
+    "mnaggarġ dids",
+    "I met with her."
+  ],
+  "pattern": "d → didi, didk, dids; f → flli, fllak, fllas; ġ → gigi, gik, gis; s → sri, srk, srs.",
+  "culture": "Stamps are also sold at tobacco shops. Leave a package open: customs must see the contents. (p. 165)",
+  "mission": "Say who you came with today using d + pronoun.",
+  "position": 40
+}

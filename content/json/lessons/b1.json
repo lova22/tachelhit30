@@ -1,0 +1,100 @@
+{
+  "id": "b1",
+  "track": "beg",
+  "free": true,
+  "title": "Greetings in full",
+  "pages": "7–9",
+  "can": "Run a full Moroccan greeting with gender-correct replies.",
+  "vocab": [
+    [
+      "ṣbaḥ l-xir",
+      "Good morning"
+    ],
+    [
+      "msa l-xir",
+      "Good afternoon"
+    ],
+    [
+      "mamnk a tgit?",
+      "How are you?"
+    ],
+    [
+      "labas?",
+      "Are you fine?"
+    ],
+    [
+      "labas, nškrt i rbbi",
+      "Fine, thanks be to God"
+    ],
+    [
+      "manzakmin?",
+      "How are you? (to a woman)"
+    ],
+    [
+      "isaqsa gik l-xir",
+      "Good, thanks (to a man)"
+    ],
+    [
+      "isaqsa gim l-xir",
+      "Good, thanks (to a woman)"
+    ],
+    [
+      "imma kyyi?",
+      "And you? (man)"
+    ],
+    [
+      "imma kmmi?",
+      "And you? (woman)"
+    ]
+  ],
+  "scene": [
+    [
+      "Amina",
+      "s-salamu εalaykum",
+      "Peace be upon you."
+    ],
+    [
+      "Chris",
+      "wa εalaykum s-salam",
+      "And peace upon you."
+    ],
+    [
+      "Amina",
+      "mamnk a tgit?",
+      "How are you?"
+    ],
+    [
+      "Chris",
+      "labas, l-ḥamdullah. imma kmmi?",
+      "Fine, thank God. And you?"
+    ],
+    [
+      "Amina",
+      "labas, nškrt i rbbi",
+      "Fine, thanks be to God."
+    ],
+    [
+      "Chris",
+      "samḥiyyi, madam ism?",
+      "Excuse me, what is your name?"
+    ],
+    [
+      "Amina",
+      "isminu Amina, imma kyyi?",
+      "My name is Amina, and you?"
+    ],
+    [
+      "Chris",
+      "isminu Chris",
+      "My name is Chris."
+    ]
+  ],
+  "tiles": [
+    "labas, nškrt i rbbi",
+    "Fine, thanks be to God."
+  ],
+  "pattern": "Many greetings change with the listener: gik / gim, kyyi / kmmi, manzakin / manzakmin.",
+  "culture": "Don’t be surprised if a friend greets you but doesn’t introduce you to the people with him. (p. 7)",
+  "mission": "Do the full greeting with someone and reply with their gender-correct form.",
+  "position": 11
+}

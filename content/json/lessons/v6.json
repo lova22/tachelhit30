@@ -1,0 +1,76 @@
+{
+  "id": "v6",
+  "track": "sa3",
+  "title": "Derived verbs",
+  "pages": "97–104",
+  "can": "Make causative, passive and reciprocal verbs.",
+  "vocab": [
+    [
+      "ssufɣ",
+      "make go out, take out (from ffɣ)"
+    ],
+    [
+      "sskcm",
+      "make come in (from kcm)"
+    ],
+    [
+      "ttwagm",
+      "be drawn, of water (from agm)"
+    ],
+    [
+      "ittwaddz",
+      "it was pounded (from ddz)"
+    ],
+    [
+      "msawal",
+      "talk to each other (from sawl)"
+    ],
+    [
+      "mmẓṛ",
+      "see each other (from ẓṛ)"
+    ],
+    [
+      "myawas",
+      "help each other (from aws)"
+    ],
+    [
+      "ttusufɣ",
+      "be taken out (from ssufɣ)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ittwaddz uẓaṛif.",
+      "The alum was pounded."
+    ],
+    [
+      "B",
+      "mmẓṛan.",
+      "They saw each other."
+    ],
+    [
+      "",
+      "ttusufɣ combines a passive and a causative: “be made to go out”."
+    ]
+  ],
+  "tiles": [
+    "ittwaddz uẓaṛif",
+    "The alum was pounded."
+  ],
+  "pattern": "s- or ss- makes a causative (ffɣ → ssufɣ), ttw(a)- or ttu- a passive (agm → ttwagm), m-, mm- or my- a reciprocal (aws → myawas). Prefixes can combine: ttusufɣ “be taken out”.",
+  "culture": "Some verbs are passive without a prefix: iqqn tawurt “he closed the door”, tqqn twurt “the door is closed” (p. 108).",
+  "mission": "Find the causative of three verbs in the Verb lab and use one in a sentence.",
+  "drill": [
+    {
+      "q": "Causative of {{ffɣ}} (go out)?",
+      "a": "ssufɣ",
+      "o": [
+        "ttwaffɣ",
+        "mffɣ",
+        "sffɣa"
+      ]
+    }
+  ],
+  "position": 66
+}

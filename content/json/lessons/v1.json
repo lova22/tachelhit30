@@ -1,0 +1,76 @@
+{
+  "id": "v1",
+  "track": "sa3",
+  "title": "Person endings and the aorist",
+  "pages": "85–89",
+  "can": "Conjugate a verb in all persons with ad for the future.",
+  "vocab": [
+    [
+      "ad iniɣ",
+      "I will say"
+    ],
+    [
+      "ad tinid",
+      "you will say"
+    ],
+    [
+      "ad yini",
+      "he will say"
+    ],
+    [
+      "ad tini",
+      "she will say"
+    ],
+    [
+      "ad nini",
+      "we will say"
+    ],
+    [
+      "ad tinim",
+      "you (m. pl.) will say"
+    ],
+    [
+      "ad inin",
+      "they (m.) will say"
+    ],
+    [
+      "ad inint",
+      "they (f.) will say"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ad iniɣ.",
+      "I will say."
+    ],
+    [
+      "B",
+      "rad iffɣ.",
+      "He will go out."
+    ],
+    [
+      "",
+      "ad tawid is pronounced [atawid]: ad shortens to a before t- and n- (p. 89)."
+    ]
+  ],
+  "tiles": [
+    "ad tinim",
+    "You (m. pl.) will say."
+  ],
+  "pattern": "Endings: -ɣ I, t-…-d you, i- he, t- she, n- we, t-…-m you (m. pl.), t-…-mt you (f. pl.), -n they (m.), -nt they (f.). The aorist is the base stem; with ad it gives the future or a wish, with rad only the future.",
+  "culture": "In stories the aorist can appear without ad to chain events: idda s tmazirt, yawy idlisn … “he went home, took books …” (p. 88).",
+  "mission": "Open the Verb lab and read the aorist of ini aloud in all nine persons.",
+  "drill": [
+    {
+      "q": "“We will say”?",
+      "a": "ad nini",
+      "o": [
+        "ad niniɣ",
+        "ad tini",
+        "ad ninin"
+      ]
+    }
+  ],
+  "position": 61
+}

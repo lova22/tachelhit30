@@ -1,0 +1,77 @@
+{
+  "id": "v5",
+  "track": "sa3",
+  "title": "Imperative and participle",
+  "pages": "86–87, 96",
+  "can": "Give orders and use the participle for “who did”.",
+  "vocab": [
+    [
+      "ffɣ",
+      "go out! (to one person)"
+    ],
+    [
+      "ffɣat",
+      "go out! (to men)"
+    ],
+    [
+      "ffɣamt",
+      "go out! (to women)"
+    ],
+    [
+      "kcm",
+      "come in!"
+    ],
+    [
+      "qqim",
+      "sit down!"
+    ],
+    [
+      "ttffɣ",
+      "go out (every time)!"
+    ],
+    [
+      "iffɣn",
+      "who went out (sg.)"
+    ],
+    [
+      "ffɣnin",
+      "who went out (pl.)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "wi iraḥn?",
+      "Who left?"
+    ],
+    [
+      "B",
+      "argaz lli iffɣn ur d umas.",
+      "The man who went out is not his brother."
+    ],
+    [
+      "A",
+      "ffɣ aɣ!",
+      "Let’s go out (you and I)!"
+    ]
+  ],
+  "tiles": [
+    "wi iraḥn",
+    "Who left?"
+  ],
+  "pattern": "The imperative is the bare aorist stem for one person (ffɣ!), with -at or -m for men and -amt or -mt for women. Built on the inaccompli it means “keep doing”. The participle i-…-n (plural -nin) is used when the subject is questioned, focused or relativised: wi iraḥn?",
+  "culture": "Add aɣ to include yourself: ffɣ aɣ! “let’s go out (you and I)” (p. 86).",
+  "mission": "Give three classroom instructions in the imperative: kcm, qqim, sll.",
+  "drill": [
+    {
+      "q": "“Who went out?” is wi …",
+      "a": "iffɣn",
+      "o": [
+        "iffɣ",
+        "ffɣn",
+        "ffɣnin"
+      ]
+    }
+  ],
+  "position": 65
+}

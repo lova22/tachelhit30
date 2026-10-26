@@ -10,8 +10,14 @@
     "db:create": "wrangler d1 create tachelhit30-db",
     "db:init:local": "wrangler d1 execute tachelhit30-db --local --file=db/schema.sql",
     "db:init:remote": "wrangler d1 execute tachelhit30-db --remote --file=db/schema.sql",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=tachelhit30"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=tachelhit30",
+    "export:lessons": "node scripts/export-lessons.mjs"
   },
-  "dependencies": { "astro": "^5.0.0", "@astrojs/sitemap": "^3.2.0" },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/sitemap": "^3.2.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }

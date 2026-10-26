@@ -1,0 +1,65 @@
+{
+  "id": "i2",
+  "track": "int",
+  "title": "Past tense, pattern 1",
+  "pages": "70–73",
+  "can": "Conjugate pattern-1 verbs in the past.",
+  "vocab": [
+    [
+      "fḍrġ",
+      "I had breakfast"
+    ],
+    [
+      "ifḍr",
+      "He had breakfast"
+    ],
+    [
+      "nkrġ",
+      "I got up"
+    ],
+    [
+      "xdmġ",
+      "I worked"
+    ],
+    [
+      "gnġ",
+      "I slept"
+    ],
+    [
+      "umzġ",
+      "I took"
+    ],
+    [
+      "yumz",
+      "He took"
+    ],
+    [
+      "uznġ",
+      "I sent"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Pattern 1 endings: -ġ, t-…-t, i-, t-, n-, t-…-m, -n."
+    ],
+    [
+      "Teacher",
+      "iḍgam nkrġ zik",
+      "Yesterday I got up early."
+    ],
+    [
+      "Teacher",
+      "uznġ yat tbrat i gma",
+      "I sent a letter to my brother."
+    ]
+  ],
+  "tiles": [
+    "iḍgam nkrġ zik",
+    "Yesterday I got up early."
+  ],
+  "pattern": "Verbs starting with a change a → u in the past: amz → umzġ (I took), azn → uznġ (I sent).",
+  "culture": "Learn each new verb with its pattern number (1 or 2); the book’s verb glossary lists it. (p. 70)",
+  "mission": "Write three things you did this morning with pattern-1 verbs.",
+  "position": 25
+}

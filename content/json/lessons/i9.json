@@ -1,0 +1,69 @@
+{
+  "id": "i9",
+  "track": "int",
+  "title": "Colours and adjectives",
+  "pages": "113–118",
+  "can": "Describe things with colours and adjectives that agree.",
+  "vocab": [
+    [
+      "umlil",
+      "White (m)"
+    ],
+    [
+      "asggan",
+      "Black (m)"
+    ],
+    [
+      "azggaġ",
+      "Red (m)"
+    ],
+    [
+      "azrqi",
+      "Blue (m)"
+    ],
+    [
+      "iḥla",
+      "Pretty (m)"
+    ],
+    [
+      "imqqur",
+      "Big (m)"
+    ],
+    [
+      "imzziy",
+      "Small (m)"
+    ],
+    [
+      "ikrm",
+      "Cold (m)"
+    ],
+    [
+      "irġa",
+      "Hot (m)"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Adjectives conjugate like verbs:"
+    ],
+    [
+      "Teacher",
+      "tamdintad tmqqur",
+      "This city is big."
+    ],
+    [
+      "Teacher",
+      "ifulki aggurnad",
+      "This flour is good."
+    ]
+  ],
+  "tiles": [
+    "tamdintad tmqqur",
+    "This city is big."
+  ],
+  "pattern": "Adjectives take verb prefixes: iḥla (he is pretty), tḥla (she is pretty), ḥlan (they are pretty).",
+  "culture": "Arabic-borrowed adjectives need the verb g: iga muhim (it is important). (p. 118)",
+  "mission": "Describe your clothes with two colours.",
+  "position": 32
+}

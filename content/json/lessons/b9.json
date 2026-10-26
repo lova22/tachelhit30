@@ -1,0 +1,85 @@
+{
+  "id": "b9",
+  "track": "beg",
+  "title": "Shopping: there is, I want",
+  "pages": "49–54",
+  "can": "Ask if something is available and say what you want.",
+  "vocab": [
+    [
+      "is illa ...?",
+      "Is there ...? (m)"
+    ],
+    [
+      "yah, illa",
+      "Yes, there is"
+    ],
+    [
+      "uhu, ur illi",
+      "No, there isn’t"
+    ],
+    [
+      "riġ",
+      "I want"
+    ],
+    [
+      "trit",
+      "You want"
+    ],
+    [
+      "ira",
+      "He wants"
+    ],
+    [
+      "tra",
+      "She wants"
+    ],
+    [
+      "ur riġ",
+      "I don’t want"
+    ],
+    [
+      "ma trit a lalla?",
+      "What do you want, madam?"
+    ]
+  ],
+  "scene": [
+    [
+      "Kate",
+      "s-salam u εalaykum",
+      "Peace be upon you."
+    ],
+    [
+      "Shopkeeper",
+      "wa εalaykum s-salam. ma trit a lalla?",
+      "And peace upon you. What would you like?"
+    ],
+    [
+      "Kate",
+      "is dark šklat?",
+      "Do you have chocolate?"
+    ],
+    [
+      "Shopkeeper",
+      "yah, yujad a lalla",
+      "Yes, there is, madam."
+    ],
+    [
+      "Kate",
+      "hak, barak llah ufik",
+      "Here, thank you."
+    ],
+    [
+      "Shopkeeper",
+      "bla jmil",
+      "You’re welcome."
+    ]
+  ],
+  "tiles": [
+    "ur riġ atay",
+    "I don’t want tea."
+  ],
+  "pattern": "iri (to want) uses past-tense forms with a present meaning: riġ, trit, ira, tra, nra, ran.",
+  "culture": "Convert prices: 100 ryals = 5 dirhams = 500 franks. (p. 49)",
+  "mission": "Ask “is illa ...?” in a shop for something you need.",
+  "position": 19
+}

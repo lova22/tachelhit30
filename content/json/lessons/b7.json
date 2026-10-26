@@ -1,0 +1,75 @@
+{
+  "id": "b7",
+  "track": "beg",
+  "title": "Expressions for every day",
+  "pages": "29–35",
+  "can": "Use the everyday phrases for meals, thanks, sleep and courtesy.",
+  "vocab": [
+    [
+      "bismillah",
+      "In the name of God (before starting)"
+    ],
+    [
+      "šbεaġ",
+      "I’m full"
+    ],
+    [
+      "ayxlf rbbi",
+      "May God reward you (after a meal)"
+    ],
+    [
+      "bla jmil",
+      "You’re welcome"
+    ],
+    [
+      "rmiġ",
+      "I’m tired"
+    ],
+    [
+      "riġ ad gnġ",
+      "I want to sleep"
+    ],
+    [
+      "εla slamtk",
+      "Welcome back (after a trip)"
+    ],
+    [
+      "ḥšuma",
+      "It’s shameful"
+    ],
+    [
+      "ullah",
+      "I swear to God"
+    ]
+  ],
+  "scene": [
+    [
+      "Host",
+      "bismillah",
+      "In the name of God."
+    ],
+    [
+      "You",
+      "tirmt tmmim",
+      "The food is delicious."
+    ],
+    [
+      "You",
+      "šbεaġ, ayxlf rbbi",
+      "I’m full, may God reward you."
+    ],
+    [
+      "Host",
+      "bṣḥḥa",
+      "To your health."
+    ]
+  ],
+  "tiles": [
+    "šbεaġ, ayxlf rbbi",
+    "I’m full, may God reward you."
+  ],
+  "pattern": "Many phrases have a fixed reply: lla yrḥm l-walidin → walidina u walidik; εla slamtk → lla ysllmk.",
+  "culture": "God phrases are part of ordinary politeness, used by everyone in daily life. (p. 34)",
+  "mission": "Use ayxlf rbbi after your next meal with a host.",
+  "position": 17
+}

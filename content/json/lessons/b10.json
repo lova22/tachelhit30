@@ -1,0 +1,65 @@
+{
+  "id": "b10",
+  "track": "beg",
+  "title": "Family",
+  "pages": "56–59",
+  "can": "Describe your family and say what you have.",
+  "vocab": [
+    [
+      "baba",
+      "My father"
+    ],
+    [
+      "immi",
+      "My mother"
+    ],
+    [
+      "gma",
+      "My brother"
+    ],
+    [
+      "ultma",
+      "My sister"
+    ],
+    [
+      "tarwa",
+      "Children"
+    ],
+    [
+      "dari",
+      "I have"
+    ],
+    [
+      "dark",
+      "You have (m)"
+    ],
+    [
+      "dars",
+      "He / she has"
+    ],
+    [
+      "mnšk n aytmak dark?",
+      "How many siblings do you have?"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "mnšk n aytmak dark?",
+      "How many siblings do you have?"
+    ],
+    [
+      "B",
+      "dari kraḍ aytma: snat istma d yan gma",
+      "I have three siblings: two sisters and one brother."
+    ]
+  ],
+  "tiles": [
+    "dari yan gma",
+    "I have one brother."
+  ],
+  "pattern": "Family words almost always carry a possessive: baba (my father), babak (your father), babas (his/her father).",
+  "culture": "Family ties are strong; adult children often stay close to, or live with, their parents. (p. 56)",
+  "mission": "Describe your family in three sentences with dari.",
+  "position": 20
+}

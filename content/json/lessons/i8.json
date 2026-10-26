@@ -1,0 +1,81 @@
+{
+  "id": "i8",
+  "track": "int",
+  "title": "Bargaining for clothes",
+  "pages": "108–114",
+  "can": "Shop for clothes, ask for sizes and colours and bargain.",
+  "vocab": [
+    [
+      "tajllabit",
+      "Djellaba"
+    ],
+    [
+      "ṣ-ṣbbat",
+      "Shoes"
+    ],
+    [
+      "l-kswa",
+      "Dress"
+    ],
+    [
+      "fkiyyi n-nmra ... εafak",
+      "Give me size ... please"
+    ],
+    [
+      "arm ġwad",
+      "Try this one on"
+    ],
+    [
+      "is trit kra n l-lun yaḍnin?",
+      "Do you want another colour?"
+    ],
+    [
+      "tuškad didk",
+      "It suits you"
+    ],
+    [
+      "iġla flli",
+      "It’s too much for me"
+    ]
+  ],
+  "scene": [
+    [
+      "Dan",
+      "is llant kra n tjlluba?",
+      "Are there djellabas?"
+    ],
+    [
+      "Msεud",
+      "yah llant. arm xttad",
+      "Yes. Try this one."
+    ],
+    [
+      "Dan",
+      "mnšk a tga xttad?",
+      "How much is this one?"
+    ],
+    [
+      "Msεud",
+      "8000 ryal",
+      "8000 ryals."
+    ],
+    [
+      "Dan",
+      "tġla bzzaf, rad ak fkġ 3000 ryal",
+      "Too expensive, I’ll give you 3000 ryals."
+    ],
+    [
+      "Msεud",
+      "ara 3500 ryal. ihnna l-ḥal",
+      "Give 3500 ryals. Fine."
+    ]
+  ],
+  "tiles": [
+    "arm ġwad",
+    "Try this one on."
+  ],
+  "pattern": "Feminine items take feminine forms: xttad tga 8000 ryal; iġla / tġla agrees with the item.",
+  "culture": "Avoid shopping with a guide (he takes a percentage) and never look in a hurry. (p. 110)",
+  "mission": "Ask for another colour of something in a shop.",
+  "position": 31
+}

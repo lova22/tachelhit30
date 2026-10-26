@@ -1,0 +1,75 @@
+{
+  "id": "b5",
+  "track": "beg",
+  "title": "To be: ili and g",
+  "pages": "21–22",
+  "can": "Say where something is (ili) and what something is (g).",
+  "vocab": [
+    [
+      "lliġ",
+      "I am (somewhere)"
+    ],
+    [
+      "illa",
+      "He / it is (somewhere)"
+    ],
+    [
+      "tlla",
+      "She / it is (somewhere)"
+    ],
+    [
+      "llan",
+      "They are (somewhere)"
+    ],
+    [
+      "giġ",
+      "I am (something)"
+    ],
+    [
+      "iga",
+      "He / it is (something)"
+    ],
+    [
+      "tga",
+      "She / it is (something)"
+    ],
+    [
+      "gan",
+      "They are (something)"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Two verbs for “to be”."
+    ],
+    [
+      "Teacher",
+      "aġyul illa ġ igr",
+      "The donkey is in the field."
+    ],
+    [
+      "Teacher",
+      "aġyul iga l-bhimt",
+      "The donkey is an animal."
+    ],
+    [
+      "Teacher",
+      "Samira tlla ġ s-sbiṭar",
+      "Samira is in the hospital."
+    ],
+    [
+      "Teacher",
+      "Samira tga tafrmlit",
+      "Samira is a nurse."
+    ]
+  ],
+  "tiles": [
+    "Samira tga tafrmlit",
+    "Samira is a nurse."
+  ],
+  "pattern": "ili = to be in a place / exist (lliġ, illa, tlla). g = to be something, become, put (giġ, iga, tga).",
+  "culture": "You will hear illa / tlla constantly, because they also mean “there is”.",
+  "mission": "Say where three objects in your room are, using illa or tlla.",
+  "position": 15
+}

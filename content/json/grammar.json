@@ -1,0 +1,401 @@
+[
+  {
+    "id": "g1",
+    "ch": 1,
+    "title": "Phonemes and the alphabet",
+    "pages": "15–25",
+    "free": true,
+    "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "sum": "Standard Amazigh uses 33 letters in Tifinagh-IRCAM: three full vowels, the neutral vowel e and 29 consonants, including five emphatics and two rounded velars. Speech blends sounds at word boundaries, but the spelling always records the base form.",
+    "rules": [
+      "One letter per phoneme; Tifinagh is written left to right.",
+      "Emphatics are written even when they are only coloured by a neighbour: aḍaṛ, anẓaṛ.",
+      "Assimilation (n + w → ww), glides between vowels and long vowels from a dropped r are never written."
+    ],
+    "table": [
+      [
+        "ⴰ a",
+        "ⴱ b",
+        "ⴳ g",
+        "ⴳⵯ gʷ",
+        "ⴷ d",
+        "ⴹ ḍ"
+      ],
+      [
+        "ⴻ e",
+        "ⴼ f",
+        "ⴽ k",
+        "ⴽⵯ kʷ",
+        "ⵀ h",
+        "ⵃ ḥ"
+      ],
+      [
+        "ⵄ ɛ",
+        "ⵅ x",
+        "ⵇ q",
+        "ⵉ i",
+        "ⵊ j",
+        "ⵍ l"
+      ],
+      [
+        "ⵎ m",
+        "ⵏ n",
+        "ⵓ u",
+        "ⵔ r",
+        "ⵕ ṛ",
+        "ⵖ ɣ"
+      ],
+      [
+        "ⵙ s",
+        "ⵚ ṣ",
+        "ⵛ c",
+        "ⵜ t",
+        "ⵟ ṭ",
+        "ⵡ w"
+      ],
+      [
+        "ⵢ y",
+        "ⵣ z",
+        "ⵥ ẓ",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g2",
+    "ch": 2,
+    "title": "Spelling rules",
+    "pages": "27–32",
+    "free": true,
+    "lessons": [
+      "s5",
+      "s6"
+    ],
+    "sum": "A written word is a noun or verb with its own markers. Everything that attaches to it in speech (demonstratives, pronouns, particles, prepositions) is written as a separate word, with two exceptions.",
+    "rules": [
+      "Separate: abrid a, ẓṛiɣ tn, ur d ddint, s uḍaṛ.",
+      "Joined: kinship noun + possessive (babas), preposition + pronoun (ɣurs).",
+      "Write e to avoid three identical consonants (dllel) and when t- meets a stem in tt- (tettu)."
+    ]
+  },
+  {
+    "id": "g3",
+    "ch": 3,
+    "title": "The noun and the noun group",
+    "pages": "33–69",
+    "lessons": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "sum": "Nouns vary in gender, number and state. The annexed state is triggered by position: subject after the verb, after most prepositions, after d “and” and after numbers.",
+    "rules": [
+      "Feminine: t…t around the masculine stem.",
+      "Plural: external (-n), internal (vowel change) or mixed.",
+      "Annexed state: a- → u-/wa-, i- → i-/yi-, ta- → t- unless the vowel is kept."
+    ],
+    "table": [
+      [
+        "",
+        "Free",
+        "Annexed"
+      ],
+      [
+        "m. sg.",
+        "aslmad",
+        "uslmad"
+      ],
+      [
+        "m. sg.",
+        "aman",
+        "waman"
+      ],
+      [
+        "m. sg.",
+        "izi",
+        "yizi"
+      ],
+      [
+        "f. sg.",
+        "tamurt",
+        "tmurt"
+      ],
+      [
+        "f. sg.",
+        "taddart",
+        "taddart"
+      ],
+      [
+        "m. pl.",
+        "irgazn",
+        "irgazn"
+      ],
+      [
+        "f. pl.",
+        "tisaffin",
+        "tsaffin"
+      ]
+    ]
+  },
+  {
+    "id": "g4",
+    "ch": 4,
+    "title": "Pronouns",
+    "pages": "71–82",
+    "lessons": [
+      "n5",
+      "n6"
+    ],
+    "sum": "Independent pronouns give emphasis; affix pronouns attach to verbs, nouns and prepositions. Object pronouns follow the verb but move in front of it after ur, is, aspect particles, relatives and focus.",
+    "rules": [
+      "Indirect before direct: nniɣ asn t.",
+      "Possessive agrees with the owner: taddart nns, argaz nns.",
+      "Kinship nouns use joined forms: babak, babas."
+    ],
+    "table": [
+      [
+        "",
+        "Independent",
+        "Direct object",
+        "Indirect object",
+        "Possessive"
+      ],
+      [
+        "I",
+        "nkk",
+        "iyi",
+        "iyi",
+        "inu"
+      ],
+      [
+        "you (m.)",
+        "kyy",
+        "k",
+        "ak",
+        "nnk"
+      ],
+      [
+        "you (f.)",
+        "kmm",
+        "km",
+        "am",
+        "nnm"
+      ],
+      [
+        "he",
+        "ntta",
+        "t",
+        "as",
+        "nns"
+      ],
+      [
+        "she",
+        "nttat",
+        "tt",
+        "as",
+        "nns"
+      ],
+      [
+        "we",
+        "nkkni",
+        "aɣ",
+        "aɣ",
+        "nnɣ"
+      ],
+      [
+        "they (m.)",
+        "nttni",
+        "tn",
+        "asn",
+        "nnsn"
+      ]
+    ]
+  },
+  {
+    "id": "g5",
+    "ch": 5,
+    "title": "The verb and the verb group",
+    "pages": "83–110",
+    "lessons": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6"
+    ],
+    "sum": "Every verb has four stems: aorist, accompli, negative accompli and inaccompli. Person endings are the same for all of them. Aspect particles choose the meaning: ad/rad + aorist for the future, ar/da/la/aqqa + inaccompli for habit or progress.",
+    "rules": [
+      "Endings: -ɣ, t-…-d, i-, t-, n-, t-…-m, t-…-mt, -n, -nt.",
+      "Participle: i-…-n (sg.), -nin (pl.).",
+      "Derived verbs: s(s)- causative, ttw(a)- passive, m(m)-/my- reciprocal."
+    ],
+    "table": [
+      [
+        "Person",
+        "Ending",
+        "ini, aorist"
+      ],
+      [
+        "I",
+        "…ɣ",
+        "iniɣ"
+      ],
+      [
+        "you",
+        "t…d",
+        "tinid"
+      ],
+      [
+        "he",
+        "i…",
+        "yini"
+      ],
+      [
+        "she",
+        "t…",
+        "tini"
+      ],
+      [
+        "we",
+        "n…",
+        "nini"
+      ],
+      [
+        "you (m. pl.)",
+        "t…m",
+        "tinim"
+      ],
+      [
+        "you (f. pl.)",
+        "t…mt",
+        "tinimt"
+      ],
+      [
+        "they (m.)",
+        "…n",
+        "inin"
+      ],
+      [
+        "they (f.)",
+        "…nt",
+        "inint"
+      ]
+    ]
+  },
+  {
+    "id": "g6",
+    "ch": 6,
+    "title": "Prepositions",
+    "pages": "111–122",
+    "lessons": [
+      "y1"
+    ],
+    "sum": "Prepositions are a closed set of simple and complex forms. They put the following noun in the annexed state, except ar/al and bla, and take fuller forms before an affix pronoun.",
+    "rules": [
+      "Possession n, attribution i, direction s/ɣr, place g/di, origin zg, “on” xf, “with” d/agd, “until” ar, “without” bla.",
+      "Complex: zdat n “in front of”, dffir n “behind”, nnig n “above”."
+    ],
+    "table": [
+      [
+        "Preposition",
+        "Before a noun",
+        "Before “him/her”"
+      ],
+      [
+        "n",
+        "n waman",
+        "nns"
+      ],
+      [
+        "i",
+        "i tfruxt",
+        "as"
+      ],
+      [
+        "g",
+        "g ubrid",
+        "gis"
+      ],
+      [
+        "s",
+        "s ufus",
+        "sis, srs"
+      ],
+      [
+        "xf",
+        "xf yixf",
+        "xafs"
+      ],
+      [
+        "d",
+        "d uslmad",
+        "dis"
+      ],
+      [
+        "ɣr",
+        "ɣr uzaɣar",
+        "ɣurs"
+      ],
+      [
+        "dar",
+        "dar …",
+        "dars"
+      ]
+    ]
+  },
+  {
+    "id": "g7",
+    "ch": 7,
+    "title": "Adverbs",
+    "pages": "123–129",
+    "lessons": [
+      "y2"
+    ],
+    "sum": "Adverbs of place, time and quantity are mostly nouns or noun + preposition; manner is usually s + noun. Question words for place, time and quantity can take a preposition.",
+    "rules": [
+      "mani where, mlmi/managʷ when, mcḥal how many.",
+      "akkʷ and qqaḥ mean “not at all” after ur."
+    ]
+  },
+  {
+    "id": "g8",
+    "ch": 8,
+    "title": "The simple sentence",
+    "pages": "131–157",
+    "lessons": [
+      "y3"
+    ],
+    "sum": "Sentences are verbal or non-verbal (with d “it is”). Negation uses ur, alone or with a second element; questions use intonation, is/ma, or a question word with a participle.",
+    "rules": [
+      "ur + negative accompli: ur inni.",
+      "ur sar “never (future)”, ur jjin “never (past)”, ur ta “not yet”.",
+      "Question word + participle when it asks for the subject: wi iraḥn?"
+    ]
+  },
+  {
+    "id": "g9",
+    "ch": 9,
+    "title": "The complex sentence",
+    "pages": "159–181",
+    "lessons": [
+      "y4",
+      "y5",
+      "y6"
+    ],
+    "sum": "Relative clauses (lli, nna, nni), complement clauses (is, aqqa, ad), focus (ad, ay, i) and adverbial clauses of time, purpose, cause, concession, condition, result, comparison and manner.",
+    "rules": [
+      "Subject relative and subject focus take the participle.",
+      "Many subordinators pull object pronouns in front of the verb.",
+      "ad + aorist after verbs of wanting: riɣ ad iddu."
+    ]
+  }
+]

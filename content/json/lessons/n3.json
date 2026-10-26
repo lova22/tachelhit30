@@ -1,0 +1,100 @@
+{
+  "id": "n3",
+  "track": "sa2",
+  "title": "The free and the annexed state",
+  "pages": "42–48",
+  "can": "Put a noun in the annexed state when grammar requires it.",
+  "vocab": [
+    [
+      "uslmad",
+      "teacher, annexed (free: aslmad)"
+    ],
+    [
+      "ufus",
+      "hand, annexed (free: afus)"
+    ],
+    [
+      "waman",
+      "water, annexed (free: aman)"
+    ],
+    [
+      "wasif",
+      "river, annexed (free: asif)"
+    ],
+    [
+      "yizi",
+      "fly, annexed (free: izi)"
+    ],
+    [
+      "tmurt",
+      "country, annexed (free: tamurt)"
+    ],
+    [
+      "tmɣart",
+      "woman, annexed (free: tamɣart)"
+    ],
+    [
+      "taddart",
+      "house, annexed = free"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "yus d uslmad.",
+      "The teacher has come. (aslmad → uslmad)"
+    ],
+    [
+      "B",
+      "tus d tslmadt.",
+      "The (female) teacher has come."
+    ],
+    [
+      "A",
+      "awal n tmazirt",
+      "the language of the country (tamazirt → tmazirt)"
+    ],
+    [
+      "B",
+      "anẓaṛ d uṣmmiḍ",
+      "rain and cold (aṣmmiḍ → uṣmmiḍ)"
+    ]
+  ],
+  "tiles": [
+    "yus d uslmad",
+    "The teacher has come."
+  ],
+  "pattern": "A noun takes the annexed state (1) as the subject after its verb, (2) after a preposition, except al/ar “until” and bla “without”, (3) after the coordinator d “and”, (4) after a number. Masculine a- → u- or wa-, i- → i- or yi-; feminine ta- → t- unless the vowel is kept (taddart).",
+  "culture": "The table on p. 48 sums up all the forms. It is the single most useful page in the grammar to keep at hand.",
+  "mission": "Write five phrases with n “of”: awal n …, and check each noun’s state.",
+  "drill": [
+    {
+      "q": "After the preposition {{s}}, {{afus}} becomes…",
+      "a": "ufus",
+      "o": [
+        "afus",
+        "wafus",
+        "tfus"
+      ]
+    },
+    {
+      "q": "After {{bla}} (“without”), {{aqrab}} stays…",
+      "a": "aqrab",
+      "o": [
+        "uqrab",
+        "waqrab",
+        "tqrab"
+      ]
+    },
+    {
+      "q": "“The teacher has come”: {{yus d}} …",
+      "a": "uslmad",
+      "o": [
+        "aslmad",
+        "waslmad",
+        "tslmad"
+      ]
+    }
+  ],
+  "position": 57
+}

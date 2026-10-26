@@ -1,0 +1,71 @@
+{
+  "id": "a6",
+  "track": "adv",
+  "title": "Renting a house",
+  "pages": "178–181",
+  "can": "Look for a house, ask about rooms and negotiate rent.",
+  "vocab": [
+    [
+      "ar siggilġ s yat tigmmi n l-kra",
+      "I’m looking for a house to rent"
+    ],
+    [
+      "mnšk n l-byut gis?",
+      "How many rooms does it have?"
+    ],
+    [
+      "tamṣrit",
+      "Living room"
+    ],
+    [
+      "bit n-nεas",
+      "Bedroom"
+    ],
+    [
+      "l-kuzina",
+      "Kitchen"
+    ],
+    [
+      "adjar",
+      "Neighbour"
+    ],
+    [
+      "asmṣar",
+      "Rental agent"
+    ],
+    [
+      "is itawšrak azur?",
+      "Is the roof shared?"
+    ]
+  ],
+  "scene": [
+    [
+      "Brian",
+      "is tlla kra n tgmmi n l-kra?",
+      "Is there a house for rent?"
+    ],
+    [
+      "L-ḥaj",
+      "is trit kra n tgmmi imzzyn nġd a tmqqur?",
+      "Do you want a small or a big house?"
+    ],
+    [
+      "Brian",
+      "uhu, bzzaf flli",
+      "No, it’s too much for me."
+    ],
+    [
+      "L-ḥaj",
+      "wrrid dari tikklt yaḍnin",
+      "Come back another time."
+    ]
+  ],
+  "tiles": [
+    "mnšk n l-byut gis?",
+    "How many rooms does it have?"
+  ],
+  "pattern": "gis (in it) is ġ + the pronoun s: mnšk n l-byut gis?",
+  "culture": "House rent is always bargained. (p. 108)",
+  "mission": "Describe, in Tashelhit, the home you would like to rent.",
+  "position": 41
+}

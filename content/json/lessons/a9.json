@@ -1,0 +1,62 @@
+{
+  "id": "a9",
+  "track": "adv",
+  "title": "At home: gas and locks",
+  "pages": "191–199",
+  "can": "Talk about butane gas safety and home security.",
+  "vocab": [
+    [
+      "illa waḍu n l-buṭa",
+      "There is a gas smell"
+    ],
+    [
+      "ssxdm d-ditiktur",
+      "Turn on the detector"
+    ],
+    [
+      "jrrb l-buṭa s waman d ṣ-ṣabun",
+      "Test the gas tank with soap and water"
+    ],
+    [
+      "bddl j-jlda n l-buṭa",
+      "Change the rubber ring"
+    ],
+    [
+      "l-qfl",
+      "Lock"
+    ],
+    [
+      "s-saqta",
+      "Sliding bolt"
+    ],
+    [
+      "d-drogri",
+      "Hardware store"
+    ]
+  ],
+  "scene": [
+    [
+      "Hind",
+      "kḍiġ aḍu n l-buṭa",
+      "I smell gas."
+    ],
+    [
+      "Jessica",
+      "ur kḍiġ walu",
+      "I don’t smell anything."
+    ],
+    [
+      "Hind",
+      "j-jlda yad tmmut, l-xaṭar a tskart",
+      "This ring is worn out; it’s dangerous."
+    ]
+  ],
+  "tiles": [
+    "illa waḍu n l-buṭa",
+    "There is a gas smell."
+  ],
+  "pattern": "Transitive s-: xdm (work) → ssxdm (make work, turn on).",
+  "culture": "Butane tanks are common in Moroccan homes; the rubber ring should be checked and replaced when torn. (p. 191)",
+  "mission": "Check the gas or locks at your place and name each part.",
+  "position": 44
+}

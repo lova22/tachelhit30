@@ -1,0 +1,75 @@
+{
+  "id": "b6",
+  "track": "beg",
+  "title": "This, that, mine",
+  "pages": "22–25",
+  "can": "Point at things and say whose they are.",
+  "vocab": [
+    [
+      "ġwad",
+      "This (m)"
+    ],
+    [
+      "xttad",
+      "This (f)"
+    ],
+    [
+      "ġwan",
+      "That (m)"
+    ],
+    [
+      "xttan",
+      "That (f)"
+    ],
+    [
+      "ġayad",
+      "This thing"
+    ],
+    [
+      "winu",
+      "Mine (m)"
+    ],
+    [
+      "tinu",
+      "Mine (f)"
+    ],
+    [
+      "win mit?",
+      "Whose? (m)"
+    ],
+    [
+      "tin mit?",
+      "Whose? (f)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ma yga ġwad?",
+      "What is this?"
+    ],
+    [
+      "B",
+      "ġwad iga l-kursi",
+      "This is a chair."
+    ],
+    [
+      "A",
+      "win mit a yga ġwad?",
+      "Whose is this?"
+    ],
+    [
+      "B",
+      "ġwad iga winu",
+      "This is mine."
+    ]
+  ],
+  "tiles": [
+    "ġwad iga winu",
+    "This is mine."
+  ],
+  "pattern": "ad / an after a noun = this / that: tamazirtad (this country), aydiyan (that dog).",
+  "culture": "Gender mistakes with this/that are forgiven; Moroccans will understand you. (p. 23)",
+  "mission": "Ask “win mit a yga ġwad?” about an object.",
+  "position": 16
+}

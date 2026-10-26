@@ -1,0 +1,69 @@
+{
+  "id": "b3",
+  "track": "beg",
+  "title": "My house, your book",
+  "pages": "10–14",
+  "can": "Say “my, your, his” and tell masculine from feminine nouns.",
+  "vocab": [
+    [
+      "tigmmi",
+      "House"
+    ],
+    [
+      "tigmminu",
+      "My house"
+    ],
+    [
+      "tigmmink",
+      "Your house (m)"
+    ],
+    [
+      "tigmmins",
+      "His / her house"
+    ],
+    [
+      "l-ktabinu",
+      "My book"
+    ],
+    [
+      "argaz",
+      "Man"
+    ],
+    [
+      "tamġart",
+      "Woman"
+    ],
+    [
+      "afrux",
+      "Boy"
+    ],
+    [
+      "tafruxt",
+      "Girl"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Possession is a suffix: -nu after a vowel, -inu after a consonant."
+    ],
+    [
+      "Teacher",
+      "tigmmi → tigmminu",
+      "House → my house"
+    ],
+    [
+      "Teacher",
+      "l-ktab → l-ktabinu",
+      "Book → my book"
+    ]
+  ],
+  "tiles": [
+    "tigmmins",
+    "His house."
+  ],
+  "pattern": "Nouns starting with a, i or u are usually masculine; nouns starting with t are feminine. Make a feminine with t…t: afrux → tafruxt.",
+  "culture": "Many everyday nouns are Arabic loans with l- (l-ktab, l-bab). They keep the Arabic article.",
+  "mission": "Name three things you own with -nu or -inu.",
+  "position": 13
+}

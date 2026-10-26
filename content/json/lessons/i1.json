@@ -1,0 +1,69 @@
+{
+  "id": "i1",
+  "track": "int",
+  "title": "Days, months, yesterday, today",
+  "pages": "68–69, 149",
+  "can": "Name days and months and place events in time.",
+  "vocab": [
+    [
+      "as",
+      "Day"
+    ],
+    [
+      "s-simana",
+      "Week"
+    ],
+    [
+      "l-ḥdd",
+      "Sunday"
+    ],
+    [
+      "l-jamaε",
+      "Friday"
+    ],
+    [
+      "s-sbt",
+      "Saturday"
+    ],
+    [
+      "ayyur",
+      "Month"
+    ],
+    [
+      "asggas",
+      "Year"
+    ],
+    [
+      "iḍgam",
+      "Yesterday"
+    ],
+    [
+      "ġaṣṣad",
+      "Today"
+    ],
+    [
+      "askka",
+      "Tomorrow"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ma tskrt iḍgam?",
+      "What did you do yesterday?"
+    ],
+    [
+      "B",
+      "iḍgam ddiġ s s-suq",
+      "Yesterday I went to the souk."
+    ]
+  ],
+  "tiles": [
+    "as n l-jamaε",
+    "On Friday."
+  ],
+  "pattern": "as n + day = on that day: as n s-sbt (on Saturday). ġ + month or time = in / at: ġ ġušt (in August).",
+  "culture": "Morocco uses both the Gregorian calendar and the Islamic lunar calendar for religious events. (p. 220)",
+  "mission": "Say what you did yesterday in one sentence.",
+  "position": 24
+}

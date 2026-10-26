@@ -1,0 +1,69 @@
+{
+  "id": "i6",
+  "track": "int",
+  "title": "Daily routine: present tense",
+  "pages": "92–95",
+  "can": "Describe habits and what you are doing now.",
+  "vocab": [
+    [
+      "ar šttaġ",
+      "I eat / I am eating"
+    ],
+    [
+      "ar tssa",
+      "She drinks"
+    ],
+    [
+      "ar itxdam",
+      "He works"
+    ],
+    [
+      "kra ygat as",
+      "Every day"
+    ],
+    [
+      "dayman",
+      "Always"
+    ],
+    [
+      "kra n tikkal",
+      "Sometimes"
+    ],
+    [
+      "ġilad",
+      "Now"
+    ],
+    [
+      "ura sawalġ taεrabt",
+      "I don’t speak Arabic"
+    ],
+    [
+      "urasul",
+      "Not anymore"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Tim speaks Tashelhit well:"
+    ],
+    [
+      "Teacher",
+      "ar isawal tim tašlḥit mzyan",
+      "Tim speaks Tashelhit well."
+    ],
+    [
+      "Teacher",
+      "ar tssa εiša l-ḥlib kra ygat ṣbaḥ",
+      "Aisha drinks milk every morning."
+    ]
+  ],
+  "tiles": [
+    "ar šttaġ islman",
+    "I eat fish."
+  ],
+  "pattern": "Present = ar + the continuous stem: išš → ar šttaġ, su → ar ssaġ. Negate with ura: ura sawalġ.",
+  "culture": "In the Ouarzazate region the present marker is da instead of ar. (p. 93)",
+  "mission": "Describe your morning routine in three present-tense sentences.",
+  "position": 29
+}

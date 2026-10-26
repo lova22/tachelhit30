@@ -1,0 +1,81 @@
+{
+  "id": "n1",
+  "track": "sa2",
+  "title": "Masculine and feminine",
+  "pages": "33–37",
+  "can": "Form the feminine of a noun and recognise what it adds to the meaning.",
+  "vocab": [
+    [
+      "amḥḍaṛ",
+      "pupil (m.)"
+    ],
+    [
+      "tamḥḍaṛt",
+      "pupil (f.)"
+    ],
+    [
+      "agmar",
+      "horse"
+    ],
+    [
+      "tagmart",
+      "mare"
+    ],
+    [
+      "isli",
+      "bridegroom"
+    ],
+    [
+      "tislit",
+      "bride"
+    ],
+    [
+      "afus",
+      "hand"
+    ],
+    [
+      "tafust",
+      "little hand"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "The feminine wraps the noun in t…t."
+    ],
+    [
+      "Example",
+      "amḥḍaṛ → tamḥḍaṛt",
+      "a pupil (m.) → a pupil (f.)"
+    ],
+    [
+      "Example",
+      "afus → tafust",
+      "a hand → a little hand"
+    ],
+    [
+      "Example",
+      "aẓalim → taẓalimt",
+      "onions → one onion"
+    ]
+  ],
+  "tiles": [
+    "tafust taẓlmaḍt",
+    "The little left hand."
+  ],
+  "pattern": "Masculine nouns usually begin with a vowel: a-, i- or u-. The feminine adds t- at the start and -t at the end: amḥḍaṛ → tamḥḍaṛt. The feminine can also mean small (afus → tafust) or one item of a collective (aẓalim → taẓalimt).",
+  "culture": "Some pairs use different words instead: ayyis (horse) and tagmart (mare), baba (my father) and imma (my mother).",
+  "mission": "Make the feminine of five masculine nouns you know.",
+  "drill": [
+    {
+      "q": "Feminine of {{isli}} (bridegroom)?",
+      "a": "tislit",
+      "o": [
+        "taslit",
+        "islit",
+        "tisli"
+      ]
+    }
+  ],
+  "position": 55
+}

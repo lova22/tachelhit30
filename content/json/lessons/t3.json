@@ -1,0 +1,72 @@
+{
+  "id": "t3",
+  "track": "tourist",
+  "free": true,
+  "title": "I don’t understand",
+  "pages": "32–33, 35",
+  "can": "Ask people to repeat, say you don’t understand and ask how to say something.",
+  "vocab": [
+    [
+      "ur fhmġ",
+      "I don’t understand"
+    ],
+    [
+      "ur ssnġ",
+      "I don’t know"
+    ],
+    [
+      "εawd εafak",
+      "Repeat, please (to a man)"
+    ],
+    [
+      "εawd εafakm",
+      "Repeat, please (to a woman)"
+    ],
+    [
+      "ma tnnit?",
+      "What did you say?"
+    ],
+    [
+      "samḥiyyi",
+      "Excuse me"
+    ],
+    [
+      "mamnk sa nttini ... s tašlḥit?",
+      "How do we say ... in Tashelhit?"
+    ],
+    [
+      "maši muškil",
+      "It’s not a problem"
+    ]
+  ],
+  "scene": [
+    [
+      "Seller",
+      "... ",
+      "(says something quickly)"
+    ],
+    [
+      "You",
+      "samḥiyyi, ur fhmġ",
+      "Excuse me, I don’t understand."
+    ],
+    [
+      "You",
+      "εawd εafak",
+      "Repeat, please."
+    ],
+    [
+      "Seller",
+      "maši muškil",
+      "No problem."
+    ]
+  ],
+  "tiles": [
+    "samḥiyyi, ur fhmġ",
+    "Excuse me, I don’t understand."
+  ],
+  "pattern": "ur in front of a verb makes it negative: fhmġ (I understand) → ur fhmġ (I don’t understand).",
+  "culture": "People are delighted when a visitor tries Tashelhit. Asking how to say something is a good way to start a conversation.",
+  "mission": "Ask someone “mamnk sa nttini ... s tašlḥit?” about one object near you.",
+  "position": 3
+}

@@ -1,0 +1,77 @@
+{
+  "id": "n6",
+  "track": "sa2",
+  "title": "Possessives and object pronouns",
+  "pages": "74–76",
+  "can": "Say whose something is and replace an object with a pronoun.",
+  "vocab": [
+    [
+      "taddart nnk",
+      "your house (to a man)"
+    ],
+    [
+      "taddart nnm",
+      "your house (to a woman)"
+    ],
+    [
+      "argaz nns",
+      "her husband"
+    ],
+    [
+      "tamɣart nns",
+      "his wife"
+    ],
+    [
+      "ẓṛiɣ t",
+      "I saw him"
+    ],
+    [
+      "ẓṛiɣ tt",
+      "I saw her"
+    ],
+    [
+      "ẓṛiɣ tn",
+      "I saw them"
+    ],
+    [
+      "nniɣ asn t",
+      "I told it to them"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "nniɣ asn t.",
+      "I told it to them."
+    ],
+    [
+      "B",
+      "ur asn t nniɣ.",
+      "I did not tell it to them."
+    ],
+    [
+      "A",
+      "is asn t tnnam?",
+      "Did you tell it to them?"
+    ]
+  ],
+  "tiles": [
+    "ur asn t nniɣ",
+    "I did not tell it to them."
+  ],
+  "pattern": "The possessive follows the noun: nnk, nnm, nns, nnɣ, and it agrees with the owner, not the thing owned. Object pronouns follow the verb (ẓṛiɣ t) but move in front of it after ur, is and the aspect particles (ur t ẓṛiɣ). The indirect pronoun always comes before the direct one: asn t.",
+  "culture": "With ma “is it that …?” the pronouns stay after the verb: ma siwln asn? “Did they speak to them?” (p. 75).",
+  "mission": "Say three things you own with inu “my”: adlis inu, taddart inu …",
+  "drill": [
+    {
+      "q": "Negative of {{ẓṛiɣ t}} (I saw him)?",
+      "a": "ur t ẓṛiɣ",
+      "o": [
+        "ur ẓṛiɣ t",
+        "ẓṛiɣ ur t",
+        "ur ẓṛiɣ"
+      ]
+    }
+  ],
+  "position": 60
+}

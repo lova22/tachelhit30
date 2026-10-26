@@ -1,0 +1,69 @@
+{
+  "id": "b13",
+  "track": "beg",
+  "letters": true,
+  "title": "Reading Tifinagh",
+  "pages": "209 (appendix)",
+  "can": "Recognise common Tifinagh letters on signs.",
+  "vocab": [
+    [
+      "a",
+      "ⴰ"
+    ],
+    [
+      "z",
+      "ⵣ"
+    ],
+    [
+      "u",
+      "ⵓ"
+    ],
+    [
+      "l",
+      "ⵍ"
+    ],
+    [
+      "m",
+      "ⵎ"
+    ],
+    [
+      "n",
+      "ⵏ"
+    ],
+    [
+      "s",
+      "ⵙ"
+    ],
+    [
+      "t",
+      "ⵜ"
+    ],
+    [
+      "ġ",
+      "ⵖ"
+    ],
+    [
+      "ḥ",
+      "ⵃ"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "The Amazigh flag symbol is the letter yaz:"
+    ],
+    [
+      "Sign",
+      "ⵣ",
+      "z"
+    ]
+  ],
+  "tiles": [
+    "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+    "“tamaziġt” in Tifinagh"
+  ],
+  "pattern": "IRCAM Tifinagh, taught in Moroccan schools, is written left to right; each letter stands for one sound.",
+  "culture": "The book notes that Amazigh has recently become a language of instruction in some schools, using IRCAM’s Tifinagh. (p. 209)",
+  "mission": "Find one Tifinagh sign and read one letter from it.",
+  "position": 23
+}

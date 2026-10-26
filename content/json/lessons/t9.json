@@ -1,0 +1,71 @@
+{
+  "id": "t9",
+  "track": "tourist",
+  "title": "Taxis and buses",
+  "pages": "32, 152–155",
+  "can": "Tell a driver where to go, ask for the meter and buy a bus ticket.",
+  "vocab": [
+    [
+      "awiyyi s ... εafak",
+      "Take me to ... please"
+    ],
+    [
+      "bdd ġid εafak",
+      "Stop here, please"
+    ],
+    [
+      "ssxdm l-kuntur εafak",
+      "Turn on the meter, please"
+    ],
+    [
+      "mnška dari?",
+      "How much for me?"
+    ],
+    [
+      "is tlla kra n l-blaṣt s ...?",
+      "Is there a seat to ...?"
+    ],
+    [
+      "riġ yat tawriqt s ...",
+      "I want a ticket to ..."
+    ],
+    [
+      "ṭ-ṭaksi",
+      "Taxi"
+    ],
+    [
+      "l-kar",
+      "Intercity bus"
+    ]
+  ],
+  "scene": [
+    [
+      "Driver",
+      "yat l-blaṣt s tata!",
+      "One seat to Tata!"
+    ],
+    [
+      "Stephen",
+      "nkki riġ tata",
+      "I’m going to Tata."
+    ],
+    [
+      "Driver",
+      "ġli",
+      "Get in."
+    ],
+    [
+      "Stephen",
+      "mnška dari?",
+      "How much for me?"
+    ]
+  ],
+  "tiles": [
+    "bdd ġid εafak",
+    "Stop here, please."
+  ],
+  "pattern": "awiyyi = take me. s = to: awiyyi s l-otil εafak.",
+  "culture": "Petit taxis use a meter in town; at night the fare is 50% higher. Grand taxis carry six passengers between towns and you pay per seat. (pp. 152–153)",
+  "mission": "Ask your next taxi driver “ssxdm l-kuntur εafak”.",
+  "position": 9
+}

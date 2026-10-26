@@ -1,0 +1,61 @@
+{
+  "id": "a3",
+  "track": "adv",
+  "title": "Travelling between towns",
+  "pages": "152–158",
+  "can": "Buy tickets, ask about departures and handle luggage.",
+  "vocab": [
+    [
+      "l-maḥṭṭa n l-kiran",
+      "Bus station"
+    ],
+    [
+      "managu itffaġ l-kar s ...?",
+      "When does the bus leave for ...?"
+    ],
+    [
+      "mnšk tawriqt s ...?",
+      "How much is a ticket to ...?"
+    ],
+    [
+      "riġ ad flġ ṣ-ṣakinu ġ tamanu",
+      "I want to keep my bag with me"
+    ],
+    [
+      "is txwa l-blaṣt ad?",
+      "Is this seat free?"
+    ],
+    [
+      "riġ ad xlṣġ snat l-blayṣ",
+      "I want to pay for two seats"
+    ],
+    [
+      "l-bagaj",
+      "Luggage"
+    ],
+    [
+      "š-šifur",
+      "Driver"
+    ]
+  ],
+  "scene": [
+    [
+      "Omar",
+      "managu ra tddut s l-fišṭa?",
+      "When are you going to the party?"
+    ],
+    [
+      "Amy",
+      "as n l-tnin ġ s-sbεa u ns",
+      "On Monday at seven thirty."
+    ]
+  ],
+  "tiles": [
+    "is txwa l-blaṣt ad?",
+    "Is this seat free?"
+  ],
+  "pattern": "mnšk + noun asks for a price: mnšk tawriqt s agadir?",
+  "culture": "In a grand taxi, ask the other passengers what the usual fare is, not the driver. You can pay for empty seats to leave sooner. (p. 152)",
+  "mission": "Plan a bus trip and write the questions you will ask at the station.",
+  "position": 38
+}

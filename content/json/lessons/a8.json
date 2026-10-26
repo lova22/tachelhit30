@@ -1,0 +1,67 @@
+{
+  "id": "a8",
+  "track": "adv",
+  "title": "Theft and police reports",
+  "pages": "189–197",
+  "can": "Report a lost or stolen item and describe what happened.",
+  "vocab": [
+    [
+      "ttuġ l-bztaminu ġ ...",
+      "I forgot my wallet in ..."
+    ],
+    [
+      "ityakar iyyi yan ṣ-ṣak",
+      "My bag was stolen"
+    ],
+    [
+      "maniġ tlla l-kumisariya?",
+      "Where is the police station?"
+    ],
+    [
+      "l-bzṭam",
+      "Wallet"
+    ],
+    [
+      "r-rappur",
+      "Report"
+    ],
+    [
+      "kun εla bal",
+      "Be careful"
+    ],
+    [
+      "εtqu r-ruḥ!",
+      "Help! (real danger only)"
+    ]
+  ],
+  "scene": [
+    [
+      "John",
+      "ityakar iyyi yan ṣ-ṣak",
+      "My bag was stolen."
+    ],
+    [
+      "Officer",
+      "man l-uqt ak idda ṣ-ṣak?",
+      "When was it taken?"
+    ],
+    [
+      "John",
+      "ġ 3:00 n tdggat",
+      "At 3:00 in the afternoon."
+    ],
+    [
+      "Officer",
+      "ma gis illan ġ ṣ-ṣak?",
+      "What was in the bag?"
+    ]
+  ],
+  "tiles": [
+    "jliġ l-ppaspurinu",
+    "I lost my passport."
+  ],
+  "pattern": "Passive with t: akr (steal) → ityakar (it was stolen). Use it to report without naming the thief.",
+  "culture": "Ask for a copy of the police report (n-nsxa n r-rappur) before you leave. (p. 197)",
+  "mission": "Prepare the three sentences you would need to report a lost phone.",
+  "position": 43
+}

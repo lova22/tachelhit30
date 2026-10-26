@@ -1,0 +1,71 @@
+{
+  "id": "n5",
+  "track": "sa2",
+  "title": "Personal pronouns",
+  "pages": "71–73",
+  "can": "Use the independent pronouns for emphasis and after d “it is”.",
+  "vocab": [
+    [
+      "nkk",
+      "I, me"
+    ],
+    [
+      "kyy",
+      "you (m.)"
+    ],
+    [
+      "kmm",
+      "you (f.)"
+    ],
+    [
+      "ntta",
+      "he, him"
+    ],
+    [
+      "nttat",
+      "she, her"
+    ],
+    [
+      "nkkni",
+      "we, us"
+    ],
+    [
+      "knni",
+      "you (m. pl.)"
+    ],
+    [
+      "nttni",
+      "they (m.)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "d nttat.",
+      "It is her."
+    ],
+    [
+      "B",
+      "ur d nttat.",
+      "It is not her."
+    ],
+    [
+      "A",
+      "nttat, ssnɣ tt.",
+      "Her, I know her."
+    ],
+    [
+      "B",
+      "nkk, raḥɣ.",
+      "Me, I left."
+    ]
+  ],
+  "tiles": [
+    "ur d nttat",
+    "It is not her."
+  ],
+  "pattern": "The verb already shows the person, so independent pronouns add emphasis: nttat, ssnɣ tt “her, I know her”. After the particle d they mean “it is …”: d nttat.",
+  "culture": "Each pronoun has regional variants (ncc for nkk, nitni for nttni). The standard keeps the forms in the table on p. 72.",
+  "mission": "Point at three people or photos and say d ntta or d nttat.",
+  "position": 59
+}

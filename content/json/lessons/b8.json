@@ -1,0 +1,69 @@
+{
+  "id": "b8",
+  "track": "beg",
+  "title": "Numbers and time",
+  "pages": "37–46",
+  "can": "Count, combine numbers with nouns and tell the time.",
+  "vocab": [
+    [
+      "yat",
+      "One (f)"
+    ],
+    [
+      "snat",
+      "Two (f)"
+    ],
+    [
+      "kraṭ",
+      "Three (f)"
+    ],
+    [
+      "rbεa",
+      "Four"
+    ],
+    [
+      "stta",
+      "Six"
+    ],
+    [
+      "mnšk aylkmn, εafak?",
+      "What time is it, please?"
+    ],
+    [
+      "l-wḥda nišan",
+      "Exactly one o’clock"
+    ],
+    [
+      "s-sbεa u ns",
+      "Seven thirty"
+    ],
+    [
+      "l-εšra llarub",
+      "Quarter to ten"
+    ],
+    [
+      "yan urgaz",
+      "One man"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "mnšk aylkmn, εafak?",
+      "What time is it, please?"
+    ],
+    [
+      "B",
+      "s-sbεa u ns",
+      "Seven thirty."
+    ]
+  ],
+  "tiles": [
+    "yan urgaz",
+    "One man."
+  ],
+  "pattern": "1 takes the noun’s gender: yan urgaz, yat tmġart. From 21 up, the ones come first: tnayn u εšrin = “two and twenty”.",
+  "culture": "Times use the Arabic article: l-wḥda (one), j-juj (two), t-tlata (three). (p. 45)",
+  "mission": "Tell someone the time in Tashelhit.",
+  "position": 18
+}

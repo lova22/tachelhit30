@@ -1,0 +1,76 @@
+{
+  "id": "y5",
+  "track": "sa4",
+  "title": "Focus: “it is … that”",
+  "pages": "169–173",
+  "can": "Highlight one part of a sentence.",
+  "vocab": [
+    [
+      "ifka as ajjig",
+      "he gave her a flower"
+    ],
+    [
+      "ajjig ad as ifka",
+      "it is a flower he gave her"
+    ],
+    [
+      "argaz ad iffɣn",
+      "it is the man who went out"
+    ],
+    [
+      "irgazn ay iffɣn",
+      "it is the men who went out"
+    ],
+    [
+      "timɣarin i iffɣn",
+      "it is the women who went out"
+    ],
+    [
+      "ajdir ay zi d yusa",
+      "it is from Ajdir that he came"
+    ],
+    [
+      "d nttat",
+      "it is her"
+    ],
+    [
+      "ad",
+      "focus marker (also ay, i)"
+    ]
+  ],
+  "scene": [
+    [
+      "A",
+      "ifka as ajjig.",
+      "He gave her a flower."
+    ],
+    [
+      "B",
+      "ajjig ad as ifka.",
+      "It is a flower that he gave her."
+    ],
+    [
+      "",
+      "The focused word moves to the front; ad, ay or i follows it."
+    ]
+  ],
+  "tiles": [
+    "ajjig ad as ifka",
+    "It is a flower that he gave her."
+  ],
+  "pattern": "Move the word to the front, then add ad, ay or i. If the subject is focused, the verb takes the participle (argaz ad iffɣn). Object pronouns and d/nn then go before the verb: ajjig ad as ifka. The verb itself cannot be focused this way.",
+  "culture": "ad is often reduced to a before a vowel, and ay may sound like ag or ig (p. 169).",
+  "mission": "Rewrite three sentences so that the object is focused.",
+  "drill": [
+    {
+      "q": "Focus the object of {{ifka as ajjig}}:",
+      "a": "ajjig ad as ifka",
+      "o": [
+        "ajjig ad ifka as",
+        "ad ajjig ifka as",
+        "ifka ad as ajjig"
+      ]
+    }
+  ],
+  "position": 71
+}

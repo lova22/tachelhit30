@@ -1,0 +1,91 @@
+{
+  "id": "s4",
+  "track": "sa1",
+  "title": "Written form and spoken form",
+  "pages": "21–24",
+  "can": "Say written words the way they are pronounced in connected speech.",
+  "vocab": [
+    [
+      "ayt taddart",
+      "the people of the house · said [ayttaddart]"
+    ],
+    [
+      "ijj n wass",
+      "one day · said [ijjwwass]"
+    ],
+    [
+      "qqimant da",
+      "they (f.) are sitting here · said [qqimandda]"
+    ],
+    [
+      "g uẓṛu",
+      "in Azrou · said [ggʷẓṛu]"
+    ],
+    [
+      "inna as",
+      "he said to him · said [innayas] or [innas]"
+    ],
+    [
+      "tzri",
+      "she passed · said [dzri]"
+    ],
+    [
+      "aɣrum",
+      "bread · often said [aɣu:m]"
+    ],
+    [
+      "amɣar",
+      "chief · often said [amɣa:]"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "The spelling keeps the base form; speech blends the sounds."
+    ],
+    [
+      "Written",
+      "ayt taddart",
+      "said [ayttaddart]: t + t make one long tt"
+    ],
+    [
+      "Written",
+      "ijj n wass",
+      "said [ijjwwass]: n + w make ww"
+    ],
+    [
+      "Written",
+      "inna as",
+      "said [innayas]: a y fills the gap between two vowels"
+    ]
+  ],
+  "tiles": [
+    "ijj n wass",
+    "One day."
+  ],
+  "pattern": "Write the base form, say the blended one. The spelling never shows assimilation (n + w → ww), the glide between vowels (inna as → [innayas]) or the long vowel left when r drops (aɣrum → [aɣu:m]).",
+  "culture": "Because the spelling records the base form, speakers from the Souss, the Atlas and the Rif can read the same text and pronounce it their own way.",
+  "mission": "Read the four example sentences aloud twice: once letter by letter, once at natural speed.",
+  "drill": [
+    {
+      "q": "How is {{ayt taddart}} pronounced?",
+      "a": "[ayttaddart]",
+      "o": [
+        "[aytaddart]",
+        "[ayt-taddart] with a pause",
+        "[aydaddart]"
+      ],
+      "raw": true
+    },
+    {
+      "q": "Which form does the spelling keep?",
+      "a": "inna as",
+      "o": [
+        "innayas",
+        "innas",
+        "inna-yas"
+      ]
+    }
+  ],
+  "position": 52
+}

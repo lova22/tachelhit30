@@ -1,0 +1,81 @@
+{
+  "id": "n2",
+  "track": "sa2",
+  "title": "Plurals",
+  "pages": "37–41",
+  "can": "Recognise the three ways of forming the plural.",
+  "vocab": [
+    [
+      "idlisn",
+      "books (sg. adlis)"
+    ],
+    [
+      "iḍaṛn",
+      "feet (sg. aḍaṛ)"
+    ],
+    [
+      "tiḥnjirin",
+      "girls (sg. taḥnjirt)"
+    ],
+    [
+      "tibratin",
+      "letters (sg. tabrat)"
+    ],
+    [
+      "ixfawn",
+      "heads (sg. ixf)"
+    ],
+    [
+      "idurar",
+      "mountains (sg. adrar)"
+    ],
+    [
+      "igudar",
+      "walls, fortresses (sg. agadir)"
+    ],
+    [
+      "urtan",
+      "orchards (sg. urtu)"
+    ]
+  ],
+  "scene": [
+    [
+      "",
+      "Three patterns:"
+    ],
+    [
+      "External",
+      "adlis → idlisn",
+      "a → i and add -n"
+    ],
+    [
+      "Internal",
+      "adrar → idurar",
+      "vowels change inside, nothing is added"
+    ],
+    [
+      "Mixed",
+      "urtu → urtan",
+      "inside change and -n together"
+    ]
+  ],
+  "tiles": [
+    "ẓṛiɣ idurar",
+    "I saw mountains."
+  ],
+  "pattern": "The external plural changes the first vowel a- to i- and adds -n (or -in for feminines): adlis → idlisn, tabrat → tibratin. The internal plural changes vowels inside: adrar → idurar. The mixed plural does both: urtu → urtan.",
+  "culture": "Some nouns exist only in the plural, like aman (water) and middn (people), and take plural agreement.",
+  "mission": "Learn the plural together with every new noun: say adlis, idlisn as one pair.",
+  "drill": [
+    {
+      "q": "Plural of {{agadir}} (wall)?",
+      "a": "igudar",
+      "o": [
+        "igadirn",
+        "agudar",
+        "igadir"
+      ]
+    }
+  ],
+  "position": 56
+}
