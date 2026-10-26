@@ -237,3 +237,6 @@ td .tifa .tif{font-size:1.15rem}
 .btn.rec.on{background:#b3261e;border-color:#b3261e;color:#fff;animation:recpulse 1.2s ease-in-out infinite}
 @keyframes recpulse{50%{opacity:.65}}
 @media (prefers-reduced-motion:reduce){.btn.rec.on{animation:none}}
+
+#printarea{display:none}
+@media print{body>*:not(#printarea){display:none!important}#printarea{display:block;color:#000;background:#fff;padding:0}#printarea h1{font-size:18pt}#printarea table{width:100%;border-collapse:collapse;font-size:10pt}#printarea th,#printarea td{border:1px solid #999;padding:4px 6px;text-align:left}#printarea [lang=zgh]{font-family:'Noto Sans Tifinagh',sans-serif}}

@@ -169,6 +169,17 @@ migrateKeys();
 function dueCount(){var n=0,now=Date.now();for(var k in S.cards){if(S.cards[k].due<=now&&itemOf(k).v)n++;}return n;}
 function doneIn(t){return trackLessons(t).filter(function(L){return S.progress[L.id]&&S.progress[L.id].done;}).length;}
 function doneAll(){var n=0;for(var k in S.progress)if(S.progress[k].done)n++;return n;}
+/* ---------- export the phrase bank: CSV (Excel/Sheets), Anki text file, print/PDF ---------- */
+function bankRows(){var out=[];Object.keys(S.cards).forEach(function(k){var it=itemOf(k);if(!it.v||it.L.letters)return;var T=trackOf(it.L.track);
+  out.push({latin:it.v[0],tif:isAcad(it.L.track)||!isAr(it.L.track)?toTif(it.v[0]):'',en:it.v[1],track:T?T.name:it.L.track,lesson:it.L.title,box:S.cards[k].box});});return out;}
+function csvCell(x){x=String(x==null?'':x);return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;}
+function saveText(name,text,type){var b=new Blob([text],{type:type+';charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function exportBank(fmt){var rows=bankRows();if(!rows.length){toast('Nothing to export yet. Finish a lesson first.');return;}
+  if(fmt==='csv'){saveText('tachelhit30-phrases.csv','\ufeff'+['Tashelhit,Tifinagh,Meaning,Course,Lesson,Box'].concat(rows.map(function(r){return [r.latin,r.tif,r.en,r.track,r.lesson,r.box].map(csvCell).join(',');})).join('\r\n'),'text/csv');}
+  else if(fmt==='anki'){saveText('tachelhit30-anki.txt','#separator:tab\n#html:false\n#tags column:3\n'+rows.map(function(r){var t=function(x){return String(x).replace(/[\t\r\n]+/g,' ');};return [t(r.latin),t(r.en+(r.tif?'  ('+r.tif+')':'')),t(r.track).replace(/\s+/g,'_')].join('\t');}).join('\n')+'\n','text/plain');}
+  else if(fmt==='print'){var d=document.getElementById('printarea');if(!d){d=document.createElement('div');d.id='printarea';document.body.appendChild(d);}
+    d.innerHTML='<h1>Tachelhit 30: my phrases</h1><table><thead><tr><th>Tashelhit</th><th>Tifinagh</th><th>Meaning</th><th>Course</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.latin)+'</td><td lang="zgh">'+esc(r.tif)+'</td><td>'+esc(r.en)+'</td><td>'+esc(r.track)+'</td></tr>';}).join('')+'</tbody></table>';
+    window.print();}}
 function lc(s){return s.charAt(0).toLowerCase()+s.slice(1);}
 function initials(n){return esc((n||'?').slice(0,1).toUpperCase());}
 var ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',

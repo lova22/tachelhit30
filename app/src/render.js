@@ -103,6 +103,7 @@ document.addEventListener('click',function(ev){
       t.disabled=false;toast((x.data&&x.data.message)?x.data.message:'Could not delete the account. Sign in again and retry.');}).catch(function(){t.disabled=false;toast('No connection. Nothing was deleted.');});}
   else if(a==='soonsend'){var em=($('#soonmail')||{}).value||'',hp=($('#soonhp')||{}).value||'';
     api('/api/waitlist',{email:em,plan:v||null,website:hp}).then(function(x){if(x.ok){closeModal();toast('Thank you. We will write to you when it opens.');}else toast(x.status===400?'Please check the email address.':'Could not save your email right now. Try again later.');});}
+  else if(a==='wexport'){exportBank(v);}
   else if(a==='placement'){closeModal();placeStart();}
   else if(a==='pq'){placeAnswer(+v);}
   else if(a==='pskip'){placeAnswer(-1);}
@@ -190,4 +191,5 @@ function bootAuth(){
 }
 render();
 loadServerAudio();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
 bootAuth();
