@@ -2,11 +2,11 @@
 function scriptSeg(){return '<div class="seg" role="group" aria-label="Script"><button data-act="script" data-v="latin" aria-pressed="'+(S.script==='latin')+'">Latin</button><button data-act="script" data-v="tifinagh" aria-pressed="'+(S.script==='tifinagh')+'"><span class="tif">ⵜⵉⴼⵉⵏⴰⵖ</span></button></div>';}
 function topbar(){
   var tt=document.documentElement.getAttribute('data-theme');
-  var role=S.user?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Teacher</button></div></div>':'';
-  return '<header class="bar"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+role+(S.role==='teacher'&&S.user?'':scriptSeg())+
+  var role=S.user?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Content manager</button></div></div>':'';
+  return '<header class="bar"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+role+scriptSeg()+
     '<button class="btn btn-sm" data-act="theme" aria-label="Switch light or dark theme">'+(tt==='dark'?'Light':'Dark')+'</button>'+(S.user?'':'<button class="btn btn-sm" data-act="auth">Sign in</button>')+'</header>';
 }
-function proto(){return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011); Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008). Checkout is simulated; audio plays only for files uploaded in the teacher view during this session.</div>';}
+function proto(){return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011); Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008). Checkout is simulated; audio plays only for phrases the content manager has recorded.</div>';}
 var MOTIF='<svg class="motif" aria-hidden="true"><defs><pattern id="mt" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M16 2L28 12L16 22L4 12Z" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><path d="M16 8L22 12L16 16L10 12Z" style="fill:var(--gold)"/></pattern></defs><rect width="100%" height="24" style="fill:url(#mt)"/></svg>';
 function sidebar(items,cur,actName,sub){
   return '<nav class="side" aria-label="Sections"><div class="who"><span class="avatar">'+initials(S.user.name)+'</span><div><b>'+esc(S.user.name)+'</b><span>'+esc(sub)+'</span></div></div>'+
@@ -195,7 +195,7 @@ function lKeyboard(){
    '<div class="card stack"><label for="kblat">Or type IRCAM Latin and read it in Tifinagh</label><input class="field" id="kblat" placeholder="tamaziɣt" autocomplete="off" spellcheck="false"><div class="tifout" id="kbconv" aria-live="polite"></div><p class="src">Use ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ and ʷ from the keyboard above if your device lacks them; c gives ⵛ and x gives ⵅ.</p></div>';
 }
 
-/* ---------- teacher area ---------- */
+/* ---------- content manager area (internal role id: 'teacher') ---------- */
 var TNAV=[['overview','Overview','chart'],['lessons','Lessons','list'],['editor','Lesson editor','edit'],['students','Learners','people'],['sales','Sales','cash'],['settings','Course settings','gear']];
 var SAMPLE_LEARNERS=[['Emma Clarke','UK','Complete','beg',62,'Today',9],['Lukas Weber','Germany','Tourist Express','tourist',100,'Yesterday',4],['Sofia Ricci','Italy','Complete','int',35,'Today',21],['Noah Martin','France','Free preview','tourist',30,'3 days ago',0],['Hannah Lee','USA','Tourist Express','tourist',70,'Today',6],['Daan de Vries','Netherlands','Complete','tourist',100,'2 days ago',2],['Olivia Brown','Canada','Free preview','beg',15,'1 week ago',0],['Mateo García','Spain','Complete','adv',12,'Today',33],['Yasmine Amrani','Belgium','Academy yearly','sa2',48,'Today',14],['Pierre Laurent','France','Academy monthly','sa1',83,'Yesterday',5],['Aïcha Benali','Canada','Complete + Academy','sa3',22,'Today',27]];
 var SAMPLE_SALES=[['21 Oct 2026','Yasmine Amrani','Academy yearly',99,'Stripe · card'],['20 Oct 2026','Pierre Laurent','Academy monthly',12,'PayPal'],['20 Oct 2026','Emma Clarke','Complete course',29,'Stripe · card'],['19 Oct 2026','Hannah Lee','Tourist Express',19,'PayPal'],['18 Oct 2026','Mateo García','Complete course',29,'Stripe · card'],['16 Oct 2026','Lukas Weber','Tourist Express',19,'Stripe · Apple Pay'],['15 Oct 2026','Daan de Vries','Complete course',29,'PayPal'],['12 Oct 2026','Sofia Ricci','Complete course',29,'Stripe · card']];
@@ -204,7 +204,7 @@ function vTeacher(){
   var pending=LESSONS.filter(function(L){return statusOf(L)==='review';}).length;
   var items=TNAV.map(function(x){return x[0]==='lessons'&&pending?[x[0],x[1],x[2],pending]:x;});
   var p=S.tpage,body=p==='overview'?tOverview():p==='lessons'?tLessons():p==='editor'?tEditor():p==='students'?tStudents():p==='sales'?tSales():tSettings();
-  return topbar()+'<div class="shell">'+sidebar(items,p,'tnav','Teacher · admin')+'<main class="main">'+body+'</main></div>';
+  return topbar()+'<div class="shell">'+sidebar(items,p,'tnav','Content manager')+'<main class="main">'+body+'</main></div>';
 }
 function chartSVG(){
   var W=560,H=210,l=40,r=16,t=30,b=34,max=50,bw=(W-l-r)/SIGNUPS.length;
@@ -221,7 +221,7 @@ function tOverview(){
   var appr=LESSONS.filter(function(L){return statusOf(L)==='approved';}).length,rev=LESSONS.filter(function(L){return statusOf(L)==='review';}).length;
   var todo=LESSONS.filter(function(L){return statusOf(L)!=='approved';}).slice(0,5).map(function(L){var a=audioCount(L);
     return '<div class="lrow"><div class="t"><b>'+esc(L.title)+'</b><span class="muted">'+esc(trackOf(L.track).name)+' · '+a+'/'+L.vocab.length+' recordings</span></div>'+pillStatus(statusOf(L))+'<button class="btn btn-sm" data-act="edit" data-id="'+L.id+'">Open</button></div>';}).join('');
-  return '<div class="ph"><div class="t"><span class="eyebrow">Teacher dashboard</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Overview</h1></div></div>'+
+  return '<div class="ph"><div class="t"><span class="eyebrow">Content manager</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Overview</h1></div></div>'+
    '<div class="card stack"><div class="row"><h3 style="flex:1">Course content</h3><span class="src">Live from this prototype</span></div>'+
    '<div class="grid3"><div class="stack"><div class="row"><b class="num" style="font-size:1.5rem">'+ai+' / '+ti+'</b><span class="muted">phrases recorded</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(ai/ti*100)+'%"></div></div></div>'+
    '<div class="stack"><div class="row"><b class="num" style="font-size:1.5rem">'+appr+' / '+LESSONS.length+'</b><span class="muted">lessons approved by a native speaker</span></div><div class="bar-track"><div class="bar-fill good" style="width:'+Math.round(appr/LESSONS.length*100)+'%"></div></div></div>'+
@@ -250,15 +250,17 @@ function tEditor(){
   var opts=TRACKS.map(function(t){return '<optgroup label="'+esc(t.name)+'">'+trackLessons(t.id).map(function(x){return '<option value="'+x.id+'"'+(x.id===L.id?' selected':'')+'>'+x.n+'. '+esc(x.title)+'</option>';}).join('')+'</optgroup>';}).join('');
   var vrows=draft.vocab.map(function(v,i){var k=L.id+':'+i,has=!!S.audioNames[k];
     return '<tr><td class="num">'+(i+1)+'</td><td><input class="field" data-vi="'+i+'" data-vf="0" value="'+esc(v[0])+'" aria-label="Tashelhit, phrase '+(i+1)+'" style="min-width:180px"></td><td><input class="field" data-vi="'+i+'" data-vf="1" value="'+esc(v[1])+'" aria-label="Meaning, phrase '+(i+1)+'" style="min-width:180px"></td>'+
-     '<td><div class="row" style="flex-wrap:nowrap">'+(has?playBtn(k)+'<span class="src" style="max-width:120px;overflow:hidden;text-overflow:ellipsis">'+esc(S.audioNames[k])+(AUD[k]?'':' (reload: re-upload)')+'</span>':'<span class="pill warn">No audio</span>')+
-     '<label class="btn btn-sm" style="margin:0">'+(has?'Replace':'Upload')+'<input type="file" accept="audio/*" data-up="'+k+'" hidden></label></div></td>'+
+     '<td><div class="row audcell">'+(has?playBtn(k)+'<span class="src" style="max-width:120px;overflow:hidden;text-overflow:ellipsis">'+esc(S.audioNames[k])+(AUD[k]?'':' (reload: re-upload)')+'</span>':'<span class="pill warn">No audio</span>')+
+     '<button class="btn btn-sm rec'+(REC&&REC.k===k?' on':'')+'" data-act="rec" data-k="'+k+'" aria-label="'+(REC&&REC.k===k?'Stop recording':'Record')+' phrase '+(i+1)+'">'+(REC&&REC.k===k?'■ Stop':'● Record')+'</button>'+
+     '<label class="btn btn-sm" style="margin:0">'+(has?'Replace file':'Upload')+'<input type="file" accept="audio/*" data-up="'+k+'" hidden></label></div></td>'+
      '<td><button class="btn btn-sm" data-act="vdel" data-i="'+i+'" aria-label="Remove phrase '+(i+1)+'">Remove</button></td></tr>';}).join('');
   return '<div class="ph"><div class="t"><span class="eyebrow">Lesson editor</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">'+esc(L.title)+'</h1><span class="src">'+esc(trackOf(L.track).name)+' · lesson '+L.n+' · book pp. '+esc(L.pages)+'</span></div>'+
    '<div class="row"><select class="field" data-act="pickedit" aria-label="Choose a lesson">'+opts+'</select>'+pillStatus(statusOf(L))+'</div></div>'+
    '<div class="card stack"><h3>Lesson text</h3><div class="formgrid"><div><label for="ed-title">Title</label><input class="field" id="ed-title" value="'+esc(draft.title)+'"></div><div><label for="ed-can">Goal (“By the end you can …”)</label><input class="field" id="ed-can" value="'+esc(draft.can)+'"></div></div>'+
    '<div><label for="ed-pattern">Pattern</label><textarea class="field" id="ed-pattern">'+esc(draft.pattern)+'</textarea></div><div class="formgrid"><div><label for="ed-culture">Culture note</label><textarea class="field" id="ed-culture">'+esc(draft.culture)+'</textarea></div><div><label for="ed-mission">Mission</label><textarea class="field" id="ed-mission">'+esc(draft.mission)+'</textarea></div></div></div>'+
    '<div class="card stack"><div class="row"><h3 style="flex:1">Phrases and recordings</h3><span class="src num">'+audioCount(L)+' / '+draft.vocab.length+' recorded</span></div>'+
-   '<p class="src">Upload one audio file per phrase (MP3, M4A or WAV). In this prototype a file plays until you reload the page; in production it is stored in cloud storage.</p>'+
+   '<p class="src">Press <b>Record</b>, say the phrase, press <b>Stop</b>, then play it back. A recording is sent to the server when the admin key below is set and the site is online; otherwise it stays in this browser tab only. You can also upload an MP3, M4A or WAV file.</p>'+
+   '<div class="row"><label for="admkey" style="margin:0">Admin key</label><input class="field" id="admkey" type="password" autocomplete="off" value="'+esc(admKey())+'" style="max-width:260px" placeholder="only for the content manager"><span class="src">'+(SERVER_AUDIO?'Server storage: connected':'Server storage: not connected (demo mode)')+'</span></div>'+
    '<div class="tablewrap"><table><thead><tr><th>#</th><th>Tashelhit (book transcription)</th><th>Meaning</th><th>Recording</th><th></th></tr></thead><tbody>'+vrows+'</tbody></table></div>'+
    '<div><button class="btn btn-sm" data-act="vadd">Add phrase</button></div></div>'+
    '<div class="row"><button class="btn btn-primary btn-lg" data-act="esave">Save lesson</button><button class="btn btn-lg" data-act="epreview">Preview as learner</button><select class="field" data-act="setstatus" data-id="'+L.id+'" aria-label="Review status"><option value="draft"'+(statusOf(L)==='draft'?' selected':'')+'>Draft</option><option value="review"'+(statusOf(L)==='review'?' selected':'')+'>In review</option><option value="approved"'+(statusOf(L)==='approved'?' selected':'')+'>Approved</option></select>'+(S.edits[L.id]?'<button class="btn" data-act="erevert">Revert to the book version</button>':'')+'</div>';

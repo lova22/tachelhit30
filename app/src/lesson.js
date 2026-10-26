@@ -41,7 +41,7 @@ function vLesson(){
   var head='<div class="lhead"><button class="btn btn-sm" data-act="close">'+(P.preview?'Back to editor':tx('Close','إغلاق'))+'</button><div class="dots" aria-label="Lesson progress">'+STEPS.map(function(s,i){return '<i class="'+(i<=P.step?'on':'')+'"></i>';}).join('')+'</div>'+scriptSeg()+'</div>';
   if(P.done)return head+'<div class="stage">'+vDone()+'</div>';
   var s=STEPS[P.step],body='',nav='';
-  var eyebrow='<div>'+(P.preview?'<span class="pill gold" style="margin-bottom:6px">Teacher preview</span><br>':'')+'<span class="eyebrow">'+esc(trackOf(L.track).name)+' · '+tx('Lesson ','الدرس ')+L.n+' · '+(AR?STEPNAME_AR[s]:(ACAD&&s==='culture'?'Usage note':STEPNAME[s]))+'</span><h2 style="margin-top:6px">'+esc(L.title)+'</h2><span class="src">'+srcName(L.track)+(AR?'':', pp. '+esc(L.pages))+'</span></div>';
+  var eyebrow='<div>'+(P.preview?'<span class="pill gold" style="margin-bottom:6px">Manager preview</span><br>':'')+'<span class="eyebrow">'+esc(trackOf(L.track).name)+' · '+tx('Lesson ','الدرس ')+L.n+' · '+(AR?STEPNAME_AR[s]:(ACAD&&s==='culture'?'Usage note':STEPNAME[s]))+'</span><h2 style="margin-top:6px">'+esc(L.title)+'</h2><span class="src">'+srcName(L.track)+(AR?'':', pp. '+esc(L.pages))+'</span></div>';
   if(s==='scene'){
     body='<div class="card">'+L.scene.map(function(l){
       if(!l[0])return '<div class="line"><div class="note">'+esc(l[1])+'</div></div>';

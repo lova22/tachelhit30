@@ -36,3 +36,9 @@ R2 for audio (later) · Better Auth for member login (NOT Cloudflare Access) · 
 - Do not copy text from the IRCAM grammar or "Awal Amazigh"; explanations are original, examples short, credit in About page.
   Partnership with Nasser Jbouja Amlir: sign a short written agreement before publishing Bridge content.
 - Test app logic after any change: syntax check the built page and run a Playwright lesson walk-through.
+
+## Audio (recordings by the content manager)
+- The only back-office role is the **Content manager** (internal role id `teacher`, kept so saved browser state keeps working). Lesson editor: Record / Stop / play / Upload per phrase.
+- `GET /api/audio` lists recorded keys; `GET /api/audio/<lessonId>_<phraseIndex>` streams one; `PUT` needs `Authorization: Bearer <ADMIN_TOKEN>`, audio only, max 2 MB. Stored in R2 bucket `tachelhit30-audio` (binding `AUDIO`).
+- `ADMIN_TOKEN` is a Pages secret (`wrangler pages secret put ADMIN_TOKEN`), never committed. The admin key is typed once in the editor and kept in localStorage (`t30c_admkey`) on that device only. Phase 3 replaces it with the Better Auth admin role.
+- Known limit: keys use the phrase position. Reordering or deleting phrases moves recordings. Next step: stable phrase ids.

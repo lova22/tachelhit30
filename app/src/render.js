@@ -20,7 +20,9 @@ function render(){
   ['ans','kbout'].forEach(function(id){var el=$('#'+id);if(!el)return;['click','keyup','select','input'].forEach(function(evn){el.addEventListener(evn,function(){el._caret=el.selectionStart;el._caretEnd=el.selectionEnd;});});});
   var kl=$('#kblat');if(kl)kl.addEventListener('input',function(){var o=$('#kbconv');if(o)o.textContent=toTif(kl.value);});
   $$('input[data-up]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var k=inp.getAttribute('data-up');
-    if(AUD[k])try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');});});
+    if(AUD[k]&&AUD[k].indexOf('blob:')===0)try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');
+    sendAudio(k,f).then(function(ok){toast(ok?'Saved to the server.':'File kept in this browser tab only (add the admin key and be online to save it).');});});});
+  var ak=$('#admkey');if(ak)ak.addEventListener('change',function(){try{localStorage.setItem('t30c_admkey',ak.value.trim());}catch(e){}toast('Admin key saved on this device.');});
   save();
 }
 var wTrack='all';
@@ -51,9 +53,21 @@ document.addEventListener('change',function(ev){var t=ev.target;var a=t.getAttri
 document.addEventListener('click',function(ev){
   var t=ev.target.closest('[data-act]');if(!t||t.tagName==='SELECT'||(t.tagName==='INPUT'&&t.type==='checkbox'))return;
   var a=t.getAttribute('data-act'),id=t.getAttribute('data-id'),v=t.getAttribute('data-v'),i=parseInt(t.getAttribute('data-i'),10);
+  if(a==='rec'){var rk=t.getAttribute('data-k');
+    if(REC&&REC.k===rk){REC.mr.stop();return;}
+    if(REC){toast('Stop the current recording first.');return;}
+    if(!navigator.mediaDevices||!window.MediaRecorder){toast('This browser cannot record. Upload a file instead.');return;}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var chunks=[],mr=new MediaRecorder(stream);REC={k:rk,mr:mr};
+      mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+      mr.onstop=function(){stream.getTracks().forEach(function(x){x.stop();});var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});REC=null;
+        if(AUD[rk]&&AUD[rk].indexOf('blob:')===0)try{URL.revokeObjectURL(AUD[rk]);}catch(e){}
+        AUD[rk]=URL.createObjectURL(blob);S.audioNames[rk]='recording';render();
+        var pl0=$('#player');if(pl0){pl0.src=AUD[rk];pl0.play().catch(function(){});} /* play it back right away */
+        sendAudio(rk,blob).then(function(ok){toast(ok?'Saved to the server.':'Recorded. Kept in this browser tab only (add the admin key and be online to save it).');});};
+      mr.start();render();}).catch(function(){toast('Microphone permission was refused.');});return;}
   if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
     if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
-    else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast('No recording yet. Upload one in the teacher view.');}}return;}
+    else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast('No recording yet. Add one in the Content manager view.');}}return;}
   if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
   else if(a==='script'){S.script=v;render();}
   else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');render();}
@@ -155,4 +169,5 @@ function bootAuth(){
   }).catch(function(){});
 }
 render();
+loadServerAudio();
 bootAuth();

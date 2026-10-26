@@ -7,7 +7,18 @@ var S=store.get('state',null)||fresh();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
 function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
-var AUD={}; /* uploaded audio blob URLs, this session only */
+var AUD={}; /* audio URLs: blob URLs (this tab) or /api/audio/<key> (server) */
+var REC=null,SERVER_AUDIO=false;
+function akey(k){return k.replace(':','_');} /* lessonId:index -> lessonId_index */
+function admKey(){try{return localStorage.getItem('t30c_admkey')||'';}catch(e){return '';}}
+/* PUT a recording to the server. Resolves true only if the server answered 200. */
+function sendAudio(k,blob){if(!admKey())return Promise.resolve(false);
+  return fetch('/api/audio/'+akey(k),{method:'PUT',headers:{'Authorization':'Bearer '+admKey(),'Content-Type':(blob.type||'audio/webm').split(';')[0]},body:blob}).then(function(r){return r.ok;}).catch(function(){return false;});}
+/* On load: ask the server which phrases have a recording; learners play them from /api/audio/<key>. */
+function loadServerAudio(){fetch('/api/audio').then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.keys)return;SERVER_AUDIO=true;
+  var on={};j.keys.forEach(function(n){var k=n.replace('_',':');on[k]=1;if(!AUD[k]){AUD[k]='/api/audio/'+n;S.audioNames[k]=S.audioNames[k]||'server';}});
+  for(var nk in S.audioNames){if(S.audioNames[nk]==='server'&&!on[nk]){delete S.audioNames[nk];}}
+  render();}).catch(function(){});}
 
 /* ---------- server: accounts and progress sync ---------- */
 var API={cfg:{auth:false}};

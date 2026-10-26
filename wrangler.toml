@@ -8,3 +8,7 @@ compatibility_flags = ["nodejs_compat"]
 binding = "DB"
 database_name = "tachelhit30-db"
 database_id = "412cedf1-3236-44e9-a8fb-745d10cbfe67"
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "tachelhit30-audio"
