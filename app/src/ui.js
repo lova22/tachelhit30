@@ -48,9 +48,20 @@ function vLanding(){
   '<footer><span>Sources: Peace Corps Morocco, Tashlheet Textbook (2011); IRCAM, La nouvelle grammaire de l’amazighe (2008). Academy explanations are written for this course; page numbers refer to the grammar.</span><span>Prototype. Prices and refund terms are proposals.</span></footer>';
 }
 function vAuth(){
-  return topbar()+'<div class="stage" style="max-width:420px;margin-top:20px"><div class="card stack"><h2>Create your free account</h2><p class="muted">You will get a sign-in link by email. In this prototype, signing in is instant.</p>'+
-  '<form id="authform" class="stack"><div><label for="em">Email</label><input class="field" id="em" type="email" required placeholder="you@example.com" autocomplete="email"></div>'+
-  '<button class="btn btn-primary btn-lg" type="submit">Continue</button></form><button class="btn" data-act="demo">Continue as demo learner</button></div></div>';
+  var real=API.cfg.auth,up=S.authMode!=='in';
+  var head=real?(up?'Create your free account':'Welcome back'):'Create your free account';
+  var sub=real?(up?'Save your progress and use it on any device.':'Sign in to pick up where you left off.'):'You will get a sign-in link by email. In this prototype, signing in is instant.';
+  var fields='<div><label for="em">Email</label><input class="field" id="em" type="email" required placeholder="you@example.com" autocomplete="email"></div>';
+  if(real){
+    if(up)fields='<div><label for="nm">Name</label><input class="field" id="nm" required placeholder="Your name" autocomplete="name"></div>'+fields;
+    fields+='<div><label for="pw">Password</label><input class="field" id="pw" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="'+(up?'new-password':'current-password')+'"></div>';
+  }
+  return topbar()+'<div class="stage" style="max-width:420px;margin-top:20px"><div class="card stack"><h2>'+head+'</h2><p class="muted">'+sub+'</p>'+
+  (real&&API.cfg.google?'<button class="btn btn-lg" data-act="google">Continue with Google</button>':'')+
+  '<form id="authform" class="stack">'+fields+
+  '<button class="btn btn-primary btn-lg" type="submit">'+(real?(up?'Create account':'Sign in'):'Continue')+'</button></form>'+
+  (real?'<button class="btn btn-sm" data-act="authmode">'+(up?'I already have an account':'Create a new account')+'</button>':'')+
+  '<button class="btn" data-act="demo">Continue as demo learner</button></div></div>';
 }
 
 /* ---------- learner area ---------- */

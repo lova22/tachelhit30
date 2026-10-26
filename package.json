@@ -14,8 +14,9 @@
     "export:lessons": "node scripts/export-lessons.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.2.0",
     "astro": "^5.0.0",
-    "@astrojs/sitemap": "^3.2.0"
+    "better-auth": "^1.7.13"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

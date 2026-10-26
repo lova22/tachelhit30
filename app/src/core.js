@@ -9,6 +9,24 @@ S.view=S.user?'app':'landing';
 function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
 var AUD={}; /* uploaded audio blob URLs, this session only */
 
+/* ---------- server: accounts and progress sync ---------- */
+var API={cfg:{auth:false,google:false}};
+function api(path,body){var o={credentials:'same-origin',headers:{}};
+  if(body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
+  return fetch(path,o).then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {ok:r.ok,status:r.status,data:j};});});}
+function syncProgress(){
+  if(!S.user||!S.user.real)return Promise.resolve();
+  return api('/api/progress').then(function(r){
+    if(!r.ok||!r.data)return;
+    var server={};
+    r.data.progress.forEach(function(p){server[p.lesson_id]=p;var l=S.progress[p.lesson_id];
+      if(!l||!l.done||(l.score||0)<p.score)S.progress[p.lesson_id]={done:true,score:p.score,at:p.completed_at};});
+    var up=[];
+    for(var id in S.progress){var l=S.progress[id];if(l.done&&(!server[id]||server[id].score<l.score))up.push({lessonId:id,score:l.score,at:l.at});}
+    save();if(S.view==='app')render();
+    return up.length?api('/api/progress',{items:up}):null;
+  }).catch(function(){});}
+
 /* ---------- content ---------- */
 var ORIGINAL={};LESSONS.forEach(function(L){ORIGINAL[L.id]=JSON.parse(JSON.stringify(L));});
 var BY={};

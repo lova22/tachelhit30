@@ -1,6 +1,7 @@
 name = "tachelhit30"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
 
 # After `npm run db:create`, paste the printed database_id below.
 [[d1_databases]]
