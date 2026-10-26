@@ -1,0 +1,2 @@
+# The home page is the course landing page (served from /app/ without changing the address)
+/  /app/  200
