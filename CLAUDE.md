@@ -33,8 +33,7 @@ R2 for audio (later) · Better Auth for member login (NOT Cloudflare Access) · 
 - Never commit secrets. Use `wrangler pages secret put NAME` and `.dev.vars` (git-ignored).
 - Never ask the owner to paste Stripe/PayPal keys in chat.
 - Linguistic forms flagged REVIEW (header of `content/bridge.js`) need native-speaker approval before launch.
-- Do not copy text from the IRCAM grammar or "Awal Amazigh"; explanations are original, examples short, credit in About page.
-  Partnership with Nasser Jbouja Amlir: sign a short written agreement before publishing Bridge content.
+- Do not copy text from the IRCAM grammar or any third-party book; explanations are original, examples short, credit in About page.
 - Test app logic after any change: syntax check the built page and run a Playwright lesson walk-through.
 
 ## Audio (recordings by the content manager)

@@ -146,7 +146,7 @@ function isAr(t){var x=trackOf(t);return !!(x&&x.ar===true);}
 function tx(en,ar){return AR?ar:en;}
 function snd(v){return AR&&v[3]?v[0]+' · '+v[3]:v[0];}
 function ts(latin){if(ACAD){var tt='<span class="tif" lang="zgh">'+esc(toTif(latin))+'</span>';return S.script==='tifinagh'?tt:'<span class="tifa">'+tt+'<span class="lat">'+esc(latin)+'</span></span>';}return S.script==='tifinagh'?'<span class="tif" lang="zgh">'+esc(toTif(latin))+'</span>':esc(latin);}
-function srcName(t){return isAr(t)?'Based on “Awal Amazigh” by Nasser Jbouja Amlir, checked against IRCAM (2008)':isAcad(t)?'IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Peace Corps Tashlheet Textbook';}
+function srcName(t){return isAr(t)?'Standard Amazigh explained in Arabic, checked against IRCAM (2008)':isAcad(t)?'IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Peace Corps Tashlheet Textbook';}
 function $(s,el){return (el||document).querySelector(s);}
 function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}

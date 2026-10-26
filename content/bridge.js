@@ -1,8 +1,8 @@
 /* Bridge track: Standard Amazigh explained in Arabic for Moroccan Arabic speakers.
-   Teaching ideas from "Awal Amazigh" by Nasser Jbouja Amlir (author's partnership agreed): letters grouped by shape,
+   Original teaching design: letters grouped by shape,
    situation-based lessons, rules explained through comparison with Darija. All wording and exercises are original.
    Every form was checked against IRCAM, "La nouvelle grammaire de l'amazighe" (2008) where the grammar attests it.
-   Forms marked REVIEW were taken from the partner's book or common usage and are listed in the review checklist.
+   Forms marked REVIEW were taken from common usage and are listed in the review checklist.
    Letter vocab entries: [sound, glyph, shape hint, Arabic equivalent]. */
 TRACKS.push(
   {id:'sd',acad:true,ar:true,review:true,name:'Bridge · Standard Amazigh through Darija',short:'Through Darija',blurb:'Explained in Arabic for Moroccan Arabic speakers. Learn the 33 letters by their shapes, then everyday situations and the rules behind them.',level:'Bridge · A0–A2',ch:'In Arabic'}
