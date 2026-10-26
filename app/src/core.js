@@ -2,7 +2,7 @@ var mem={};
 var store={get:function(k,d){try{var v=localStorage.getItem('t30c_'+k);return v?JSON.parse(v):d;}catch(e){return k in mem?mem[k]:d;}},
   set:function(k,v){mem[k]=v;try{localStorage.setItem('t30c_'+k,JSON.stringify(v));}catch(e){}}};
 function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n:0,last:''},script:'latin',rate:{},track:'tourist',
-  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,goal:0,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
+  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,goal:0,placed:null,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
 var S=store.get('state',null)||fresh();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
@@ -145,7 +145,7 @@ var ACAD=false,AR=false;
 function isAr(t){var x=trackOf(t);return !!(x&&x.ar===true);}
 function tx(en,ar){return AR?ar:en;}
 function snd(v){return AR&&v[3]?v[0]+' · '+v[3]:v[0];}
-function ts(latin){if(ACAD){var tt='<span class="tif">'+esc(toTif(latin))+'</span>';return S.script==='tifinagh'?tt:'<span class="tifa">'+tt+'<span class="lat">'+esc(latin)+'</span></span>';}return S.script==='tifinagh'?'<span class="tif">'+esc(toTif(latin))+'</span>':esc(latin);}
+function ts(latin){if(ACAD){var tt='<span class="tif" lang="zgh">'+esc(toTif(latin))+'</span>';return S.script==='tifinagh'?tt:'<span class="tifa">'+tt+'<span class="lat">'+esc(latin)+'</span></span>';}return S.script==='tifinagh'?'<span class="tif" lang="zgh">'+esc(toTif(latin))+'</span>':esc(latin);}
 function srcName(t){return isAr(t)?'Based on “Awal Amazigh” by Nasser Jbouja Amlir, checked against IRCAM (2008)':isAcad(t)?'IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Peace Corps Tashlheet Textbook';}
 function $(s,el){return (el||document).querySelector(s);}
 function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}

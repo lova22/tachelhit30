@@ -10,7 +10,7 @@ function render(){
   if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
   else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
   else h=(S.role==='teacher'&&ADMIN)?vTeacher():vLearner();
-  $('#app').innerHTML=h;fixDir();
+  $('#app').innerHTML=h;fixDir();document.documentElement.lang=AR?'ar':'en';
   var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();authSubmit();});
   var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
   var tf=$('#typeform');if(tf){tf.addEventListener('submit',function(e){e.preventDefault();var v=$('#ans').value;P.state.val=v;var e0=P.ex[P.i],L=BY[P.id],w=L.vocab[e0.i];
@@ -45,7 +45,7 @@ function afterLogin(){var n=S.next;S.next=null;S.view='app';render();
 function maybeWelcome(){if(!(S.user&&S.user.real&&!S.welcomed&&S.user.created&&Date.now()-S.user.created<86400000))return;
   S.welcomed=true;save();var m=$('#modal');m.hidden=false;var nm=esc((S.user.name||'').split(' ')[0]||'there');
   m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">Welcome, '+nm+'!</h2><p class="muted">Your account is ready ('+esc(S.user.email)+'). You start on the free preview: '+freeIds().length+' free lessons, no payment needed. '+(comingSoon()?'Paid plans open soon; nothing is charged.':'You can upgrade any time from your account page.')+'</p><b>What do you want to do?</b>'+
-    '<button class="btn btn-primary" data-act="wgoal" data-v="tourist">I am travelling to Morocco</button><button class="btn" data-act="wgoal" data-v="beg">Learn spoken Tashelhit from the start</button><button class="btn" data-act="wgoal" data-v="sa1">Study Standard Amazigh (Tifinagh)</button><button class="btn" data-act="wgoal" data-v="">Just look around</button></div></div>';
+    '<button class="btn btn-primary" data-act="wgoal" data-v="tourist">I am travelling to Morocco</button><button class="btn" data-act="wgoal" data-v="beg">Learn spoken Tashelhit from the start</button><button class="btn" data-act="wgoal" data-v="sa1">Study Standard Amazigh (Tifinagh)</button><button class="btn" data-act="placement">I know some already: find my level</button><button class="btn" data-act="wgoal" data-v="">Just look around</button></div></div>';
   var b=m.querySelector('button');if(b)b.focus();}
 function toApp(page){S.view='app';if(page)S.lpage=page;render();window.scrollTo(0,0);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
@@ -103,6 +103,11 @@ document.addEventListener('click',function(ev){
       t.disabled=false;toast((x.data&&x.data.message)?x.data.message:'Could not delete the account. Sign in again and retry.');}).catch(function(){t.disabled=false;toast('No connection. Nothing was deleted.');});}
   else if(a==='soonsend'){var em=($('#soonmail')||{}).value||'',hp=($('#soonhp')||{}).value||'';
     api('/api/waitlist',{email:em,plan:v||null,website:hp}).then(function(x){if(x.ok){closeModal();toast('Thank you. We will write to you when it opens.');}else toast(x.status===400?'Please check the email address.':'Could not save your email right now. Try again later.');});}
+  else if(a==='placement'){closeModal();placeStart();}
+  else if(a==='pq'){placeAnswer(+v);}
+  else if(a==='pskip'){placeAnswer(-1);}
+  else if(a==='pclose'){PL=null;closeModal();}
+  else if(a==='pgo'){PL=null;closeModal();S.track=v;PICK=v;toApp('courses');}
   else if(a==='wgoal'){closeModal();if(v){S.track=v;PICK=v;toApp('courses');}else toApp('home');}
   else if(a==='mdone'){closeModal();toApp('home');}
   else if(a==='apick'){chosenAcad=v;openAcad();}
@@ -146,7 +151,7 @@ document.addEventListener('click',function(ev){
   else if(a==='ta'){var s3=P.state;s3.built=s3.built||[];s3.built.push(i);render();}
   else if(a==='tr'){P.state.built.splice(i,1);render();}
   else if(a==='check'){var e4=P.ex[P.i],b2=(P.state.built||[]).map(function(pi){return e4.pool[pi];});
-    if(b2.join('|')===e4.ans.join('|'))exOk();else{P.state.built=[];exMiss(tx('The answer is: ','الجواب: ')+(e4.raw?'<span class="tif">'+e4.ans.join('')+'</span>':ts(e4.ans.join(' '))));}}
+    if(b2.join('|')===e4.ans.join('|'))exOk();else{P.state.built=[];exMiss(tx('The answer is: ','الجواب: ')+(e4.raw?'<span class="tif" lang="zgh">'+e4.ans.join('')+'</span>':ts(e4.ans.join(' '))));}}
   else if(a==='exnext'){if(P.i===P.ex.length-1){P.step++;P.state={};}else{P.i++;P.state={};}render();window.scrollTo(0,0);}
   else if(a==='review'){startReview();}
   else if(a==='goal'){S.goal=+v;save();render();}

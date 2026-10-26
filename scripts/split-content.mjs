@@ -43,9 +43,23 @@ export function splitContent() {
   const trackLessons = {};
   LESSONS.forEach(L => { (trackLessons[L.track] = trackLessons[L.track] || []).push(L.id); });
 
+  // Placement test: 4 short questions per level, taken evenly across each paid level. Only the phrase and its meaning are public.
+  const placement = [];
+  for (const lvl of ['beg', 'int', 'adv']) {
+    const ls = LESSONS.filter(L => L.track === lvl && !L.letters);
+    const pool = ls.flatMap(L => L.vocab.filter(v => v[0].length >= 4 && v[0].length <= 22 && v[1].length <= 30 && !/[.?()\/…]/.test(v[0] + v[1]) && !/\s(n|u|d|i|s|g|x)$/.test(v[0]) && !/^(he|she|i|you|this|that|mine|your|we|they|or|and)\b/i.test(v[1]) && v[1].split(' ').length <= 4).map(v => [L.id, v]));
+    const meanings = [...new Set(pool.map(([, v]) => v[1]))];
+    const picks = [0, 1, 2, 3].map(k => pool[Math.floor((k + 0.5) * pool.length / 4)]);
+    picks.forEach(([id, v], k) => {
+      const wrong = meanings.filter(m => m !== v[1]);
+      const o = [1, 2, 3].map(j => wrong[(k * 7 + j * 13 + id.length) % wrong.length]);
+      placement.push({ lvl, q: v[0], a: v[1], o });
+    });
+  }
   const publicJs =
     '/* Public course data: lesson bodies for paid lessons are NOT here; the server sends them after checking the plan. */\n' +
     'var TRACKS=' + JSON.stringify(TRACKS) + ';\nvar LESSONS=' + JSON.stringify(pubLessons) + ';\n' +
+    'var PLACEMENT=' + JSON.stringify(placement) + ';\n' +
     'var GRAMMAR=' + JSON.stringify(pubGrammar) + ';\nvar VERBS=' + JSON.stringify(pubVerbs) + ';\n';
 
   mkdirSync('functions/_lib', { recursive: true });

@@ -10,7 +10,9 @@ function mcFwd(L,i,pool){var w=function(x){return L.vocab[x];};var oth=shuffle(p
 function mcRev(L,i,pool){var w=function(x){return L.vocab[x];};var oth=shuffle(pool.filter(function(x){return x!==i;})).slice(0,3);
   var opts=shuffle([i].concat(oth)).map(function(x){return {html:L.letters?'<span class="big-glyph">'+w(x)[1]+'</span>':ts(w(x)[0]),ok:x===i};});
   return {type:'mc',q:L.letters?tx('Which letter makes the sound “'+esc(snd(w(i)))+'”?','أي حرف ينطق «'+esc(snd(w(i)))+'»؟'):tx('Which one means “'+esc(w(i)[1])+'”?','أيّها يعني «'+esc(w(i)[1])+'»؟'),opts:opts};}
-function drillEx(d){var f=function(x){return d.tif?'<span class="tif" style="font-size:1.5rem">'+esc(x)+'</span>':(d.raw?esc(x):ts(x));};
+function listenEx(L,i,pool){var oth=shuffle(pool.filter(function(x){return x!==i;})).slice(0,3);
+  return {type:'mc',play:cardKey(L,i),q:tx('Listen. What does it mean?','استمع. ما معناها؟'),opts:shuffle([i].concat(oth)).map(function(x){return {html:esc(L.vocab[x][1]),ok:x===i};})};}
+function drillEx(d){var f=function(x){return d.tif?'<span class="tif" lang="zgh" style="font-size:1.5rem">'+esc(x)+'</span>':(d.raw?esc(x):ts(x));};
   var q=esc(d.q).replace(/\{\{(.+?)\}\}/g,function(m,w){return '<b>'+ts(w)+'</b>';});
   return {type:'mc',q:q,opts:shuffle([d.a].concat(d.o)).map(function(x){return {html:f(x),ok:x===d.a};})};}
 function buildEx(L){
@@ -26,6 +28,9 @@ function buildEx(L){
   ex.push({type:'type',i:ti,q:L.letters?tx('Type the sound of ','اكتب نطق الحرف ')+'<span class="big-glyph">'+L.vocab[ti][1]+'</span>':tx('Type the Tashelhit for “'+esc(L.vocab[ti][1])+'”','اكتب بالأمازيغية «'+esc(L.vocab[ti][1])+'»')});
   ex.push(mcRev(L,at(3),idx));ex.push(mcFwd(L,at(4),idx));
   if(L.drill){var slots=[3,7,6];L.drill.slice(0,3).forEach(function(d,j){ex[slots[j]]=drillEx(d);});}
+  /* Listening: only phrases that have a recording, so nobody is asked about a sound that does not exist. */
+  var heard=shuffle(idx.filter(function(i){return AUD[cardKey(L,i)]&&!L.letters;}));
+  if(heard.length){ex[1]=listenEx(L,heard[0],idx);if(heard.length>1&&!(L.drill&&L.drill.length>=2))ex[7]=listenEx(L,heard[1],idx);}
   return ex;
 }
 function startLesson(id,preview){
@@ -52,7 +57,7 @@ function vLesson(){
   if(s==='scene'){
     body='<div class="card">'+L.scene.map(function(l){
       if(!l[0])return '<div class="line"><div class="note">'+esc(l[1])+'</div></div>';
-      var txt=L.letters?'<span class="tif" style="font-size:2rem">'+esc(l[1])+'</span>':ts(l[1]);
+      var txt=L.letters?'<span class="tif" lang="zgh" style="font-size:2rem">'+esc(l[1])+'</span>':ts(l[1]);
       return '<div class="line"><div class="wh">'+esc(l[0])+'</div><div style="flex:1;min-width:0"><div class="say">'+txt+'</div><div class="muted">'+esc(l[2])+'</div></div>'+playBtn()+'</div>';
     }).join('')+'</div>';
   }else if(s==='phrases'){
@@ -77,7 +82,7 @@ function vEx(){
       return '<button class="opt'+(m?' ok':(st.selL===i?' sel':''))+'" data-act="ml" data-i="'+i+'"'+(m?' disabled':'')+'>'+(L.letters?'<span class="big-glyph">'+L.vocab[id][1]+'</span>':ts(L.vocab[id][0]))+'</button>';}).join('')+'</div><div class="col">'+e.right.map(function(id,i){var m=st.matched&&st.matched.indexOf(id)>-1;
       return '<button class="opt'+(m?' ok':'')+(st.wrongR===i?' no':'')+'" data-act="mr" data-i="'+i+'"'+(m?' disabled':'')+'>'+esc(L.letters?snd(L.vocab[id]):L.vocab[id][1])+'</button>';}).join('')+'</div></div>';
   }else if(e.type==='tiles'){var built=st.built||[];
-    var tl=function(x){return e.raw?'<span class="tif" style="font-size:1.4em">'+esc(x)+'</span>':ts(x);};
+    var tl=function(x){return e.raw?'<span class="tif" lang="zgh" style="font-size:1.4em">'+esc(x)+'</span>':ts(x);};
     out='<div class="q">'+e.q+'</div><div class="tiles" aria-label="Your answer">'+built.map(function(pi,i){return '<button class="tile" data-act="tr" data-i="'+i+'"'+(st.ok?' disabled':'')+'>'+tl(e.pool[pi])+'</button>';}).join('')+'</div>'+
       '<div class="tiles pool">'+e.pool.map(function(x,i){var used=built.indexOf(i)>-1;return '<button class="tile" data-act="ta" data-i="'+i+'"'+(used||st.ok?' disabled':'')+'>'+tl(x)+'</button>';}).join('')+'</div>'+
       (st.ok?'':'<div><button class="btn btn-primary" data-act="check"'+(built.length?'':' disabled')+'>'+tx('Check','تحقّق')+'</button></div>');
@@ -86,7 +91,7 @@ function vEx(){
   var cont=st.ok?'<div class="nav"><span></span><button class="btn btn-primary btn-lg" data-act="exnext">'+(P.i===P.ex.length-1?tx('Continue','متابعة'):tx('Next exercise','التمرين التالي'))+'</button></div>':'';
   return '<div class="muted" style="font-weight:600">'+tx('Exercise '+(P.i+1)+' of '+P.ex.length,'تمرين '+(P.i+1)+' من '+P.ex.length)+'</div><div class="card stack">'+out+fb+'</div>'+cont;
 }
-function mcHTML(e,st){return '<div class="q">'+e.q+'</div><div class="opts">'+e.opts.map(function(o,i){var cls=st.chosen&&st.chosen.indexOf(i)>-1?(o.ok?' ok':' no'):'';
+function mcHTML(e,st){return '<div class="q">'+e.q+'</div>'+(e.play?'<div class="row"><span class="listen">'+playBtn(e.play)+'</span><span class="muted">'+tx('Tap to listen again','اضغط للاستماع مرة أخرى')+'</span></div>':'')+'<div class="opts">'+e.opts.map(function(o,i){var cls=st.chosen&&st.chosen.indexOf(i)>-1?(o.ok?' ok':' no'):'';
   return '<button class="opt'+cls+'" data-act="mc" data-i="'+i+'"'+(st.ok?' disabled':'')+'>'+o.html+'</button>';}).join('')+'</div>';}
 function fbHTML(st){if(st.msg==='ok')return '<div class="fb ok">'+tx('Correct.','صحيح.')+'</div>';if(st.msg==='no')return '<div class="fb no">'+tx('Not quite. Try again.','ليس تماماً. حاول مرة أخرى.')+'</div>';if(st.msg&&st.msg.indexOf('reveal:')===0)return '<div class="fb no">'+st.msg.slice(7)+'</div>';return '';}
 function exMiss(reveal){var st=P.state;st.missed=true;st.tries=(st.tries||0)+1;if(st.tries>=2&&reveal){st.ok=true;st.msg='reveal:'+reveal;}else st.msg='no';render();}
@@ -100,7 +105,8 @@ function finishLesson(){
   if(P.preview){P.result={score:score,xp:0,cards:0};P.done=true;render();return;}
   S.xp+=xp;S.progress[P.id]={done:true,score:score,at:Date.now()};
   var added=0,now=Date.now();
-  L.vocab.forEach(function(v,i){var k=cardKey(L,i);if(!S.cards[k]){added++;var easy=S.rate[k]==='easy';S.cards[k]={box:easy?2:1,due:easy?now+86400000:now,at:now};}});
+  var have={};for(var ck in S.cards){var ci=itemOf(ck);if(ci.v)have[ci.v[0].toLowerCase()+'|'+ci.v[1].toLowerCase()]=1;}
+  L.vocab.forEach(function(v,i){var k=cardKey(L,i);if(!S.cards[k]&&!have[v[0].toLowerCase()+'|'+v[1].toLowerCase()]){have[v[0].toLowerCase()+'|'+v[1].toLowerCase()]=1;added++;var easy=S.rate[k]==='easy';S.cards[k]={box:easy?2:1,due:easy?now+86400000:now,at:now};}});
   var t=dkey();S.activity[t]=(S.activity[t]||0)+1;
   bumpStreak();
   P.result={score:score,xp:xp,cards:added};P.done=true;save();if(S.user&&S.user.real)api('/api/progress',{lessonId:P.id,score:score}).catch(function(){});render();window.scrollTo(0,0);
@@ -197,4 +203,21 @@ function welcome(plan){
   m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>'+(ac?'Welcome to the Academy':'You are in')+'</h2><p class="muted">'+(ac?'All academic lessons, the grammar library and the verb lab are open.':esc(PLANS[plan].name)+' is unlocked.')+'</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';
   render();var b=m.querySelector('button');if(b)b.focus();
 }
+/* ---------- placement test: 12 quick questions (4 per level) -> where to start. Nothing is unlocked by it. ---------- */
+var PL=null;
+function placeStart(){PL={i:0,sc:{beg:0,int:0,adv:0},qs:PLACEMENT.map(function(q){return {q:q,opts:shuffle([q.a].concat(q.o))};}),res:null};PL.qs=shuffle(PL.qs).sort(function(a,b){return ['beg','int','adv'].indexOf(a.q.lvl)-['beg','int','adv'].indexOf(b.q.lvl);});
+  var m=$('#modal');m.hidden=false;placeRender();}
+function placeRec(){var s=PL.sc,rec,why;
+  if(s.beg<=1){rec='tourist';why='Start with the Tourist Express phrases, then Beginner.';}
+  else if(s.beg<3){rec='beg';why='You know some words already. Beginner will fill the gaps.';}
+  else if(s.int<3){rec='int';why='You are past the basics. Intermediate is the right level.';}
+  else if(s.adv<3){rec='adv';why='Intermediate is easy for you. Start with Advanced.';}
+  else{rec='adv';why='Very good. Advanced fits, and you can take the final test when you are ready.';}
+  return {rec:rec,why:why};}
+function placeRender(){var m=$('#modal');if(!PL){m.hidden=true;return;}
+  if(PL.i>=PL.qs.length){var r=placeRec(),T=trackOf(r.rec),tot=PL.sc.beg+PL.sc.int+PL.sc.adv;S.placed={track:r.rec,at:Date.now()};save();
+    m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt2"><h2 id="mt2">Your level: '+esc(T.name)+'</h2><p class="muted">'+tot+' of '+PL.qs.length+' correct. '+esc(r.why)+'</p><button class="btn btn-primary btn-lg" data-act="pgo" data-v="'+r.rec+'">Open '+esc(T.name)+'</button><button class="btn" data-act="pclose">Not now</button></div></div>';return;}
+  var q=PL.qs[PL.i];
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt2"><span class="src">Question '+(PL.i+1)+' of '+PL.qs.length+'</span><h2 id="mt2">What does <b>'+esc(q.q.q)+'</b> mean?</h2>'+q.opts.map(function(o,i){return '<button class="btn" data-act="pq" data-v="'+i+'">'+esc(o)+'</button>';}).join('')+'<button class="btn btn-sm" data-act="pskip">I do not know</button><button class="btn btn-sm" data-act="pclose">Stop</button></div></div>';}
+function placeAnswer(i){var q=PL.qs[PL.i];if(i>=0&&q.opts[i]===q.q.a)PL.sc[q.q.lvl]++;PL.i++;placeRender();}
 function closeModal(){var m=$('#modal');m.hidden=true;m.innerHTML='';}
