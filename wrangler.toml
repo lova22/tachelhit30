@@ -1,0 +1,9 @@
+name = "tachelhit30"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+# After `npm run db:create`, paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "tachelhit30-db"
+database_id = "412cedf1-3236-44e9-a8fb-745d10cbfe67"

@@ -1,0 +1,19 @@
+---
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <style>
+    body{font-family:system-ui,sans-serif;margin:0;background:#f4f5fa;color:#161a33;line-height:1.6}
+    main{max-width:760px;margin:0 auto;padding:48px 20px}
+    a.btn{display:inline-block;background:#2440a8;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body><main><slot /></main></body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tachelhit30.pages.dev/sitemap-index.xml

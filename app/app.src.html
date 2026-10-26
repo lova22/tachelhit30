@@ -1,0 +1,892 @@
+<title>Tachelhit 30</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Tifinagh&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+/* Concept: a quiet indigo-and-saffron study app. Learner and teacher share one system; the teacher side is denser and table-led.
+   Palette: indigo ink and accent, saffron highlight, cool paper ground. Type: Bricolage Grotesque display, Figtree body, Noto Sans Tifinagh. */
+:root{
+  --bg:#EDEFF4; --surface:#FFFFFF; --surface2:#E3E7F0; --ink:#121B3A; --muted:#505A78; --line:#CBD2E2;
+  --accent:#2641A6; --accent-ink:#FFFFFF; --accent-soft:#DDE3F8; --gold:#B87800; --gold-bg:#FBEBC2;
+  --good:#1B7A4B; --good-bg:#D8F0E2; --bad:#B3321F; --bad-bg:#F9DAD4; --warn:#9A5B00; --warn-bg:#FCE7C8;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif; --tif:'Noto Sans Tifinagh',system-ui,sans-serif; --arabic:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1530; --surface:#16204A; --surface2:#1E2A5C; --ink:#E9EDFA; --muted:#A3AFD0; --line:#2B386F;
+    --accent:#8FA8FF; --accent-ink:#0E1530; --accent-soft:#222F66; --gold:#F2BC45; --gold-bg:#3A3320;
+    --good:#6FD3A0; --good-bg:#173B2E; --bad:#FF9C8A; --bad-bg:#47221F; --warn:#F5C26B; --warn-bg:#3F3015; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1530; --surface:#16204A; --surface2:#1E2A5C; --ink:#E9EDFA; --muted:#A3AFD0; --line:#2B386F;
+  --accent:#8FA8FF; --accent-ink:#0E1530; --accent-soft:#222F66; --gold:#F2BC45; --gold-bg:#3A3320;
+  --good:#6FD3A0; --good-bg:#173B2E; --bad:#FF9C8A; --bad-bg:#47221F; --warn:#F5C26B; --warn-bg:#3F3015; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+div.wrap{max-width:1160px;margin:0 auto;padding-block:16px 56px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.35rem,3vw,1.85rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.tif{font-family:var(--tif)}
+.muted{color:var(--muted)}
+.src{font-size:.85rem;color:var(--muted)}
+.eyebrow{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+/* top bar */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:6px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.2rem;background:none;border:0;padding:0}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--tif);font-size:1.25rem}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 12px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.role{display:inline-flex;align-items:center;gap:8px}
+.role .lbl{font-size:.8rem;font-weight:700;color:var(--muted)}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-lg{padding:13px 22px;font-size:1.05rem;border-radius:12px}
+.btn-sm{padding:6px 11px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.proto{background:var(--gold-bg);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:.88rem}
+.proto b{color:var(--gold)}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.pill.free,.pill.ok{background:var(--good-bg);color:var(--good)}
+.pill.done{background:var(--accent-soft);color:var(--accent)}
+.pill.gold{background:var(--gold-bg);color:var(--gold)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.sample{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border-radius:6px;padding:2px 8px}
+.motif{display:block;width:100%;height:24px}
+/* landing */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:28px 32px}
+.hero p.lead{font-size:1.12rem;color:var(--muted);margin-top:18px;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.phrase{padding:24px;display:flex;flex-direction:column;gap:14px}
+.phrase .word{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,5.4vw,2.8rem);line-height:1.1;overflow-wrap:anywhere}
+.phrase .word.tif{font-family:var(--tif);font-weight:400}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:none;border-radius:99px;padding:5px 13px;font-weight:600;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tip{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.92rem;color:var(--muted)}
+.section{padding-block:40px 8px;display:flex;flex-direction:column;gap:18px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.track{display:flex;flex-direction:column;gap:8px}
+.track .lvl{font-family:var(--display);font-weight:800;font-size:1.5rem}
+.track.tour{border-color:var(--gold);border-width:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-weight:800;color:var(--accent);font-size:1.4rem}
+.steps b{display:block}
+.steps span{font-size:.9rem;color:var(--muted)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.price .amt{font-family:var(--display);font-size:2.4rem;font-weight:800}
+.price s{color:var(--muted);font-size:1.1rem;font-weight:500}
+.price ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.price .hot{border-color:var(--accent);border-width:2px}
+details{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{font-weight:600;cursor:pointer}
+details p,details ol{margin-top:8px;color:var(--muted)}
+details ol{padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
+footer{margin-top:40px;color:var(--muted);font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+/* app shell */
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+.side{display:flex;flex-direction:column;gap:4px}
+.side .who{display:flex;gap:10px;align-items:center;padding:4px 6px 14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;flex:none}
+.side .who b{display:block;line-height:1.2}
+.side .who span{font-size:.82rem;color:var(--muted)}
+.navi{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:9px 12px;font-weight:600;color:var(--muted);text-align:left;width:100%}
+.navi svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navi:hover{background:var(--surface)}
+.navi[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.navi .cnt{margin-left:auto;font-size:.75rem;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:1px 7px}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ph{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ph .t{flex:1;min-width:220px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}
+.stat b{display:block;font-family:var(--display);font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.lrow:first-of-type{border-top:0}
+.lrow .n{width:30px;flex:none;font-family:var(--display);font-weight:800;color:var(--muted)}
+.lrow .t{flex:1;min-width:160px}
+.lrow .t b{display:block}
+.lrow .t span{font-size:.88rem}
+.bar-track{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:99px}
+.bar-fill.good{background:var(--good)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week i{display:block;height:34px;border-radius:8px;background:var(--surface2)}
+.week i.on{background:var(--accent)}
+.week i.today{outline:2px solid var(--gold);outline-offset:1px}
+.week span{font-size:.75rem;color:var(--muted)}
+.strength{display:inline-flex;gap:3px}
+.strength i{width:8px;height:14px;border-radius:2px;background:var(--surface2)}
+.strength i.on{background:var(--good)}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+td.wrap{white-space:normal;min-width:180px}
+th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+.field{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:1rem;width:100%}
+textarea.field{min-height:72px;resize:vertical}
+select.field{width:auto}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:6px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.cert{position:relative;border:2px solid var(--gold);border-radius:18px;padding:28px;text-align:center;background:var(--surface);overflow:hidden}
+.cert::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:12px;pointer-events:none}
+.cert .z{font-family:var(--tif);font-size:2.4rem;color:var(--gold)}
+.cert h3{font-size:1.5rem;margin-top:6px}
+.cert .name{font-family:var(--display);font-size:1.9rem;font-weight:800;margin:10px 0;overflow-wrap:anywhere}
+.cert.locked{opacity:.55}
+.wm{position:absolute;top:14px;right:-38px;transform:rotate(35deg);background:var(--gold);color:var(--surface);font-weight:800;font-size:.75rem;letter-spacing:.1em;padding:4px 44px}
+/* lesson */
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:140px}
+.dots i{flex:1;height:8px;border-radius:99px;background:var(--surface2)}
+.dots i.on{background:var(--accent)}
+.stage{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.line{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.line:first-child{border-top:0}
+.wh{width:84px;flex:none;font-size:.78rem;font-weight:700;color:var(--muted);padding-top:6px;text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
+.say{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.25;overflow-wrap:anywhere}
+.say .tif{font-family:var(--tif);font-weight:400}
+.note{font-style:italic;color:var(--muted)}
+.play{border:1.5px solid var(--line);background:var(--surface);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative}
+.play svg{width:16px;height:16px;fill:var(--accent)}
+.play.on{background:var(--accent)}
+.play.on svg{fill:var(--accent-ink)}
+.play.real::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--surface)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 16px;font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.q{font-size:1.2rem;font-weight:600;overflow-wrap:anywhere}
+.big-glyph{font-family:var(--tif);font-size:2.6rem}
+.fb{border-radius:12px;padding:12px 16px;font-weight:600}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;min-height:54px;padding:8px;border-bottom:2px solid var(--line)}
+.tiles.pool{border:0}
+.tile{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:700;font-size:1.08rem}
+.tile[disabled]{opacity:.3}
+.big{text-align:center;padding:12px}
+.big .em{font-size:3.4rem;line-height:1.1}
+.rate{display:flex;gap:6px}
+.rate .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.scrim{position:fixed;inset:0;background:rgba(8,12,30,.6);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal{background:var(--surface);border-radius:18px;max-width:460px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px;border:1.5px solid var(--line)}
+.plan{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;background:var(--surface)}
+.plan[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.plan .p{font-family:var(--display);font-weight:800;font-size:1.3rem;margin-left:auto}
+.chart svg{width:100%;height:auto;display:block}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.tifa{display:inline-flex;flex-direction:column;line-height:1.2;vertical-align:middle;gap:1px}
+.tifa .tif{font-weight:400}
+td .tifa .tif{font-size:1.15rem}
+.tifa .lat{font-family:var(--body);font-size:.6em;font-weight:600;color:var(--muted);letter-spacing:0}
+.kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.kb button{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 0 3px;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:50px}
+.kb button .tif{font-size:1.35rem}
+.kb button small{font-size:.7rem;color:var(--muted);font-weight:600}
+.kb button:hover{border-color:var(--accent)}
+.kb .wide{grid-column:span 2;justify-content:center;font-weight:700;font-size:.9rem}
+.kbwrap{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.tifout{font-family:var(--tif);font-size:1.7rem;line-height:1.5;min-height:3.2em}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.alpha div{background:var(--surface2);border-radius:10px;padding:8px 4px;text-align:center;font-weight:600}
+.alpha .tif{display:block;font-size:1.7rem;font-weight:400}
+.acadmark{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card.acad{border-color:var(--gold)}
+.lock{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--gold-bg);border-radius:12px;padding:12px 14px}
+.vhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.vhead .tif{font-size:2.4rem}
+.ruleslist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .side .who{display:none}
+  .navi{width:auto;white-space:nowrap;padding:8px 12px}
+  .navi[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--accent)}
+  .grid2,.hero{grid-template-columns:minmax(0,1fr)}
+  .wh{width:64px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.rtl{font-family:var(--arabic);line-height:1.75}
+.mn{font-family:var(--arabic);font-size:.95rem;color:var(--muted,#5b6070);margin-top:4px;line-height:1.6}
+</style>
+
+<div class="wrap"><div id="app"></div></div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+/*CONTENT*/
+</script>
+<script>
+(function(){
+'use strict';
+var mem={};
+var store={get:function(k,d){try{var v=localStorage.getItem('t30c_'+k);return v?JSON.parse(v):d;}catch(e){return k in mem?mem[k]:d;}},
+  set:function(k,v){mem[k]=v;try{localStorage.setItem('t30c_'+k,JSON.stringify(v));}catch(e){}}};
+function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n:0,last:''},script:'latin',rate:{},track:'tourist',
+  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
+var S=store.get('state',null)||fresh();
+var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
+S.view=S.user?'app':'landing';
+function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
+var AUD={}; /* uploaded audio blob URLs, this session only */
+
+/* ---------- content ---------- */
+var ORIGINAL={};LESSONS.forEach(function(L){ORIGINAL[L.id]=JSON.parse(JSON.stringify(L));});
+var BY={};
+function applyEdits(){LESSONS.forEach(function(L,i){var o=JSON.parse(JSON.stringify(ORIGINAL[L.id])),e=S.edits[L.id];if(e){for(var k in e)o[k]=e[k];}
+  for(var k2 in o)L[k2]=o[k2];BY[L.id]=L;});
+  LESSONS.forEach(function(L,i){L.n=LESSONS.filter(function(x,j){return x.track===L.track&&j<=i;}).length;});}
+applyEdits();
+function trackLessons(t){return LESSONS.filter(function(L){return L.track===t;});}
+function trackOf(id){for(var i=0;i<TRACKS.length;i++)if(TRACKS[i].id===id)return TRACKS[i];}
+var PLANS={tourist:{name:'Tourist Express',price:19,was:null,covers:['tourist']},full:{name:'Complete course',price:29,was:49,covers:['tourist','beg','int','adv']}};
+function isAcad(t){var x=trackOf(t);return !!(x&&x.acad);}
+var COMM=TRACKS.filter(function(t){return !t.acad;}),ACADT=TRACKS.filter(function(t){return t.acad;});
+var ACAD_PLANS={acad_month:{name:'Standard Amazigh Academy · monthly',price:12,per:'month'},acad_year:{name:'Standard Amazigh Academy · yearly',price:99,per:'year'}};
+function acadCount(){return LESSONS.filter(function(L){return isAcad(L.track);}).length;}
+function commCount(){return LESSONS.length-acadCount();}
+function planLabel(){var a=S.plan?PLANS[S.plan].name:'Free preview';return S.acad?(S.plan?a+' · Academy':'Academy'):a;}
+var DEFAULT_FREE=LESSONS.filter(function(L){return L.free;}).map(function(L){return L.id;});
+function freeIds(){return S.freeIds||DEFAULT_FREE;}
+function isFree(L){return freeIds().indexOf(L.id)>-1;}
+function unlocked(L){if(isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
+function totalItems(){var n=0;LESSONS.forEach(function(L){n+=L.vocab.length;});return n;}
+function audioCount(L){var n=0;L.vocab.forEach(function(v,i){if(S.audioNames[L.id+':'+i])n++;});return n;}
+function statusOf(L){return S.status[L.id]||'draft';}
+
+/* ---------- helpers ---------- */
+var TMAP={a:'ⴰ',b:'ⴱ',d:'ⴷ','ḍ':'ⴹ',e:'ⴻ',f:'ⴼ',g:'ⴳ',h:'ⵀ','ḥ':'ⵃ',i:'ⵉ',j:'ⵊ',k:'ⴽ',l:'ⵍ',m:'ⵎ',n:'ⵏ',o:'ⵓ',p:'ⵒ',q:'ⵇ',r:'ⵔ','ṛ':'ⵕ',s:'ⵙ','ṣ':'ⵚ','š':'ⵛ',t:'ⵜ','ṭ':'ⵟ',u:'ⵓ',v:'ⵠ',w:'ⵡ',x:'ⵅ',y:'ⵢ',z:'ⵣ','ẓ':'ⵥ','ε':'ⵄ','ġ':'ⵖ',c:'ⵛ','ɣ':'ⵖ','ɛ':'ⵄ','ʷ':'ⵯ'};
+function toTif(s){var o='';s=String(s).toLowerCase();for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c==='-'||c==='\''||c==='‟')continue;o+=TMAP[c]||c;}return o;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var ACAD=false,AR=false;
+function isAr(t){var x=trackOf(t);return !!(x&&x.ar);}
+function tx(en,ar){return AR?ar:en;}
+function snd(v){return AR&&v[3]?v[0]+' · '+v[3]:v[0];}
+function ts(latin){if(ACAD){var tt='<span class="tif">'+esc(toTif(latin))+'</span>';return S.script==='tifinagh'?tt:'<span class="tifa">'+tt+'<span class="lat">'+esc(latin)+'</span></span>';}return S.script==='tifinagh'?'<span class="tif">'+esc(toTif(latin))+'</span>':esc(latin);}
+function srcName(t){return isAr(t)?'Based on “Awal Amazigh” by Nasser Jbouja Amlir, checked against IRCAM (2008)':isAcad(t)?'IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Peace Corps Tashlheet Textbook';}
+function $(s,el){return (el||document).querySelector(s);}
+function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function skel(s){return String(s).toLowerCase().replace(/gh/g,'ġ').replace(/sh/g,'š').replace(/kh/g,'x').replace(/ɣ/g,'g').replace(/[ɛʷⵯ]/g,'').replace(/c/g,'s').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ġ/g,'g').replace(/š/g,'s').replace(/[ε3']/g,'').replace(/[^a-zⴰ-⵿]/g,'');}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function fmtDate(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show');},2600);}
+var PLAYSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>';
+function playBtn(key){var real=key&&AUD[key];return '<button class="play'+(real?' real':'')+'" data-act="play" data-k="'+esc(key||'')+'" aria-label="'+(real?'Play recording':'Play audio (placeholder)')+'">'+PLAYSVG+'</button>';}
+function cardKey(L,i){return L.id+':'+i;}
+function itemOf(key){var p=key.split(':');var L=BY[p[0]];return {L:L,v:L&&L.vocab[+p[1]]};}
+function dueCount(){var n=0,now=Date.now();for(var k in S.cards){if(S.cards[k].due<=now&&itemOf(k).v)n++;}return n;}
+function doneIn(t){return trackLessons(t).filter(function(L){return S.progress[L.id]&&S.progress[L.id].done;}).length;}
+function doneAll(){var n=0;for(var k in S.progress)if(S.progress[k].done)n++;return n;}
+function lc(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+function initials(n){return esc((n||'?').slice(0,1).toUpperCase());}
+var ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+  rev:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/>',words:'<path d="M5 4h14v16l-7-4-7 4z"/>',cert:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',gram:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',verb:'<path d="M4 12h10M10 6l6 6-6 6"/><path d="M20 4v16"/>',key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',lockI:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+function ico(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';}
+
+/* ---------- chrome ---------- */
+function scriptSeg(){return '<div class="seg" role="group" aria-label="Script"><button data-act="script" data-v="latin" aria-pressed="'+(S.script==='latin')+'">Latin</button><button data-act="script" data-v="tifinagh" aria-pressed="'+(S.script==='tifinagh')+'"><span class="tif">ⵜⵉⴼⵉⵏⴰⵖ</span></button></div>';}
+function topbar(){
+  var tt=document.documentElement.getAttribute('data-theme');
+  var role=S.user?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Teacher</button></div></div>':'';
+  return '<header class="bar"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+role+(S.role==='teacher'&&S.user?'':scriptSeg())+
+    '<button class="btn btn-sm" data-act="theme" aria-label="Switch light or dark theme">'+(tt==='dark'?'Light':'Dark')+'</button>'+(S.user?'':'<button class="btn btn-sm" data-act="auth">Sign in</button>')+'</header>';
+}
+function proto(){return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011); Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008). Checkout is simulated; audio plays only for files uploaded in the teacher view during this session.</div>';}
+var MOTIF='<svg class="motif" aria-hidden="true"><defs><pattern id="mt" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M16 2L28 12L16 22L4 12Z" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><path d="M16 8L22 12L16 16L10 12Z" style="fill:var(--gold)"/></pattern></defs><rect width="100%" height="24" style="fill:url(#mt)"/></svg>';
+function sidebar(items,cur,actName,sub){
+  return '<nav class="side" aria-label="Sections"><div class="who"><span class="avatar">'+initials(S.user.name)+'</span><div><b>'+esc(S.user.name)+'</b><span>'+esc(sub)+'</span></div></div>'+
+    items.map(function(it){return '<button class="navi" data-act="'+actName+'" data-v="'+it[0]+'"'+(it[0]===cur?' aria-current="page"':'')+'>'+ico(it[2])+esc(it[1])+(it[3]?'<span class="cnt">'+it[3]+'</span>':'')+'</button>';}).join('')+'</nav>';
+}
+
+/* ---------- landing + auth ---------- */
+var HERO=[['labas, l-ḥamdullah','Fine, thanks be to God','t1'],['mnšk?','How much?','t4'],['l-ḥsab εafak','The bill, please','t8'],['imik s imik','Little by little','a12']];
+var heroI=0;
+function vLanding(){
+  var h=HERO[heroI];
+  var chips=HERO.map(function(x,i){return '<button class="chip" data-act="hero" data-i="'+i+'" aria-pressed="'+(i===heroI)+'">'+esc(x[1])+'</button>';}).join('');
+  var tracks=COMM.map(function(t){var n=trackLessons(t.id).length;return '<div class="card track'+(t.id==='tourist'?' tour':'')+'"><span class="eyebrow">'+esc(t.level)+' · '+n+' lessons</span><div class="lvl">'+esc(t.name)+'</div><p class="muted">'+esc(t.blurb)+'</p></div>';}).join('');
+  var syl=COMM.map(function(t){return '<details'+(t.id==='tourist'?' open':'')+'><summary>'+esc(t.name)+' · '+trackLessons(t.id).length+' lessons</summary><ol>'+trackLessons(t.id).map(function(L){return '<li><b style="color:var(--ink)">'+esc(L.title)+'</b>. '+esc(L.can)+' <span class="src">(book pp. '+esc(L.pages)+')</span></li>';}).join('')+'</ol></details>';}).join('');
+  var acards=ACADT.map(function(t){return '<div class="card track acad"><span class="eyebrow">'+esc(t.level)+' · '+esc(t.ch)+' · '+trackLessons(t.id).length+' lessons</span><div class="lvl">'+esc(t.short)+'</div><p class="muted">'+esc(t.blurb)+'</p></div>';}).join('');
+  var asyl=ACADT.map(function(t){return '<details><summary>'+esc(t.name)+' · '+trackLessons(t.id).length+' lessons</summary><ol>'+trackLessons(t.id).map(function(L){return '<li><b style="color:var(--ink)">'+esc(L.title)+'</b>. '+esc(L.can)+(L.pages?' <span class="src">(grammar pp. '+esc(L.pages)+')</span>':'')+'</li>';}).join('')+'</ol></details>';}).join('');
+  var steps=[['Scene','A short dialogue from the book'],['Key phrases','Every word with its meaning'],['Pattern','The grammar point in one line'],['Practice','Eight mixed exercises'],['Say it','Repeat aloud and rate yourself'],['Culture','The book’s cultural note'],['Mission','One real task for today']].map(function(s){return '<li><b>'+s[0]+'</b><span>'+s[1]+'</span></li>';}).join('');
+  return topbar()+proto()+
+  '<section class="hero"><div><span class="eyebrow">Tashelhit for English speakers</span><h1 style="margin-top:12px">From your first trip to real conversations.</h1>'+
+  '<p class="lead">A 10-lesson Tourist Express for the trip, then Beginner, Intermediate and Advanced courses: 48 lessons built on the Peace Corps Morocco Tashlheet Textbook.</p>'+
+  '<div class="cta"><button class="btn btn-primary btn-lg" data-act="start">Try 5 lessons free</button><button class="btn btn-lg" data-act="scroll" data-to="syllabus">See all 48 lessons</button><button class="btn btn-lg" data-act="scroll" data-to="academy">Standard Amazigh Academy</button></div></div>'+
+  '<div class="card phrase"><span class="eyebrow">Try it: tap a phrase, flip the script</span><div class="chips">'+chips+'</div>'+
+  '<div class="word'+(S.script==='tifinagh'?' tif':'')+'">'+(S.script==='tifinagh'?esc(toTif(h[0])):esc(h[0]))+'</div>'+
+  '<div style="display:flex;align-items:center;gap:12px">'+playBtn()+'<span style="font-size:1.1rem;font-weight:600">'+esc(h[1])+'</span></div>'+
+  '<div class="tip">From lesson “'+esc(BY[h[2]].title)+'” · '+esc(trackOf(BY[h[2]].track).name)+'</div></div></section>'+MOTIF+
+  '<section class="section"><h2>Four tracks, one path</h2><div class="tracks">'+tracks+'</div></section>'+
+  '<section class="section" id="syllabus"><h2>All 48 lessons</h2>'+syl+'</section>'+
+  '<section class="section"><h2>How a lesson runs</h2><ol class="steps">'+steps+'</ol></section>'+
+  '<section class="section" id="academy"><span class="acadmark"><span class="tif" style="font-size:1.2rem">ⵜⴰⵎⴰⵣⵉⵖⵜ</span> Academic programme</span><h2 style="margin-top:6px">Standard Amazigh Academy</h2>'+
+  '<p class="lead" style="max-width:760px">A separate subscription for students, teachers, researchers and the diaspora: Standard Amazigh as taught in Moroccan schools, Tifinagh first, following the chapters of IRCAM’s <i>La nouvelle grammaire de l’amazighe</i>. '+acadCount()+' lessons in four levels, a grammar library, a verb lab and an on-screen Tifinagh keyboard.</p>'+
+  '<div class="tracks">'+acards+'</div><div style="margin-top:14px">'+asyl+'</div>'+
+  '<div class="price" style="margin-top:16px"><div class="card stack acad"><h3>Academy monthly</h3><div class="amt">$12<span class="muted" style="font-size:1rem"> / month</span></div><ul><li>All '+acadCount()+' academic lessons</li><li>Grammar library and verb lab</li><li>Cancel any time</li></ul><button class="btn btn-lg" data-act="buy" data-plan="acad_month">Subscribe monthly</button></div>'+
+  '<div class="card stack acad hot"><span class="pill gold" style="align-self:flex-start">2 months free</span><h3>Academy yearly</h3><div class="amt">$99<span class="muted" style="font-size:1rem"> / year</span></div><ul><li>Everything in monthly</li><li>Level certificates I–IV</li><li>Schools: ask for group licences</li></ul><button class="btn btn-primary btn-lg" data-act="buy" data-plan="acad_year">Subscribe yearly</button></div>'+
+  '<div class="card stack"><h3>Try it free</h3><div class="amt">$0</div><ul><li>Tifinagh lessons I and II</li><li>Grammar chapters 1–2</li><li>Tifinagh keyboard</li></ul><button class="btn btn-lg" data-act="start">Start free</button></div></div></section>'+
+  '<section class="section" id="pricing"><h2>Spoken course: pay once, keep it</h2><div class="price">'+
+  '<div class="card stack"><h3>Free preview</h3><div class="amt">$0</div><ul><li>3 Tourist Express lessons</li><li>2 Beginner lessons</li><li>Spaced review</li></ul><button class="btn btn-lg" data-act="start">Start free</button></div>'+
+  '<div class="card stack"><h3>Tourist Express</h3><div class="amt">$19</div><ul><li>All 10 survival lessons</li><li>Bargaining, taxis, café, hotel, health</li><li>Phrase review on your phone</li></ul><button class="btn btn-lg" data-act="buy" data-plan="tourist">Get Tourist Express</button></div>'+
+  '<div class="card stack hot"><span class="pill gold" style="align-self:flex-start">Launch price</span><h3>Complete course</h3><div class="amt">$29 <s>$49</s></div><ul><li>All 48 lessons, 4 tracks</li><li>Final test and certificate per level</li><li>14-day refund</li></ul><button class="btn btn-primary btn-lg" data-act="buy" data-plan="full">Get the complete course</button></div></div></section>'+
+  '<footer><span>Sources: Peace Corps Morocco, Tashlheet Textbook (2011); IRCAM, La nouvelle grammaire de l’amazighe (2008). Academy explanations are written for this course; page numbers refer to the grammar.</span><span>Prototype. Prices and refund terms are proposals.</span></footer>';
+}
+function vAuth(){
+  return topbar()+'<div class="stage" style="max-width:420px;margin-top:20px"><div class="card stack"><h2>Create your free account</h2><p class="muted">You will get a sign-in link by email. In this prototype, signing in is instant.</p>'+
+  '<form id="authform" class="stack"><div><label for="em">Email</label><input class="field" id="em" type="email" required placeholder="you@example.com" autocomplete="email"></div>'+
+  '<button class="btn btn-primary btn-lg" type="submit">Continue</button></form><button class="btn" data-act="demo">Continue as demo learner</button></div></div>';
+}
+
+/* ---------- learner area ---------- */
+var LNAV=[['home','Home','home'],['courses','My courses','book'],['review','Review','rev'],['words','My words','words'],['grammar','Grammar library','gram'],['verbs','Verb lab','verb'],['keyboard','Tifinagh keyboard','key'],['certs','Certificates','cert'],['account','Account','user']];
+function vLearner(){
+  var due=dueCount();
+  var items=LNAV.map(function(x){return x[0]==='review'&&due?[x[0],x[1],x[2],due]:x;});
+  var p=S.lpage,body=p==='home'?lHome():p==='courses'?lCourses():p==='words'?lWords():p==='certs'?lCerts():p==='grammar'?lGrammar():p==='verbs'?lVerbs():p==='keyboard'?lKeyboard():lAccount();
+  return topbar()+'<div class="shell">'+sidebar(items,p,'lnav',planLabel())+'<main class="main">'+body+'</main></div>';
+}
+function nextIn(t){var ls=trackLessons(t);for(var i=0;i<ls.length;i++){if(!(S.progress[ls[i].id]&&S.progress[ls[i].id].done))return ls[i];}return null;}
+function weekStrip(){var out='',now=new Date();var names=['S','M','T','W','T','F','S'];
+  for(var i=6;i>=0;i--){var d=new Date(now);d.setDate(now.getDate()-i);var k=dkey(d),on=S.activity[k]>0;
+    out+='<div><i class="'+(on?'on':'')+(i===0?' today':'')+'" title="'+(S.activity[k]||0)+' lessons"></i><span>'+names[d.getDay()]+'</span></div>';}
+  return '<div class="week">'+out+'</div>';}
+function lHome(){
+  var t=S.track,T=trackOf(t),nl=nextIn(t),due=dueCount(),lt=0;for(var k in S.activity){if(k===dkey())lt=S.activity[k];}
+  var cont=nl?'<div class="card stack"><span class="eyebrow">Continue · '+esc(T.name)+' · lesson '+nl.n+'</span><h2>'+esc(nl.title)+'</h2><p class="muted">By the end you can '+esc(lc(nl.can))+'</p><div class="row"><button class="btn btn-primary btn-lg" data-act="lesson" data-id="'+nl.id+'">'+(unlocked(nl)?'Start lesson':'Unlock')+'</button>'+(nl.pages?'<span class="src">Book pp. '+esc(nl.pages)+'</span>':'')+'</div></div>'
+    :'<div class="card stack"><h2>'+esc(T.name)+' complete</h2><p class="muted">Take the final test on the Certificates page, or pick another track.</p><div><button class="btn btn-primary" data-act="lnav" data-v="certs">Go to certificates</button></div></div>';
+  var goal='<div class="card stack"><span class="eyebrow">This week</span>'+weekStrip()+'<div class="row"><b class="num" style="font-size:1.3rem">'+lt+' lesson'+(lt===1?'':'s')+' today</b><span class="muted">'+(lt>=1?'Daily goal reached':'Daily goal: 1 lesson')+'</span></div><div class="bar-track"><div class="bar-fill'+(lt>=1?' good':'')+'" style="width:'+Math.min(100,lt*100)+'%"></div></div></div>';
+  var tcard=function(x){var ls=trackLessons(x.id),d=doneIn(x.id),pc=Math.round(d/ls.length*100);
+    return '<button class="card stack'+(x.acad?' acad':'')+'" style="text-align:left" data-act="opentrack" data-v="'+x.id+'"><span class="eyebrow">'+esc(x.level)+(x.acad&&!S.acad?(trackLessons(x.id).some(isFree)?' · 2 free lessons':' · Academy plan'):'')+'</span><h3>'+esc(x.acad?x.short:x.name)+'</h3><div class="bar-track"><div class="bar-fill" style="width:'+pc+'%"></div></div><span class="src num">'+d+' of '+ls.length+' lessons'+(S.certs[x.id]?' · certified':'')+'</span></button>';};
+  var tracks=COMM.map(tcard).join(''),atracks=ACADT.map(tcard).join('');
+  var acadCard=S.acad?'<div class="card stack acad"><span class="acadmark">Academy</span><h2>Subscribed · '+(S.acad.cycle==='acad_year'?'yearly':'monthly')+'</h2><p class="muted">All '+acadCount()+' academic lessons, the grammar library and the verb lab are open.</p><div class="row"><button class="btn btn-primary" data-act="lnav" data-v="grammar">Grammar library</button><button class="btn" data-act="lnav" data-v="verbs">Verb lab</button></div></div>'
+    :'<div class="card stack acad"><span class="acadmark">Academy</span><h2>Standard Amazigh, the academic way</h2><p class="muted">Tifinagh first, IRCAM grammar, '+acadCount()+' lessons. Separate subscription from $12 a month.</p><div class="row"><button class="btn btn-primary" data-act="buy" data-plan="acad_year">See the Academy plans</button><button class="btn" data-act="opentrack" data-v="sa1">Try Tifinagh free</button></div></div>';
+  return '<div class="ph"><div class="t"><span class="eyebrow">Learner dashboard</span><h1 style="font-size:clamp(1.8rem,4.5vw,2.5rem);margin-top:4px">Hello, '+esc(S.user.name)+'</h1></div></div>'+
+   '<div class="stats"><div class="stat"><b>'+S.streak.n+'</b><span>day streak</span></div><div class="stat"><b>'+S.xp+'</b><span>points</span></div><div class="stat"><b>'+Object.keys(S.cards).length+'</b><span>phrases learned</span></div><div class="stat"><b>'+doneAll()+' / '+LESSONS.length+'</b><span>lessons done</span></div></div>'+
+   '<div class="grid2">'+cont+goal+'</div>'+
+   '<div class="grid2"><div class="card stack"><span class="eyebrow">Review</span><h2>'+due+' card'+(due===1?'':'s')+' due</h2><p class="muted">Five minutes of review keeps phrases from fading.</p><div><button class="btn" data-act="review"'+(Object.keys(S.cards).length?'':' disabled')+'>'+(due?'Review now':'Practice anyway')+'</button></div></div>'+
+   (S.plan==='full'?'<div class="card stack"><span class="eyebrow">Your plan</span><h2>Complete course</h2><p class="muted">All '+commCount()+' spoken lessons unlocked.</p></div>':'<div class="card stack"><span class="eyebrow">Your plan</span><h2>'+(S.plan?'Tourist Express':'Free preview')+'</h2><p class="muted">'+(S.plan?'Add Beginner to Advanced: 38 more lessons.':'5 free lessons. Unlock the rest from $19.')+'</p><div><button class="btn btn-primary" data-act="buy" data-plan="'+(S.plan?'full':'')+'">See plans</button></div></div>')+'</div>'+
+   acadCard+
+   '<h2 style="margin-top:6px">Spoken Tashelhit</h2><div class="grid3">'+tracks+'</div>'+
+   '<h2 style="margin-top:6px"><span class="acadmark" style="display:flex">Academy</span>Standard Amazigh</h2><div class="grid3">'+atracks+'</div>';
+}
+function lCourses(){
+  var t=S.track,T=trackOf(t),ls=trackLessons(t);
+  var sg=function(list,lab){return '<div class="row"><span class="src" style="min-width:132px;font-weight:700">'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+list.map(function(x){return '<button data-act="track" data-v="'+x.id+'" aria-pressed="'+(x.id===t)+'">'+esc(x.acad?x.short:x.name)+'</button>';}).join('')+'</div></div>';};
+  var segs='<div class="stack" style="gap:8px">'+sg(COMM,'Spoken Tashelhit')+sg(ACADT,'Standard Amazigh Academy')+'</div>';
+  var lockNote=T.acad&&!S.acad?'<div class="lock"><span style="flex:1;min-width:200px"><b>Academy subscription.</b> The first two Tifinagh lessons are free; the rest open with an Academy plan.</span><button class="btn btn-primary btn-sm" data-act="buy" data-plan="acad_year">See plans</button></div>':'';
+  var rows=ls.map(function(L){var p=S.progress[L.id],u=unlocked(L);
+    var pill=p&&p.done?'<span class="pill done">Done '+p.score+'%</span>':(isFree(L)?'<span class="pill free">Free</span>':(u?'<span class="pill">Unlocked</span>':'<span class="pill">Locked</span>'));
+    return '<div class="lrow"><span class="n">'+L.n+'</span><div class="t"><b>'+esc(L.title)+'</b><span class="muted">'+esc(L.can)+(L.pages?' · pp. '+esc(L.pages):'')+'</span></div>'+pill+'<button class="btn btn-sm" data-act="lesson" data-id="'+L.id+'">'+(p&&p.done?'Replay':(u?'Start':'Unlock'))+'</button></div>';}).join('');
+  var pc=Math.round(doneIn(t)/ls.length*100);
+  return '<div class="ph"><div class="t"><span class="eyebrow">My courses</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">'+esc(T.name)+'</h1></div></div>'+segs+
+   '<div class="row"><div class="bar-track" style="flex:1"><div class="bar-fill" style="width:'+pc+'%"></div></div><span class="src num">'+doneIn(t)+' / '+ls.length+'</span></div>'+
+   lockNote+'<div class="card'+(T.acad?' acad':'')+'"><p class="muted" style="margin-bottom:6px">'+esc(T.blurb)+(T.acad&&!T.ar?' Page numbers refer to IRCAM’s grammar.':'')+'</p>'+(T.review?'<p class="src" style="margin-bottom:10px"><span class="pill gold">Draft</span> Being reviewed with the author, Nasser Jbouja Amlir, before launch.</p>':'')+rows+'</div>';
+}
+function lWords(){
+  var keys=Object.keys(S.cards).filter(function(k){return itemOf(k).v;});
+  if(!keys.length)return '<div class="ph"><div class="t"><span class="eyebrow">My words</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Your phrase bank</h1></div></div><div class="card stack"><h3>No phrases yet</h3><p class="muted">Every phrase from a finished lesson lands here, with how well you know it and when it comes back for review.</p><div><button class="btn btn-primary" data-act="lnav" data-v="courses">Start a lesson</button></div></div>';
+  var now=Date.now();
+  var rows=keys.map(function(k){var it=itemOf(k),c=S.cards[k],L=it.L,v=it.v;ACAD=isAcad(L.track);
+    var bars='';for(var i=1;i<=5;i++)bars+='<i class="'+(i<=c.box?'on':'')+'"></i>';
+    var due=c.due<=now?'<span class="pill warn">Due now</span>':'<span class="src">in '+Math.max(1,Math.round((c.due-now)/86400000))+' d</span>';
+    var hay=(v[0]+' '+v[1]+' '+L.title).toLowerCase();
+    return '<tr data-hay="'+esc(hay)+'" data-track="'+L.track+'"><td class="wrap"><b>'+(L.letters?'<span class="big-glyph" style="font-size:1.6rem">'+v[1]+'</span>':ts(v[0]))+'</b></td><td class="wrap">'+esc(L.letters?'sound “'+v[0]+'”':v[1])+'</td><td>'+playBtn(k)+'</td><td><span class="strength" title="Box '+c.box+' of 5">'+bars+'</span></td><td>'+due+'</td><td class="wrap src">'+esc(L.title)+'</td></tr>';}).join('');ACAD=false;
+  var chips='<div class="chips"><button class="chip" data-act="wfilter" data-v="all" aria-pressed="true">All</button>'+TRACKS.map(function(t){return '<button class="chip" data-act="wfilter" data-v="'+t.id+'" aria-pressed="false">'+esc(t.acad?t.short:t.name)+'</button>';}).join('')+'</div>';
+  return '<div class="ph"><div class="t"><span class="eyebrow">My words</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Your phrase bank</h1></div><button class="btn btn-primary" data-act="review">Review due phrases</button></div>'+
+   '<div class="card stack"><div><label for="wsearch">Search your phrases</label><input class="field" id="wsearch" placeholder="Search in Tashelhit or English" autocomplete="off"></div>'+chips+'<span class="src num" id="wcount">'+keys.length+' phrases</span></div>'+
+   '<div class="tablewrap"><table id="wtable"><thead><tr><th>Phrase</th><th>Meaning</th><th>Audio</th><th>Strength</th><th>Next review</th><th>Lesson</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function certCard(t,earned){var T=trackOf(t),c=S.certs[t];
+  return '<div class="cert'+(earned?'':' locked')+'">'+(earned?'':'<span class="wm">PREVIEW</span>')+'<div class="z" aria-hidden="true">ⵣ</div><span class="eyebrow">Certificate of completion</span><h3>'+esc(T.name)+' · '+esc(T.level)+'</h3>'+
+   '<div class="muted">awarded to</div><div class="name">'+esc(S.user.name)+'</div><div class="muted">for completing all '+trackLessons(t).length+' lessons and the final test of '+(T.acad?'the Standard Amazigh Academy':'Tachelhit 30')+'</div>'+
+   '<div class="row" style="justify-content:center;margin-top:14px;gap:24px"><span><b>'+(c?c.score+'%':'—')+'</b><br><span class="src">final test</span></span><span><b>'+(c?fmtDate(c.at):'—')+'</b><br><span class="src">date</span></span></div>'+
+   '<p class="src" style="margin-top:12px">'+(T.acad?'Programme following IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Course content based on the Peace Corps Morocco Tashlheet Textbook (2011)')+'</p></div>';}
+function lCerts(){
+  var blocks=TRACKS.map(function(t){var ls=trackLessons(t.id),d=doneIn(t.id),all=d===ls.length,c=S.certs[t.id];
+    var act=c?'<span class="pill ok">Certified</span>':(all?'<button class="btn btn-primary" data-act="test" data-v="'+t.id+'">Take the final test</button>':'<span class="src num">'+(ls.length-d)+' lessons left before the final test</span>');
+    return '<div class="card stack"><div class="row"><div style="flex:1;min-width:180px"><span class="eyebrow">'+esc(t.level)+'</span><h3>'+esc(t.name)+'</h3></div>'+act+'</div><div class="bar-track"><div class="bar-fill'+(all?' good':'')+'" style="width:'+Math.round(d/ls.length*100)+'%"></div></div>'+
+      '<details><summary>'+(c?'View certificate':'Preview the certificate')+'</summary><div style="margin-top:12px">'+certCard(t.id,!!c)+'</div></details>'+
+      (!c&&!all?'<div><button class="btn btn-sm" data-act="test" data-v="'+t.id+'">Try a practice test now</button></div>':'')+'</div>';}).join('');
+  return '<div class="ph"><div class="t"><span class="eyebrow">Certificates</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Final tests and certificates</h1></div></div>'+
+   '<p class="muted">Each track ends with a 12-question test drawn from all its lessons. Score 80% or more to earn the certificate.</p>'+blocks;
+}
+function lAccount(){
+  var rec=S.receipts.length?'<div class="tablewrap"><table><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Paid with</th></tr></thead><tbody>'+S.receipts.map(function(r){return '<tr><td>'+fmtDate(r.at)+'</td><td>'+esc(r.plan)+'</td><td class="num">$'+r.amount+'</td><td>'+esc(r.method)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="muted">No purchases yet.</p>';
+  return '<div class="ph"><div class="t"><span class="eyebrow">Account</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Your account</h1></div></div>'+
+   '<div class="card stack"><h3>Profile</h3><form id="profform" class="formgrid"><div><label for="pname">Name on certificates</label><input class="field" id="pname" value="'+esc(S.user.name)+'"></div><div><label for="pemail">Email</label><input class="field" id="pemail" value="'+esc(S.user.email)+'" disabled></div><div style="align-self:end"><button class="btn btn-primary" type="submit">Save profile</button></div></form></div>'+
+   '<div class="card stack"><h3>Plan</h3><div class="row"><b style="flex:1">'+(S.plan?PLANS[S.plan].name:'Free preview')+'</b>'+(S.plan==='full'?'<span class="pill ok">All lessons</span>':'<button class="btn btn-primary btn-sm" data-act="buy" data-plan="'+(S.plan?'full':'')+'">Upgrade</button>')+'</div><h3 style="margin-top:6px">Receipts</h3>'+rec+'</div>'+
+   '<div class="card stack acad"><h3>Standard Amazigh Academy</h3><div class="row"><b style="flex:1">'+(S.acad?ACAD_PLANS[S.acad.cycle].name+' · renews '+fmtDate(S.acad.renews):'Not subscribed')+'</b>'+(S.acad?'<button class="btn btn-sm" data-act="acadcancel">Cancel subscription</button>':'<button class="btn btn-primary btn-sm" data-act="buy" data-plan="acad_year">Subscribe</button>')+'</div><p class="src">Billed by Stripe or PayPal as a recurring subscription in production. Cancelling keeps access to the end of the paid period.</p></div>'+
+   '<div class="card stack"><h3>Preferences</h3><div class="row"><span style="flex:1">Default script</span>'+scriptSeg()+'</div></div>'+
+   '<div class="card stack"><h3>Session</h3><div class="row"><button class="btn" data-act="logout">Sign out</button><button class="btn" data-act="reset">Reset demo data</button></div></div>';
+}
+
+/* ---------- academy tools ---------- */
+var KB=[['ⴰ','a'],['ⴱ','b'],['ⴳ','g'],['ⴳⵯ','gʷ'],['ⴷ','d'],['ⴹ','ḍ'],['ⴻ','e'],['ⴼ','f'],['ⴽ','k'],['ⴽⵯ','kʷ'],['ⵀ','h'],['ⵃ','ḥ'],['ⵄ','ɛ'],['ⵅ','x'],['ⵇ','q'],['ⵉ','i'],['ⵊ','j'],['ⵍ','l'],['ⵎ','m'],['ⵏ','n'],['ⵓ','u'],['ⵔ','r'],['ⵕ','ṛ'],['ⵖ','ɣ'],['ⵙ','s'],['ⵚ','ṣ'],['ⵛ','c'],['ⵜ','t'],['ⵟ','ṭ'],['ⵡ','w'],['ⵢ','y'],['ⵣ','z'],['ⵥ','ẓ']];
+function kbHTML(target){return '<div class="kbwrap"><div class="kb" role="group" aria-label="Tifinagh keyboard">'+KB.map(function(k){return '<button type="button" data-act="kb" data-t="'+target+'" data-ch="'+k[0]+'" aria-label="'+k[1]+'"><span class="tif">'+k[0]+'</span><small>'+esc(k[1])+'</small></button>';}).join('')+
+  '<button type="button" class="wide" data-act="kbsp" data-t="'+target+'">Space</button><button type="button" class="wide" data-act="kbdel" data-t="'+target+'">Delete</button></div></div>';}
+function acadLock(what){return '<div class="lock"><span style="flex:1;min-width:200px"><b>Part of the Academy subscription.</b> '+what+'</span><button class="btn btn-primary btn-sm" data-act="buy" data-plan="acad_year">See Academy plans</button></div>';}
+function lGrammar(){
+  var chips='<div class="chips">'+GRAMMAR.map(function(g){return '<button class="chip" data-act="gopen" data-v="'+g.id+'" aria-pressed="'+(S.gopen===g.id)+'">'+g.ch+'. '+esc(g.title)+'</button>';}).join('')+'</div>';
+  var cards=GRAMMAR.map(function(g){var open=g.free||!!S.acad,body='';
+    if(open){ACAD=true;
+      var tbl='';if(g.table){if(g.id==='g1'){tbl='<div class="alpha">'+g.table.reduce(function(a,r){return a.concat(r);},[]).filter(Boolean).map(function(c){var p=c.split(' ');return '<div><span class="tif">'+p[0]+'</span>'+esc(p[1])+'</div>';}).join('')+'</div>';}
+        else{tbl='<div class="tablewrap"><table><thead><tr>'+g.table[0].map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+g.table.slice(1).map(function(r){return '<tr>'+r.map(function(c,i){return i===0?'<td>'+esc(c)+'</td>':'<td class="wrap">'+(/[a-zɣɛḍṛṣṭẓḥ]/.test(c)?ts(c):esc(c))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}}
+      ACAD=false;
+      body='<p>'+esc(g.sum)+'</p><ul class="ruleslist">'+g.rules.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+tbl;
+    }else body='<p>'+esc(g.sum)+'</p>'+acadLock('The full chapter with its rules and tables opens with a plan.');
+    var ls='<div class="row">'+g.lessons.map(function(id){var L=BY[id];return '<button class="btn btn-sm" data-act="lesson" data-id="'+id+'">'+esc(trackOf(L.track).short)+' · '+L.n+'. '+esc(L.title)+'</button>';}).join('')+'</div>';
+    return '<div class="card stack acad" id="gr-'+g.id+'"><div class="row"><span class="eyebrow" style="flex:1">Chapter '+g.ch+' · grammar pp. '+esc(g.pages)+'</span>'+(open?(g.free?'<span class="pill free">Free</span>':''):'<span class="pill">Locked</span>')+'</div><h2>'+esc(g.title)+'</h2>'+body+'<span class="src">Practise it in:</span>'+ls+'</div>';}).join('');
+  return '<div class="ph"><div class="t"><span class="acadmark">Academy</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Grammar library</h1></div></div>'+
+   '<p class="muted">One card per chapter of IRCAM’s <i>La nouvelle grammaire de l’amazighe</i> (2008). The summaries and tables are written for this course; page numbers point to the book for the full treatment.</p>'+chips+cards;
+}
+var PERS=[['I','','ɣ'],['you (sg.)','t','d'],['he','i',''],['she','t',''],['we','n',''],['you (m. pl.)','t','m'],['you (f. pl.)','t','mt'],['they (m.)','','n'],['they (f.)','','nt']];
+function vform(stem,pi){var st=Array.isArray(stem)?(pi<=1?stem[0]:stem[1]):stem,pre=PERS[pi][1],suf=PERS[pi][2];
+  if(pre==='i'&&/^[aiu]/.test(st))pre='y';
+  if(pre==='t'&&st.indexOf('tt')===0)pre='te';
+  return (pre+st+suf).replace(/^(.)\1\1/,'$1e$1$1');}
+function lVerbs(){
+  var V=VERBS.filter(function(x){return x.v===S.vlab;})[0]||VERBS[0];if(!V.free&&!S.acad)V=VERBS[0];
+  var chips='<div class="chips">'+VERBS.map(function(x){var lk=!x.free&&!S.acad;return '<button class="chip" data-act="vpick" data-v="'+x.v+'" aria-pressed="'+(x.v===V.v)+'">'+esc(x.v)+' · '+esc(x.en)+(lk?' 🔒':'')+'</button>';}).join('')+'</div>';
+  ACAD=true;
+  var rows=PERS.map(function(p,i){return '<tr><td><b>'+p[0]+'</b></td><td class="wrap">'+ts('ad '+vform(V.aor,i))+'</td><td class="wrap">'+ts(vform(V.acc,i))+'</td><td class="wrap">'+ts('ur '+vform(V.neg,i))+'</td><td class="wrap">'+ts('ar '+vform(V.ina,i))+'</td></tr>';}).join('');
+  var vow=/[aiu]$/.test(V.aor),acc3=Array.isArray(V.acc)?V.acc[1]:V.acc,ina=V.ina;
+  var imp=[['one person',V.aor],['men',V.aor+(vow?'t':'at')+' / '+V.aor+'m'],['women',V.aor+(vow?'mt':'amt')+' / '+V.aor+'mt'],['keep doing (one person)',ina]];
+  var part=(/^[aiu]/.test(acc3)?'y':'i')+acc3+'n';
+  var extra='<div class="grid2"><div class="card stack"><h3>Imperative</h3><div class="tablewrap"><table><tbody>'+imp.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="wrap">'+r[1].split(' / ').map(function(x){return ts(x);}).join(' · ')+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
+    '<div class="card stack"><h3>Participle (accompli)</h3><div class="tablewrap"><table><tbody><tr><td>singular</td><td>'+ts(part)+'</td></tr><tr><td>plural</td><td>'+ts(acc3+'nin')+'</td></tr><tr><td>“who …?”</td><td>'+ts('wi '+part)+'</td></tr></tbody></table></div>'+
+    (V.der?'<h3>Derived forms</h3><div class="tablewrap"><table><tbody>'+V.der.map(function(d){return '<tr><td>'+ts(d[0])+'</td><td class="wrap">'+esc(d[1])+'</td></tr>';}).join('')+'</tbody></table></div>':'')+'</div></div>';
+  var head='<div class="card stack acad"><div class="vhead"><span class="tif">'+esc(toTif(V.v))+'</span><div><h2>'+esc(V.v)+'</h2><span class="muted">'+esc(V.en)+' · aorist '+esc(V.aor)+' · accompli '+esc(Array.isArray(V.acc)?V.acc.join(' / '):V.acc)+' · inaccompli '+esc(V.ina)+'</span></div></div>'+
+    '<div class="tablewrap"><table><thead><tr><th>Person</th><th>Future · ad + aorist</th><th>Accompli</th><th>Negative · ur + neg. accompli</th><th>Habit · ar + inaccompli</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<p class="src">Generated from the verb’s four stems and the person endings (grammar pp. 85–96; this verb: pp. '+esc(V.ref)+'). The spelling adds e where t- meets a stem in tt- (tettini) or three identical letters would meet (nenna). Regional forms may differ.</p></div>';
+  ACAD=false;
+  return '<div class="ph"><div class="t"><span class="acadmark">Academy</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Verb lab</h1></div></div>'+
+   '<p class="muted">Pick a verb to see it in every person and stem. ini and ffɣ are free; the others open with the Academy.</p>'+chips+head+extra;
+}
+function lKeyboard(){
+  return '<div class="ph"><div class="t"><span class="acadmark">Free tool</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Tifinagh keyboard</h1></div></div>'+
+   '<div class="card stack"><label for="kbout">Write in Tifinagh</label><textarea class="field tifout" id="kbout" placeholder="ⵜⴰⵎⴰⵣⵉⵖⵜ" spellcheck="false"></textarea>'+kbHTML('kbout')+'<div class="row"><button class="btn btn-primary" data-act="kbcopy">Copy text</button><button class="btn" data-act="kbclear">Clear</button></div></div>'+
+   '<div class="card stack"><label for="kblat">Or type IRCAM Latin and read it in Tifinagh</label><input class="field" id="kblat" placeholder="tamaziɣt" autocomplete="off" spellcheck="false"><div class="tifout" id="kbconv" aria-live="polite"></div><p class="src">Use ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ and ʷ from the keyboard above if your device lacks them; c gives ⵛ and x gives ⵅ.</p></div>';
+}
+
+/* ---------- teacher area ---------- */
+var TNAV=[['overview','Overview','chart'],['lessons','Lessons','list'],['editor','Lesson editor','edit'],['students','Learners','people'],['sales','Sales','cash'],['settings','Course settings','gear']];
+var SAMPLE_LEARNERS=[['Emma Clarke','UK','Complete','beg',62,'Today',9],['Lukas Weber','Germany','Tourist Express','tourist',100,'Yesterday',4],['Sofia Ricci','Italy','Complete','int',35,'Today',21],['Noah Martin','France','Free preview','tourist',30,'3 days ago',0],['Hannah Lee','USA','Tourist Express','tourist',70,'Today',6],['Daan de Vries','Netherlands','Complete','tourist',100,'2 days ago',2],['Olivia Brown','Canada','Free preview','beg',15,'1 week ago',0],['Mateo García','Spain','Complete','adv',12,'Today',33],['Yasmine Amrani','Belgium','Academy yearly','sa2',48,'Today',14],['Pierre Laurent','France','Academy monthly','sa1',83,'Yesterday',5],['Aïcha Benali','Canada','Complete + Academy','sa3',22,'Today',27]];
+var SAMPLE_SALES=[['21 Oct 2026','Yasmine Amrani','Academy yearly',99,'Stripe · card'],['20 Oct 2026','Pierre Laurent','Academy monthly',12,'PayPal'],['20 Oct 2026','Emma Clarke','Complete course',29,'Stripe · card'],['19 Oct 2026','Hannah Lee','Tourist Express',19,'PayPal'],['18 Oct 2026','Mateo García','Complete course',29,'Stripe · card'],['16 Oct 2026','Lukas Weber','Tourist Express',19,'Stripe · Apple Pay'],['15 Oct 2026','Daan de Vries','Complete course',29,'PayPal'],['12 Oct 2026','Sofia Ricci','Complete course',29,'Stripe · card']];
+var SIGNUPS=[['Sep 1',12],['Sep 8',18],['Sep 15',15],['Sep 22',24],['Sep 29',31],['Oct 6',28],['Oct 13',39],['Oct 20',47]];
+function vTeacher(){
+  var pending=LESSONS.filter(function(L){return statusOf(L)==='review';}).length;
+  var items=TNAV.map(function(x){return x[0]==='lessons'&&pending?[x[0],x[1],x[2],pending]:x;});
+  var p=S.tpage,body=p==='overview'?tOverview():p==='lessons'?tLessons():p==='editor'?tEditor():p==='students'?tStudents():p==='sales'?tSales():tSettings();
+  return topbar()+'<div class="shell">'+sidebar(items,p,'tnav','Teacher · admin')+'<main class="main">'+body+'</main></div>';
+}
+function chartSVG(){
+  var W=560,H=210,l=40,r=16,t=30,b=34,max=50,bw=(W-l-r)/SIGNUPS.length;
+  var y=function(v){return t+(H-t-b)*(1-v/max);};
+  var grid='';[0,25,50].forEach(function(v){grid+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" style="stroke:var(--line)"/><text x="'+(l-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" style="fill:var(--muted)">'+v+'</text>';});
+  var bars=SIGNUPS.map(function(s,i){var x=l+i*bw+bw*0.18,w=bw*0.64,last=i===SIGNUPS.length-1;
+    return '<rect x="'+x+'" y="'+y(s[1])+'" width="'+w+'" height="'+(y(0)-y(s[1]))+'" rx="4" style="fill:var(--accent);opacity:'+(last?1:0.45)+'"/>'+
+      '<text x="'+(x+w/2)+'" y="'+(y(s[1])-6)+'" text-anchor="middle" font-size="11" font-weight="'+(last?700:400)+'" style="fill:var(--ink)">'+s[1]+'</text>'+
+      '<text x="'+(x+w/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" style="fill:var(--muted)">'+s[0]+'</text>';}).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weekly sign-ups, sample data">'+grid+bars+'</svg>';
+}
+function tOverview(){
+  var ti=totalItems(),ai=0;LESSONS.forEach(function(L){ai+=audioCount(L);});
+  var appr=LESSONS.filter(function(L){return statusOf(L)==='approved';}).length,rev=LESSONS.filter(function(L){return statusOf(L)==='review';}).length;
+  var todo=LESSONS.filter(function(L){return statusOf(L)!=='approved';}).slice(0,5).map(function(L){var a=audioCount(L);
+    return '<div class="lrow"><div class="t"><b>'+esc(L.title)+'</b><span class="muted">'+esc(trackOf(L.track).name)+' · '+a+'/'+L.vocab.length+' recordings</span></div>'+pillStatus(statusOf(L))+'<button class="btn btn-sm" data-act="edit" data-id="'+L.id+'">Open</button></div>';}).join('');
+  return '<div class="ph"><div class="t"><span class="eyebrow">Teacher dashboard</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Overview</h1></div></div>'+
+   '<div class="card stack"><div class="row"><h3 style="flex:1">Course content</h3><span class="src">Live from this prototype</span></div>'+
+   '<div class="grid3"><div class="stack"><div class="row"><b class="num" style="font-size:1.5rem">'+ai+' / '+ti+'</b><span class="muted">phrases recorded</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(ai/ti*100)+'%"></div></div></div>'+
+   '<div class="stack"><div class="row"><b class="num" style="font-size:1.5rem">'+appr+' / '+LESSONS.length+'</b><span class="muted">lessons approved by a native speaker</span></div><div class="bar-track"><div class="bar-fill good" style="width:'+Math.round(appr/LESSONS.length*100)+'%"></div></div></div>'+
+   '<div class="stack"><div class="row"><b class="num" style="font-size:1.5rem">'+rev+'</b><span class="muted">lessons waiting for review</span></div></div></div></div>'+
+   '<div class="row"><h3 style="flex:1">Learners and sales</h3><span class="sample">Sample data</span></div>'+
+   '<div class="stats"><div class="stat"><b>214</b><span>learners signed up</span></div><div class="stat"><b>61</b><span>paying learners</span></div><div class="stat"><b>$1,537</b><span>revenue, last 30 days</span></div><div class="stat"><b>23</b><span>Academy subscribers</span></div><div class="stat"><b>$231</b><span>Academy recurring / month</span></div></div>'+
+   '<div class="grid2"><div class="card stack chart"><div class="row"><h3 style="flex:1">Sign-ups per week</h3><span class="sample">Sample</span></div>'+chartSVG()+'<p class="src">In production these numbers come from the database and Stripe / PayPal.</p></div>'+
+   '<div class="card"><h3 style="margin-bottom:4px">Next to finish</h3>'+(todo||'<p class="muted">Every lesson is approved.</p>')+'</div></div>';
+}
+function pillStatus(s){return s==='approved'?'<span class="pill ok">Approved</span>':s==='review'?'<span class="pill warn">In review</span>':'<span class="pill">Draft</span>';}
+function tLessons(){
+  var tf=S.ttrack;
+  var segs='<div class="seg" role="tablist" aria-label="Filter by track"><button data-act="ttrack" data-v="all" aria-pressed="'+(tf==='all')+'">All</button>'+TRACKS.map(function(x){return '<button data-act="ttrack" data-v="'+x.id+'" aria-pressed="'+(tf===x.id)+'">'+esc(x.name)+'</button>';}).join('')+'</div>';
+  var rows=LESSONS.filter(function(L){return tf==='all'||L.track===tf;}).map(function(L){var a=audioCount(L),s=statusOf(L);
+    return '<tr><td class="num">'+L.n+'</td><td>'+esc(trackOf(L.track).name)+'</td><td class="wrap"><b>'+esc(L.title)+'</b>'+(S.edits[L.id]?' <span class="pill gold">Edited</span>':'')+'</td><td class="num">'+esc(L.pages)+'</td><td class="num">'+L.vocab.length+'</td><td class="num">'+(a?'<b>'+a+'</b>':'0')+' / '+L.vocab.length+'</td>'+
+     '<td><select class="field" data-act="setstatus" data-id="'+L.id+'" aria-label="Status of '+esc(L.title)+'" style="padding:6px 8px"><option value="draft"'+(s==='draft'?' selected':'')+'>Draft</option><option value="review"'+(s==='review'?' selected':'')+'>In review</option><option value="approved"'+(s==='approved'?' selected':'')+'>Approved</option></select></td>'+
+     '<td>'+(isFree(L)?'<span class="pill free">Free</span>':'<span class="src">Paid</span>')+'</td><td><button class="btn btn-sm" data-act="edit" data-id="'+L.id+'">Edit</button></td></tr>';}).join('');
+  return '<div class="ph"><div class="t"><span class="eyebrow">Content</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Lessons</h1></div></div>'+segs+
+   '<div class="tablewrap"><table><thead><tr><th>#</th><th>Track</th><th>Lesson</th><th>Book pp.</th><th>Phrases</th><th>Recorded</th><th>Status</th><th>Access</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p class="src">Status is the native-speaker review workflow: Draft → In review → Approved. Only approved lessons would be published in production.</p>';
+}
+var draft=null;
+function tEditor(){
+  var L=BY[S.editId]||LESSONS[0];
+  if(!draft||draft.id!==L.id)draft={id:L.id,title:L.title,can:L.can,pattern:L.pattern,culture:L.culture,mission:L.mission,vocab:L.vocab.map(function(v){return v.slice();})};
+  var opts=TRACKS.map(function(t){return '<optgroup label="'+esc(t.name)+'">'+trackLessons(t.id).map(function(x){return '<option value="'+x.id+'"'+(x.id===L.id?' selected':'')+'>'+x.n+'. '+esc(x.title)+'</option>';}).join('')+'</optgroup>';}).join('');
+  var vrows=draft.vocab.map(function(v,i){var k=L.id+':'+i,has=!!S.audioNames[k];
+    return '<tr><td class="num">'+(i+1)+'</td><td><input class="field" data-vi="'+i+'" data-vf="0" value="'+esc(v[0])+'" aria-label="Tashelhit, phrase '+(i+1)+'" style="min-width:180px"></td><td><input class="field" data-vi="'+i+'" data-vf="1" value="'+esc(v[1])+'" aria-label="Meaning, phrase '+(i+1)+'" style="min-width:180px"></td>'+
+     '<td><div class="row" style="flex-wrap:nowrap">'+(has?playBtn(k)+'<span class="src" style="max-width:120px;overflow:hidden;text-overflow:ellipsis">'+esc(S.audioNames[k])+(AUD[k]?'':' (reload: re-upload)')+'</span>':'<span class="pill warn">No audio</span>')+
+     '<label class="btn btn-sm" style="margin:0">'+(has?'Replace':'Upload')+'<input type="file" accept="audio/*" data-up="'+k+'" hidden></label></div></td>'+
+     '<td><button class="btn btn-sm" data-act="vdel" data-i="'+i+'" aria-label="Remove phrase '+(i+1)+'">Remove</button></td></tr>';}).join('');
+  return '<div class="ph"><div class="t"><span class="eyebrow">Lesson editor</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">'+esc(L.title)+'</h1><span class="src">'+esc(trackOf(L.track).name)+' · lesson '+L.n+' · book pp. '+esc(L.pages)+'</span></div>'+
+   '<div class="row"><select class="field" data-act="pickedit" aria-label="Choose a lesson">'+opts+'</select>'+pillStatus(statusOf(L))+'</div></div>'+
+   '<div class="card stack"><h3>Lesson text</h3><div class="formgrid"><div><label for="ed-title">Title</label><input class="field" id="ed-title" value="'+esc(draft.title)+'"></div><div><label for="ed-can">Goal (“By the end you can …”)</label><input class="field" id="ed-can" value="'+esc(draft.can)+'"></div></div>'+
+   '<div><label for="ed-pattern">Pattern</label><textarea class="field" id="ed-pattern">'+esc(draft.pattern)+'</textarea></div><div class="formgrid"><div><label for="ed-culture">Culture note</label><textarea class="field" id="ed-culture">'+esc(draft.culture)+'</textarea></div><div><label for="ed-mission">Mission</label><textarea class="field" id="ed-mission">'+esc(draft.mission)+'</textarea></div></div></div>'+
+   '<div class="card stack"><div class="row"><h3 style="flex:1">Phrases and recordings</h3><span class="src num">'+audioCount(L)+' / '+draft.vocab.length+' recorded</span></div>'+
+   '<p class="src">Upload one audio file per phrase (MP3, M4A or WAV). In this prototype a file plays until you reload the page; in production it is stored in cloud storage.</p>'+
+   '<div class="tablewrap"><table><thead><tr><th>#</th><th>Tashelhit (book transcription)</th><th>Meaning</th><th>Recording</th><th></th></tr></thead><tbody>'+vrows+'</tbody></table></div>'+
+   '<div><button class="btn btn-sm" data-act="vadd">Add phrase</button></div></div>'+
+   '<div class="row"><button class="btn btn-primary btn-lg" data-act="esave">Save lesson</button><button class="btn btn-lg" data-act="epreview">Preview as learner</button><select class="field" data-act="setstatus" data-id="'+L.id+'" aria-label="Review status"><option value="draft"'+(statusOf(L)==='draft'?' selected':'')+'>Draft</option><option value="review"'+(statusOf(L)==='review'?' selected':'')+'>In review</option><option value="approved"'+(statusOf(L)==='approved'?' selected':'')+'>Approved</option></select>'+(S.edits[L.id]?'<button class="btn" data-act="erevert">Revert to the book version</button>':'')+'</div>';
+}
+function collectDraft(){if(!draft||!$('#ed-title'))return;
+  draft.title=$('#ed-title').value;draft.can=$('#ed-can').value;draft.pattern=$('#ed-pattern').value;draft.culture=$('#ed-culture').value;draft.mission=$('#ed-mission').value;
+  $$('[data-vi]').forEach(function(inp){var i=+inp.getAttribute('data-vi'),f=+inp.getAttribute('data-vf');if(draft.vocab[i])draft.vocab[i][f]=inp.value;});}
+function tStudents(){
+  var rows=SAMPLE_LEARNERS.map(function(s){return '<tr><td><div class="row" style="flex-wrap:nowrap"><span class="avatar" style="width:30px;height:30px;font-size:.85rem">'+esc(s[0].charAt(0))+'</span><b>'+esc(s[0])+'</b></div></td><td>'+esc(s[1])+'</td><td>'+esc(s[2])+'</td><td>'+esc(trackOf(s[3]).name)+'</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar-track" style="width:90px"><div class="bar-fill" style="width:'+s[4]+'%"></div></div><span class="num src">'+s[4]+'%</span></div></td><td class="num">'+s[6]+'</td><td>'+esc(s[5])+'</td></tr>';}).join('');
+  var me=S.user?'<tr><td><div class="row" style="flex-wrap:nowrap"><span class="avatar" style="width:30px;height:30px;font-size:.85rem">'+initials(S.user.name)+'</span><b>'+esc(S.user.name)+'</b> <span class="pill done">You</span></div></td><td>—</td><td>'+esc(planLabel())+'</td><td>'+esc(trackOf(S.track).name)+'</td><td><span class="num src">'+doneAll()+' lessons</span></td><td class="num">'+S.streak.n+'</td><td>Today</td></tr>':'';
+  return '<div class="ph"><div class="t"><span class="eyebrow">People</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Learners</h1></div><span class="sample">Sample data, except your own row</span></div>'+
+   '<div class="tablewrap"><table><thead><tr><th>Learner</th><th>Country</th><th>Plan</th><th>Current track</th><th>Progress</th><th>Streak</th><th>Last active</th></tr></thead><tbody>'+me+rows+'</tbody></table></div>'+
+   '<p class="src">In production: filter by plan or track, export to CSV, and email learners who stopped for a week.</p>';
+}
+function tSales(){
+  var mine=S.receipts.map(function(r){return '<tr><td>'+fmtDate(r.at)+'</td><td>'+esc(S.user.name)+' <span class="pill done">Test</span></td><td>'+esc(r.plan)+'</td><td class="num">$'+r.amount+'</td><td>'+esc(r.method)+'</td><td><span class="pill ok">Paid</span></td></tr>';}).join('');
+  var rows=SAMPLE_SALES.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+esc(s[1])+'</td><td>'+esc(s[2])+'</td><td class="num">$'+s[3]+'</td><td>'+esc(s[4])+'</td><td><span class="pill ok">Paid</span></td></tr>';}).join('');
+  return '<div class="ph"><div class="t"><span class="eyebrow">Money</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Sales</h1></div><span class="sample">Sample data, except your test purchases</span></div>'+
+   '<div class="stats"><div class="stat"><b>$1,537</b><span>last 30 days</span></div><div class="stat"><b>$25.20</b><span>average order</span></div><div class="stat"><b>64%</b><span>choose the complete course</span></div><div class="stat"><b>1</b><span>refund</span></div></div>'+
+   '<div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Plan</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody>'+mine+rows+'</tbody></table></div>'+
+   '<p class="src">In production each Stripe or PayPal payment sends a signed webhook; the server records the order and unlocks the learner’s plan.</p>';
+}
+function tSettings(){
+  var rows=TRACKS.map(function(t){return '<div class="stack"><span class="eyebrow">'+esc(t.name)+'</span>'+trackLessons(t.id).map(function(L){return '<label style="display:flex;gap:10px;align-items:center;font-weight:500;margin:0"><input type="checkbox" data-act="togglefree" data-id="'+L.id+'"'+(isFree(L)?' checked':'')+'> '+L.n+'. '+esc(L.title)+'</label>';}).join('')+'</div>';}).join('');
+  return '<div class="ph"><div class="t"><span class="eyebrow">Settings</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">Course settings</h1></div></div>'+
+   '<div class="card stack"><h3>Plans and prices</h3><div class="tablewrap"><table><thead><tr><th>Plan</th><th>Price</th><th>Unlocks</th></tr></thead><tbody><tr><td>Tourist Express</td><td class="num">$19</td><td>Tourist Express (10 lessons)</td></tr><tr><td>Complete course</td><td class="num">$29 launch · $49</td><td>All '+commCount()+' spoken lessons</td></tr><tr><td>Academy monthly</td><td class="num">$12 / month</td><td>'+acadCount()+' academic lessons, grammar library, verb lab</td></tr><tr><td>Academy yearly</td><td class="num">$99 / year</td><td>Same as monthly, plus level certificates</td></tr></tbody></table></div><p class="src">One-time plans use Stripe Checkout in payment mode; Academy plans use subscription mode (Stripe Billing or PayPal Subscriptions) with renewal and cancellation webhooks.</p></div>'+
+   '<div class="card stack"><h3>Payment providers</h3><div class="row"><b style="flex:1">Stripe</b><span class="pill">Not connected in prototype</span></div><div class="row"><b style="flex:1">PayPal</b><span class="pill">Not connected in prototype</span></div></div>'+
+   '<div class="card stack"><div class="row"><h3 style="flex:1">Free lessons</h3><span class="src">'+freeIds().length+' selected · changes apply to the learner view right away</span></div><div class="grid3">'+rows+'</div></div>';
+}
+
+/* ---------- lesson engine ---------- */
+var STEPS=['scene','phrases','pattern','practice','say','culture','mission'];
+var STEPNAME={scene:'Scene',phrases:'Key phrases',pattern:'Pattern',practice:'Practice',say:'Say it',culture:'Culture note',mission:'Mission'};
+var STEPNAME_AR={scene:'المشهد',phrases:'الكلمات',pattern:'القاعدة',practice:'تمرين',say:'انطقها',culture:'ملاحظة',mission:'مهمة اليوم'};
+var P=null;
+function single(s){return s.indexOf(' ')<0&&s.indexOf('.')<0&&s.length<=12;}
+function mcFwd(L,i,pool){var w=function(x){return L.vocab[x];};var oth=shuffle(pool.filter(function(x){return x!==i;})).slice(0,3);
+  var opts=shuffle([i].concat(oth)).map(function(x){return {html:L.letters?esc(snd(w(x))):esc(w(x)[1]),ok:x===i};});
+  return {type:'mc',q:L.letters?tx('Which sound is ','ما صوت ')+'<span class="big-glyph">'+w(i)[1]+'</span>'+tx('?','؟'):tx('What does <b>'+ts(w(i)[0])+'</b> mean?','ما معنى <b>'+ts(w(i)[0])+'</b>؟'),opts:opts};}
+function mcRev(L,i,pool){var w=function(x){return L.vocab[x];};var oth=shuffle(pool.filter(function(x){return x!==i;})).slice(0,3);
+  var opts=shuffle([i].concat(oth)).map(function(x){return {html:L.letters?'<span class="big-glyph">'+w(x)[1]+'</span>':ts(w(x)[0]),ok:x===i};});
+  return {type:'mc',q:L.letters?tx('Which letter makes the sound “'+esc(snd(w(i)))+'”?','أي حرف ينطق «'+esc(snd(w(i)))+'»؟'):tx('Which one means “'+esc(w(i)[1])+'”?','أيّها يعني «'+esc(w(i)[1])+'»؟'),opts:opts};}
+function drillEx(d){var f=function(x){return d.tif?'<span class="tif" style="font-size:1.5rem">'+esc(x)+'</span>':(d.raw?esc(x):ts(x));};
+  var q=esc(d.q).replace(/\{\{(.+?)\}\}/g,function(m,w){return '<b>'+ts(w)+'</b>';});
+  return {type:'mc',q:q,opts:shuffle([d.a].concat(d.o)).map(function(x){return {html:f(x),ok:x===d.a};})};}
+function buildEx(L){
+  var idx=L.vocab.map(function(v,i){return i;}),ex=[],o=shuffle(idx);
+  function at(i){return o[i%o.length];}
+  ex.push(mcFwd(L,at(0),idx));ex.push(mcRev(L,at(1),idx));
+  var m=o.slice(0,Math.min(4,o.length));ex.push({type:'match',ids:m,right:shuffle(m)});
+  ex.push(mcFwd(L,at(2),idx));
+  if(L.letters){var sp=L.spell||{w:'aman',m:'water',ans:['ⴰ','ⵎ','ⴰ','ⵏ'],extra:['ⵙ','ⵍ']},tk=sp.ans;ex.push({type:'tiles',q:tx('Spell “'+sp.w+'” ('+sp.m+') in Tifinagh','اكتب «'+sp.w+'» ('+sp.m+') بتيفيناغ'),ans:tk,pool:shuffle(tk.concat(sp.extra)),raw:true});}
+  else{var tokens=L.tiles[0].split(/\s+/),cand=[];L.vocab.forEach(function(v){v[0].split(/\s+/).forEach(function(x){if(x.length>1&&x.indexOf('.')<0&&tokens.indexOf(x)<0&&cand.indexOf(x)<0)cand.push(x);});});
+    ex.push({type:'tiles',q:tx('Build: “'+esc(L.tiles[1])+'”','رتّب الجملة: «'+esc(L.tiles[1])+'»'),ans:tokens,pool:shuffle(tokens.concat(shuffle(cand).slice(0,2)))});}
+  var ti=null;for(var k=0;k<o.length;k++){if(L.letters||single(L.vocab[o[k]][0])){ti=o[k];break;}}if(ti===null)ti=o[0];
+  ex.push({type:'type',i:ti,q:L.letters?tx('Type the sound of ','اكتب نطق الحرف ')+'<span class="big-glyph">'+L.vocab[ti][1]+'</span>':tx('Type the Tashelhit for “'+esc(L.vocab[ti][1])+'”','اكتب بالأمازيغية «'+esc(L.vocab[ti][1])+'»')});
+  ex.push(mcRev(L,at(3),idx));ex.push(mcFwd(L,at(4),idx));
+  if(L.drill){var slots=[3,7,6];L.drill.slice(0,3).forEach(function(d,j){ex[slots[j]]=drillEx(d);});}
+  return ex;
+}
+function startLesson(id,preview){
+  var L=BY[id];
+  if(!S.user){S.next='lesson:'+id;S.view='auth';render();return;}
+  if(!preview&&!unlocked(L)){openCheckout(isAcad(L.track)?'acad_year':(L.track==='tourist'?'tourist':'full'));return;}
+  ACAD=isAcad(L.track);AR=isAr(L.track);
+  P={id:id,step:0,ex:buildEx(L),i:0,first:0,state:{},done:false,preview:!!preview};
+  S.view='lesson';render();window.scrollTo(0,0);
+}
+function vLesson(){
+  var L=BY[P.id];
+  var head='<div class="lhead"><button class="btn btn-sm" data-act="close">'+(P.preview?'Back to editor':tx('Close','إغلاق'))+'</button><div class="dots" aria-label="Lesson progress">'+STEPS.map(function(s,i){return '<i class="'+(i<=P.step?'on':'')+'"></i>';}).join('')+'</div>'+scriptSeg()+'</div>';
+  if(P.done)return head+'<div class="stage">'+vDone()+'</div>';
+  var s=STEPS[P.step],body='',nav='';
+  var eyebrow='<div>'+(P.preview?'<span class="pill gold" style="margin-bottom:6px">Teacher preview</span><br>':'')+'<span class="eyebrow">'+esc(trackOf(L.track).name)+' · '+tx('Lesson ','الدرس ')+L.n+' · '+(AR?STEPNAME_AR[s]:(ACAD&&s==='culture'?'Usage note':STEPNAME[s]))+'</span><h2 style="margin-top:6px">'+esc(L.title)+'</h2><span class="src">'+srcName(L.track)+(AR?'':', pp. '+esc(L.pages))+'</span></div>';
+  if(s==='scene'){
+    body='<div class="card">'+L.scene.map(function(l){
+      if(!l[0])return '<div class="line"><div class="note">'+esc(l[1])+'</div></div>';
+      var txt=L.letters?'<span class="tif" style="font-size:2rem">'+esc(l[1])+'</span>':ts(l[1]);
+      return '<div class="line"><div class="wh">'+esc(l[0])+'</div><div style="flex:1;min-width:0"><div class="say">'+txt+'</div><div class="muted">'+esc(l[2])+'</div></div>'+playBtn()+'</div>';
+    }).join('')+'</div>';
+  }else if(s==='phrases'){
+    body='<p class="muted">'+(AR?L.vocab.length+' عناصر · في نهاية الدرس ستستطيع أن '+esc(L.can):L.vocab.length+' items · By the end you can '+esc(lc(L.can)))+'</p>'+L.vocab.map(function(v,i){
+      return '<div class="card" style="display:flex;gap:14px;align-items:center;padding:14px 18px"><div style="flex:1;min-width:0"><div class="say">'+(L.letters?'<span class="big-glyph">'+v[1]+'</span>':ts(v[0]))+'</div><div class="muted">'+esc(L.letters?tx('sound “'+v[0]+'”','النطق: '+snd(v)):v[1])+'</div>'+(AR&&v[2]?'<div class="mn">'+esc(v[2])+'</div>':'')+'</div>'+playBtn(cardKey(L,i))+'</div>';}).join('');
+  }else if(s==='pattern'){body='<div class="card stack"><h3>'+tx('The pattern','القاعدة')+'</h3><p style="font-size:1.12rem">'+esc(L.pattern)+'</p></div>';
+  }else if(s==='practice'){body=vEx();
+  }else if(s==='say'){
+    body='<p class="muted">'+tx('Listen, say each one aloud, then rate yourself. “Again” brings it back in today’s review.','استمع وانطق كل عنصر بصوت عالٍ، ثم قيّم نفسك. «أعد» تعيده إلى مراجعة اليوم.')+'</p>'+
+      L.vocab.map(function(v,i){var k=cardKey(L,i),r=S.rate[k];
+        return '<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px"><div style="flex:1;min-width:140px"><div class="say" style="font-size:1.2rem">'+(L.letters?'<span class="big-glyph">'+v[1]+'</span>':ts(v[0]))+'</div></div>'+playBtn(k)+'<div class="rate"><button class="btn btn-sm" data-act="rate" data-id="'+k+'" data-v="again" aria-pressed="'+(r==='again')+'">'+tx('Again','أعد')+'</button><button class="btn btn-sm" data-act="rate" data-id="'+k+'" data-v="easy" aria-pressed="'+(r==='easy')+'">'+tx('Easy','سهل')+'</button></div></div>';}).join('');
+  }else if(s==='culture'){body='<div class="card stack"><h3>'+(AR?'ملاحظة':(ACAD?'Usage note':'Culture note'))+'</h3><p style="font-size:1.12rem">'+esc(L.culture)+'</p></div>';
+  }else{body='<div class="card stack"><h3>'+tx('Today’s mission','مهمة اليوم')+'</h3><p style="font-size:1.12rem">'+esc(L.mission)+'</p><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="mis" data-act="mission" '+(P.state.mission?'checked':'')+'> '+tx('I will do this today','سأفعل هذا اليوم')+'</label></div>';}
+  if(s!=='practice'){var last=P.step===STEPS.length-1;nav='<div class="nav"><button class="btn" data-act="back"'+(P.step?'':' disabled')+'>'+tx('Back','السابق')+'</button><button class="btn btn-primary btn-lg" data-act="next">'+(last?tx('Finish lesson','إنهاء الدرس'):tx('Next','التالي'))+'</button></div>';}
+  return head+'<div class="stage">'+eyebrow+body+nav+'</div>';
+}
+function vEx(){
+  var L=BY[P.id],e=P.ex[P.i],st=P.state,out='',fb='';
+  if(e.type==='mc'){out=mcHTML(e,st);}
+  else if(e.type==='match'){
+    out='<div class="q">'+tx('Match each pair','طابق بين الأزواج')+'</div><div class="pair"><div class="col">'+e.ids.map(function(id,i){var m=st.matched&&st.matched.indexOf(id)>-1;
+      return '<button class="opt'+(m?' ok':(st.selL===i?' sel':''))+'" data-act="ml" data-i="'+i+'"'+(m?' disabled':'')+'>'+(L.letters?'<span class="big-glyph">'+L.vocab[id][1]+'</span>':ts(L.vocab[id][0]))+'</button>';}).join('')+'</div><div class="col">'+e.right.map(function(id,i){var m=st.matched&&st.matched.indexOf(id)>-1;
+      return '<button class="opt'+(m?' ok':'')+(st.wrongR===i?' no':'')+'" data-act="mr" data-i="'+i+'"'+(m?' disabled':'')+'>'+esc(L.letters?snd(L.vocab[id]):L.vocab[id][1])+'</button>';}).join('')+'</div></div>';
+  }else if(e.type==='tiles'){var built=st.built||[];
+    var tl=function(x){return e.raw?'<span class="tif" style="font-size:1.4em">'+esc(x)+'</span>':ts(x);};
+    out='<div class="q">'+e.q+'</div><div class="tiles" aria-label="Your answer">'+built.map(function(pi,i){return '<button class="tile" data-act="tr" data-i="'+i+'"'+(st.ok?' disabled':'')+'>'+tl(e.pool[pi])+'</button>';}).join('')+'</div>'+
+      '<div class="tiles pool">'+e.pool.map(function(x,i){var used=built.indexOf(i)>-1;return '<button class="tile" data-act="ta" data-i="'+i+'"'+(used||st.ok?' disabled':'')+'>'+tl(x)+'</button>';}).join('')+'</div>'+
+      (st.ok?'':'<div><button class="btn btn-primary" data-act="check"'+(built.length?'':' disabled')+'>'+tx('Check','تحقّق')+'</button></div>');
+  }else{out='<div class="q">'+e.q+'</div><form id="typeform"><input class="field" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+tx('Type your answer','اكتب جوابك')+'"'+(st.ok?' disabled':'')+' value="'+esc(st.val||'')+'"><p class="src" style="margin-top:6px">'+(AR?'اكتب بالحروف اللاتينية (gh لـ ɣ، sh لـ c، 3 لـ ɛ، والنقاط اختيارية) أو اضغط مفاتيح تيفيناغ.':ACAD?'Type in IRCAM Latin (gh for ɣ, sh for c, 3 for ɛ; dots optional) or tap the Tifinagh keys.':'Type gh for ġ, sh for š, 3 for ε. Dots are optional.')+'</p>'+(ACAD&&!L.letters&&!st.ok?kbHTML('ans'):'')+(st.ok?'':'<div style="margin-top:10px"><button class="btn btn-primary" type="submit">'+tx('Check','تحقّق')+'</button></div>')+'</form>';}
+  fb=fbHTML(st);
+  var cont=st.ok?'<div class="nav"><span></span><button class="btn btn-primary btn-lg" data-act="exnext">'+(P.i===P.ex.length-1?tx('Continue','متابعة'):tx('Next exercise','التمرين التالي'))+'</button></div>':'';
+  return '<div class="muted" style="font-weight:600">'+tx('Exercise '+(P.i+1)+' of '+P.ex.length,'تمرين '+(P.i+1)+' من '+P.ex.length)+'</div><div class="card stack">'+out+fb+'</div>'+cont;
+}
+function mcHTML(e,st){return '<div class="q">'+e.q+'</div><div class="opts">'+e.opts.map(function(o,i){var cls=st.chosen&&st.chosen.indexOf(i)>-1?(o.ok?' ok':' no'):'';
+  return '<button class="opt'+cls+'" data-act="mc" data-i="'+i+'"'+(st.ok?' disabled':'')+'>'+o.html+'</button>';}).join('')+'</div>';}
+function fbHTML(st){if(st.msg==='ok')return '<div class="fb ok">'+tx('Correct.','صحيح.')+'</div>';if(st.msg==='no')return '<div class="fb no">'+tx('Not quite. Try again.','ليس تماماً. حاول مرة أخرى.')+'</div>';if(st.msg&&st.msg.indexOf('reveal:')===0)return '<div class="fb no">'+st.msg.slice(7)+'</div>';return '';}
+function exMiss(reveal){var st=P.state;st.missed=true;st.tries=(st.tries||0)+1;if(st.tries>=2&&reveal){st.ok=true;st.msg='reveal:'+reveal;}else st.msg='no';render();}
+function exOk(){var st=P.state;st.ok=true;st.msg='ok';if(!st.missed)P.first++;render();}
+function vDone(){var r=P.result,L=BY[P.id],ls=trackLessons(L.track),nx=ls[L.n];
+  if(P.preview)return '<div class="card stack big"><h2>Preview finished</h2><p class="muted">Nothing was saved to the learner’s progress.</p><div><button class="btn btn-primary btn-lg" data-act="close">Back to editor</button></div></div>';
+  return '<div class="card stack big"><div class="em tif" aria-hidden="true">ⵣ</div><h2>'+tx('Lesson complete','انتهى الدرس')+'</h2><p style="font-size:1.12rem">'+tx(r.score+'% correct on the first try · +'+r.xp+' points','نسبة الصواب من المحاولة الأولى '+r.score+'% · +'+r.xp+' نقطة')+'</p>'+
+    '<p class="muted">'+tx(r.cards+' phrase'+(r.cards===1?'':'s')+' added to your phrase bank.','أُضيفت '+r.cards+' عناصر إلى بنك الكلمات.')+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+(nx?'<button class="btn btn-primary btn-lg" data-act="lesson" data-id="'+nx.id+'">'+tx('Next: ','التالي: ')+esc(nx.title)+'</button>':'<button class="btn btn-primary btn-lg" data-act="tocerts">Final test</button>')+'<button class="btn btn-lg" data-act="dash">Dashboard</button></div></div>';}
+function finishLesson(){
+  var L=BY[P.id],score=Math.round(P.first/P.ex.length*100),xp=P.first*10+20;
+  if(P.preview){P.result={score:score,xp:0,cards:0};P.done=true;render();return;}
+  S.xp+=xp;S.progress[P.id]={done:true,score:score,at:Date.now()};
+  var added=0,now=Date.now();
+  L.vocab.forEach(function(v,i){var k=cardKey(L,i);if(!S.cards[k]){added++;var easy=S.rate[k]==='easy';S.cards[k]={box:easy?2:1,due:easy?now+86400000:now};}});
+  var t=dkey();S.activity[t]=(S.activity[t]||0)+1;
+  if(S.streak.last!==t){var y=new Date();y.setDate(y.getDate()-1);S.streak.n=(S.streak.last===dkey(y))?S.streak.n+1:1;S.streak.last=t;}
+  P.result={score:score,xp:xp,cards:added};P.done=true;save();render();window.scrollTo(0,0);
+}
+
+/* ---------- final test ---------- */
+var T=null;
+function startTest(track){
+  ACAD=isAcad(track);AR=isAr(track);var pool=[];trackLessons(track).forEach(function(L){if(L.letters)return;L.vocab.forEach(function(v,i){pool.push([L,i]);});});
+  var qs=shuffle(pool).slice(0,12).map(function(p,j){var idx=p[0].vocab.map(function(v,i){return i;});return j%2?mcRev(p[0],p[1],idx):mcFwd(p[0],p[1],idx);});
+  var real=doneIn(track)===trackLessons(track).length;ACAD=isAcad(track);AR=isAr(track);
+  T={track:track,qs:qs,i:0,correct:0,state:{},done:false,real:real};S.view='test';render();window.scrollTo(0,0);
+}
+function vTest(){
+  var Tr=trackOf(T.track);
+  var head='<div class="lhead"><button class="btn btn-sm" data-act="tocerts">Leave test</button><div class="dots">'+T.qs.map(function(q,i){return '<i class="'+(i<T.i||(i===T.i&&T.state.ok)?'on':'')+'"></i>';}).join('')+'</div></div>';
+  if(T.done){var sc=Math.round(T.correct/T.qs.length*100),pass=sc>=80;
+    return head+'<div class="stage"><div class="card stack big"><span class="eyebrow">'+esc(Tr.name)+' · final test'+(T.real?'':' · practice')+'</span><h2>'+(pass?'You passed':'Not yet')+'</h2><p style="font-size:1.2rem" class="num">'+sc+'% · '+T.correct+' of '+T.qs.length+' correct</p>'+
+      '<p class="muted">'+(pass?(T.real?'Your certificate is ready.':'Finish every lesson in this track to take the real test and earn the certificate.'):'You need 80%. Review your phrases and try again.')+'</p><div class="row" style="justify-content:center"><button class="btn btn-primary btn-lg" data-act="tocerts">'+(pass&&T.real?'See my certificate':'Back to certificates')+'</button><button class="btn btn-lg" data-act="test" data-v="'+T.track+'">Try again</button></div></div></div>';}
+  var e=T.qs[T.i],st=T.state;
+  return head+'<div class="stage"><div><span class="eyebrow">'+esc(Tr.name)+' · final test'+(T.real?'':' (practice)')+'</span><h2 style="margin-top:6px">Question '+(T.i+1)+' of '+T.qs.length+'</h2><span class="src">One try per question. 80% to pass.</span></div>'+
+   '<div class="card stack">'+mcHTML(e,st).replace(/data-act="mc"/g,'data-act="tmc"')+(st.ok?(st.right?'<div class="fb ok">Correct.</div>':'<div class="fb no">Not this time.</div>'):'')+'</div>'+
+   (st.ok?'<div class="nav"><span></span><button class="btn btn-primary btn-lg" data-act="tnext">'+(T.i===T.qs.length-1?'See result':'Next question')+'</button></div>':'')+'</div>';
+}
+
+/* ---------- review ---------- */
+var R=null,INTERVAL=[0,0,1,3,7,14];
+function startReview(){var now=Date.now(),ids=Object.keys(S.cards).filter(function(k){return itemOf(k).v;});
+  var due=ids.filter(function(k){return S.cards[k].due<=now;});
+  R={q:shuffle(due.length?due:ids).slice(0,20),i:0,show:false,practice:!due.length,graded:0};S.view='review';render();}
+function vReview(){
+  var head='<header class="bar"><button class="btn btn-sm" data-act="dash">Close</button><span class="spacer"></span>'+scriptSeg()+'</header>';
+  if(R.i>=R.q.length)return head+'<div class="stage"><div class="card stack big"><h2>Review finished</h2><p class="muted">'+R.graded+' card'+(R.graded===1?'':'s')+' reviewed.</p><div><button class="btn btn-primary btn-lg" data-act="dash">Back to dashboard</button></div></div></div>';
+  var k=R.q[R.i],it=itemOf(k),v=it.v,c=S.cards[k],L=it.L;ACAD=isAcad(L.track);AR=isAr(L.track);
+  var front=L.letters?'<div class="big-glyph" style="font-size:3.4rem">'+v[1]+'</div>':'<div class="say" style="font-size:1.7rem">'+esc(v[1])+'</div>';
+  var back=L.letters?'<div class="say">'+esc(snd(v))+'</div>':'<div class="say" style="font-size:2rem">'+ts(v[0])+'</div>';
+  return head+'<div class="stage"><div class="muted" style="font-weight:600">'+(R.practice?'Practice mode · ':'')+'Card '+(R.i+1)+' of '+R.q.length+' · '+esc(L.title)+'</div><div class="card stack big">'+
+    '<span class="eyebrow">Box '+c.box+' of 5</span>'+front+(R.show?'<div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">'+back+playBtn(k)+'</div>':'')+'</div>'+
+    (R.show?'<div class="nav"><button class="btn btn-lg" data-act="grade" data-v="again">'+tx('Again','أعد')+'</button><button class="btn btn-primary btn-lg" data-act="grade" data-v="good">'+tx('Got it','فهمتها')+'</button></div>':'<div class="nav"><span></span><button class="btn btn-primary btn-lg" data-act="reveal">'+tx('Show answer','أظهر الجواب')+'</button></div>')+'</div>';
+}
+
+/* ---------- checkout ---------- */
+var chosenPlan='full',chosenMethod='card';
+var chosenAcad='acad_year';
+function openAcad(plan){
+  if(plan&&ACAD_PLANS[plan])chosenAcad=plan;
+  var m=$('#modal');m.hidden=false;
+  if(S.acad){m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">You are subscribed to the Academy</h2><p class="muted">'+esc(ACAD_PLANS[S.acad.cycle].name)+'. Manage it from your account page.</p><button class="btn btn-primary" data-act="mclose">Close</button></div></div>';return;}
+  var plans=['acad_month','acad_year'].map(function(p){var x=ACAD_PLANS[p];
+    return '<button class="plan" data-act="apick" data-v="'+p+'" aria-pressed="'+(chosenAcad===p)+'"><span><b>'+(p==='acad_year'?'Yearly':'Monthly')+'</b><br><span class="muted" style="font-size:.9rem">'+(p==='acad_year'?'Two months free, level certificates':'Cancel any time')+'</span></span><span class="p">$'+x.price+'<span class="muted" style="font-size:.85rem"> / '+x.per+'</span></span></button>';}).join('');
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">Test checkout · subscription</span><h2 id="mt1">Standard Amazigh Academy</h2><p class="muted" style="font-size:.95rem">'+acadCount()+' academic lessons, grammar library, verb lab and Tifinagh keyboard. Separate from the spoken course.</p>'+plans+
+    '<div><label>Pay with</label><div class="seg" role="group" aria-label="Payment method"><button data-act="amethod" data-v="card" aria-pressed="'+(chosenMethod==='card')+'">Card (Stripe)</button><button data-act="amethod" data-v="paypal" aria-pressed="'+(chosenMethod==='paypal')+'">PayPal</button></div></div>'+
+    '<p class="muted" style="font-size:.9rem">In production this opens a Stripe or PayPal subscription. Here, no payment is taken.</p>'+
+    '<button class="btn btn-primary btn-lg" data-act="apay" id="paybtn">Start test subscription · $'+ACAD_PLANS[chosenAcad].price+' / '+ACAD_PLANS[chosenAcad].per+'</button><button class="btn" data-act="mclose">Cancel</button></div></div>';
+  var b=$('#paybtn');if(b)b.focus();
+}
+function openCheckout(plan){
+  if(!S.user){S.next='checkout:'+(plan||'full');S.view='auth';render();return;}
+  if(plan&&ACAD_PLANS[plan]){openAcad(plan);return;}
+  if(plan)chosenPlan=plan;if(S.plan==='tourist'&&chosenPlan==='tourist')chosenPlan='full';
+  var m=$('#modal');m.hidden=false;
+  if(S.plan==='full'){m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">You have the complete course</h2><button class="btn btn-primary" data-act="mclose">Close</button></div></div>';return;}
+  var plans=['tourist','full'].filter(function(p){return !(S.plan==='tourist'&&p==='tourist');}).map(function(p){var x=PLANS[p];
+    return '<button class="plan" data-act="pick" data-v="'+p+'" aria-pressed="'+(chosenPlan===p)+'"><span><b>'+x.name+'</b><br><span class="muted" style="font-size:.9rem">'+(p==='tourist'?'10 survival lessons':'All 48 lessons, 4 tracks')+'</span></span><span class="p">$'+x.price+(x.was?' <s class="muted" style="font-size:.9rem">$'+x.was+'</s>':'')+'</span></button>';}).join('');
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">Test checkout</span><h2 id="mt1">Choose your plan</h2>'+plans+
+    '<div><label>Pay with</label><div class="seg" role="group" aria-label="Payment method"><button data-act="method" data-v="card" aria-pressed="'+(chosenMethod==='card')+'">Card (Stripe)</button><button data-act="method" data-v="paypal" aria-pressed="'+(chosenMethod==='paypal')+'">PayPal</button></div></div>'+
+    '<p class="muted" style="font-size:.9rem">In production this opens Stripe Checkout or PayPal. Here, no payment is taken.</p>'+
+    '<button class="btn btn-primary btn-lg" data-act="pay" id="paybtn">Complete test purchase · $'+PLANS[chosenPlan].price+'</button><button class="btn" data-act="mclose">Cancel</button></div></div>';
+  var b=$('#paybtn');if(b)b.focus();
+}
+function closeModal(){var m=$('#modal');m.hidden=true;m.innerHTML='';}
+
+/* ---------- render ---------- */
+function fixDir(){var rx=/[؀-ۿ]/;
+  $$('#app h1,#app h2,#app h3,#app p,#app li,#app td,#app th,#app summary,#app label,#app button,#app b,#app span,#app div.q,#app div.say,#app div.muted,#app div.note,#app div.mn,#app div.wh').forEach(function(el){
+    if(el.hasAttribute('dir')||!rx.test(el.textContent))return;
+    if(el.querySelector('div,p,ul,ol,table,h1,h2,h3,button,li,td'))return;
+    el.setAttribute('dir','auto');el.classList.add('rtl');});}
+function render(){
+  if(S.view==='app'&&S.role==='teacher'&&S.tpage==='editor')collectDraft();
+  var h;ACAD=(S.view==='lesson'&&P&&isAcad(BY[P.id].track))||(S.view==='test'&&T&&isAcad(T.track));AR=!!((S.view==='lesson'&&P&&isAr(BY[P.id].track))||(S.view==='test'&&T&&isAr(T.track)));
+  if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
+  else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
+  else h=S.role==='teacher'?vTeacher():vLearner();
+  $('#app').innerHTML=h;fixDir();
+  var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();login($('#em').value.trim());});
+  var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
+  var tf=$('#typeform');if(tf){tf.addEventListener('submit',function(e){e.preventDefault();var v=$('#ans').value;P.state.val=v;var e0=P.ex[P.i],L=BY[P.id],w=L.vocab[e0.i];
+    var ok=skel(v)!==''&&(skel(v)===skel(w[0])||(!L.letters&&skel(v)===skel(toTif(w[0]))));
+    if(ok)exOk();else exMiss(tx('The answer is “'+esc(w[0])+'”.','الجواب: «'+esc(w[0])+'».'));});var a=$('#ans');if(a&&!a.disabled)a.focus();}
+  var ws=$('#wsearch');if(ws)ws.addEventListener('input',filterWords);
+  ['ans','kbout'].forEach(function(id){var el=$('#'+id);if(!el)return;['click','keyup','select','input'].forEach(function(evn){el.addEventListener(evn,function(){el._caret=el.selectionStart;el._caretEnd=el.selectionEnd;});});});
+  var kl=$('#kblat');if(kl)kl.addEventListener('input',function(){var o=$('#kbconv');if(o)o.textContent=toTif(kl.value);});
+  $$('input[data-up]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var k=inp.getAttribute('data-up');
+    if(AUD[k])try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');});});
+  save();
+}
+var wTrack='all';
+function filterWords(){var q=($('#wsearch')||{}).value||'';q=q.toLowerCase().trim();var n=0;
+  $$('#wtable tbody tr').forEach(function(tr){var ok=(wTrack==='all'||tr.getAttribute('data-track')===wTrack)&&(!q||tr.getAttribute('data-hay').indexOf(q)>-1||skel(tr.getAttribute('data-hay')).indexOf(skel(q))>-1);tr.hidden=!ok;if(ok)n++;});
+  var c=$('#wcount');if(c)c.textContent=n+' phrase'+(n===1?'':'s');}
+function login(email){if(!email)return;S.user={email:email,name:email.split('@')[0]};S.role='learner';S.lpage='home';toast('Signed in. In production a magic link is emailed.');afterLogin();}
+function afterLogin(){var n=S.next;S.next=null;S.view='app';render();
+  if(n&&n.indexOf('checkout:')===0)openCheckout(n.slice(9));else if(n&&n.indexOf('lesson:')===0)startLesson(n.slice(7));}
+function toApp(page){S.view='app';if(page)S.lpage=page;render();window.scrollTo(0,0);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
+document.addEventListener('change',function(ev){var t=ev.target;var a=t.getAttribute&&t.getAttribute('data-act');if(!a)return;
+  if(a==='setstatus'){S.status[t.getAttribute('data-id')]=t.value;render();toast('Status: '+t.options[t.selectedIndex].text+'.');}
+  else if(a==='pickedit'){collectDraft();S.editId=t.value;draft=null;render();}
+  else if(a==='togglefree'){var ids=freeIds().slice(),id=t.getAttribute('data-id'),i=ids.indexOf(id);if(t.checked&&i<0)ids.push(id);if(!t.checked&&i>-1)ids.splice(i,1);S.freeIds=ids;save();render();}
+  else if(a==='mission'&&P){P.state.mission=t.checked;}
+});
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-act]');if(!t||t.tagName==='SELECT'||(t.tagName==='INPUT'&&t.type==='checkbox'))return;
+  var a=t.getAttribute('data-act'),id=t.getAttribute('data-id'),v=t.getAttribute('data-v'),i=parseInt(t.getAttribute('data-i'),10);
+  if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
+    if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
+    else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast('No recording yet. Upload one in the teacher view.');}}return;}
+  if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
+  else if(a==='script'){S.script=v;render();}
+  else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');render();}
+  else if(a==='role'){S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
+  else if(a==='lnav'){if(v==='review'){if(!Object.keys(S.cards).length){toast('Finish a lesson first: its phrases come here for review.');return;}startReview();return;}S.lpage=v;wTrack='all';toApp();}
+  else if(a==='tnav'){collectDraft();S.tpage=v;render();window.scrollTo(0,0);}
+  else if(a==='opentrack'){S.track=v;toApp('courses');}
+  else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.view='auth';render();window.scrollTo(0,0);}}
+  else if(a==='demo'){login('demo@learner.test');}
+  else if(a==='hero'){heroI=i;render();}
+  else if(a==='scroll'){var el=document.getElementById(t.getAttribute('data-to'));if(el)el.scrollIntoView({behavior:'smooth'});}
+  else if(a==='buy'){openCheckout(t.getAttribute('data-plan')||null);}
+  else if(a==='pick'){chosenPlan=v;openCheckout();}
+  else if(a==='method'){chosenMethod=v;openCheckout();}
+  else if(a==='mclose'){closeModal();}
+  else if(a==='pay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var amt=PLANS[chosenPlan].price;
+      S.plan=chosenPlan;S.receipts.unshift({at:Date.now(),plan:PLANS[chosenPlan].name,amount:amt,method:chosenMethod==='card'?'Stripe · card':'PayPal'});if(chosenPlan==='tourist')S.track='tourist';save();
+      var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>You are in</h2><p class="muted">'+PLANS[S.plan].name+' unlocked. A receipt is in your account. In production the Stripe or PayPal webhook unlocks access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
+  else if(a==='mdone'){closeModal();toApp('home');}
+  else if(a==='apick'){chosenAcad=v;openAcad();}
+  else if(a==='amethod'){chosenMethod=v;openAcad();}
+  else if(a==='apay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var x=ACAD_PLANS[chosenAcad],rn=new Date();if(chosenAcad==='acad_year')rn.setFullYear(rn.getFullYear()+1);else rn.setMonth(rn.getMonth()+1);
+      S.acad={cycle:chosenAcad,since:Date.now(),renews:rn.getTime()};S.receipts.unshift({at:Date.now(),plan:x.name,amount:x.price,method:chosenMethod==='card'?'Stripe · subscription':'PayPal · subscription'});if(!isAcad(S.track))S.track='sa1';save();
+      var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>Welcome to the Academy</h2><p class="muted">All academic lessons, the grammar library and the verb lab are open. In production the subscription webhook grants and renews access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
+  else if(a==='acadcancel'){S.acad=null;save();render();toast('Test subscription cancelled.');}
+  else if(a==='kb'||a==='kbsp'||a==='kbdel'){var el=$('#'+t.getAttribute('data-t'));if(!el||el.disabled)return;var st0=el._caret!=null?Math.min(el._caret,el.value.length):el.value.length,en0=el._caretEnd!=null&&el._caret!=null?Math.min(el._caretEnd,el.value.length):st0,val=el.value;
+    if(a==='kbdel'){if(st0===en0&&st0>0){var cut=val.charAt(st0-1)==='ⵯ'?2:1;el.value=val.slice(0,st0-cut)+val.slice(en0);st0-=cut;}else{el.value=val.slice(0,st0)+val.slice(en0);}en0=st0;}
+    else{var ch=a==='kbsp'?' ':t.getAttribute('data-ch');el.value=val.slice(0,st0)+ch+val.slice(en0);st0=en0=st0+ch.length;}
+    el._caret=st0;el._caretEnd=en0;if(P&&el.id==='ans')P.state.val=el.value;}
+  else if(a==='kbcopy'){var o2=$('#kbout');if(!o2)return;try{navigator.clipboard.writeText(o2.value).then(function(){toast('Copied.');},function(){o2.select();toast('Select and copy the text.');});}catch(e){o2.select();toast('Select and copy the text.');}}
+  else if(a==='kbclear'){var o3=$('#kbout');if(o3)o3.value='';}
+  else if(a==='vpick'){var vb=VERBS.filter(function(x){return x.v===v;})[0];if(vb&&!vb.free&&!S.acad){openCheckout('acad_year');return;}S.vlab=v;render();}
+  else if(a==='gopen'){S.gopen=v;render();var ge=document.getElementById('gr-'+v);if(ge)ge.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='logout'){S.user=null;S.role='learner';closeModal();S.view='landing';render();}
+  else if(a==='reset'){var sc=S.script;S=fresh();S.script=sc;S.view='landing';applyEdits();draft=null;closeModal();render();toast('Demo data cleared.');}
+  else if(a==='track'){S.track=v;render();}
+  else if(a==='ttrack'){S.ttrack=v;render();}
+  else if(a==='wfilter'){wTrack=v;$$('[data-act=wfilter]').forEach(function(b){b.setAttribute('aria-pressed',b===t?'true':'false');});filterWords();}
+  else if(a==='lesson'){startLesson(id);}
+  else if(a==='dash'){P=null;R=null;T=null;toApp('home');}
+  else if(a==='tocerts'){T=null;P=null;toApp('certs');}
+  else if(a==='test'){startTest(v);}
+  else if(a==='tmc'){var st=T.state;if(st.ok)return;st.chosen=[i];st.ok=true;st.right=!!T.qs[T.i].opts[i].ok;
+    if(!st.right){var ci=-1;T.qs[T.i].opts.forEach(function(o,j){if(o.ok)ci=j;});st.chosen.push(ci);}if(st.right)T.correct++;render();}
+  else if(a==='tnext'){if(T.i===T.qs.length-1){T.done=true;var sc=Math.round(T.correct/T.qs.length*100);if(T.real&&sc>=80&&!S.certs[T.track]){S.certs[T.track]={score:sc,at:Date.now()};save();}}else{T.i++;T.state={};}render();window.scrollTo(0,0);}
+  else if(a==='close'){if(P&&P.preview){P=null;S.view='app';S.role='teacher';S.tpage='editor';render();return;}P=null;toApp();}
+  else if(a==='next'){if(P.step===STEPS.length-1)finishLesson();else{P.step++;P.state={};render();window.scrollTo(0,0);}}
+  else if(a==='back'){if(P.step>0){P.step--;render();}}
+  else if(a==='rate'){S.rate[id]=(S.rate[id]===v?null:v);render();}
+  else if(a==='mc'){var e=P.ex[P.i],st2=P.state;st2.chosen=st2.chosen||[];if(st2.chosen.indexOf(i)>-1)return;st2.chosen.push(i);if(e.opts[i].ok)exOk();else{st2.missed=true;st2.msg='no';render();}}
+  else if(a==='ml'){P.state.selL=i;P.state.wrongR=null;render();}
+  else if(a==='mr'){var e2=P.ex[P.i],s2=P.state;if(s2.selL==null){toast('Pick an item on the left first.');return;}
+    var lid=e2.ids[s2.selL],rid=e2.right[i];s2.matched=s2.matched||[];
+    if(lid===rid){s2.matched.push(lid);s2.selL=null;s2.wrongR=null;if(s2.matched.length===e2.ids.length)exOk();else render();}
+    else{s2.missed=true;s2.wrongR=i;render();}}
+  else if(a==='ta'){var s3=P.state;s3.built=s3.built||[];s3.built.push(i);render();}
+  else if(a==='tr'){P.state.built.splice(i,1);render();}
+  else if(a==='check'){var e4=P.ex[P.i],b2=(P.state.built||[]).map(function(pi){return e4.pool[pi];});
+    if(b2.join('|')===e4.ans.join('|'))exOk();else{P.state.built=[];exMiss(tx('The answer is: ','الجواب: ')+(e4.raw?'<span class="tif">'+e4.ans.join('')+'</span>':ts(e4.ans.join(' '))));}}
+  else if(a==='exnext'){if(P.i===P.ex.length-1){P.step++;P.state={};}else{P.i++;P.state={};}render();window.scrollTo(0,0);}
+  else if(a==='review'){startReview();}
+  else if(a==='reveal'){R.show=true;render();}
+  else if(a==='grade'){var k2=R.q[R.i],c=S.cards[k2];
+    if(v==='good'){c.box=Math.min(c.box+1,5);c.due=Date.now()+INTERVAL[c.box]*86400000;toast(INTERVAL[c.box]?'Next review in '+INTERVAL[c.box]+' day'+(INTERVAL[c.box]===1?'':'s')+'.':'Back later today.');}
+    else{c.box=1;c.due=Date.now();}
+    R.graded++;R.i++;R.show=false;render();}
+  else if(a==='edit'){collectDraft();S.editId=id;draft=null;S.tpage='editor';render();window.scrollTo(0,0);}
+  else if(a==='vadd'){collectDraft();draft.vocab.push(['','']);render();}
+  else if(a==='vdel'){collectDraft();if(draft.vocab.length<=4){toast('A lesson needs at least 4 phrases for its exercises.');return;}draft.vocab.splice(i,1);render();}
+  else if(a==='esave'){collectDraft();var clean=draft.vocab.filter(function(v){return v[0].trim()&&v[1].trim();});
+    if(clean.length<4){toast('Fill in at least 4 phrases before saving.');return;}
+    S.edits[draft.id]={title:draft.title.trim()||ORIGINAL[draft.id].title,can:draft.can,pattern:draft.pattern,culture:draft.culture,mission:draft.mission,vocab:clean};
+    applyEdits();draft=null;save();render();toast('Lesson saved. Learners see the change right away.');}
+  else if(a==='erevert'){delete S.edits[S.editId];applyEdits();draft=null;save();render();toast('Restored the book version.');}
+  else if(a==='epreview'){collectDraft();startLesson(S.editId,true);}
+});
+function play(){}
+render();
+})();
+</script>
