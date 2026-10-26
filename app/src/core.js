@@ -75,6 +75,11 @@ var DEFAULT_FREE=LESSONS.filter(function(L){return L.free;}).map(function(L){ret
 function freeIds(){return S.freeIds||DEFAULT_FREE;}
 function isFree(L){return freeIds().indexOf(L.id)>-1;}
 function unlocked(L){if(isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
+/* Which tracks the learner sees: only what they own. A free-preview learner (owns nothing) sees the tracks that have free lessons. */
+var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free"); not saved */
+function ownedTrack(t){return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
+function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;
+  return TRACKS.filter(function(t){return !t.acad&&trackLessons(t.id).some(isFree);});}
 function totalItems(){var n=0;LESSONS.forEach(function(L){n+=L.vocab.length;});return n;}
 function audioCount(L){var n=0;L.vocab.forEach(function(v,i){if(S.audioNames[L.id+':'+i])n++;});return n;}
 function statusOf(L){return S.status[L.id]||'draft';}

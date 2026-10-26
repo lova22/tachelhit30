@@ -67,6 +67,7 @@ function vAuth(){
 /* ---------- learner area ---------- */
 var LNAV=[['home','Home','home'],['courses','My courses','book'],['review','Review','rev'],['words','My words','words'],['grammar','Grammar library','gram'],['verbs','Verb lab','verb'],['keyboard','Tifinagh keyboard','key'],['certs','Certificates','cert'],['account','Account','user']];
 function vLearner(){
+  var vis=visibleTracks();if(S.user&&vis.length&&!vis.some(function(t){return t.id===S.track;})&&PICK!==S.track)S.track=vis[0].id;
   var due=dueCount();
   var items=LNAV.map(function(x){return x[0]==='review'&&due?[x[0],x[1],x[2],due]:x;});
   var p=S.lpage,body=p==='home'?lHome():p==='courses'?lCourses():p==='words'?lWords():p==='certs'?lCerts():p==='grammar'?lGrammar():p==='verbs'?lVerbs():p==='keyboard'?lKeyboard():lAccount();
@@ -84,7 +85,8 @@ function lHome(){
   var goal='<div class="card stack"><span class="eyebrow">This week</span>'+weekStrip()+'<div class="row"><b class="num" style="font-size:1.3rem">'+lt+' lesson'+(lt===1?'':'s')+' today</b><span class="muted">'+(lt>=1?'Daily goal reached':'Daily goal: 1 lesson')+'</span></div><div class="bar-track"><div class="bar-fill'+(lt>=1?' good':'')+'" style="width:'+Math.min(100,lt*100)+'%"></div></div></div>';
   var tcard=function(x){var ls=trackLessons(x.id),d=doneIn(x.id),pc=Math.round(d/ls.length*100);
     return '<button class="card stack'+(x.acad?' acad':'')+'" style="text-align:left" data-act="opentrack" data-v="'+x.id+'"><span class="eyebrow">'+esc(x.level)+(x.acad&&!S.acad?(trackLessons(x.id).some(isFree)?' · 2 free lessons':' · Academy plan'):'')+'</span><h3>'+esc(x.acad?x.short:x.name)+'</h3><div class="bar-track"><div class="bar-fill" style="width:'+pc+'%"></div></div><span class="src num">'+d+' of '+ls.length+' lessons'+(S.certs[x.id]?' · certified':'')+'</span></button>';};
-  var tracks=COMM.map(tcard).join(''),atracks=ACADT.map(tcard).join('');
+  var vis=visibleTracks(),vc=COMM.filter(function(x){return vis.indexOf(x)>-1;}),va=ACADT.filter(function(x){return vis.indexOf(x)>-1;});
+  var tracks=vc.map(tcard).join(''),atracks=va.map(tcard).join('');
   var acadCard=S.acad?'<div class="card stack acad"><span class="acadmark">Academy</span><h2>Subscribed · '+(S.acad.cycle==='acad_year'?'yearly':'monthly')+'</h2><p class="muted">All '+acadCount()+' academic lessons, the grammar library and the verb lab are open.</p><div class="row"><button class="btn btn-primary" data-act="lnav" data-v="grammar">Grammar library</button><button class="btn" data-act="lnav" data-v="verbs">Verb lab</button></div></div>'
     :'<div class="card stack acad"><span class="acadmark">Academy</span><h2>Standard Amazigh, the academic way</h2><p class="muted">Tifinagh first, IRCAM grammar, '+acadCount()+' lessons. Separate subscription from $12 a month.</p><div class="row"><button class="btn btn-primary" data-act="buy" data-plan="acad_year">See the Academy plans</button><button class="btn" data-act="opentrack" data-v="sa1">Try Tifinagh free</button></div></div>';
   return '<div class="ph"><div class="t"><span class="eyebrow">Learner dashboard</span><h1 style="font-size:clamp(1.8rem,4.5vw,2.5rem);margin-top:4px">Hello, '+esc(S.user.name)+'</h1></div></div>'+
@@ -93,12 +95,13 @@ function lHome(){
    '<div class="grid2"><div class="card stack"><span class="eyebrow">Review</span><h2>'+due+' card'+(due===1?'':'s')+' due</h2><p class="muted">Five minutes of review keeps phrases from fading.</p><div><button class="btn" data-act="review"'+(Object.keys(S.cards).length?'':' disabled')+'>'+(due?'Review now':'Practice anyway')+'</button></div></div>'+
    (S.plan==='full'?'<div class="card stack"><span class="eyebrow">Your plan</span><h2>Complete course</h2><p class="muted">All '+commCount()+' spoken lessons unlocked.</p></div>':'<div class="card stack"><span class="eyebrow">Your plan</span><h2>'+(S.plan?'Tourist Express':'Free preview')+'</h2><p class="muted">'+(S.plan?'Add Beginner to Advanced: 38 more lessons.':'5 free lessons. Unlock the rest from $19.')+'</p><div><button class="btn btn-primary" data-act="buy" data-plan="'+(S.plan?'full':'')+'">See plans</button></div></div>')+'</div>'+
    acadCard+
-   '<h2 style="margin-top:6px">Spoken Tashelhit</h2><div class="grid3">'+tracks+'</div>'+
-   '<h2 style="margin-top:6px"><span class="acadmark" style="display:flex">Academy</span>Standard Amazigh</h2><div class="grid3">'+atracks+'</div>';
+   (vc.length?'<h2 style="margin-top:6px">Spoken Tashelhit</h2><div class="grid3">'+tracks+'</div>':'')+
+   (va.length?'<h2 style="margin-top:6px"><span class="acadmark" style="display:flex">Academy</span>Standard Amazigh</h2><div class="grid3">'+atracks+'</div>':'');
 }
 function lCourses(){
   var t=S.track,T=trackOf(t),ls=trackLessons(t);
-  var sg=function(list,lab){return '<div class="row"><span class="src" style="min-width:132px;font-weight:700">'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+list.map(function(x){return '<button data-act="track" data-v="'+x.id+'" aria-pressed="'+(x.id===t)+'">'+esc(x.acad?x.short:x.name)+'</button>';}).join('')+'</div></div>';};
+  var visT=visibleTracks();
+  var sg=function(list,lab){list=list.filter(function(x){return visT.indexOf(x)>-1||x.id===t;});if(!list.length)return '';return '<div class="row"><span class="src" style="min-width:132px;font-weight:700">'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+list.map(function(x){return '<button data-act="track" data-v="'+x.id+'" aria-pressed="'+(x.id===t)+'">'+esc(x.acad?x.short:x.name)+'</button>';}).join('')+'</div></div>';};
   var segs='<div class="stack" style="gap:8px">'+sg(COMM,'Spoken Tashelhit')+sg(ACADT,'Standard Amazigh Academy')+'</div>';
   var lockNote=T.acad&&!S.acad?'<div class="lock"><span style="flex:1;min-width:200px"><b>Academy subscription.</b> The first two Tifinagh lessons are free; the rest open with an Academy plan.</span><button class="btn btn-primary btn-sm" data-act="buy" data-plan="acad_year">See plans</button></div>':'';
   var rows=ls.map(function(L){var p=S.progress[L.id],u=unlocked(L);
@@ -118,7 +121,7 @@ function lWords(){
     var due=c.due<=now?'<span class="pill warn">Due now</span>':'<span class="src">in '+Math.max(1,Math.round((c.due-now)/86400000))+' d</span>';
     var hay=(v[0]+' '+v[1]+' '+L.title).toLowerCase();
     return '<tr data-hay="'+esc(hay)+'" data-track="'+L.track+'"><td class="wrap"><b>'+(L.letters?'<span class="big-glyph" style="font-size:1.6rem">'+v[1]+'</span>':ts(v[0]))+'</b></td><td class="wrap">'+esc(L.letters?'sound “'+v[0]+'”':v[1])+'</td><td>'+playBtn(k)+'</td><td><span class="strength" title="Box '+c.box+' of 5">'+bars+'</span></td><td>'+due+'</td><td class="wrap src">'+esc(L.title)+'</td></tr>';}).join('');ACAD=false;
-  var chips='<div class="chips"><button class="chip" data-act="wfilter" data-v="all" aria-pressed="true">All</button>'+TRACKS.map(function(t){return '<button class="chip" data-act="wfilter" data-v="'+t.id+'" aria-pressed="false">'+esc(t.acad?t.short:t.name)+'</button>';}).join('')+'</div>';
+  var chips='<div class="chips"><button class="chip" data-act="wfilter" data-v="all" aria-pressed="true">All</button>'+TRACKS.filter(function(t){return keys.some(function(k){return itemOf(k).L.track===t.id;});}).map(function(t){return '<button class="chip" data-act="wfilter" data-v="'+t.id+'" aria-pressed="false">'+esc(t.acad?t.short:t.name)+'</button>';}).join('')+'</div>';
   return '<div class="ph"><div class="t"><span class="eyebrow">My words</span><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">Your phrase bank</h1></div><button class="btn btn-primary" data-act="review">Review due phrases</button></div>'+
    '<div class="card stack"><div><label for="wsearch">Search your phrases</label><input class="field" id="wsearch" placeholder="Search in Tashelhit or English" autocomplete="off"></div>'+chips+'<span class="src num" id="wcount">'+keys.length+' phrases</span></div>'+
    '<div class="tablewrap"><table id="wtable"><thead><tr><th>Phrase</th><th>Meaning</th><th>Audio</th><th>Strength</th><th>Next review</th><th>Lesson</th></tr></thead><tbody>'+rows+'</tbody></table></div>';

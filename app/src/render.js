@@ -74,7 +74,7 @@ document.addEventListener('click',function(ev){
   else if(a==='role'){if(v==='teacher'&&!ADMIN)return;S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
   else if(a==='lnav'){if(v==='review'){if(!Object.keys(S.cards).length){toast('Finish a lesson first: its phrases come here for review.');return;}startReview();return;}S.lpage=v;wTrack='all';toApp();}
   else if(a==='tnav'){collectDraft();S.tpage=v;render();window.scrollTo(0,0);}
-  else if(a==='opentrack'){S.track=v;toApp('courses');}
+  else if(a==='opentrack'){S.track=v;PICK=v;toApp('courses');}
   else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.view='auth';render();window.scrollTo(0,0);}}
   else if(a==='demo'){login('demo@learner.test');}
   else if(a==='authmode'){S.authMode=S.authMode==='in'?'up':'in';render();}
@@ -110,7 +110,7 @@ document.addEventListener('click',function(ev){
   else if(a==='gopen'){S.gopen=v;render();var ge=document.getElementById('gr-'+v);if(ge)ge.scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='logout'){if(S.user&&S.user.real)api('/api/auth/sign-out',{}).catch(function(){});S.user=null;ADMIN=false;S.role='learner';closeModal();S.view='landing';render();}
   else if(a==='reset'){var sc=S.script;S=fresh();S.script=sc;S.view='landing';applyEdits();draft=null;closeModal();render();toast('Demo data cleared.');}
-  else if(a==='track'){S.track=v;render();}
+  else if(a==='track'){S.track=v;PICK=v;render();}
   else if(a==='ttrack'){S.ttrack=v;render();}
   else if(a==='wfilter'){wTrack=v;$$('[data-act=wfilter]').forEach(function(b){b.setAttribute('aria-pressed',b===t?'true':'false');});filterWords();}
   else if(a==='lesson'){startLesson(id);}
