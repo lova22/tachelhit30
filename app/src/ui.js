@@ -249,14 +249,14 @@ function tLessons(){
 var draft=null;
 function tEditor(){
   var L=BY[S.editId]||LESSONS[0];
-  if(!draft||draft.id!==L.id)draft={id:L.id,title:L.title,can:L.can,pattern:L.pattern,culture:L.culture,mission:L.mission,vocab:L.vocab.map(function(v){return v.slice();})};
+  if(!draft||draft.id!==L.id)draft={id:L.id,title:L.title,can:L.can,pattern:L.pattern,culture:L.culture,mission:L.mission,vocab:L.vocab.map(function(v){return v.slice();}),pid:L.pid.slice()};
   var opts=TRACKS.map(function(t){return '<optgroup label="'+esc(t.name)+'">'+trackLessons(t.id).map(function(x){return '<option value="'+x.id+'"'+(x.id===L.id?' selected':'')+'>'+x.n+'. '+esc(x.title)+'</option>';}).join('')+'</optgroup>';}).join('');
-  var vrows=draft.vocab.map(function(v,i){var k=L.id+':'+i,has=!!S.audioNames[k];
+  var vrows=draft.vocab.map(function(v,i){var k=L.id+':'+draft.pid[i],has=!!S.audioNames[k];
     return '<tr><td class="num">'+(i+1)+'</td><td><input class="field" data-vi="'+i+'" data-vf="0" value="'+esc(v[0])+'" aria-label="Tashelhit, phrase '+(i+1)+'" style="min-width:180px"></td><td><input class="field" data-vi="'+i+'" data-vf="1" value="'+esc(v[1])+'" aria-label="Meaning, phrase '+(i+1)+'" style="min-width:180px"></td>'+
      '<td><div class="row audcell">'+(has?playBtn(k)+'<span class="src" style="max-width:120px;overflow:hidden;text-overflow:ellipsis">'+esc(S.audioNames[k])+(AUD[k]?'':' (reload: re-upload)')+'</span>':'<span class="pill warn">No audio</span>')+
      '<button class="btn btn-sm rec'+(REC&&REC.k===k?' on':'')+'" data-act="rec" data-k="'+k+'" aria-label="'+(REC&&REC.k===k?'Stop recording':'Record')+' phrase '+(i+1)+'">'+(REC&&REC.k===k?'■ Stop':'● Record')+'</button>'+
      '<label class="btn btn-sm" style="margin:0">'+(has?'Replace file':'Upload')+'<input type="file" accept="audio/*" data-up="'+k+'" hidden></label></div></td>'+
-     '<td><button class="btn btn-sm" data-act="vdel" data-i="'+i+'" aria-label="Remove phrase '+(i+1)+'">Remove</button></td></tr>';}).join('');
+     '<td><div class="row" style="flex-wrap:nowrap"><button class="btn btn-sm" data-act="vmove" data-i="'+i+'" data-d="-1" aria-label="Move phrase '+(i+1)+' up"'+(i===0?' disabled':'')+'>↑</button><button class="btn btn-sm" data-act="vmove" data-i="'+i+'" data-d="1" aria-label="Move phrase '+(i+1)+' down"'+(i===draft.vocab.length-1?' disabled':'')+'>↓</button><button class="btn btn-sm" data-act="vdel" data-i="'+i+'" aria-label="Remove phrase '+(i+1)+'">Remove</button></div></td></tr>';}).join('');
   return '<div class="ph"><div class="t"><span class="eyebrow">Lesson editor</span><h1 style="font-size:clamp(1.7rem,4vw,2.4rem);margin-top:4px">'+esc(L.title)+'</h1><span class="src">'+esc(trackOf(L.track).name)+' · lesson '+L.n+' · book pp. '+esc(L.pages)+'</span></div>'+
    '<div class="row"><select class="field" data-act="pickedit" aria-label="Choose a lesson">'+opts+'</select>'+pillStatus(statusOf(L))+'</div></div>'+
    '<div class="card stack"><h3>Lesson text</h3><div class="formgrid"><div><label for="ed-title">Title</label><input class="field" id="ed-title" value="'+esc(draft.title)+'"></div><div><label for="ed-can">Goal (“By the end you can …”)</label><input class="field" id="ed-can" value="'+esc(draft.can)+'"></div></div>'+

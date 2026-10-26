@@ -7,6 +7,7 @@ var S=store.get('state',null)||fresh();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
 function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
+var NOCOLLECT=false; /* editor: skip re-reading the (stale) form once after add/move/remove */
 var AUD={}; /* audio URLs: blob URLs (this tab) or /api/audio/<key> (server) */
 var REC=null,SERVER_AUDIO=false;
 /* Content manager access: decided by the server (/api/me checks the signed-in email against ADMIN_EMAILS). Never stored in the browser. */
@@ -21,8 +22,10 @@ function admKey(){try{return localStorage.getItem('t30c_admkey')||'';}catch(e){r
 function sendAudio(k,blob){if(!admKey())return Promise.resolve(false);
   return fetch('/api/audio/'+akey(k),{method:'PUT',headers:{'Authorization':'Bearer '+admKey(),'Content-Type':(blob.type||'audio/webm').split(';')[0]},body:blob}).then(function(r){return r.ok;}).catch(function(){return false;});}
 /* On load: ask the server which phrases have a recording; learners play them from /api/audio/<key>. */
-function loadServerAudio(){fetch('/api/audio').then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.keys)return;SERVER_AUDIO=true;
-  var on={};j.keys.forEach(function(n){var k=n.replace('_',':');on[k]=1;if(!AUD[k]){AUD[k]='/api/audio/'+n;S.audioNames[k]=S.audioNames[k]||'server';}});
+function loadServerAudio(){fetch('/api/audio').then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.keys)return;SERVER_AUDIO=j.configured!==false;
+  var on={},vers=j.versions||{};
+  /* old keys (t1_0) map to t1:p0; new keys (t1_p0) win when both exist */
+  j.keys.slice().sort(function(a,b){return (/_\d+$/.test(b)?1:0)-(/_\d+$/.test(a)?1:0);}).forEach(function(n){var m=/^([a-z0-9]+)_([a-z0-9]+)$/.exec(n);if(!m)return;var k=m[1]+':'+(/^\d+$/.test(m[2])?'p'+m[2]:m[2]);on[k]=1;AUD[k]='/api/audio/'+n+(vers[n]?'?v='+vers[n]:'');S.audioNames[k]=S.audioNames[k]||'server';});
   for(var nk in S.audioNames){if(S.audioNames[nk]==='server'&&!on[nk]){delete S.audioNames[nk];}}
   render();}).catch(function(){});}
 
@@ -56,9 +59,12 @@ function syncProgress(){
   }).catch(function(){});}
 
 /* ---------- content ---------- */
+/* Stable phrase ids: pid[i] belongs to vocab[i] and never changes when phrases are reordered or removed. Original content gets p0,p1,... (the old positions, so old recordings keep matching). */
+LESSONS.forEach(function(L){if(!L.pid||L.pid.length!==L.vocab.length)L.pid=L.vocab.map(function(v,i){return 'p'+i;});});
+function newPid(L,used){var p;do{p='n'+Math.random().toString(36).slice(2,8);}while(used.indexOf(p)>-1);return p;}
 var ORIGINAL={};LESSONS.forEach(function(L){ORIGINAL[L.id]=JSON.parse(JSON.stringify(L));});
 var BY={};
-function applyEdits(){LESSONS.forEach(function(L,i){var o=JSON.parse(JSON.stringify(ORIGINAL[L.id])),e=S.edits[L.id];if(e){for(var k in e)o[k]=e[k];}
+function applyEdits(){LESSONS.forEach(function(L,i){var o=JSON.parse(JSON.stringify(ORIGINAL[L.id])),e=S.edits[L.id];if(e){for(var k in e)o[k]=e[k];if(e.vocab&&(!e.pid||e.pid.length!==e.vocab.length))o.pid=e.vocab.map(function(v,i){return 'p'+i;});}
   for(var k2 in o)L[k2]=o[k2];BY[L.id]=L;});
   LESSONS.forEach(function(L,i){L.n=LESSONS.filter(function(x,j){return x.track===L.track&&j<=i;}).length;});}
 applyEdits();
@@ -81,7 +87,7 @@ function ownedTrack(t){return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.in
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;
   return TRACKS.filter(function(t){return !t.acad&&trackLessons(t.id).some(isFree);});}
 function totalItems(){var n=0;LESSONS.forEach(function(L){n+=L.vocab.length;});return n;}
-function audioCount(L){var n=0;L.vocab.forEach(function(v,i){if(S.audioNames[L.id+':'+i])n++;});return n;}
+function audioCount(L){var n=0;L.vocab.forEach(function(v,i){if(S.audioNames[L.id+':'+L.pid[i]])n++;});return n;}
 function statusOf(L){return S.status[L.id]||'draft';}
 
 /* ---------- helpers ---------- */
@@ -103,8 +109,11 @@ function fmtDate(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{day:'
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show');},2600);}
 var PLAYSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>';
 function playBtn(key){var real=key&&AUD[key];return '<button class="play'+(real?' real':'')+'" data-act="play" data-k="'+esc(key||'')+'" aria-label="'+(real?'Play recording':'Play audio (placeholder)')+'">'+PLAYSVG+'</button>';}
-function cardKey(L,i){return L.id+':'+i;}
-function itemOf(key){var p=key.split(':');var L=BY[p[0]];return {L:L,v:L&&L.vocab[+p[1]]};}
+function cardKey(L,i){return L.id+':'+L.pid[i];}
+function itemOf(key){var p=key.split(':');var L=BY[p[0]];var i=L?L.pid.indexOf(p[1]):-1;return {L:L,v:i>-1?L.vocab[i]:undefined,i:i};}
+/* One-time move of old position keys (t1:3) to stable ids (t1:p3) in cards, ratings and recording names. */
+function migrateKeys(){var ch=false;['cards','rate','audioNames'].forEach(function(f){var o=S[f];if(!o)return;Object.keys(o).forEach(function(k){var m=/^([a-z0-9]+):(\d+)$/.exec(k);if(m){var nk=m[1]+':p'+m[2];if(!(nk in o))o[nk]=o[k];delete o[k];ch=true;}});});if(ch)save();}
+migrateKeys();
 function dueCount(){var n=0,now=Date.now();for(var k in S.cards){if(S.cards[k].due<=now&&itemOf(k).v)n++;}return n;}
 function doneIn(t){return trackLessons(t).filter(function(L){return S.progress[L.id]&&S.progress[L.id].done;}).length;}
 function doneAll(){var n=0;for(var k in S.progress)if(S.progress[k].done)n++;return n;}

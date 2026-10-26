@@ -5,7 +5,7 @@ function fixDir(){var rx=/[؀-ۿ]/;
     if(el.querySelector('div,p,ul,ol,table,h1,h2,h3,button,li,td'))return;
     el.setAttribute('dir','auto');el.classList.add('rtl');});}
 function render(){
-  if(S.view==='app'&&S.role==='teacher'&&ADMIN&&S.tpage==='editor')collectDraft();
+  if(S.view==='app'&&S.role==='teacher'&&ADMIN&&S.tpage==='editor'){if(NOCOLLECT)NOCOLLECT=false;else collectDraft();}
   var h;ACAD=(S.view==='lesson'&&P&&isAcad(BY[P.id].track))||(S.view==='test'&&T&&isAcad(T.track));AR=!!((S.view==='lesson'&&P&&isAr(BY[P.id].track))||(S.view==='test'&&T&&isAr(T.track)));
   if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
   else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
@@ -142,11 +142,12 @@ document.addEventListener('click',function(ev){
     else{c.box=1;c.due=Date.now();}
     R.graded++;R.i++;R.show=false;render();}
   else if(a==='edit'){collectDraft();S.editId=id;draft=null;S.tpage='editor';render();window.scrollTo(0,0);}
-  else if(a==='vadd'){collectDraft();draft.vocab.push(['','']);render();}
-  else if(a==='vdel'){collectDraft();if(draft.vocab.length<=4){toast('A lesson needs at least 4 phrases for its exercises.');return;}draft.vocab.splice(i,1);render();}
-  else if(a==='esave'){collectDraft();var clean=draft.vocab.filter(function(v){return v[0].trim()&&v[1].trim();});
+  else if(a==='vadd'){collectDraft();draft.vocab.push(['','']);draft.pid.push(newPid(BY[draft.id],draft.pid));NOCOLLECT=true;render();}
+  else if(a==='vmove'){collectDraft();var d=+t.getAttribute('data-d'),j=i+d;if(j<0||j>=draft.vocab.length)return;[draft.vocab,draft.pid].forEach(function(arr){var x=arr[i];arr[i]=arr[j];arr[j]=x;});NOCOLLECT=true;render();}
+  else if(a==='vdel'){collectDraft();if(draft.vocab.length<=4){toast('A lesson needs at least 4 phrases for its exercises.');return;}draft.vocab.splice(i,1);draft.pid.splice(i,1);NOCOLLECT=true;render();}
+  else if(a==='esave'){collectDraft();var keep=draft.vocab.map(function(v){return !!(v[0].trim()&&v[1].trim());}),clean=draft.vocab.filter(function(v,x){return keep[x];}),cpid=draft.pid.filter(function(p,x){return keep[x];});
     if(clean.length<4){toast('Fill in at least 4 phrases before saving.');return;}
-    S.edits[draft.id]={title:draft.title.trim()||ORIGINAL[draft.id].title,can:draft.can,pattern:draft.pattern,culture:draft.culture,mission:draft.mission,vocab:clean};
+    S.edits[draft.id]={title:draft.title.trim()||ORIGINAL[draft.id].title,can:draft.can,pattern:draft.pattern,culture:draft.culture,mission:draft.mission,vocab:clean,pid:cpid};
     applyEdits();draft=null;save();render();toast('Lesson saved. Learners see the change right away.');}
   else if(a==='erevert'){delete S.edits[S.editId];applyEdits();draft=null;save();render();toast('Restored the book version.');}
   else if(a==='epreview'){collectDraft();startLesson(S.editId,true);}
