@@ -1,0 +1,9 @@
+---
+// Frame for one dictionary entry. /dictionary/<slug>/ is rendered on the server (functions/dictionary/[slug].js)
+// and fills the placeholders below. This page itself is not linked, not in the sitemap and sends noindex.
+import Base from '../layouts/Base.astro';
+---
+<Base title="%%TITLE%%" description="%%DESC%%" breadcrumbs={[{ name: 'Dictionary', path: '/dictionary/' }]}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'DefinedTerm', name: '%%JNAME%%', description: '%%JDESC%%', inDefinedTermSet: 'Amazigh dictionary' }]}>
+  %%ENTRY%%
+</Base>

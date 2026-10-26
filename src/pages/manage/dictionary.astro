@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Dictionary manager | Tachelhit 30" description="Content manager: review and publish dictionary entries." noindex>
+  <h1>Dictionary manager</h1>
+  <p class="lead">Only entries you publish here are visible to the public. Publishing needs Latin, Tifinagh, French, Arabic and English.</p>
+  <div id="gate" class="note">Checking your sign-in…</div>
+  <div id="app" hidden>
+    <div class="row" id="tabs" role="tablist" aria-label="Status"></div>
+    <div class="row">
+      <input type="text" id="q" placeholder="Search entries…" aria-label="Search entries" style="max-width:340px" />
+      <button class="btn btn-primary" id="new" type="button">New entry</button>
+    </div>
+    <div class="row noprint" id="bulk">
+      <label><input type="checkbox" id="all" /> Select all shown</label>
+      <button class="btn btn-sm" data-bulk="review" type="button">Send selected to review</button>
+      <button class="btn btn-sm btn-primary" data-bulk="published" type="button">Publish selected</button>
+      <button class="btn btn-sm" data-bulk="draft" type="button">Back to draft</button>
+    </div>
+    <p class="sub" id="msg" aria-live="polite"></p>
+    <div id="editor"></div>
+    <div class="res" id="list"></div>
+    <p><button class="btn" id="more" type="button" hidden>Show more</button></p>
+  </div>
+  <style>
+    .mrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+    .mrow .w{font-family:var(--tif);font-size:1.6rem;line-height:1.2}
+    .mrow .w small{font-family:var(--body);font-size:.92rem;color:var(--muted)}
+    .mrow .m{color:var(--muted);font-size:.93rem}
+    .mrow .miss{color:var(--gold);font-weight:700;font-size:.85rem}
+    .form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .form input,.form textarea{font-size:1rem;padding:9px 12px;font-weight:400}
+    .form textarea{min-height:70px}
+    .wide{grid-column:1/-1}
+    .exrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px}
+  </style>
+  <script>
+    import { convert } from '../../lib/tifconvert.js';
+    const $ = id => document.getElementById(id);
+    const state = { status: 'draft', q: '', offset: 0, rows: [], total: 0, counts: {}, sel: new Set(), editing: null };
+    const MISS = { latin: 'Latin', tifinagh: 'Tifinagh', french: 'French', arabic: 'Arabic', english: 'English' };
+    const msg = (t, bad) => { $('msg').textContent = t || ''; $('msg').style.color = bad ? 'var(--gold)' : ''; };
+    async function api(path, body) {
+      const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+      if (!r.ok) { let t = ''; try { t = (await r.json()).error; } catch {} throw new Error(t || ('Error ' + r.status)); }
+      return r.json();
+    }
+    function tabs() {
+      const box = $('tabs'); box.textContent = '';
+      [['draft', 'Draft'], ['review', 'In review'], ['published', 'Published'], ['all', 'All']].forEach(([k, label]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm' + (state.status === k ? ' btn-primary' : '');
+        const n = k === 'all' ? ['draft', 'review', 'published'].reduce((a, x) => a + (state.counts[x] || 0), 0) : (state.counts[k] || 0);
+        b.textContent = label + ' (' + n + ')'; b.addEventListener('click', () => { state.status = k; load(true); }); box.append(b);
+      });
+    }
+    function rowEl(r) {
+      const d = document.createElement('div'); d.className = 'mrow';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = state.sel.has(r.id); cb.setAttribute('aria-label', 'Select ' + r.latin);
+      cb.addEventListener('change', () => { cb.checked ? state.sel.add(r.id) : state.sel.delete(r.id); });
+      const mid = document.createElement('div');
+      const w = document.createElement('div'); w.className = 'w';
+      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif || '—'; w.append(tf);
+      const sm = document.createElement('small'); sm.textContent = '  ' + r.latin + (r.pos ? ' · ' + r.pos : '') + ' · ' + r.status; w.append(sm);
+      const m = document.createElement('div'); m.className = 'm'; m.textContent = [r.en, r.fr, r.ar].filter(Boolean).join(' · ');
+      mid.append(w, m);
+      if (r.missing.length && r.status !== 'published') { const x = document.createElement('div'); x.className = 'miss'; x.textContent = 'Missing: ' + r.missing.map(k => MISS[k]).join(', '); mid.append(x); }
+      const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'btn btn-sm'; ed.textContent = 'Edit'; ed.addEventListener('click', () => edit(r));
+      d.append(cb, mid, ed); return d;
+    }
+    function draw() { tabs(); const l = $('list'); l.textContent = ''; state.rows.forEach(r => l.append(rowEl(r))); $('more').hidden = state.rows.length >= state.total; $('all').checked = false; msg(state.total ? '' : 'Nothing here.'); }
+    async function load(reset) {
+      if (reset) { state.offset = 0; state.rows = []; }
+      try {
+        const j = await api('/api/dict-admin?status=' + state.status + '&q=' + encodeURIComponent(state.q) + '&offset=' + state.offset + '&limit=50');
+        state.counts = j.counts; state.total = j.total; state.rows = state.rows.concat(j.rows); state.offset = state.rows.length; draw();
+      } catch (e) { msg(e.message, true); }
+    }
+    function field(label, name, v, opts = {}) {
+      const l = document.createElement('label'); l.textContent = label; if (opts.wide) l.className = 'wide';
+      const i = document.createElement(opts.area ? 'textarea' : 'input'); if (!opts.area) i.type = 'text'; i.name = name; i.value = v || '';
+      if (opts.dir) i.dir = opts.dir; if (opts.lang) i.lang = opts.lang; l.append(i); return l;
+    }
+    function exEl(x) {
+      const d = document.createElement('div'); d.className = 'exrow';
+      [['tif', 'Tifinagh'], ['latin', 'Latin'], ['en', 'English'], ['fr', 'French'], ['ar', 'Arabic']].forEach(([k, lab]) => { const f = field(lab, 'ex_' + k, x[k]); if (k === 'ar') f.firstElementChild.dir = 'rtl'; d.append(f); });
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-sm'; rm.textContent = 'Remove example'; rm.addEventListener('click', () => d.remove()); d.append(rm); return d;
+    }
+    function edit(r) {
+      state.editing = r ? r.id : 0;
+      const e = r || { latin: '', tif: '', pos: '', en: '', fr: '', ar: '', note: '', examples: [], missing: [], status: 'draft' };
+      const box = $('editor'); box.textContent = '';
+      const card = document.createElement('div'); card.className = 'card'; card.style.margin = '12px 0';
+      const h = document.createElement('h3'); h.textContent = r ? 'Edit entry' : 'New entry'; card.append(h);
+      const form = document.createElement('form'); form.className = 'form';
+      form.append(field('Latin (IRCAM)', 'latin', e.latin), field('Tifinagh-IRCAM', 'tif', e.tif, { lang: 'zgh' }), field('Part of speech (noun, verb, adjective…)', 'pos', e.pos),
+        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }));
+      const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples (shown publicly only when all four languages are filled)'; exWrap.append(exH);
+      const exList = document.createElement('div'); (e.examples || []).forEach(x => exList.append(exEl(x))); exWrap.append(exList);
+      const add = document.createElement('button'); add.type = 'button'; add.className = 'btn btn-sm'; add.textContent = 'Add example'; add.style.marginTop = '8px'; add.addEventListener('click', () => exList.append(exEl({}))); exWrap.append(add);
+      form.append(exWrap); card.append(form);
+      const warn = document.createElement('p'); warn.className = 'sub'; warn.textContent = 'Tifinagh from Latin is a script conversion only, not a translation. Check the result.'; card.append(warn);
+      const bar = document.createElement('div'); bar.className = 'row';
+      const btn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = t; b.addEventListener('click', fn); bar.append(b); return b; };
+      const collect = () => {
+        const v = n => form.elements[n] ? form.elements[n].value : '';
+        const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); return o; });
+        return { id: state.editing || undefined, latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), examples: ex };
+      };
+      const save = async () => (await api('/api/dict-admin', { action: 'save', entry: collect() })).entry;
+      btn('Tifinagh from Latin', '', () => { const l = form.elements.latin.value; const c = convert(l); form.elements.tif.value = c.out; if (c.unknown.length) msg('Check these characters: ' + c.unknown.join(' '), true); });
+      btn('Save', 'btn-primary', async () => { try { const s = await save(); msg('Saved.'); await load(true); edit(s); } catch (x) { msg(x.message, true); } });
+      btn('Save and send to review', '', async () => { try { const s = await save(); await api('/api/dict-admin', { action: 'status', ids: [s.id], status: 'review' }); msg('Sent to review.'); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
+      btn('Approve and publish', 'btn-primary', async () => { try { const s = await save(); const j = await api('/api/dict-admin', { action: 'status', ids: [s.id], status: 'published' }); if (j.skipped.length) { msg('Not published. Missing: ' + j.skipped[0].missing.map(k => MISS[k]).join(', '), true); await load(true); edit(s); return; } msg('Published.'); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
+      if (r && e.status === 'published') btn('Unpublish', '', async () => { await api('/api/dict-admin', { action: 'status', ids: [r.id], status: 'review' }); msg('Unpublished: back in review.'); box.textContent = ''; load(true); });
+      if (r && e.status === 'draft') btn('Delete draft', '', async () => { if (!confirm('Delete this draft?')) return; try { await api('/api/dict-admin', { action: 'delete', id: r.id }); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
+      btn('Close', '', () => { box.textContent = ''; });
+      card.append(bar); box.append(card); card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('[data-bulk]').forEach(b => b.addEventListener('click', async () => {
+      const ids = [...state.sel]; if (!ids.length) { msg('Select entries first.', true); return; }
+      if (b.dataset.bulk === 'published' && !confirm('Publish ' + ids.length + ' entries? They become visible to everyone.')) return;
+      try {
+        const j = await api('/api/dict-admin', { action: 'status', ids, status: b.dataset.bulk }); state.sel.clear();
+        await load(true);
+        msg(j.changed + ' updated.' + (j.skipped.length ? ' Not published (incomplete): ' + j.skipped.slice(0, 8).map(s => s.latin + ' [' + s.missing.join(', ') + ']').join('; ') + (j.skipped.length > 8 ? '…' : '') : ''), j.skipped.length > 0);
+      } catch (x) { msg(x.message, true); }
+    }));
+    $('all').addEventListener('change', e => { state.rows.forEach(r => e.target.checked ? state.sel.add(r.id) : state.sel.delete(r.id)); document.querySelectorAll('.mrow input[type=checkbox]').forEach(c => { c.checked = e.target.checked; }); });
+    $('new').addEventListener('click', () => edit(null));
+    $('more').addEventListener('click', () => load(false));
+    let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); load(true); }, 250); });
+    (async () => {
+      try {
+        const me = await (await fetch('/api/me')).json();
+        if (!me.admin) { $('gate').innerHTML = 'This page is for the content manager. <a href="/">Sign in</a> with the manager account, then come back.'; return; }
+        $('gate').hidden = true; $('app').hidden = false; load(true);
+      } catch (e) { $('gate').textContent = 'Could not check your sign-in. Please reload.'; }
+    })();
+  </script>
+</Base>

@@ -1,0 +1,50 @@
+// Shared rules for the dictionary. Everything that decides what is public lives here.
+
+// Search skeleton: lower case, no accents or dots, and the keyboard spellings of the special letters
+// (gh = ɣ, sh = c, kh = x, 3 = ɛ, 7 = ḥ) collapse to one form, so "tamghart" finds "tamɣart".
+export function skel(s) {
+  let t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  t = t.replace(/[ɣġ]/g, 'gh').replace(/[ɛε]/g, '3').replace(/š/g, 'sh').replace(/ʷ/g, 'w');
+  t = t.replace(/c/g, 'sh').replace(/x/g, 'kh').replace(/7/g, 'h');
+  return t.replace(/\s+/g, ' ').trim();
+}
+// Plain fold for French and English text: lower case, no accents. The Amazigh letter rules above are not applied to it.
+export function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+// The patterns a search term is matched with: as Amazigh Latin, as plain French/English, and as Arabic.
+export function patterns(q) { return [...new Set([skel(q), fold(q), arNorm(q)].filter(Boolean))]; }
+export function arNorm(s) {
+  return String(s || '').replace(/[ً-ٰٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim();
+}
+const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
+
+export function cleanExamples(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 8).map(x => ({
+    tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400),
+  })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
+}
+export function cleanEntry(b) {
+  return {
+    latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400),
+    note: clean(b.note, 1000), source: clean(b.source, 120), examples: cleanExamples(b.examples),
+  };
+}
+// What is missing before an entry may be published. An empty list means it is complete.
+export function missing(e) {
+  const m = [];
+  if (!e.latin) m.push('latin'); if (!e.tif) m.push('tifinagh'); if (!e.fr) m.push('french'); if (!e.ar) m.push('arabic'); if (!e.en) m.push('english');
+  return m;
+}
+export function searchText(e) {
+  return [skel(e.latin), e.tif, fold(e.fr), arNorm(e.ar), fold(e.en)].filter(Boolean).join(' ');
+}
+export function slugOf(latin) {
+  return skel(latin).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'entry';
+}
+export function parseExamples(s) { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; } }
+// Examples are public only when they are complete, like the entry itself.
+export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
+export function publicRow(r) {
+  return { slug: r.slug, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, examples: publicExamples(r.examples) };
+}
+export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

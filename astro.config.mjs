@@ -1,5 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { SITE_URL } from './src/site.config.mjs';
+import { SITE_URL, FEATURES } from './src/site.config.mjs';
 // The domain lives in src/site.config.mjs.
-export default defineConfig({ site: SITE_URL, trailingSlash: 'ignore', integrations: [sitemap()] });
+// Left out of the sitemap: the internal entry template, the manager screen, and the dictionary search page until it is switched on.
+const hidden = ['/dictionary-entry-template', '/manage/'];
+export default defineConfig({
+  site: SITE_URL, trailingSlash: 'ignore',
+  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (FEATURES.dictionary || !page.includes('/dictionary')) })],
+});

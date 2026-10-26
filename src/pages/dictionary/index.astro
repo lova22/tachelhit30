@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { FEATURES } from '../../site.config.mjs';
+---
+<Base title="Amazigh dictionary: Tifinagh to English, French and Arabic | Tachelhit 30"
+  description="Search Standard Amazigh words in Tifinagh-IRCAM with meanings in English, French and Arabic. Every entry is reviewed before it is published."
+  breadcrumbs={[{ name: 'Free tools', path: '/tools/' }, { name: 'Dictionary', path: '/dictionary/' }]} noindex={!FEATURES.dictionary}>
+  <h1>Amazigh dictionary</h1>
+  <p class="lead">Standard Amazigh in Tifinagh-IRCAM, with meanings in English, French and Arabic. Type in Tifinagh, in Latin letters (gh, sh, kh, 3 and 7 work too) or in English, French or Arabic.</p>
+  <form class="search" id="f" role="search" style="margin-top:18px">
+    <input type="text" id="q" name="q" placeholder="Search a word…" aria-label="Search the dictionary" autocomplete="off" />
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
+  <div class="res" id="res"></div>
+  <p><button class="btn" id="more" type="button" hidden>Show more</button></p>
+  <div class="note">Every entry is checked by a person before it is published. No automatic translation is used. Found a mistake? <a href="/contact/">Tell us</a>.</div>
+  <script>
+    const q = document.getElementById('q'), res = document.getElementById('res'), count = document.getElementById('count'), more = document.getElementById('more');
+    let offset = 0, term = '', t, total = 0;
+    function row(r) {
+      const a = document.createElement('a'); a.className = 'hit'; a.href = '/dictionary/' + r.slug + '/';
+      const w = document.createElement('div'); w.className = 'w';
+      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif; w.append(tf);
+      const sm = document.createElement('small'); sm.textContent = r.latin + (r.pos ? ' · ' + r.pos : ''); w.append(sm);
+      const m = document.createElement('div'); m.className = 'm';
+      m.innerHTML = '<b></b> · <span></span> · <span dir="rtl" lang="ar"></span>';
+      m.children[0].textContent = r.en; m.children[1].textContent = r.fr; m.children[2].textContent = r.ar;
+      a.append(w, m); return a;
+    }
+    async function load(reset) {
+      if (reset) { offset = 0; res.textContent = ''; }
+      try {
+        const r = await fetch('/api/dictionary?limit=24&offset=' + offset + '&q=' + encodeURIComponent(term));
+        const j = await r.json(); total = j.total || 0;
+        j.rows.forEach(x => res.append(row(x))); offset += j.rows.length;
+        count.textContent = total === 0 ? (term ? 'No entry found for “' + term + '”.' : 'The dictionary is opening soon. Entries appear here once they have been reviewed.') : total + (total === 1 ? ' entry' : ' entries');
+        more.hidden = offset >= total;
+      } catch (e) { count.textContent = 'The dictionary is not available right now. Please try again.'; }
+    }
+    document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); term = q.value.trim(); load(true); });
+    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { term = q.value.trim(); load(true); }, 250); });
+    more.addEventListener('click', () => load(false));
+    load(true);
+  </script>
+</Base>

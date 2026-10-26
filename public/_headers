@@ -17,3 +17,10 @@
 
 /icons/*
   Cache-Control: public, max-age=604800
+
+/dictionary-entry-template/*
+  X-Robots-Tag: noindex
+
+/manage/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
