@@ -131,3 +131,5 @@ details.faq p{color:var(--muted);margin:.6em 0 0}
 .search{display:flex;gap:10px;flex-wrap:wrap}
 .search input{flex:1;min-width:200px}
 [hidden]{display:none!important}
+.pl{font-size:1.35rem;font-weight:700;color:var(--ink);font-family:var(--display)}
+.phrase p{margin:5px 0;color:var(--ink)}

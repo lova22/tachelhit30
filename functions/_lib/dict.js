@@ -15,6 +15,16 @@ export function patterns(q) { return [...new Set([skel(q), fold(q), arNorm(q)].f
 export function arNorm(s) {
   return String(s || '').replace(/[ً-ٰٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim();
 }
+// Phrase categories: key -> [title, one-line description]. Add a line here to open a new category.
+export const PHRASE_CATS = {
+  greetings: ['Greetings', 'Hello, how are you, thanks and goodbye.'],
+  introductions: ['Introductions', 'Your name, where you are from, and asking the same of others.'],
+  understanding: ['Understanding and being understood', 'I do not understand, please repeat, speak slowly.'],
+  shopping: ['Shopping and prices', 'Asking the price, bargaining, paying.'],
+  restaurant: ['Café and restaurant', 'Ordering food and drinks, asking for the bill.'],
+  taxi: ['Taxis, buses and directions', 'Getting around and finding your way.'],
+  numbers: ['Numbers and dates', 'Counting, days of the week, months.'],
+};
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 
 export function cleanExamples(list) {
@@ -27,12 +37,14 @@ export function cleanEntry(b) {
   return {
     latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400),
     note: clean(b.note, 1000), source: clean(b.source, 120), examples: cleanExamples(b.examples),
+    kind: b.kind === 'phrase' ? 'phrase' : 'word', cat: b.kind === 'phrase' && PHRASE_CATS[b.cat] ? b.cat : '',
   };
 }
 // What is missing before an entry may be published. An empty list means it is complete.
 export function missing(e) {
   const m = [];
-  if (!e.latin) m.push('latin'); if (!e.tif) m.push('tifinagh'); if (!e.fr) m.push('french'); if (!e.ar) m.push('arabic'); if (!e.en) m.push('english');
+  // A word needs Tifinagh. A phrase may be spoken-form only: Tifinagh is shown when it has been filled and reviewed.
+  if (!e.latin) m.push('latin'); if (!e.tif && e.kind !== 'phrase') m.push('tifinagh'); if (e.kind === 'phrase' && !e.cat) m.push('category'); if (!e.fr) m.push('french'); if (!e.ar) m.push('arabic'); if (!e.en) m.push('english');
   return m;
 }
 export function searchText(e) {
@@ -45,6 +57,6 @@ export function parseExamples(s) { try { const a = JSON.parse(s); return Array.i
 // Examples are public only when they are complete, like the entry itself.
 export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
 export function publicRow(r) {
-  return { slug: r.slug, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, examples: publicExamples(r.examples) };
+  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, examples: publicExamples(r.examples) };
 }
 export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

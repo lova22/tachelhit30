@@ -10,7 +10,7 @@ export async function onRequestGet({ params, request, env, next }) {
   const slug = String(params.slug || '').toLowerCase();
   if (!slug || !/^[a-z0-9-]{1,70}$/.test(slug)) return next();
   let row;
-  try { row = await env.DB.prepare("SELECT * FROM dictionary_entries WHERE slug = ?1 AND status = 'published'").bind(slug).first(); } catch { return new Response('unavailable', { status: 503 }); }
+  try { row = await env.DB.prepare("SELECT * FROM dictionary_entries WHERE slug = ?1 AND status = 'published' AND kind = 'word'").bind(slug).first(); } catch { return new Response('unavailable', { status: 503 }); }
   const origin = new URL(request.url).origin;
   if (!row) {
     const nf = await env.ASSETS.fetch(new URL('/dictionary/', origin));

@@ -3,8 +3,8 @@ import sitemap from '@astrojs/sitemap';
 import { SITE_URL, FEATURES } from './src/site.config.mjs';
 // The domain lives in src/site.config.mjs.
 // Left out of the sitemap: the internal entry template, the manager screen, and the dictionary search page until it is switched on.
-const hidden = ['/dictionary-entry-template', '/manage/'];
+const hidden = ['/dictionary-entry-template', '/phrases-template', '/manage/'];
 export default defineConfig({
   site: SITE_URL, trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (FEATURES.dictionary || !page.includes('/dictionary')) })],
+  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (FEATURES.dictionary || !page.includes('/dictionary')) && (FEATURES.phrases || !page.includes('/phrases')) })],
 });

@@ -26,11 +26,13 @@ export async function onRequestGet({ request, env }) {
   const limit = Math.min(Math.max(parseInt(u.searchParams.get('limit') || '50', 10) || 50, 1), 200);
   const offset = Math.max(parseInt(u.searchParams.get('offset') || '0', 10) || 0, 0);
   const conds = [], args = [];
+  const kind = u.searchParams.get('kind');
+  if (kind === 'word' || kind === 'phrase') { args.push(kind); conds.push('kind = ?' + args.length); }
   if (['draft', 'review', 'published'].includes(status)) { args.push(status); conds.push('status = ?' + args.length); }
   if (q) { const ps = patterns(q), idx = ps.map(p => { args.push('%' + like(p) + '%'); return args.length; }); conds.push('(' + idx.map(i => `search LIKE ?${i} ESCAPE '\\'`).join(' OR ') + ')'); }
   const where = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
   const counts = { draft: 0, review: 0, published: 0 };
-  const c = await env.DB.prepare('SELECT status, COUNT(*) n FROM dictionary_entries GROUP BY status').all();
+  const c = await env.DB.prepare('SELECT status, COUNT(*) n FROM dictionary_entries ' + (kind === 'word' || kind === 'phrase' ? "WHERE kind = '" + kind + "' " : '') + 'GROUP BY status').all();
   c.results.forEach(x => { counts[x.status] = x.n; });
   const t = await env.DB.prepare('SELECT COUNT(*) n FROM dictionary_entries ' + where).bind(...args).first();
   const { results } = await env.DB.prepare(`SELECT * FROM dictionary_entries ${where} ORDER BY skel_latin, id LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
@@ -54,13 +56,13 @@ export async function onRequestPost({ request, env }) {
       let status = old.status;
       if (status === 'published' && missing(e).length) status = 'review';
       const slug = sk === old.skel_latin ? old.slug : await uniqueSlug(env, slugOf(e.latin), id);
-      await env.DB.prepare('UPDATE dictionary_entries SET slug=?1, latin=?2, tif=?3, pos=?4, fr=?5, ar=?6, en=?7, note=?8, examples=?9, skel_latin=?10, search=?11, status=?12, updated_at=?13 WHERE id=?14')
-        .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, sk, st, status, now, id).run();
+      await env.DB.prepare('UPDATE dictionary_entries SET slug=?1, latin=?2, tif=?3, pos=?4, fr=?5, ar=?6, en=?7, note=?8, examples=?9, skel_latin=?10, search=?11, status=?12, updated_at=?13, kind=?15, cat=?16 WHERE id=?14')
+        .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, sk, st, status, now, id, e.kind, e.cat).run();
       return Response.json({ entry: full(await env.DB.prepare('SELECT * FROM dictionary_entries WHERE id = ?1').bind(id).first()) });
     }
     const slug = await uniqueSlug(env, slugOf(e.latin), 0);
-    const r = await env.DB.prepare('INSERT INTO dictionary_entries (slug, latin, tif, pos, fr, ar, en, note, examples, source, skel_latin, search, status, created_at, updated_at) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,\'draft\',?13,?13)')
-      .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, e.source || 'manual', sk, st, now).run();
+    const r = await env.DB.prepare('INSERT INTO dictionary_entries (slug, latin, tif, pos, fr, ar, en, note, examples, source, skel_latin, search, status, created_at, updated_at, kind, cat) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,\'draft\',?13,?13,?14,?15)')
+      .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, e.source || 'manual', sk, st, now, e.kind, e.cat).run();
     return Response.json({ entry: full(await env.DB.prepare('SELECT * FROM dictionary_entries WHERE id = ?1').bind(r.meta.last_row_id).first()) });
   }
 

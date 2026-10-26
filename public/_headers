@@ -24,3 +24,6 @@
 /manage/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
+
+/phrases-template/*
+  X-Robots-Tag: noindex

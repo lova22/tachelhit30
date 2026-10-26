@@ -98,6 +98,8 @@ CREATE TABLE IF NOT EXISTS dictionary_entries (
   note TEXT NOT NULL DEFAULT '',
   examples TEXT NOT NULL DEFAULT '[]', -- JSON: [{tif, latin, fr, ar, en}]
   source TEXT NOT NULL DEFAULT '',     -- where the draft came from (e.g. lesson n1); never third-party text
+  kind TEXT NOT NULL DEFAULT 'word',   -- 'word' | 'phrase'
+  cat TEXT NOT NULL DEFAULT '',        -- phrase category
   skel_latin TEXT NOT NULL DEFAULT '', -- normalised latin, for search
   search TEXT NOT NULL DEFAULT '',     -- normalised text of all fields, for search
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','published')),

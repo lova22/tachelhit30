@@ -1,0 +1,7 @@
+---
+// Frame for /phrases/<category>/, which is rendered on the server (functions/phrases/[cat].js). Not linked, not in the sitemap.
+import Base from '../layouts/Base.astro';
+---
+<Base title="%%TITLE%%" description="%%DESC%%" breadcrumbs={[{ name: 'Free tools', path: '/tools/' }, { name: 'Phrases', path: '/phrases/' }]}>
+  %%BODY%%
+</Base>

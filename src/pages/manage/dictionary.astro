@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Dictionary manager | Tachelhit 30" description="Content manager: review and publish dictionary entries." noindex>
-  <h1>Dictionary manager</h1>
-  <p class="lead">Only entries you publish here are visible to the public. Publishing needs Latin, Tifinagh, French, Arabic and English.</p>
+<Base title="Dictionary and phrases manager | Tachelhit 30" description="Content manager: review and publish dictionary entries and phrases." noindex>
+  <h1>Dictionary and phrases manager</h1>
+  <p class="lead">Only entries you publish here are visible to the public. A word needs Latin, Tifinagh, French, Arabic and English. A phrase needs Latin, a category, French, Arabic and English; its Tifinagh is optional.</p>
   <div id="gate" class="note">Checking your sign-in…</div>
   <div id="app" hidden>
     <div class="row" id="tabs" role="tablist" aria-label="Status"></div>
     <div class="row">
+      <select id="kind" aria-label="Type" style="padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)"><option value="">Words and phrases</option><option value="word">Words</option><option value="phrase">Phrases</option></select>
       <input type="text" id="q" placeholder="Search entries…" aria-label="Search entries" style="max-width:340px" />
       <button class="btn btn-primary" id="new" type="button">New entry</button>
     </div>
@@ -37,9 +38,10 @@ import Base from '../../layouts/Base.astro';
   </style>
   <script>
     import { convert } from '../../lib/tifconvert.js';
+    import { PHRASE_CATS } from '../../../functions/_lib/dict.js';
     const $ = id => document.getElementById(id);
-    const state = { status: 'draft', q: '', offset: 0, rows: [], total: 0, counts: {}, sel: new Set(), editing: null };
-    const MISS = { latin: 'Latin', tifinagh: 'Tifinagh', french: 'French', arabic: 'Arabic', english: 'English' };
+    const state = { kind: '', status: 'draft', q: '', offset: 0, rows: [], total: 0, counts: {}, sel: new Set(), editing: null };
+    const MISS = { latin: 'Latin', tifinagh: 'Tifinagh', french: 'French', arabic: 'Arabic', english: 'English', category: 'Category' };
     const msg = (t, bad) => { $('msg').textContent = t || ''; $('msg').style.color = bad ? 'var(--gold)' : ''; };
     async function api(path, body) {
       const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
@@ -51,7 +53,7 @@ import Base from '../../layouts/Base.astro';
       [['draft', 'Draft'], ['review', 'In review'], ['published', 'Published'], ['all', 'All']].forEach(([k, label]) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm' + (state.status === k ? ' btn-primary' : '');
         const n = k === 'all' ? ['draft', 'review', 'published'].reduce((a, x) => a + (state.counts[x] || 0), 0) : (state.counts[k] || 0);
-        b.textContent = label + ' (' + n + ')'; b.addEventListener('click', () => { state.status = k; load(true); }); box.append(b);
+        b.textContent = label + ' (' + n + ')'; b.addEventListener('click', () => { state.status = k; msg(''); load(true); }); box.append(b);
       });
     }
     function rowEl(r) {
@@ -60,19 +62,19 @@ import Base from '../../layouts/Base.astro';
       cb.addEventListener('change', () => { cb.checked ? state.sel.add(r.id) : state.sel.delete(r.id); });
       const mid = document.createElement('div');
       const w = document.createElement('div'); w.className = 'w';
-      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif || '—'; w.append(tf);
-      const sm = document.createElement('small'); sm.textContent = '  ' + r.latin + (r.pos ? ' · ' + r.pos : '') + ' · ' + r.status; w.append(sm);
+      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif || (r.kind === 'phrase' ? r.latin : '—'); w.append(tf);
+      const sm = document.createElement('small'); sm.textContent = '  ' + r.latin + (r.kind === 'phrase' ? ' · phrase' + (r.cat ? ' (' + r.cat + ')' : '') : (r.pos ? ' · ' + r.pos : '')) + ' · ' + r.status; w.append(sm);
       const m = document.createElement('div'); m.className = 'm'; m.textContent = [r.en, r.fr, r.ar].filter(Boolean).join(' · ');
       mid.append(w, m);
       if (r.missing.length && r.status !== 'published') { const x = document.createElement('div'); x.className = 'miss'; x.textContent = 'Missing: ' + r.missing.map(k => MISS[k]).join(', '); mid.append(x); }
       const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'btn btn-sm'; ed.textContent = 'Edit'; ed.addEventListener('click', () => edit(r));
       d.append(cb, mid, ed); return d;
     }
-    function draw() { tabs(); const l = $('list'); l.textContent = ''; state.rows.forEach(r => l.append(rowEl(r))); $('more').hidden = state.rows.length >= state.total; $('all').checked = false; msg(state.total ? '' : 'Nothing here.'); }
+    function draw() { tabs(); const l = $('list'); l.textContent = ''; state.rows.forEach(r => l.append(rowEl(r))); $('more').hidden = state.rows.length >= state.total; $('all').checked = false; if (!state.total) msg('Nothing here.'); }
     async function load(reset) {
       if (reset) { state.offset = 0; state.rows = []; }
       try {
-        const j = await api('/api/dict-admin?status=' + state.status + '&q=' + encodeURIComponent(state.q) + '&offset=' + state.offset + '&limit=50');
+        const j = await api('/api/dict-admin?status=' + state.status + (state.kind ? '&kind=' + state.kind : '') + '&q=' + encodeURIComponent(state.q) + '&offset=' + state.offset + '&limit=50');
         state.counts = j.counts; state.total = j.total; state.rows = state.rows.concat(j.rows); state.offset = state.rows.length; draw();
       } catch (e) { msg(e.message, true); }
     }
@@ -81,6 +83,12 @@ import Base from '../../layouts/Base.astro';
       const i = document.createElement(opts.area ? 'textarea' : 'input'); if (!opts.area) i.type = 'text'; i.name = name; i.value = v || '';
       if (opts.dir) i.dir = opts.dir; if (opts.lang) i.lang = opts.lang; l.append(i); return l;
     }
+    function sel(label, name, opts, v) {
+      const l = document.createElement('label'); l.textContent = label;
+      const s = document.createElement('select'); s.name = name; s.style.cssText = 'padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:1rem;font-weight:400';
+      opts.forEach(([k, t]) => { const o = document.createElement('option'); o.value = k; o.textContent = t; if (k === v) o.selected = true; s.append(o); });
+      l.append(s); return l;
+    }
     function exEl(x) {
       const d = document.createElement('div'); d.className = 'exrow';
       [['tif', 'Tifinagh'], ['latin', 'Latin'], ['en', 'English'], ['fr', 'French'], ['ar', 'Arabic']].forEach(([k, lab]) => { const f = field(lab, 'ex_' + k, x[k]); if (k === 'ar') f.firstElementChild.dir = 'rtl'; d.append(f); });
@@ -88,12 +96,12 @@ import Base from '../../layouts/Base.astro';
     }
     function edit(r) {
       state.editing = r ? r.id : 0;
-      const e = r || { latin: '', tif: '', pos: '', en: '', fr: '', ar: '', note: '', examples: [], missing: [], status: 'draft' };
+      const e = r || { kind: state.kind || 'word', cat: '', latin: '', tif: '', pos: '', en: '', fr: '', ar: '', note: '', examples: [], missing: [], status: 'draft' };
       const box = $('editor'); box.textContent = '';
       const card = document.createElement('div'); card.className = 'card'; card.style.margin = '12px 0';
       const h = document.createElement('h3'); h.textContent = r ? 'Edit entry' : 'New entry'; card.append(h);
       const form = document.createElement('form'); form.className = 'form';
-      form.append(field('Latin (IRCAM)', 'latin', e.latin), field('Tifinagh-IRCAM', 'tif', e.tif, { lang: 'zgh' }), field('Part of speech (noun, verb, adjective…)', 'pos', e.pos),
+      form.append(sel('Type', 'kind', [['word', 'Word'], ['phrase', 'Phrase']], e.kind || 'word'), sel('Phrase category (phrases only)', 'cat', [['', '—']].concat(Object.entries(PHRASE_CATS).map(([k, v]) => [k, v[0]])), e.cat || ''), field('Latin (IRCAM for words; as taught for phrases)', 'latin', e.latin), field('Tifinagh-IRCAM', 'tif', e.tif, { lang: 'zgh' }), field('Part of speech (noun, verb, adjective…)', 'pos', e.pos),
         field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }));
       const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples (shown publicly only when all four languages are filled)'; exWrap.append(exH);
       const exList = document.createElement('div'); (e.examples || []).forEach(x => exList.append(exEl(x))); exWrap.append(exList);
@@ -105,7 +113,7 @@ import Base from '../../layouts/Base.astro';
       const collect = () => {
         const v = n => form.elements[n] ? form.elements[n].value : '';
         const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); return o; });
-        return { id: state.editing || undefined, latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), examples: ex };
+        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), examples: ex };
       };
       const save = async () => (await api('/api/dict-admin', { action: 'save', entry: collect() })).entry;
       btn('Tifinagh from Latin', '', () => { const l = form.elements.latin.value; const c = convert(l); form.elements.tif.value = c.out; if (c.unknown.length) msg('Check these characters: ' + c.unknown.join(' '), true); });
@@ -128,8 +136,9 @@ import Base from '../../layouts/Base.astro';
     }));
     $('all').addEventListener('change', e => { state.rows.forEach(r => e.target.checked ? state.sel.add(r.id) : state.sel.delete(r.id)); document.querySelectorAll('.mrow input[type=checkbox]').forEach(c => { c.checked = e.target.checked; }); });
     $('new').addEventListener('click', () => edit(null));
+    $('kind').addEventListener('change', e => { state.kind = e.target.value; msg(''); load(true); });
     $('more').addEventListener('click', () => load(false));
-    let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); load(true); }, 250); });
+    let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); msg(''); load(true); }, 250); });
     (async () => {
       try {
         const me = await (await fetch('/api/me')).json();

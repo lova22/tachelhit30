@@ -1,6 +1,6 @@
 // GET /api/dictionary?q=word&limit=24&offset=0  -> { total, rows:[{slug,latin,tif,pos,fr,ar,en}] }
 // Public. Only entries with status 'published' can ever be returned.
-import { skel, patterns } from '../../_lib/dict.js';
+import { skel, patterns, PHRASE_CATS } from '../../_lib/dict.js';
 const like = s => s.replace(/[\\%_]/g, c => '\\' + c);
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url);
@@ -9,7 +9,9 @@ export async function onRequestGet({ request, env }) {
   const offset = Math.max(parseInt(u.searchParams.get('offset') || '0', 10) || 0, 0);
   if (!env.DB) return Response.json({ total: 0, rows: [], error: 'unavailable' }, { status: 503 });
   try {
-    let where = "status = 'published'", args = [], order = 'skel_latin, latin';
+    const phrase = u.searchParams.get('kind') === 'phrase', cat = u.searchParams.get('cat') || '';
+    let where = "status = 'published' AND kind = '" + (phrase ? 'phrase' : 'word') + "'", args = [], order = 'skel_latin, latin';
+    if (phrase && PHRASE_CATS[cat]) where += " AND cat = '" + cat + "'";
     let bindCount = 0;
     if (q) {
       const ps = patterns(q);
@@ -21,7 +23,7 @@ export async function onRequestGet({ request, env }) {
       order = `CASE WHEN skel_latin = ?${k} THEN 0 WHEN skel_latin LIKE ?${k} || '%' THEN 1 ELSE 2 END, skel_latin`;
     }
     const cnt = await env.DB.prepare('SELECT COUNT(*) n FROM dictionary_entries WHERE ' + where).bind(...args.slice(0, bindCount)).first();
-    const { results } = await env.DB.prepare(`SELECT slug, latin, tif, pos, fr, ar, en FROM dictionary_entries WHERE ${where} ORDER BY ${order} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
+    const { results } = await env.DB.prepare(`SELECT slug, kind, cat, latin, tif, pos, fr, ar, en FROM dictionary_entries WHERE ${where} ORDER BY ${order} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
     return Response.json({ total: cnt ? cnt.n : 0, rows: results }, { headers: { 'Cache-Control': 'public, max-age=60' } });
   } catch (e) { return Response.json({ total: 0, rows: [], error: 'unavailable' }, { status: 503 }); }
 }

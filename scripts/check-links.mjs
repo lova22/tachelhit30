@@ -10,7 +10,7 @@ const exists = u => {
   const p = path.join(dist, u);
   return fs.existsSync(p) && fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')) || fs.existsSync(p + '.html');
 };
-const dynamic = [/^\/api\//]; // served by Pages Functions
+const dynamic = [/^\/api\//, /^\/phrases\/[a-z]+\/?$/, /^\/dictionary\/[a-z0-9-]+\/?$/]; // served by Pages Functions (but /dictionary/ itself is a real page)
 const rewrites = ['/']; // see public/_redirects
 let bad = 0, n = 0;
 for (const f of htmls) {
