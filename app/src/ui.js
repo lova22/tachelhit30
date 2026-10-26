@@ -45,7 +45,7 @@ function vLanding(){
   '<div class="card stack"><h3>Free preview</h3><div class="amt">$0</div><ul><li>3 Tourist Express lessons</li><li>2 Beginner lessons</li><li>Spaced review</li></ul><button class="btn btn-lg" data-act="start">Start free</button></div>'+
   '<div class="card stack"><h3>Tourist Express</h3><div class="amt">$19</div><ul><li>All 10 survival lessons</li><li>Bargaining, taxis, café, hotel, health</li><li>Phrase review on your phone</li></ul><button class="btn btn-lg" data-act="buy" data-plan="tourist">Get Tourist Express</button></div>'+
   '<div class="card stack hot"><span class="pill gold" style="align-self:flex-start">Launch price</span><h3>Complete course</h3><div class="amt">$29 <s>$49</s></div><ul><li>All 48 lessons, 4 tracks</li><li>Final test and certificate per level</li><li>14-day refund</li></ul><button class="btn btn-primary btn-lg" data-act="buy" data-plan="full">Get the complete course</button></div></div></section>'+
-  '<footer><span>Sources: Peace Corps Morocco, Tashlheet Textbook (2011); IRCAM, La nouvelle grammaire de l’amazighe (2008). Academy explanations are written for this course; page numbers refer to the grammar.</span><span>Prototype. Prices and refund terms are proposals.</span></footer>';
+  '<footer><span>Sources: Peace Corps Morocco, Tashlheet Textbook (2011); IRCAM, La nouvelle grammaire de l’amazighe (2008). Academy explanations are written for this course; page numbers refer to the grammar.</span><span><a href="/about">About</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></span></footer>';
 }
 function vAuth(){
   var real=API.cfg.auth,up=S.authMode!=='in';
@@ -61,7 +61,7 @@ function vAuth(){
   '<form id="authform" class="stack">'+fields+
   '<button class="btn btn-primary btn-lg" type="submit">'+(real?(up?'Create account':'Sign in'):'Continue')+'</button></form>'+
   (real?'<button class="btn btn-sm" data-act="authmode">'+(up?'I already have an account':'Create a new account')+'</button>':'')+
-  '<button class="btn" data-act="demo">Continue as demo learner</button></div></div>';
+  (API.cfg.auth?'':'<button class="btn" data-act="demo">Continue as demo learner</button>')+'</div></div>';
 }
 
 /* ---------- learner area ---------- */
@@ -147,7 +147,8 @@ function lAccount(){
    '<div class="card stack"><h3>Plan</h3><div class="row"><b style="flex:1">'+(S.plan?PLANS[S.plan].name:'Free preview')+'</b>'+(S.plan==='full'?'<span class="pill ok">All lessons</span>':'<button class="btn btn-primary btn-sm" data-act="buy" data-plan="'+(S.plan?'full':'')+'">Upgrade</button>')+'</div><h3 style="margin-top:6px">Receipts</h3>'+rec+'</div>'+
    '<div class="card stack acad"><h3>Standard Amazigh Academy</h3><div class="row"><b style="flex:1">'+(S.acad?ACAD_PLANS[S.acad.cycle].name+' · renews '+fmtDate(S.acad.renews):'Not subscribed')+'</b>'+(S.acad?'<button class="btn btn-sm" data-act="acadcancel">Cancel subscription</button>':'<button class="btn btn-primary btn-sm" data-act="buy" data-plan="acad_year">Subscribe</button>')+'</div><p class="src">Billed by Stripe or PayPal as a recurring subscription in production. Cancelling keeps access to the end of the paid period.</p></div>'+
    '<div class="card stack"><h3>Preferences</h3><div class="row"><span style="flex:1">Default script</span>'+scriptSeg()+'</div></div>'+
-   '<div class="card stack"><h3>Session</h3><div class="row"><button class="btn" data-act="logout">Sign out</button><button class="btn" data-act="reset">Reset demo data</button></div></div>';
+   '<div class="card stack"><h3>Session</h3><div class="row"><button class="btn" data-act="logout">Sign out</button>'+(S.user.real?'':'<button class="btn" data-act="reset">Reset demo data</button>')+'</div></div>'+
+   (S.user.real?'<div class="card stack"><h3>Your data</h3><p class="src">Download everything we store about you, or delete your account and your learning data. See the <a href="/privacy">Privacy policy</a>, <a href="/terms">Terms</a> and <a href="/refunds">Refund policy</a>.</p><div class="row"><button class="btn" data-act="export">Download my data</button><button class="btn" data-act="delacct">Delete my account</button></div></div>':'');
 }
 
 /* ---------- academy tools ---------- */
@@ -264,8 +265,8 @@ function tEditor(){
    '<div class="card stack"><h3>Lesson text</h3><div class="formgrid"><div><label for="ed-title">Title</label><input class="field" id="ed-title" value="'+esc(draft.title)+'"></div><div><label for="ed-can">Goal (“By the end you can …”)</label><input class="field" id="ed-can" value="'+esc(draft.can)+'"></div></div>'+
    '<div><label for="ed-pattern">Pattern</label><textarea class="field" id="ed-pattern">'+esc(draft.pattern)+'</textarea></div><div class="formgrid"><div><label for="ed-culture">Culture note</label><textarea class="field" id="ed-culture">'+esc(draft.culture)+'</textarea></div><div><label for="ed-mission">Mission</label><textarea class="field" id="ed-mission">'+esc(draft.mission)+'</textarea></div></div></div>'+
    '<div class="card stack"><div class="row"><h3 style="flex:1">Phrases and recordings</h3><span class="src num">'+audioCount(L)+' / '+draft.vocab.length+' recorded</span></div>'+
-   '<p class="src">Press <b>Record</b>, say the phrase, press <b>Stop</b>, then play it back. A recording is sent to the server when the admin key below is set and the site is online; otherwise it stays in this browser tab only. You can also upload an MP3, M4A or WAV file.</p>'+
-   '<div class="row"><label for="admkey" style="margin:0">Admin key</label><input class="field" id="admkey" type="password" autocomplete="off" value="'+esc(admKey())+'" style="max-width:260px" placeholder="only for the content manager"><span class="src">'+(SERVER_AUDIO?'Server storage: connected':'Server storage: not connected (demo mode)')+'</span></div>'+
+   '<p class="src">Press <b>Record</b>, say the phrase, press <b>Stop</b>, then play it back. A recording is saved to the server when you are signed in as content manager and online; otherwise it stays in this browser tab only. You can also upload an MP3, M4A or WAV file.</p>'+
+   '<div class="row"><span class="src">'+(SERVER_AUDIO?'Server storage: connected. Recordings are saved with your content manager sign-in.':'Server storage: not connected (demo mode)')+'</span></div>'+
    '<div class="tablewrap"><table><thead><tr><th>#</th><th>Tashelhit (book transcription)</th><th>Meaning</th><th>Recording</th><th></th></tr></thead><tbody>'+vrows+'</tbody></table></div>'+
    '<div><button class="btn btn-sm" data-act="vadd">Add phrase</button></div></div>'+
    '<div class="row"><button class="btn btn-primary btn-lg" data-act="esave">Save lesson</button><button class="btn btn-lg" data-act="epreview">Preview as learner</button><select class="field" data-act="setstatus" data-id="'+L.id+'" aria-label="Review status"><option value="draft"'+(statusOf(L)==='draft'?' selected':'')+'>Draft</option><option value="review"'+(statusOf(L)==='review'?' selected':'')+'>In review</option><option value="approved"'+(statusOf(L)==='approved'?' selected':'')+'>Approved</option></select>'+(S.edits[L.id]?'<button class="btn" data-act="erevert">Revert to the book version</button>':'')+'</div>';

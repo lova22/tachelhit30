@@ -32,6 +32,24 @@ export async function canReadAcademy(env, v) {
   return !!(await accessFor(env, v.uid)).acad;
 }
 
+// Who may change recordings? The content manager's own signed-in session (verified email in ADMIN_EMAILS),
+// or, as a fallback for scripts, the ADMIN_TOKEN bearer. Returns a Response to send, or null when allowed.
+function same(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0;
+}
+export async function requireAdminWrite(env, request) {
+  const auth = request.headers.get('Authorization') || '';
+  if (auth && env.ADMIN_TOKEN && same(auth, 'Bearer ' + env.ADMIN_TOKEN)) return null;
+  const v = await viewer(env, request);
+  if (!v.uid) return new Response('unauthorized', { status: 401 });
+  if (!v.admin) return new Response('forbidden', { status: 403 });
+  // Cookie-based writes must come from this site itself.
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== new URL(request.url).origin) return new Response('forbidden', { status: 403 });
+  return null;
+}
+
 export const deny = status => Response.json({ error: status === 401 ? 'sign in required' : status === 403 ? 'not in your plan' : 'not found' }, { status, headers: { 'Cache-Control': 'no-store' } });
 export const ok = body => Response.json(body, { headers: { 'Cache-Control': 'private, no-store', Vary: 'Cookie' } });
 export { C };

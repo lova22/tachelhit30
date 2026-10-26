@@ -148,7 +148,12 @@ function vReview(){
 /* ---------- checkout ---------- */
 var chosenPlan='full',chosenMethod='card';
 var chosenAcad='acad_year';
+function openSoon(plan){var m=$('#modal');m.hidden=false;
+  var nm=plan&&ACAD_PLANS[plan]?ACAD_PLANS[plan].name:(plan&&PLANS[plan]?PLANS[plan].name:'Paid plans');
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><span class="pill gold" style="align-self:flex-start">Coming soon</span><h2 id="mt1">Paid plans open soon</h2><p class="muted">'+esc(nm)+' is not on sale yet. Leave your email and we will write to you once, when it opens. Nothing is charged.</p><div><label for="soonmail">Email</label><input class="field" id="soonmail" type="email" autocomplete="email" value="'+esc((S.user&&S.user.email)||'')+'"></div><input id="soonhp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn btn-primary btn-lg" data-act="soonsend" data-v="'+esc(plan||'')+'">Notify me</button><button class="btn" data-act="mclose">Close</button></div></div>';
+  var b=$('#soonmail');if(b)b.focus();}
 function openAcad(plan){
+  if(comingSoon()){openSoon(plan);return;}
   if(plan&&ACAD_PLANS[plan])chosenAcad=plan;
   var m=$('#modal');m.hidden=false;
   if(S.acad){m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">You are subscribed to the Academy</h2><p class="muted">'+esc(ACAD_PLANS[S.acad.cycle].name)+'. Manage it from your account page.</p><button class="btn btn-primary" data-act="mclose">Close</button></div></div>';return;}
@@ -162,6 +167,7 @@ function openAcad(plan){
 }
 function openCheckout(plan){
   if(!S.user){S.next='checkout:'+(plan||'full');S.view='auth';render();return;}
+  if(comingSoon()){openSoon(plan);return;}
   if(plan&&ACAD_PLANS[plan]){openAcad(plan);return;}
   if(plan)chosenPlan=plan;if(S.plan==='tourist'&&chosenPlan==='tourist')chosenPlan='full';
   var m=$('#modal');m.hidden=false;

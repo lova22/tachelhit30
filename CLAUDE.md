@@ -39,8 +39,8 @@ R2 for audio (later) · Better Auth for member login (NOT Cloudflare Access) · 
 
 ## Audio (recordings by the content manager)
 - The only back-office role is the **Content manager** (internal role id `teacher`, kept so saved browser state keeps working). Lesson editor: Record / Stop / play / Upload per phrase.
-- `GET /api/audio` lists recorded keys; `GET /api/audio/<lessonId>_<phraseId>` streams one (old `t1_0` position keys still read); `PUT` needs `Authorization: Bearer <ADMIN_TOKEN>`, audio only, max 2 MB. Stored in R2 bucket `tachelhit30-audio` (binding `AUDIO`).
-- `ADMIN_TOKEN` is a Pages secret (`wrangler pages secret put ADMIN_TOKEN`), never committed. The admin key is typed once in the editor and kept in localStorage (`t30c_admkey`) on that device only. Phase 3 replaces it with the Better Auth admin role.
+- `GET /api/audio` lists recorded keys; `GET /api/audio/<lessonId>_<phraseId>` streams one (old `t1_0` position keys still read); `PUT` needs the content manager's signed-in session (verified email in `ADMIN_EMAILS`) or, for scripts, `Authorization: Bearer <ADMIN_TOKEN>`; audio only, max 2 MB. Stored in R2 bucket `tachelhit30-audio` (binding `AUDIO`).
+- `ADMIN_TOKEN` is a Pages secret (`wrangler pages secret put ADMIN_TOKEN`), never committed. It is only a fallback for scripts; the editor no longer has an admin key field and nothing secret is kept in the browser.
 - Phrase ids are stable (`pid` next to `vocab`; originals are p0, p1, ...; new phrases get n+random). Reordering or deleting phrases keeps each recording. `POST /api/audio/migrate` (Bearer ADMIN_TOKEN) copies old `t1_0` objects to `t1_p0`.
 - The Content manager area (and the "View as" switch) is only for emails in `ADMIN_EMAILS` (`wrangler.toml` [vars]), checked on the server by `GET /api/me`; the email must be verified. Everyone else only sees the learner app.
 
@@ -50,3 +50,8 @@ R2 for audio (later) · Better Auth for member login (NOT Cloudflare Access) · 
 - The app calls `hydrate()` after sign-in and after the access sync; lesson stubs have `loaded:false` and `nv` (phrase count). Use `nv(L)` for counts in lists.
 - To change a lesson: edit `content/*.js`, run `npm run build`. Never put paid text into `app/src` or the public bundle.
 - Security headers live in `public/_headers` (CSP keeps `unsafe-inline` until the inline script and styles move to files).
+
+## Plans not open yet, legal pages, account data
+- When signed in on the real site and no payment method is on (`/api/config` pay.stripe, pay.paypal and pay.demo all false), buy buttons open a "Coming soon" modal that posts the email to `POST /api/waitlist` (table `waitlist`, see `db/003-waitlist.sql`). Run it once on the remote D1.
+- Static pages: `/about`, `/terms`, `/refunds`, `/contact`, `/privacy` (Astro, `src/pages`), linked from the footer. The refund terms (14 days one-time and yearly, monthly cancel any time) are defaults the owner must confirm.
+- `GET /api/account/export` downloads the member's data as JSON. "Delete my account" calls Better Auth `POST /api/auth/delete-user` (password, or a session signed in within a day); `functions/_lib/auth.js` blocks it while a Stripe/PayPal Academy subscription is active and removes progress, cards, certificates, subscriptions and waitlist rows afterwards.

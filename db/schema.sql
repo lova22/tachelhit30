@@ -70,3 +70,10 @@ INSERT OR IGNORE INTO tracks (id,name,family,lang,position) VALUES
  ('sa1','Standard I: Script and sound','academy','en',5),('sa2','Standard II: Noun and pronoun','academy','en',6),
  ('sa3','Standard III: The verb','academy','en',7),('sa4','Standard IV: The sentence','academy','en',8),
  ('sd','Bridge: Standard Amazigh through Darija','academy','ar',9);
+
+-- Waitlist for plans that are not open yet (also in db/003-waitlist.sql)
+CREATE TABLE IF NOT EXISTS waitlist (
+  email TEXT PRIMARY KEY,
+  plan TEXT,
+  created_at INTEGER NOT NULL
+);

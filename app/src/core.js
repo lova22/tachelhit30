@@ -17,10 +17,10 @@ function checkAdmin(){
   return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     ADMIN=!!(j&&j.admin);hydrate();if(!ADMIN&&S.role==='teacher'){S.role='learner';}render();}).catch(function(){ADMIN=false;});}
 function akey(k){return k.replace(':','_');} /* lessonId:index -> lessonId_index */
-function admKey(){try{return localStorage.getItem('t30c_admkey')||'';}catch(e){return '';}}
+try{localStorage.removeItem('t30c_admkey');}catch(e){} /* old builds kept an admin key in the browser; it is no longer used */
 /* PUT a recording to the server. Resolves true only if the server answered 200. */
-function sendAudio(k,blob){if(!admKey())return Promise.resolve(false);
-  return fetch('/api/audio/'+akey(k),{method:'PUT',headers:{'Authorization':'Bearer '+admKey(),'Content-Type':(blob.type||'audio/webm').split(';')[0]},body:blob}).then(function(r){return r.ok;}).catch(function(){return false;});}
+function sendAudio(k,blob){if(!ADMIN)return Promise.resolve(false);
+  return fetch('/api/audio/'+akey(k),{method:'PUT',credentials:'same-origin',headers:{'Content-Type':(blob.type||'audio/webm').split(';')[0]},body:blob}).then(function(r){return r.ok;}).catch(function(){return false;});}
 /* On load: ask the server which phrases have a recording; learners play them from /api/audio/<key>. */
 function loadServerAudio(){fetch('/api/audio').then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.keys)return;SERVER_AUDIO=j.configured!==false;
   var on={},vers=j.versions||{};
@@ -37,6 +37,9 @@ function api(path,body){var o={credentials:'same-origin',headers:{}};
   return fetch(path,o).then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {ok:r.ok,status:r.status,data:j};});});}
 /* What the member has paid for is decided by the server; the browser only mirrors it. */
 function payLive(){var p=API.cfg.pay||{};return !!(p.stripe||p.paypal);}
+function payOpen(){var p=API.cfg.pay||{};return !!(p.stripe||p.paypal||p.demo);}
+/* Signed in on the real site while no payment method is switched on: show "Coming soon" instead of a checkout that cannot work. */
+function comingSoon(){return !!(API.cfg.auth&&S.user&&S.user.real&&!payOpen());}
 function syncAccess(){
   if(!S.user||!S.user.real)return Promise.resolve();
   return api('/api/access').then(function(r){

@@ -21,8 +21,7 @@ function render(){
   var kl=$('#kblat');if(kl)kl.addEventListener('input',function(){var o=$('#kbconv');if(o)o.textContent=toTif(kl.value);});
   $$('input[data-up]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var k=inp.getAttribute('data-up');
     if(AUD[k]&&AUD[k].indexOf('blob:')===0)try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');
-    sendAudio(k,f).then(function(ok){toast(ok?'Saved to the server.':'File kept in this browser tab only (add the admin key and be online to save it).');});});});
-  var ak=$('#admkey');if(ak)ak.addEventListener('change',function(){try{localStorage.setItem('t30c_admkey',ak.value.trim());}catch(e){}toast('Admin key saved on this device.');});
+    sendAudio(k,f).then(function(ok){toast(ok?'Saved to the server.':'File kept in this browser tab only (sign in as content manager and be online to save it).');});});});
   save();
 }
 var wTrack='all';
@@ -63,7 +62,7 @@ document.addEventListener('click',function(ev){
         if(AUD[rk]&&AUD[rk].indexOf('blob:')===0)try{URL.revokeObjectURL(AUD[rk]);}catch(e){}
         AUD[rk]=URL.createObjectURL(blob);S.audioNames[rk]='recording';render();
         var pl0=$('#player');if(pl0){pl0.src=AUD[rk];pl0.play().catch(function(){});} /* play it back right away */
-        sendAudio(rk,blob).then(function(ok){toast(ok?'Saved to the server.':'Recorded. Kept in this browser tab only (add the admin key and be online to save it).');});};
+        sendAudio(rk,blob).then(function(ok){toast(ok?'Saved to the server.':'Recorded. Kept in this browser tab only (sign in as content manager and be online to save it).');});};
       mr.start();render();}).catch(function(){toast('Microphone permission was refused.');});return;}
   if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
     if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
@@ -91,6 +90,13 @@ document.addEventListener('click',function(ev){
   else if(a==='pay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var amt=PLANS[chosenPlan].price;
       S.plan=chosenPlan;S.receipts.unshift({at:Date.now(),plan:PLANS[chosenPlan].name,amount:amt,method:chosenMethod==='card'?'Stripe · card':'PayPal'});if(chosenPlan==='tourist')S.track='tourist';save();
       var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>You are in</h2><p class="muted">'+PLANS[S.plan].name+' unlocked. A receipt is in your account. In production the Stripe or PayPal webhook unlocks access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
+  else if(a==='export'){fetch('/api/account/export',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('x');return r.blob();}).then(function(b){var u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='tachelhit30-my-data.json';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);toast('Your data was downloaded.');}).catch(function(){toast('Could not download your data. Sign in again and retry.');});}
+  else if(a==='delacct'){var m=$('#modal');m.hidden=false;m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">Delete your account?</h2><p class="muted">This permanently removes your account, progress, reviews, certificates and purchase records. It cannot be undone. An active Academy subscription must be cancelled first, so you are never billed after deleting.</p><div><label for="delpw">Password (leave empty if you signed in with Google)</label><input class="field" id="delpw" type="password" autocomplete="current-password"></div><button class="btn btn-primary btn-lg" data-act="delgo" id="delbtn">Delete everything</button><button class="btn" data-act="mclose">Keep my account</button></div></div>';var f=$('#delpw');if(f)f.focus();}
+  else if(a==='delgo'){var pw=($('#delpw')||{}).value||'',body={};if(pw)body.password=pw;t.disabled=true;
+    api('/api/auth/delete-user',body).then(function(x){if(x.ok){try{localStorage.removeItem('t30c_state');}catch(e){}location.replace('/app/');return;}
+      t.disabled=false;toast((x.data&&x.data.message)?x.data.message:'Could not delete the account. Sign in again and retry.');}).catch(function(){t.disabled=false;toast('No connection. Nothing was deleted.');});}
+  else if(a==='soonsend'){var em=($('#soonmail')||{}).value||'',hp=($('#soonhp')||{}).value||'';
+    api('/api/waitlist',{email:em,plan:v||null,website:hp}).then(function(x){if(x.ok){closeModal();toast('Thank you. We will write to you when it opens.');}else toast(x.status===400?'Please check the email address.':'Could not save your email right now. Try again later.');});}
   else if(a==='mdone'){closeModal();toApp('home');}
   else if(a==='apick'){chosenAcad=v;openAcad();}
   else if(a==='amethod'){chosenMethod=v;openAcad();}
