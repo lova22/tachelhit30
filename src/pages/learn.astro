@@ -14,22 +14,36 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
 ---
 <Base title="Learn Tashelhit and Standard Amazigh: courses | Tachelhit 30"
   description="Spoken Tashelhit from Tourist Express to Advanced, and Standard Amazigh in Tifinagh with IRCAM grammar. Short lessons with audio and review cards. Free preview."
-  breadcrumbs={[{ name: 'Learn', path: '/learn/' }]} jsonld={[course]}>
-  <h1>Learn Tashelhit and Standard Amazigh</h1>
+  breadcrumbs={[{ name: 'Courses', path: '/learn/' }]} jsonld={[course]}>
+  <h1>Courses</h1>
   <p class="lead">Short lessons with exercises and spaced-repetition review. Start with the free preview, no card needed.</p>
+  <div class="hero">
+    <a class="btn btn-primary btn-lg" href="/">Start the free preview</a>
+    <a class="btn btn-lg" href="/tools/alphabet/">Free: Tifinagh alphabet</a>
+  </div>
+
+  <h2>Which course is for you?</h2>
+  <ol class="steps">
+    <li><b>Travelling to Morocco</b><span>Tourist Express: 10 short lessons of survival phrases.</span></li>
+    <li><b>Speaking with people day to day</b><span>Spoken Tashelhit, Beginner to Advanced, in Latin letters.</span></li>
+    <li><b>Reading and writing Amazigh</b><span>The Academy: Standard Amazigh in Tifinagh, following IRCAM grammar.</span></li>
+    <li><b>Arabic speaker, Standard Amazigh</b><span>The bridge course, explained in Arabic for Darija speakers.</span></li>
+  </ol>
 
   <h2>Spoken Tashelhit, in Latin letters</h2>
-  <p>For travel and daily life in southern Morocco. Based on the Peace Corps Morocco <em>Tashlheet Textbook</em> with original explanations and exercises.</p>
-  <div class="grid">{spoken.map(r => <div class="card"><span class="pill">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p><b>{r.n} lessons</b>{r.free > 0 && <> · {r.free} free</>}</p></div>)}</div>
+  <p class="sub">For travel and daily life in southern Morocco. Based on the Peace Corps Morocco <em>Tashlheet Textbook</em> with original explanations and exercises.</p>
+  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lessons{r.free > 0 && <> · {r.free} free</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Try the free lessons' : 'Open in the course'}</a></div></div>)}</div>
 
   <h2>Standard Amazigh, in Tifinagh</h2>
-  <p>The standardised language taught in Moroccan schools, written in Tifinagh-IRCAM. Follows the structure of IRCAM's grammar with original explanations.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>{r.blurb}</p><p><b>{r.n} lessons</b>{r.free > 0 && <> · {r.free} free</>}</p></div>)}</div>
+  <p class="sub">The standardised language taught in Moroccan schools, written in Tifinagh-IRCAM. Follows the structure of IRCAM's grammar with original explanations.</p>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lessons{r.free > 0 && <> · {r.free} free</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Try the free lessons' : 'Open in the course'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>For Moroccan Arabic speakers</h2>
-    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>Explained in Arabic for speakers of Darija.</p><p><b>{r.n} lessons</b></p></div>)}</div>
+    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>Explained in Arabic for speakers of Darija.</p><p class="meta">{r.n} lessons</p><div class="cta"><a class="btn btn-block" href="/">Open in the course</a></div></div>)}</div>
   </>}
 
-  <p><a class="btn" href="/app/">Start the free preview</a> <a class="btn ghost" href="/tools/alphabet/">Free: Tifinagh alphabet</a></p>
+  <h2>Ready to start?</h2>
+  <p class="sub">Every course opens in the same app. Create a free account to save your progress on any device.</p>
+  <div class="hero"><a class="btn btn-primary btn-lg" href="/">Open the course</a></div>
 </Base>

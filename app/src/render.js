@@ -75,7 +75,7 @@ document.addEventListener('click',function(ev){
     else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast('No recording yet. Add one in the Content manager view.');}}return;}
   if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
   else if(a==='script'){S.script=v;render();}
-  else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');render();}
+  else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('t30_theme',dark?'light':'dark');}catch(e){}render();}
   else if(a==='role'){if(v==='teacher'&&!ADMIN)return;S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
   else if(a==='lnav'){if(v==='review'){if(!Object.keys(S.cards).length){toast('Finish a lesson first: its phrases come here for review.');return;}startReview();return;}S.lpage=v;wTrack='all';toApp();}
   else if(a==='tnav'){collectDraft();S.tpage=v;render();window.scrollTo(0,0);}
@@ -192,4 +192,4 @@ function bootAuth(){
 render();
 loadServerAudio();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
-bootAuth();
+bootAuth();

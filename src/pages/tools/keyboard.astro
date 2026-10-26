@@ -19,10 +19,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <label for="box" class="noprint"><b>Your text</b></label>
   <textarea id="box" class="out" lang="zgh" placeholder="ⴰⵣⵓⵍ" aria-label="Tifinagh text"></textarea>
   <div class="row" style="margin:10px 0">
-    <button class="btn" id="copy" type="button">Copy</button>
-    <button class="btn ghost" id="space" type="button">Space</button>
-    <button class="btn ghost" id="del" type="button">Delete</button>
-    <button class="btn ghost" id="clear" type="button">Clear</button>
+    <button class="btn btn-primary" id="copy" type="button">Copy</button>
+    <button class="btn" id="space" type="button">Space</button>
+    <button class="btn" id="del" type="button">Delete</button>
+    <button class="btn" id="clear" type="button">Clear</button>
   </div>
   <div class="kb" role="group" aria-label="Tifinagh letters">{keys.map(k => <button type="button" data-ch={k.tif} aria-label={`Letter ${k.latin}`}><span class="t" lang="zgh">{k.tif}</span><small>{k.latin}</small></button>)}</div>
   <p class="note">The keyboard has the 33 letters of Tifinagh-IRCAM. <a href="/tools/alphabet/">See the alphabet with Latin and Arabic equivalents</a>, or <a href="/tools/converter/">convert Latin text to Tifinagh</a>.</p>

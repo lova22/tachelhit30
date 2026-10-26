@@ -18,7 +18,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   breadcrumbs={[{ name: 'Free tools', path: '/tools/' }, { name: 'Tifinagh alphabet', path: '/tools/alphabet/' }]} jsonld={[page, faqLd]}>
   <h1>Tifinagh alphabet: the 33 letters of Tifinagh-IRCAM</h1>
   <p class="lead">The script of Standard Amazigh, with the Latin transcription, an Arabic equivalent and a sound hint for each letter.</p>
-  <p class="row noprint"><button class="btn sm" id="print" type="button">Print or save as PDF</button> <a class="btn sm ghost" href="/tools/keyboard/">Tifinagh keyboard</a> <a class="btn sm ghost" href="/tools/converter/">Latin to Tifinagh</a></p>
+  <p class="row noprint"><button class="btn btn-sm" id="print" type="button">Print or save as PDF</button> <a class="btn btn-sm" href="/tools/keyboard/">Tifinagh keyboard</a> <a class="btn btn-sm" href="/tools/converter/">Latin to Tifinagh</a></p>
 
   <ul class="alpha" id="letters">{letters.map(l => (
     <li data-audio={l.audio}><div class="g" lang="zgh">{l.tif}</div><div class="l">{l.latin}</div><div class="a" dir="rtl" lang="ar">{l.arabic}</div><small>{l.hint}</small></li>
@@ -37,7 +37,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 
   <h2>Learn to read Tifinagh</h2>
   <p>The first Academy lessons teach these letters in small groups with exercises, and the first two lessons are free.</p>
-  <p class="noprint"><a class="btn" href="/app/">Start the free Tifinagh lessons</a></p>
+  <p class="noprint"><a class="btn btn-primary btn-lg" href="/">Start the free Tifinagh lessons</a></p>
 
   <h2>Questions</h2>
   {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}

@@ -4,7 +4,7 @@ function topbar(){
   var tt=document.documentElement.getAttribute('data-theme');
   var role=(S.user&&ADMIN)?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Content manager</button></div></div>':'';
   return '<header class="bar"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+role+scriptSeg()+
-    '<a class="btn btn-sm" href="/tools/">Free tools</a>'+
+    (S.user?'':'<a class="btn btn-sm" href="/learn/">Courses</a>')+'<a class="btn btn-sm" href="/tools/">Free tools</a>'+(S.user?'':'<a class="btn btn-sm" href="/about/">About</a>')+
     '<button class="btn btn-sm" data-act="theme" aria-label="Switch light or dark theme">'+(tt==='dark'?'Light':'Dark')+'</button>'+(S.user?'':'<button class="btn btn-sm" data-act="auth">Sign in</button>')+'</header>';
 }
 function proto(){return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011); Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008). Checkout is simulated; audio plays only for phrases the content manager has recorded.</div>';}

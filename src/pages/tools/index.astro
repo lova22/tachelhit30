@@ -15,6 +15,6 @@ const tools = [
   <h1>Free tools</h1>
   <p class="lead">Free, with no sign-in. Made for learners of Amazigh and for anyone who needs to write Tifinagh.</p>
   <div class="grid">{tools.map(t => t.ready
-    ? <div class="card"><h3><a class="stretch" href={t.href}>{t.name}</a></h3><p>{t.text}</p><p><a href={t.href}>Open</a></p></div>
+    ? <div class="card"><span class="pill free">Free</span><h3>{t.name}</h3><p>{t.text}</p><div class="cta"><a class="btn btn-primary btn-block" href={t.href}>Open</a></div></div>
     : <div class="card soon"><span class="pill gold">Coming soon</span><h3>{t.name}</h3><p>{t.text}</p></div>)}</div>
 </Base>

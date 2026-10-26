@@ -8,7 +8,7 @@ export const CONTACT_EMAIL = 'rachidelaouad@gmail.com';
 export const FEATURES = { tutoring: false, translation: false };
 
 export const NAV = [
-  { label: 'Learn', href: '/learn/' },
+  { label: 'Courses', href: '/learn/' },
   { label: 'Free tools', href: '/tools/' },
   { label: 'Tutoring', href: '/tutoring/', feature: 'tutoring' },
   { label: 'Translation', href: '/translation/', feature: 'translation' },
