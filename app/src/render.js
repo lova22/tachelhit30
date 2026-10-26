@@ -34,13 +34,19 @@ function authSubmit(){
   var up=S.authMode!=='in',nm=up?$('#nm').value.trim():'',pw=$('#pw').value;
   api(up?'/api/auth/sign-up/email':'/api/auth/sign-in/email',up?{name:nm||em.split('@')[0],email:em,password:pw}:{email:em,password:pw}).then(function(r){
     if(!r.ok||!r.data||!r.data.user){toast((r.data&&r.data.message)||'Could not sign in. Check your details and try again.');return;}
-    S.user={email:r.data.user.email,name:r.data.user.name,real:true};S.role='learner';S.lpage='home';save();
+    S.user={email:r.data.user.email,name:r.data.user.name,real:true,created:Date.parse(r.data.user.createdAt)||0};S.role='learner';S.lpage='home';save();
     syncProgress();checkAdmin();afterLogin();
   }).catch(function(){toast('No connection. Try again.');});
 }
 function login(email){if(!email)return;S.user={email:email,name:email.split('@')[0]};S.role='learner';S.lpage='home';toast('Signed in. In production a magic link is emailed.');afterLogin();}
 function afterLogin(){var n=S.next;S.next=null;S.view='app';render();
-  if(n&&n.indexOf('checkout:')===0)openCheckout(n.slice(9));else if(n&&n.indexOf('lesson:')===0)startLesson(n.slice(7));}
+  if(n&&n.indexOf('checkout:')===0)openCheckout(n.slice(9));else if(n&&n.indexOf('lesson:')===0)startLesson(n.slice(7));else maybeWelcome();}
+/* First visit after creating an account (within a day, once per browser): say what the account has and ask the goal. Nobody is sent to pay. */
+function maybeWelcome(){if(!(S.user&&S.user.real&&!S.welcomed&&S.user.created&&Date.now()-S.user.created<86400000))return;
+  S.welcomed=true;save();var m=$('#modal');m.hidden=false;var nm=esc((S.user.name||'').split(' ')[0]||'there');
+  m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt1"><h2 id="mt1">Welcome, '+nm+'!</h2><p class="muted">Your account is ready ('+esc(S.user.email)+'). You start on the free preview: '+freeIds().length+' free lessons, no payment needed. '+(comingSoon()?'Paid plans open soon; nothing is charged.':'You can upgrade any time from your account page.')+'</p><b>What do you want to do?</b>'+
+    '<button class="btn btn-primary" data-act="wgoal" data-v="tourist">I am travelling to Morocco</button><button class="btn" data-act="wgoal" data-v="beg">Learn spoken Tashelhit from the start</button><button class="btn" data-act="wgoal" data-v="sa1">Study Standard Amazigh (Tifinagh)</button><button class="btn" data-act="wgoal" data-v="">Just look around</button></div></div>';
+  var b=m.querySelector('button');if(b)b.focus();}
 function toApp(page){S.view='app';if(page)S.lpage=page;render();window.scrollTo(0,0);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
 document.addEventListener('change',function(ev){var t=ev.target;var a=t.getAttribute&&t.getAttribute('data-act');if(!a)return;
@@ -97,6 +103,7 @@ document.addEventListener('click',function(ev){
       t.disabled=false;toast((x.data&&x.data.message)?x.data.message:'Could not delete the account. Sign in again and retry.');}).catch(function(){t.disabled=false;toast('No connection. Nothing was deleted.');});}
   else if(a==='soonsend'){var em=($('#soonmail')||{}).value||'',hp=($('#soonhp')||{}).value||'';
     api('/api/waitlist',{email:em,plan:v||null,website:hp}).then(function(x){if(x.ok){closeModal();toast('Thank you. We will write to you when it opens.');}else toast(x.status===400?'Please check the email address.':'Could not save your email right now. Try again later.');});}
+  else if(a==='wgoal'){closeModal();if(v){S.track=v;PICK=v;toApp('courses');}else toApp('home');}
   else if(a==='mdone'){closeModal();toApp('home');}
   else if(a==='apick'){chosenAcad=v;openAcad();}
   else if(a==='amethod'){chosenMethod=v;openAcad();}
@@ -167,7 +174,7 @@ function bootAuth(){
     if(!API.cfg.auth)return;
     return api('/api/auth/get-session').then(function(s){
       var u=s.ok&&s.data&&s.data.user;
-      if(u){S.user={email:u.email,name:u.name,real:true};if(S.view==='landing'||S.view==='auth')S.view='app';save();render();syncProgress();checkAdmin();
+      if(u){S.user={email:u.email,name:u.name,real:true,created:Date.parse(u.createdAt)||0};if(S.view==='landing'||S.view==='auth')S.view='app';save();render();maybeWelcome();syncProgress();checkAdmin();
         var qs=new URLSearchParams(location.search),paid=qs.get('paid');
         syncAccess().then(function(){if(paid&&PLAN_IDS.indexOf(paid)>-1)welcome(paid);else if(qs.get('canceled'))toast('Payment canceled. Nothing was charged.');});
         if(paid||qs.get('canceled'))history.replaceState(null,'','/app/');}
@@ -177,4 +184,4 @@ function bootAuth(){
 }
 render();
 loadServerAudio();
-bootAuth();
+bootAuth();

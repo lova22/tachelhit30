@@ -2,7 +2,7 @@ var mem={};
 var store={get:function(k,d){try{var v=localStorage.getItem('t30c_'+k);return v?JSON.parse(v):d;}catch(e){return k in mem?mem[k]:d;}},
   set:function(k,v){mem[k]=v;try{localStorage.setItem('t30c_'+k,JSON.stringify(v));}catch(e){}}};
 function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n:0,last:''},script:'latin',rate:{},track:'tourist',
-  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
+  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
 var S=store.get('state',null)||fresh();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
