@@ -64,7 +64,9 @@ document.addEventListener('click',function(ev){
   else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.view='auth';render();window.scrollTo(0,0);}}
   else if(a==='demo'){login('demo@learner.test');}
   else if(a==='authmode'){S.authMode=S.authMode==='in'?'up':'in';render();}
-  else if(a==='google'){api('/api/auth/sign-in/social',{provider:'google',callbackURL:'/app/'}).then(function(r){if(r.data&&r.data.url)location.href=r.data.url;else toast('Google sign-in is not available right now.');}).catch(function(){toast('No connection. Try again.');});}
+  else if(a==='social'){var pv=v,pn=pv==='apple'?'Apple':'Google';
+    if(!API.cfg[pv]){toast(pn+' sign-in is not connected yet. Use your email, or the demo learner, for now.');return;}
+    api('/api/auth/sign-in/social',{provider:pv,callbackURL:'/app/'}).then(function(r){if(r.data&&r.data.url)location.href=r.data.url;else toast(pn+' sign-in is not available right now.');}).catch(function(){toast('No connection. Try again.');});}
   else if(a==='hero'){heroI=i;render();}
   else if(a==='scroll'){var el=document.getElementById(t.getAttribute('data-to'));if(el)el.scrollIntoView({behavior:'smooth'});}
   else if(a==='buy'){openCheckout(t.getAttribute('data-plan')||null);}

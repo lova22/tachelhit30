@@ -10,7 +10,7 @@ function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('sta
 var AUD={}; /* uploaded audio blob URLs, this session only */
 
 /* ---------- server: accounts and progress sync ---------- */
-var API={cfg:{auth:false,google:false}};
+var API={cfg:{auth:false,google:false,apple:false}};
 function api(path,body){var o={credentials:'same-origin',headers:{}};
   if(body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
   return fetch(path,o).then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {ok:r.ok,status:r.status,data:j};});});}

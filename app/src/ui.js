@@ -57,7 +57,7 @@ function vAuth(){
     fields+='<div><label for="pw">Password</label><input class="field" id="pw" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="'+(up?'new-password':'current-password')+'"></div>';
   }
   return topbar()+'<div class="stage" style="max-width:420px;margin-top:20px"><div class="card stack"><h2>'+head+'</h2><p class="muted">'+sub+'</p>'+
-  (real&&API.cfg.google?'<button class="btn btn-lg" data-act="google">Continue with Google</button>':'')+
+  (real?'<div class="stack"><button class="btn btn-lg" data-act="social" data-v="google">Continue with Google</button><button class="btn btn-lg" data-act="social" data-v="apple">Continue with Apple</button></div><div class="muted" style="text-align:center">or use your email</div>':'')+
   '<form id="authform" class="stack">'+fields+
   '<button class="btn btn-primary btn-lg" type="submit">'+(real?(up?'Create account':'Sign in'):'Continue')+'</button></form>'+
   (real?'<button class="btn btn-sm" data-act="authmode">'+(up?'I already have an account':'Create a new account')+'</button>':'')+

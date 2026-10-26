@@ -7,13 +7,16 @@ export function getAuth(env, request) {
   const google = env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
     ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } }
     : {};
+  const apple = env.APPLE_CLIENT_ID && env.APPLE_CLIENT_SECRET
+    ? { apple: { clientId: env.APPLE_CLIENT_ID, clientSecret: env.APPLE_CLIENT_SECRET, appBundleIdentifier: env.APPLE_APP_BUNDLE_ID } }
+    : {};
   return betterAuth({
     database: env.DB,
     baseURL: origin,
     secret: env.BETTER_AUTH_SECRET,
-    trustedOrigins: [origin],
+    trustedOrigins: [origin, 'https://appleid.apple.com'],
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
-    socialProviders: google,
+    socialProviders: { ...google, ...apple },
   });
 }
 
