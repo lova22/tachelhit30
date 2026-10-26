@@ -28,9 +28,11 @@ export async function firstTime(env, provider, eventId) {
 
 // What this member can open, decided from the subscriptions table only.
 export async function accessFor(env, userId) {
+  // Demo purchases count only where demo mode is on. Preview and production share one database,
+  // so without this a demo "purchase" made on a preview would unlock paid content on the live site.
   const { results } = await env.DB.prepare(
-    "SELECT plan, status, renews_at FROM subscriptions WHERE user_id = ? AND status = 'active'"
-  ).bind(userId).all();
+    "SELECT plan, status, renews_at FROM subscriptions WHERE user_id = ?1 AND status = 'active' AND (provider != 'demo' OR ?2 = 1)"
+  ).bind(userId, env.PAYMENTS_MODE === 'demo' ? 1 : 0).all();
   const now = Date.now();
   const live = results.filter(r => r.renews_at == null || r.renews_at > now);
   const spoken = live.some(r => r.plan === 'full') ? 'full' : live.some(r => r.plan === 'tourist') ? 'tourist' : null;
