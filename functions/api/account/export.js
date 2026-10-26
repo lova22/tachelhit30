@@ -12,6 +12,7 @@ export async function onRequestGet({ request, env }) {
     account: { id, name: s.user.name, email: s.user.email, emailVerified: !!s.user.emailVerified, createdAt: s.user.createdAt },
     signInMethods: (await all('SELECT providerId, createdAt FROM account WHERE userId = ?1', id)).map(a => ({ provider: a.providerId, since: a.createdAt })),
     progress: await all('SELECT lesson_id, score, completed_at FROM progress WHERE user_id = ?1', id),
+    studyState: (await all('SELECT data, updated_at FROM user_state WHERE user_id = ?1', id))[0] || null,
     reviewCards: await all('SELECT card_key, box, due_at FROM cards WHERE user_id = ?1', id),
     certificates: await all('SELECT id, track_id, score, issued_at FROM certificates WHERE user_id = ?1', id),
     purchases: await all('SELECT plan, provider, status, renews_at, created_at FROM subscriptions WHERE user_id = ?1', id),

@@ -32,6 +32,7 @@ export function getAuth(env, request) {
           await env.DB.batch([
             env.DB.prepare('DELETE FROM progress WHERE user_id = ?1').bind(user.id),
             env.DB.prepare('DELETE FROM cards WHERE user_id = ?1').bind(user.id),
+            env.DB.prepare('DELETE FROM user_state WHERE user_id = ?1').bind(user.id),
             env.DB.prepare('DELETE FROM certificates WHERE user_id = ?1').bind(user.id),
             env.DB.prepare('DELETE FROM subscriptions WHERE user_id = ?1').bind(user.id),
             env.DB.prepare('DELETE FROM waitlist WHERE email = ?1').bind(String(user.email || '').toLowerCase()),

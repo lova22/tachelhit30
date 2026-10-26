@@ -6,7 +6,7 @@ function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n
 var S=store.get('state',null)||fresh();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
-function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
+function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);if(typeof queueState==='function')queueState();}
 var NOCOLLECT=false; /* editor: skip re-reading the (stale) form once after add/move/remove */
 var AUD={}; /* audio URLs: blob URLs (this tab) or /api/audio/<key> (server) */
 var REC=null,SERVER_AUDIO=false;
@@ -61,6 +61,35 @@ function syncProgress(){
     return up.length?api('/api/progress',{items:up}):null;
   }).catch(function(){});}
 
+/* ---------- study state (cards, certificates, points, streak, activity) follows the member to every device ---------- */
+var STATE_KEYS=['cards','certs','activity','rate','xp','streak'],SYNCED=false,PUSHED='',PUSHT=0;
+function stateSlice(){var o={};STATE_KEYS.forEach(function(k){o[k]=S[k];});return o;}
+function mergeState(a,b){ /* a = this device, b = server; the result keeps the newest card, best certificate and busiest day */
+  var o={cards:{},certs:{},activity:{},rate:{},xp:Math.max(a.xp||0,b.xp||0),streak:{n:0,last:''}},k;
+  [a.cards||{},b.cards||{}].forEach(function(src){for(var k in src){var c=src[k],d=o.cards[k];
+    if(!d||(c.at||0)>(d.at||0)||((c.at||0)===(d.at||0)&&(c.box||0)>(d.box||0)))o.cards[k]=c;}});
+  [a.certs||{},b.certs||{}].forEach(function(src){for(var k in src){if(!o.certs[k]||src[k].score>o.certs[k].score)o.certs[k]=src[k];}});
+  [a.activity||{},b.activity||{}].forEach(function(src){for(k in src){o.activity[k]=Math.max(o.activity[k]||0,src[k]||0);}});
+  [a.rate||{},b.rate||{}].forEach(function(src){for(k in src)o.rate[k]=src[k];});
+  var sa=a.streak||{n:0,last:''},sb=b.streak||{n:0,last:''};
+  o.streak=(sa.last>sb.last||(sa.last===sb.last&&sa.n>=sb.n))?{n:sa.n||0,last:sa.last||''}:{n:sb.n||0,last:sb.last||''};
+  return o;}
+function applyState(m){STATE_KEYS.forEach(function(k){S[k]=m[k];});}
+function syncState(){
+  if(!S.user||!S.user.real)return Promise.resolve();
+  return api('/api/state').then(function(r){
+    if(!r.ok||!r.data)return;
+    var m=r.data.state?mergeState(stateSlice(),r.data.state):stateSlice();
+    applyState(m);SYNCED=true;PUSHED=r.data.state&&JSON.stringify(m)===JSON.stringify(r.data.state)?JSON.stringify(m):'';
+    save();if(S.view==='app')render();
+  }).catch(function(){});}
+function queueState(){
+  if(!SYNCED||!S.user||!S.user.real)return;
+  var cur=JSON.stringify(stateSlice());if(cur===PUSHED)return;
+  clearTimeout(PUSHT);PUSHT=setTimeout(function(){
+    var body=stateSlice(),str=JSON.stringify(body);
+    api('/api/state',{state:body}).then(function(r){if(r.ok)PUSHED=str;}).catch(function(){});},1500);}
+
 /* ---------- content ---------- */
 /* Stable phrase ids: pid[i] belongs to vocab[i] and never changes when phrases are reordered or removed. Original content gets p0,p1,... (the old positions, so old recordings keep matching). */
 LESSONS.forEach(function(L){if(!L.pid||L.pid.length!==L.vocab.length)L.pid=L.vocab.map(function(v,i){return 'p'+i;});});
@@ -113,7 +142,7 @@ var TMAP={a:'ⴰ',b:'ⴱ',d:'ⴷ','ḍ':'ⴹ',e:'ⴻ',f:'ⴼ',g:'ⴳ',h:'ⵀ','�
 function toTif(s){var o='';s=String(s).toLowerCase();for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c==='-'||c==='\''||c==='‟')continue;o+=TMAP[c]||c;}return o;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var ACAD=false,AR=false;
-function isAr(t){var x=trackOf(t);return !!(x&&x.ar);}
+function isAr(t){var x=trackOf(t);return !!(x&&x.ar===true);}
 function tx(en,ar){return AR?ar:en;}
 function snd(v){return AR&&v[3]?v[0]+' · '+v[3]:v[0];}
 function ts(latin){if(ACAD){var tt='<span class="tif">'+esc(toTif(latin))+'</span>';return S.script==='tifinagh'?tt:'<span class="tifa">'+tt+'<span class="lat">'+esc(latin)+'</span></span>';}return S.script==='tifinagh'?'<span class="tif">'+esc(toTif(latin))+'</span>':esc(latin);}
