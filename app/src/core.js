@@ -1,0 +1,66 @@
+var mem={};
+var store={get:function(k,d){try{var v=localStorage.getItem('t30c_'+k);return v?JSON.parse(v):d;}catch(e){return k in mem?mem[k]:d;}},
+  set:function(k,v){mem[k]=v;try{localStorage.setItem('t30c_'+k,JSON.stringify(v));}catch(e){}}};
+function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n:0,last:''},script:'latin',rate:{},track:'tourist',
+  role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
+var S=store.get('state',null)||fresh();
+var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
+S.view=S.user?'app':'landing';
+function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);}
+var AUD={}; /* uploaded audio blob URLs, this session only */
+
+/* ---------- content ---------- */
+var ORIGINAL={};LESSONS.forEach(function(L){ORIGINAL[L.id]=JSON.parse(JSON.stringify(L));});
+var BY={};
+function applyEdits(){LESSONS.forEach(function(L,i){var o=JSON.parse(JSON.stringify(ORIGINAL[L.id])),e=S.edits[L.id];if(e){for(var k in e)o[k]=e[k];}
+  for(var k2 in o)L[k2]=o[k2];BY[L.id]=L;});
+  LESSONS.forEach(function(L,i){L.n=LESSONS.filter(function(x,j){return x.track===L.track&&j<=i;}).length;});}
+applyEdits();
+function trackLessons(t){return LESSONS.filter(function(L){return L.track===t;});}
+function trackOf(id){for(var i=0;i<TRACKS.length;i++)if(TRACKS[i].id===id)return TRACKS[i];}
+var PLANS={tourist:{name:'Tourist Express',price:19,was:null,covers:['tourist']},full:{name:'Complete course',price:29,was:49,covers:['tourist','beg','int','adv']}};
+function isAcad(t){var x=trackOf(t);return !!(x&&x.acad);}
+var COMM=TRACKS.filter(function(t){return !t.acad;}),ACADT=TRACKS.filter(function(t){return t.acad;});
+var ACAD_PLANS={acad_month:{name:'Standard Amazigh Academy · monthly',price:12,per:'month'},acad_year:{name:'Standard Amazigh Academy · yearly',price:99,per:'year'}};
+function acadCount(){return LESSONS.filter(function(L){return isAcad(L.track);}).length;}
+function commCount(){return LESSONS.length-acadCount();}
+function planLabel(){var a=S.plan?PLANS[S.plan].name:'Free preview';return S.acad?(S.plan?a+' · Academy':'Academy'):a;}
+var DEFAULT_FREE=LESSONS.filter(function(L){return L.free;}).map(function(L){return L.id;});
+function freeIds(){return S.freeIds||DEFAULT_FREE;}
+function isFree(L){return freeIds().indexOf(L.id)>-1;}
+function unlocked(L){if(isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
+function totalItems(){var n=0;LESSONS.forEach(function(L){n+=L.vocab.length;});return n;}
+function audioCount(L){var n=0;L.vocab.forEach(function(v,i){if(S.audioNames[L.id+':'+i])n++;});return n;}
+function statusOf(L){return S.status[L.id]||'draft';}
+
+/* ---------- helpers ---------- */
+var TMAP={a:'ⴰ',b:'ⴱ',d:'ⴷ','ḍ':'ⴹ',e:'ⴻ',f:'ⴼ',g:'ⴳ',h:'ⵀ','ḥ':'ⵃ',i:'ⵉ',j:'ⵊ',k:'ⴽ',l:'ⵍ',m:'ⵎ',n:'ⵏ',o:'ⵓ',p:'ⵒ',q:'ⵇ',r:'ⵔ','ṛ':'ⵕ',s:'ⵙ','ṣ':'ⵚ','š':'ⵛ',t:'ⵜ','ṭ':'ⵟ',u:'ⵓ',v:'ⵠ',w:'ⵡ',x:'ⵅ',y:'ⵢ',z:'ⵣ','ẓ':'ⵥ','ε':'ⵄ','ġ':'ⵖ',c:'ⵛ','ɣ':'ⵖ','ɛ':'ⵄ','ʷ':'ⵯ'};
+function toTif(s){var o='';s=String(s).toLowerCase();for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c==='-'||c==='\''||c==='‟')continue;o+=TMAP[c]||c;}return o;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var ACAD=false,AR=false;
+function isAr(t){var x=trackOf(t);return !!(x&&x.ar);}
+function tx(en,ar){return AR?ar:en;}
+function snd(v){return AR&&v[3]?v[0]+' · '+v[3]:v[0];}
+function ts(latin){if(ACAD){var tt='<span class="tif">'+esc(toTif(latin))+'</span>';return S.script==='tifinagh'?tt:'<span class="tifa">'+tt+'<span class="lat">'+esc(latin)+'</span></span>';}return S.script==='tifinagh'?'<span class="tif">'+esc(toTif(latin))+'</span>':esc(latin);}
+function srcName(t){return isAr(t)?'Based on “Awal Amazigh” by Nasser Jbouja Amlir, checked against IRCAM (2008)':isAcad(t)?'IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Peace Corps Tashlheet Textbook';}
+function $(s,el){return (el||document).querySelector(s);}
+function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function skel(s){return String(s).toLowerCase().replace(/gh/g,'ġ').replace(/sh/g,'š').replace(/kh/g,'x').replace(/ɣ/g,'g').replace(/[ɛʷⵯ]/g,'').replace(/c/g,'s').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ġ/g,'g').replace(/š/g,'s').replace(/[ε3']/g,'').replace(/[^a-zⴰ-⵿]/g,'');}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function fmtDate(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show');},2600);}
+var PLAYSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>';
+function playBtn(key){var real=key&&AUD[key];return '<button class="play'+(real?' real':'')+'" data-act="play" data-k="'+esc(key||'')+'" aria-label="'+(real?'Play recording':'Play audio (placeholder)')+'">'+PLAYSVG+'</button>';}
+function cardKey(L,i){return L.id+':'+i;}
+function itemOf(key){var p=key.split(':');var L=BY[p[0]];return {L:L,v:L&&L.vocab[+p[1]]};}
+function dueCount(){var n=0,now=Date.now();for(var k in S.cards){if(S.cards[k].due<=now&&itemOf(k).v)n++;}return n;}
+function doneIn(t){return trackLessons(t).filter(function(L){return S.progress[L.id]&&S.progress[L.id].done;}).length;}
+function doneAll(){var n=0;for(var k in S.progress)if(S.progress[k].done)n++;return n;}
+function lc(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+function initials(n){return esc((n||'?').slice(0,1).toUpperCase());}
+var ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+  rev:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/>',words:'<path d="M5 4h14v16l-7-4-7 4z"/>',cert:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',gram:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',verb:'<path d="M4 12h10M10 6l6 6-6 6"/><path d="M20 4v16"/>',key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',lockI:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+function ico(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';}

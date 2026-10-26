@@ -1,0 +1,124 @@
+/* ---------- render ---------- */
+function fixDir(){var rx=/[؀-ۿ]/;
+  $$('#app h1,#app h2,#app h3,#app p,#app li,#app td,#app th,#app summary,#app label,#app button,#app b,#app span,#app div.q,#app div.say,#app div.muted,#app div.note,#app div.mn,#app div.wh').forEach(function(el){
+    if(el.hasAttribute('dir')||!rx.test(el.textContent))return;
+    if(el.querySelector('div,p,ul,ol,table,h1,h2,h3,button,li,td'))return;
+    el.setAttribute('dir','auto');el.classList.add('rtl');});}
+function render(){
+  if(S.view==='app'&&S.role==='teacher'&&S.tpage==='editor')collectDraft();
+  var h;ACAD=(S.view==='lesson'&&P&&isAcad(BY[P.id].track))||(S.view==='test'&&T&&isAcad(T.track));AR=!!((S.view==='lesson'&&P&&isAr(BY[P.id].track))||(S.view==='test'&&T&&isAr(T.track)));
+  if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
+  else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
+  else h=S.role==='teacher'?vTeacher():vLearner();
+  $('#app').innerHTML=h;fixDir();
+  var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();login($('#em').value.trim());});
+  var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
+  var tf=$('#typeform');if(tf){tf.addEventListener('submit',function(e){e.preventDefault();var v=$('#ans').value;P.state.val=v;var e0=P.ex[P.i],L=BY[P.id],w=L.vocab[e0.i];
+    var ok=skel(v)!==''&&(skel(v)===skel(w[0])||(!L.letters&&skel(v)===skel(toTif(w[0]))));
+    if(ok)exOk();else exMiss(tx('The answer is “'+esc(w[0])+'”.','الجواب: «'+esc(w[0])+'».'));});var a=$('#ans');if(a&&!a.disabled)a.focus();}
+  var ws=$('#wsearch');if(ws)ws.addEventListener('input',filterWords);
+  ['ans','kbout'].forEach(function(id){var el=$('#'+id);if(!el)return;['click','keyup','select','input'].forEach(function(evn){el.addEventListener(evn,function(){el._caret=el.selectionStart;el._caretEnd=el.selectionEnd;});});});
+  var kl=$('#kblat');if(kl)kl.addEventListener('input',function(){var o=$('#kbconv');if(o)o.textContent=toTif(kl.value);});
+  $$('input[data-up]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var k=inp.getAttribute('data-up');
+    if(AUD[k])try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');});});
+  save();
+}
+var wTrack='all';
+function filterWords(){var q=($('#wsearch')||{}).value||'';q=q.toLowerCase().trim();var n=0;
+  $$('#wtable tbody tr').forEach(function(tr){var ok=(wTrack==='all'||tr.getAttribute('data-track')===wTrack)&&(!q||tr.getAttribute('data-hay').indexOf(q)>-1||skel(tr.getAttribute('data-hay')).indexOf(skel(q))>-1);tr.hidden=!ok;if(ok)n++;});
+  var c=$('#wcount');if(c)c.textContent=n+' phrase'+(n===1?'':'s');}
+function login(email){if(!email)return;S.user={email:email,name:email.split('@')[0]};S.role='learner';S.lpage='home';toast('Signed in. In production a magic link is emailed.');afterLogin();}
+function afterLogin(){var n=S.next;S.next=null;S.view='app';render();
+  if(n&&n.indexOf('checkout:')===0)openCheckout(n.slice(9));else if(n&&n.indexOf('lesson:')===0)startLesson(n.slice(7));}
+function toApp(page){S.view='app';if(page)S.lpage=page;render();window.scrollTo(0,0);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
+document.addEventListener('change',function(ev){var t=ev.target;var a=t.getAttribute&&t.getAttribute('data-act');if(!a)return;
+  if(a==='setstatus'){S.status[t.getAttribute('data-id')]=t.value;render();toast('Status: '+t.options[t.selectedIndex].text+'.');}
+  else if(a==='pickedit'){collectDraft();S.editId=t.value;draft=null;render();}
+  else if(a==='togglefree'){var ids=freeIds().slice(),id=t.getAttribute('data-id'),i=ids.indexOf(id);if(t.checked&&i<0)ids.push(id);if(!t.checked&&i>-1)ids.splice(i,1);S.freeIds=ids;save();render();}
+  else if(a==='mission'&&P){P.state.mission=t.checked;}
+});
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-act]');if(!t||t.tagName==='SELECT'||(t.tagName==='INPUT'&&t.type==='checkbox'))return;
+  var a=t.getAttribute('data-act'),id=t.getAttribute('data-id'),v=t.getAttribute('data-v'),i=parseInt(t.getAttribute('data-i'),10);
+  if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
+    if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
+    else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast('No recording yet. Upload one in the teacher view.');}}return;}
+  if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
+  else if(a==='script'){S.script=v;render();}
+  else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');render();}
+  else if(a==='role'){S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
+  else if(a==='lnav'){if(v==='review'){if(!Object.keys(S.cards).length){toast('Finish a lesson first: its phrases come here for review.');return;}startReview();return;}S.lpage=v;wTrack='all';toApp();}
+  else if(a==='tnav'){collectDraft();S.tpage=v;render();window.scrollTo(0,0);}
+  else if(a==='opentrack'){S.track=v;toApp('courses');}
+  else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.view='auth';render();window.scrollTo(0,0);}}
+  else if(a==='demo'){login('demo@learner.test');}
+  else if(a==='hero'){heroI=i;render();}
+  else if(a==='scroll'){var el=document.getElementById(t.getAttribute('data-to'));if(el)el.scrollIntoView({behavior:'smooth'});}
+  else if(a==='buy'){openCheckout(t.getAttribute('data-plan')||null);}
+  else if(a==='pick'){chosenPlan=v;openCheckout();}
+  else if(a==='method'){chosenMethod=v;openCheckout();}
+  else if(a==='mclose'){closeModal();}
+  else if(a==='pay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var amt=PLANS[chosenPlan].price;
+      S.plan=chosenPlan;S.receipts.unshift({at:Date.now(),plan:PLANS[chosenPlan].name,amount:amt,method:chosenMethod==='card'?'Stripe · card':'PayPal'});if(chosenPlan==='tourist')S.track='tourist';save();
+      var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>You are in</h2><p class="muted">'+PLANS[S.plan].name+' unlocked. A receipt is in your account. In production the Stripe or PayPal webhook unlocks access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
+  else if(a==='mdone'){closeModal();toApp('home');}
+  else if(a==='apick'){chosenAcad=v;openAcad();}
+  else if(a==='amethod'){chosenMethod=v;openAcad();}
+  else if(a==='apay'){t.disabled=true;t.textContent='Processing...';setTimeout(function(){var x=ACAD_PLANS[chosenAcad],rn=new Date();if(chosenAcad==='acad_year')rn.setFullYear(rn.getFullYear()+1);else rn.setMonth(rn.getMonth()+1);
+      S.acad={cycle:chosenAcad,since:Date.now(),renews:rn.getTime()};S.receipts.unshift({at:Date.now(),plan:x.name,amount:x.price,method:chosenMethod==='card'?'Stripe · subscription':'PayPal · subscription'});if(!isAcad(S.track))S.track='sa1';save();
+      var m=$('#modal');m.innerHTML='<div class="scrim"><div class="modal" role="dialog" aria-modal="true"><h2>Welcome to the Academy</h2><p class="muted">All academic lessons, the grammar library and the verb lab are open. In production the subscription webhook grants and renews access.</p><button class="btn btn-primary btn-lg" data-act="mdone">Go to my dashboard</button></div></div>';render();var b=m.querySelector('button');if(b)b.focus();},900);}
+  else if(a==='acadcancel'){S.acad=null;save();render();toast('Test subscription cancelled.');}
+  else if(a==='kb'||a==='kbsp'||a==='kbdel'){var el=$('#'+t.getAttribute('data-t'));if(!el||el.disabled)return;var st0=el._caret!=null?Math.min(el._caret,el.value.length):el.value.length,en0=el._caretEnd!=null&&el._caret!=null?Math.min(el._caretEnd,el.value.length):st0,val=el.value;
+    if(a==='kbdel'){if(st0===en0&&st0>0){var cut=val.charAt(st0-1)==='ⵯ'?2:1;el.value=val.slice(0,st0-cut)+val.slice(en0);st0-=cut;}else{el.value=val.slice(0,st0)+val.slice(en0);}en0=st0;}
+    else{var ch=a==='kbsp'?' ':t.getAttribute('data-ch');el.value=val.slice(0,st0)+ch+val.slice(en0);st0=en0=st0+ch.length;}
+    el._caret=st0;el._caretEnd=en0;if(P&&el.id==='ans')P.state.val=el.value;}
+  else if(a==='kbcopy'){var o2=$('#kbout');if(!o2)return;try{navigator.clipboard.writeText(o2.value).then(function(){toast('Copied.');},function(){o2.select();toast('Select and copy the text.');});}catch(e){o2.select();toast('Select and copy the text.');}}
+  else if(a==='kbclear'){var o3=$('#kbout');if(o3)o3.value='';}
+  else if(a==='vpick'){var vb=VERBS.filter(function(x){return x.v===v;})[0];if(vb&&!vb.free&&!S.acad){openCheckout('acad_year');return;}S.vlab=v;render();}
+  else if(a==='gopen'){S.gopen=v;render();var ge=document.getElementById('gr-'+v);if(ge)ge.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='logout'){S.user=null;S.role='learner';closeModal();S.view='landing';render();}
+  else if(a==='reset'){var sc=S.script;S=fresh();S.script=sc;S.view='landing';applyEdits();draft=null;closeModal();render();toast('Demo data cleared.');}
+  else if(a==='track'){S.track=v;render();}
+  else if(a==='ttrack'){S.ttrack=v;render();}
+  else if(a==='wfilter'){wTrack=v;$$('[data-act=wfilter]').forEach(function(b){b.setAttribute('aria-pressed',b===t?'true':'false');});filterWords();}
+  else if(a==='lesson'){startLesson(id);}
+  else if(a==='dash'){P=null;R=null;T=null;toApp('home');}
+  else if(a==='tocerts'){T=null;P=null;toApp('certs');}
+  else if(a==='test'){startTest(v);}
+  else if(a==='tmc'){var st=T.state;if(st.ok)return;st.chosen=[i];st.ok=true;st.right=!!T.qs[T.i].opts[i].ok;
+    if(!st.right){var ci=-1;T.qs[T.i].opts.forEach(function(o,j){if(o.ok)ci=j;});st.chosen.push(ci);}if(st.right)T.correct++;render();}
+  else if(a==='tnext'){if(T.i===T.qs.length-1){T.done=true;var sc=Math.round(T.correct/T.qs.length*100);if(T.real&&sc>=80&&!S.certs[T.track]){S.certs[T.track]={score:sc,at:Date.now()};save();}}else{T.i++;T.state={};}render();window.scrollTo(0,0);}
+  else if(a==='close'){if(P&&P.preview){P=null;S.view='app';S.role='teacher';S.tpage='editor';render();return;}P=null;toApp();}
+  else if(a==='next'){if(P.step===STEPS.length-1)finishLesson();else{P.step++;P.state={};render();window.scrollTo(0,0);}}
+  else if(a==='back'){if(P.step>0){P.step--;render();}}
+  else if(a==='rate'){S.rate[id]=(S.rate[id]===v?null:v);render();}
+  else if(a==='mc'){var e=P.ex[P.i],st2=P.state;st2.chosen=st2.chosen||[];if(st2.chosen.indexOf(i)>-1)return;st2.chosen.push(i);if(e.opts[i].ok)exOk();else{st2.missed=true;st2.msg='no';render();}}
+  else if(a==='ml'){P.state.selL=i;P.state.wrongR=null;render();}
+  else if(a==='mr'){var e2=P.ex[P.i],s2=P.state;if(s2.selL==null){toast('Pick an item on the left first.');return;}
+    var lid=e2.ids[s2.selL],rid=e2.right[i];s2.matched=s2.matched||[];
+    if(lid===rid){s2.matched.push(lid);s2.selL=null;s2.wrongR=null;if(s2.matched.length===e2.ids.length)exOk();else render();}
+    else{s2.missed=true;s2.wrongR=i;render();}}
+  else if(a==='ta'){var s3=P.state;s3.built=s3.built||[];s3.built.push(i);render();}
+  else if(a==='tr'){P.state.built.splice(i,1);render();}
+  else if(a==='check'){var e4=P.ex[P.i],b2=(P.state.built||[]).map(function(pi){return e4.pool[pi];});
+    if(b2.join('|')===e4.ans.join('|'))exOk();else{P.state.built=[];exMiss(tx('The answer is: ','الجواب: ')+(e4.raw?'<span class="tif">'+e4.ans.join('')+'</span>':ts(e4.ans.join(' '))));}}
+  else if(a==='exnext'){if(P.i===P.ex.length-1){P.step++;P.state={};}else{P.i++;P.state={};}render();window.scrollTo(0,0);}
+  else if(a==='review'){startReview();}
+  else if(a==='reveal'){R.show=true;render();}
+  else if(a==='grade'){var k2=R.q[R.i],c=S.cards[k2];
+    if(v==='good'){c.box=Math.min(c.box+1,5);c.due=Date.now()+INTERVAL[c.box]*86400000;toast(INTERVAL[c.box]?'Next review in '+INTERVAL[c.box]+' day'+(INTERVAL[c.box]===1?'':'s')+'.':'Back later today.');}
+    else{c.box=1;c.due=Date.now();}
+    R.graded++;R.i++;R.show=false;render();}
+  else if(a==='edit'){collectDraft();S.editId=id;draft=null;S.tpage='editor';render();window.scrollTo(0,0);}
+  else if(a==='vadd'){collectDraft();draft.vocab.push(['','']);render();}
+  else if(a==='vdel'){collectDraft();if(draft.vocab.length<=4){toast('A lesson needs at least 4 phrases for its exercises.');return;}draft.vocab.splice(i,1);render();}
+  else if(a==='esave'){collectDraft();var clean=draft.vocab.filter(function(v){return v[0].trim()&&v[1].trim();});
+    if(clean.length<4){toast('Fill in at least 4 phrases before saving.');return;}
+    S.edits[draft.id]={title:draft.title.trim()||ORIGINAL[draft.id].title,can:draft.can,pattern:draft.pattern,culture:draft.culture,mission:draft.mission,vocab:clean};
+    applyEdits();draft=null;save();render();toast('Lesson saved. Learners see the change right away.');}
+  else if(a==='erevert'){delete S.edits[S.editId];applyEdits();draft=null;save();render();toast('Restored the book version.');}
+  else if(a==='epreview'){collectDraft();startLesson(S.editId,true);}
+});
+function play(){}
+render();

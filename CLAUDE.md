@@ -7,9 +7,9 @@ Two families of tracks:
 - academy (paid, Tifinagh + IRCAM grammar): sa1–sa4, plus `sd` (Bridge: Standard Amazigh explained in Arabic/Darija)
 
 ## Current state
-- `app/app.src.html` is a working single-file learning app (vanilla JS, no libs, localStorage prefix `t30c_`).
+- `app/app.src.html` is the page shell; the app lives in `app/src/` (`style.css`, `core.js` state+helpers, `ui.js` views, `lesson.js` lesson engine/test/review/checkout, `render.js` render+events). Vanilla JS, no libs, localStorage prefix `t30c_`. The JS files share one closure and are joined in that order by the build.
 - `content/content.js`, `acad.js`, `bridge.js` hold all lessons (`LESSONS.push`, `TRACKS.push`).
-- `npm run build:app` inlines content into `public/app/index.html` (this file is generated, git-ignored).
+- `npm run build:app` inlines css, app files and content into `public/app/index.html` (this file is generated, git-ignored).
 - Payments, accounts and dashboards in the app are DEMO only (localStorage). Real ones are built here.
 
 ## Stack (decided)
