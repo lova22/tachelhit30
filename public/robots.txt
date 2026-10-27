@@ -3,5 +3,5 @@ Allow: /
 Disallow: /api/
 Disallow: /manage/
 
-Sitemap: https://tachelhit30.pages.dev/sitemap-index.xml
-Sitemap: https://tachelhit30.pages.dev/sitemap-dictionary.xml
+Sitemap: https://azulamazigh.com/sitemap-index.xml
+Sitemap: https://azulamazigh.com/sitemap-dictionary.xml
