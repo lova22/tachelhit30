@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Translation requests | Tachelhit 30" description="Content manager: translation requests." noindex>
+  <h1>Translation requests</h1>
+  <p class="lead">Requests from the Translation page. Only you can see this page. Update the status as you work; the person is told by you, by email.</p>
+  <div id="gate" class="note">Checking your sign-in…</div>
+  <div id="app" hidden>
+    <div class="row" id="tabs"></div>
+    <p class="row"><button class="btn btn-sm" id="clean" type="button">Delete files of jobs finished over 30 days ago</button> <a class="btn btn-sm" href="/manage/dictionary/">Dictionary manager</a> <a class="btn btn-sm" href="/manage/tutoring/">Tutoring list</a></p>
+    <p class="sub" id="msg" aria-live="polite"></p>
+    <div id="list" style="display:grid;gap:12px"></div>
+  </div>
+  <script>
+    const ST = ['new', 'quoted', 'accepted', 'in_progress', 'delivered', 'declined'];
+    const gate = document.getElementById('gate'), app = document.getElementById('app'), list = document.getElementById('list'), msg = document.getElementById('msg'), tabs = document.getElementById('tabs');
+    let cur = 'new', counts = {};
+    const api = (path, opt) => fetch('/api/translation-admin' + path, { credentials: 'same-origin', ...opt });
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    function drawTabs() { tabs.textContent = ''; ['all', ...ST].forEach(s => { const b = el('button', 'btn btn-sm' + (s === cur ? ' btn-primary' : ''), s.replace('_', ' ') + ' (' + (counts[s] || 0) + ')'); b.type = 'button'; b.addEventListener('click', () => { cur = s; load(); }); tabs.append(b); }); }
+    function card(r) {
+      const c = el('div', 'card');
+      c.append(el('h3', '', (r.name || '(no name)') + ' · ' + r.email));
+      c.append(el('p', 'meta', r.from_lang + ' → ' + r.to_lang + ' · ' + r.kind + (r.deadline ? ' · needs: ' + r.deadline : '') + ' · ' + new Date(r.created_at).toLocaleDateString()));
+      if (r.purpose) c.append(el('p', '', 'For: ' + r.purpose));
+      if (r.body) { const p = el('p', '', r.body.length > 500 ? r.body.slice(0, 500) + '…' : r.body); p.style.whiteSpace = 'pre-wrap'; c.append(p); }
+      if (r.file_name) { const a = el('a', 'btn btn-sm', 'Download ' + r.file_name); a.href = '/api/translation-admin?file=' + r.id; c.append(a); }
+      const row = el('div', 'row');
+      const sel = el('select'); ST.forEach(s => { const o = el('option', '', s.replace('_', ' ')); o.value = s; if (s === r.status) o.selected = true; sel.append(o); });
+      const quote = el('input'); quote.placeholder = 'Quote (e.g. $25, 3 days)'; quote.value = r.quote || ''; quote.maxLength = 200;
+      const note = el('input'); note.placeholder = 'Private note'; note.value = r.note || ''; note.maxLength = 1000;
+      const save = el('button', 'btn btn-sm btn-primary', 'Save'); save.type = 'button';
+      save.addEventListener('click', async () => { const x = await api('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'update', id: r.id, status: sel.value, quote: quote.value, note: note.value }) }); msg.textContent = x.ok ? 'Saved.' : 'Could not save.'; if (x.ok) load(); });
+      const del = el('button', 'btn btn-sm', 'Delete'); del.type = 'button';
+      del.addEventListener('click', async () => { if (!confirm('Delete this request and its file for good?')) return; const x = await api('?id=' + encodeURIComponent(r.id), { method: 'DELETE' }); msg.textContent = x.ok ? 'Deleted.' : 'Could not delete.'; if (x.ok) load(); });
+      row.append(sel, quote, note, save, del); c.append(row); return c;
+    }
+    async function load() {
+      const r = await api('?status=' + cur).catch(() => null);
+      if (!r || !r.ok) { gate.textContent = 'This page is for the content manager. Sign in with the manager account first.'; return; }
+      gate.hidden = true; app.hidden = false;
+      const j = await r.json(); counts = j.counts; drawTabs(); list.textContent = '';
+      if (!j.rows.length) list.append(el('p', 'muted', 'Nothing here.')); else j.rows.forEach(x => list.append(card(x)));
+    }
+    document.getElementById('clean').addEventListener('click', async () => { const x = await api('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'cleanup' }) }); msg.textContent = x.ok ? 'Old files deleted: ' + (await x.json()).cleaned : 'Could not clean up.'; });
+    load();
+  </script>
+</Base>

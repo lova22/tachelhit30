@@ -20,6 +20,7 @@ function sidebar(items,cur,actName,sub){
 /* ---------- landing + auth ---------- */
 var HERO=[['labas, l-ḥamdullah','Fine, thanks be to God','t1'],['mnšk?','How much?','t4'],['l-ḥsab εafak','The bill, please','t8'],['imik s imik','Little by little','a12']];
 var heroI=0;
+function heroKey(h){var L=BY[h[2]];return L&&L.vocab?lineKey(L,h[0]):'';}
 function vLanding(){
   var h=HERO[heroI];
   var chips=HERO.map(function(x,i){return '<button class="chip" data-act="hero" data-i="'+i+'" aria-pressed="'+(i===heroI)+'">'+esc(x[1])+'</button>';}).join('');
@@ -34,7 +35,7 @@ function vLanding(){
   '<div class="cta"><button class="btn btn-primary btn-lg" data-act="start">Try 5 lessons free</button><button class="btn btn-lg" data-act="scroll" data-to="syllabus">See all 48 lessons</button><button class="btn btn-lg" data-act="scroll" data-to="academy">Standard Amazigh Academy</button></div></div>'+
   '<div class="card phrase"><span class="eyebrow">Try it: tap a phrase, flip the script</span><div class="chips">'+chips+'</div>'+
   '<div class="word'+(S.script==='tifinagh'?' tif':'')+'">'+(S.script==='tifinagh'?esc(toTif(h[0])):esc(h[0]))+'</div>'+
-  '<div style="display:flex;align-items:center;gap:12px">'+playBtn()+'<span style="font-size:1.1rem;font-weight:600">'+esc(h[1])+'</span></div>'+
+  '<div style="display:flex;align-items:center;gap:12px">'+playBtn(heroKey(h))+'<span style="font-size:1.1rem;font-weight:600">'+esc(h[1])+'</span></div>'+
   '<div class="tip">From lesson “'+esc(BY[h[2]].title)+'” · '+esc(trackOf(BY[h[2]].track).name)+'</div></div></section>'+MOTIF+
   '<section class="section"><h2>Four tracks, one path</h2><div class="tracks">'+tracks+'</div></section>'+
   '<section class="section" id="syllabus"><h2>All 48 lessons</h2>'+syl+'</section>'+

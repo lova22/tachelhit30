@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { FEATURES } from '../site.config.mjs';
+import { TURNSTILE_SITEKEY, LANGS, KINDS, MAX_CHARS, MAX_FILE_MB } from '../translation.config.mjs';
+---
+<Base title="Human translation: Tashelhit, Amazigh, Arabic, French, English | Tachelhit 30"
+  description="Ask for a human translation between Tashelhit, Standard Amazigh, Arabic, French and English. Every translation is done by a person; no machine translation."
+  breadcrumbs={[{ name: 'Translation', path: '/translation/' }]} noindex={!FEATURES.translation}>
+  <h1>Translation</h1>
+  <p class="lead">Translations between Tashelhit, Standard Amazigh, Arabic, French and English. Every translation is written by a person. We never use machine translation.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><h3>Send your text</h3><p>Paste a short text or attach a document. Tell us the languages and what it is for.</p></div>
+    <div class="card"><h3>Get a quote</h3><p>We read it and write back by email within 3 working days with a price and a delivery date. You decide; nothing is charged by asking.</p></div>
+    <div class="card"><h3>Receive it</h3><p>We send the finished translation by email. Your files are kept privately and removed after the job.</p></div>
+  </div>
+  <h2 id="request">Ask for a translation</h2>
+  <form id="tr" class="tr-form" novalidate>
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" /></label>
+    <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+    <label>From<select name="from">{LANGS.map(l => <option value={l[0]}>{l[1]}</option>)}</select></label>
+    <label>To<select name="to">{LANGS.map((l, i) => <option value={l[0]} selected={l[0] === 'english'}>{l[1]}</option>)}</select></label>
+    <label>What is it?<select name="kind">{KINDS.map(k => <option value={k[0]}>{k[1]}</option>)}</select></label>
+    <label>When do you need it? (optional)<input name="deadline" maxlength="60" placeholder="e.g. by 15 December" /></label>
+    <label class="wide">What is it for? (optional)<input name="purpose" maxlength="600" placeholder="e.g. a school project, a sign, a family letter" /></label>
+    <label class="wide">Paste your text<textarea name="body" rows="6" maxlength={MAX_CHARS}></textarea><small class="muted">Up to {MAX_CHARS} characters.</small></label>
+    <label class="wide" id="filebox" hidden>Or attach a file<input name="file" type="file" accept=".pdf,.txt,.docx,.odt,.jpg,.jpeg,.png" /><small class="muted">PDF, Word, text or image, up to {MAX_FILE_MB} MB.</small></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    {TURNSTILE_SITEKEY && <div class="wide cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>}
+    <label class="wide check"><input type="checkbox" name="consent" required /><span>I agree that my text or file and my email are used only to quote and do this translation. See the <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Send the request</button></div>
+    <p class="wide sub" id="trmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="note">Questions before you send anything? <a href="/contact/">Write to us</a>.</div>
+  {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <style>
+    .tr-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:820px}
+    .tr-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .tr-form small{font-weight:400}
+    .tr-form input,.tr-form select,.tr-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .tr-form .wide{grid-column:1/-1}
+    .tr-form input,.tr-form select,.tr-form textarea{max-width:100%;min-width:0;width:100%}
+    .tr-form input[type=checkbox]{width:auto}
+    .tr-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .tr-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('tr'), msg = document.getElementById('trmsg');
+    fetch('/api/translation-request').then(r => r.json()).then(j => { if (j.files) document.getElementById('filebox').hidden = false; }).catch(() => {});
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.email.value || !f.email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; return; }
+      if (f.from.value === f.to.value) { msg.textContent = 'Please choose two different languages.'; return; }
+      if (!f.body.value.trim() && !(f.file && f.file.files.length)) { msg.textContent = 'Please paste a text or attach a file.'; return; }
+      if (!f.consent.checked) { msg.textContent = 'Please tick the box to agree.'; return; }
+      msg.textContent = 'Sending…';
+      const fd = new FormData(f); fd.set('consent', '1');
+      try {
+        const r = await fetch('/api/translation-request', { method: 'POST', body: fd });
+        if (r.ok) { const j = await r.json(); f.reset(); msg.textContent = 'Thank you. We received your request (reference ' + j.ref + '). We will write to you within 3 working days.'; if (window.turnstile) window.turnstile.reset(); }
+        else if (r.status === 429) msg.textContent = 'Too many requests from your connection. Please try again in an hour.';
+        else if (r.status === 413) msg.textContent = 'That file is too large.';
+        else if (r.status === 415) msg.textContent = 'That file type is not accepted.';
+        else msg.textContent = 'Sorry, we could not send that. Please check your details and try again.';
+      } catch (err) { msg.textContent = 'No connection. Please try again.'; }
+    });
+  </script>
+</Base>

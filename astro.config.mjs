@@ -6,5 +6,5 @@ import { SITE_URL, FEATURES } from './src/site.config.mjs';
 const hidden = ['/dictionary-entry-template', '/phrases-template', '/manage/'];
 export default defineConfig({
   site: SITE_URL, trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (FEATURES.dictionary || !page.includes('/dictionary')) && (FEATURES.phrases || !page.includes('/phrases')) })],
+  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (FEATURES.dictionary || !page.includes('/dictionary')) && (FEATURES.phrases || !page.includes('/phrases')) && (FEATURES.tutoring || !page.includes('/tutoring')) && (FEATURES.translation || !page.includes('/translation')) })],
 });

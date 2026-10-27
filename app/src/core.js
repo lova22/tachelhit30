@@ -160,7 +160,7 @@ function goalN(){return S.goal>=1&&S.goal<=3?S.goal:1;}
 function fmtDate(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show');},2600);}
 var PLAYSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>';
-function playBtn(key){var real=key&&AUD[key];return '<button class="play'+(real?' real':'')+'" data-act="play" data-k="'+esc(key||'')+'" aria-label="'+(real?'Play recording':'Play audio (placeholder)')+'">'+PLAYSVG+'</button>';}
+function playBtn(key){if(!key)return '';var real=key&&AUD[key];return '<button class="play'+(real?' real':'')+'" data-act="play" data-k="'+esc(key||'')+'" aria-label="'+(real?'Play recording':'Play audio (placeholder)')+'">'+PLAYSVG+'</button>';}
 function cardKey(L,i){return L.id+':'+L.pid[i];}
 function itemOf(key){var p=key.split(':');var L=BY[p[0]];var i=L?L.pid.indexOf(p[1]):-1;return {L:L,v:i>-1?L.vocab[i]:undefined,i:i};}
 /* One-time move of old position keys (t1:3) to stable ids (t1:p3) in cards, ratings and recording names. */

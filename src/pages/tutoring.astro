@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { FEATURES } from '../site.config.mjs';
+import { CAL_URL, LESSON_TYPES, GOALS, LEVELS } from '../tutoring.config.mjs';
+const open = !!CAL_URL;
+---
+<Base title="One-to-one Amazigh lessons online | Tachelhit 30"
+  description="Private online lessons in spoken Tashelhit or Standard Amazigh, by video call, at a time that suits you."
+  breadcrumbs={[{ name: 'Tutoring', path: '/tutoring/' }]} noindex={!FEATURES.tutoring}>
+  <h1>One-to-one lessons</h1>
+  <p class="lead">Private online lessons in spoken Tashelhit or Standard Amazigh, by video call, at a time that suits you. Use them next to the course: bring your questions, practise speaking, get corrected.</p>
+  <div class="grid" style="margin-top:22px">
+    {LESSON_TYPES.map(t => <div class="card"><h3>{t.name}</h3><p class="meta">{t.minutes} minutes{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'Paid when you book.' : 'The price is shown on the booking page.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">Book</a></div>}</div>)}
+  </div>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>{open ? 'Pick a time' : 'Join the waiting list'}.</b> {open ? 'Choose a free slot on the booking page.' : 'Tell us what you want to learn. We write to you once, when booking opens.'}</li>
+    <li><b>Meet online.</b> You receive a video-call link by email.</li>
+    <li><b>Practise.</b> Speak from the first minute. Tell us your goal and we start there.</li>
+  </ol>
+  {open
+    ? <p style="margin-top:20px" class="muted">You choose a free time and pay on the booking page. A video-call link arrives by email.</p>
+    : <>
+      <h2 id="join">Join the waiting list</h2>
+      <p class="muted" style="margin-top:8px">Booking is not open yet. Nothing is charged by joining.</p>
+      <form id="lead" class="lead-form" novalidate>
+        <label>Your name<input name="name" autocomplete="name" maxlength="80" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>What do you want to learn?<select name="goal">{GOALS.map(g => <option value={g[0]}>{g[1]}</option>)}</select></label>
+        <label>Your level<select name="level">{LEVELS.map(l => <option value={l[0]}>{l[1]}</option>)}</select></label>
+        <label class="wide">Anything we should know? (optional)<textarea name="message" maxlength="600" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="wide check"><input type="checkbox" name="consent" required /><span>I agree to be contacted by email about lessons. See the <a href="/privacy/">Privacy Policy</a>.</span></label>
+        <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Join the waiting list</button></div>
+        <p class="wide sub" id="leadmsg" role="status" aria-live="polite"></p>
+      </form>
+    </>}
+  <h2>Cancelling</h2>
+  <p>You can cancel or move a lesson up to 24 hours before it starts, and you get your money back. Within 24 hours the lesson is not refunded.</p>
+  <style>
+    .steps{padding-left:1.3em;display:grid;gap:8px;margin-top:12px;color:var(--muted)}
+    .steps b{color:var(--ink)}
+    .lead-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:760px}
+    .lead-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .lead-form input,.lead-form select,.lead-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .lead-form .wide{grid-column:1/-1}
+    .lead-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .lead-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('lead'), msg = document.getElementById('leadmsg');
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)); d.consent = f.consent.checked;
+      if (!d.email || !f.email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; return; }
+      if (!d.consent) { msg.textContent = 'Please tick the box to agree.'; return; }
+      msg.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/tutoring-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (r.ok) { f.reset(); msg.textContent = 'Thank you. You are on the list. We will write to you when booking opens.'; }
+        else msg.textContent = 'Sorry, we could not save that. Please check your details and try again.';
+      } catch (err) { msg.textContent = 'No connection. Please try again.'; }
+    });
+  </script>
+</Base>

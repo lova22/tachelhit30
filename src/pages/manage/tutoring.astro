@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Tutoring waiting list | Tachelhit 30" description="Content manager: people who asked for one-to-one lessons." noindex>
+  <h1>Tutoring waiting list</h1>
+  <p class="lead">People who asked to be told when lessons open. Only you can see this page.</p>
+  <div id="gate" class="note">Checking your sign-in…</div>
+  <div id="app" hidden>
+    <p class="row"><b id="count"></b> <button class="btn btn-sm" id="copy" type="button">Copy all emails</button> <a class="btn btn-sm" href="/manage/dictionary/">Dictionary manager</a> <a class="btn btn-sm" href="/manage/translation/">Translation requests</a></p>
+    <p class="sub" id="msg" aria-live="polite"></p>
+    <div id="list" style="display:grid;gap:10px"></div>
+  </div>
+  <script>
+    const gate = document.getElementById('gate'), app = document.getElementById('app'), list = document.getElementById('list'), msg = document.getElementById('msg');
+    let rows = [];
+    const line = (r) => {
+      const d = document.createElement('div'); d.className = 'card';
+      const h = document.createElement('h3'); h.textContent = (r.name || '(no name)') + ' · ' + r.email;
+      const p = document.createElement('p'); p.textContent = [r.goal, r.level, new Date(r.created_at).toLocaleDateString()].filter(Boolean).join(' · ') + (r.message ? ' — ' + r.message : '');
+      const b = document.createElement('button'); b.className = 'btn btn-sm'; b.type = 'button'; b.textContent = 'Remove';
+      b.addEventListener('click', async () => {
+        if (!confirm('Remove ' + r.email + ' from the list?')) return;
+        const x = await fetch('/api/tutoring-admin?email=' + encodeURIComponent(r.email), { method: 'DELETE', credentials: 'same-origin' });
+        if (x.ok) { rows = rows.filter(y => y.email !== r.email); draw(); msg.textContent = 'Removed.'; } else msg.textContent = 'Could not remove.';
+      });
+      d.append(h, p, b); return d;
+    };
+    function draw() { document.getElementById('count').textContent = rows.length + (rows.length === 1 ? ' person' : ' people'); list.textContent = ''; rows.forEach(r => list.append(line(r))); }
+    (async () => {
+      const r = await fetch('/api/tutoring-admin', { credentials: 'same-origin' }).catch(() => null);
+      if (!r || !r.ok) { gate.textContent = 'This page is for the content manager. Sign in with the manager account first.'; return; }
+      gate.hidden = true; app.hidden = false; rows = (await r.json()).rows; draw();
+    })();
+    document.getElementById('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(rows.map(r => r.email).join(', ')); msg.textContent = 'Copied.'; } catch (e) { msg.textContent = 'Could not copy.'; }
+    });
+  </script>
+</Base>

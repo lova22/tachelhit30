@@ -73,7 +73,7 @@ document.addEventListener('click',function(ev){
       mr.start();render();}).catch(function(){toast('Microphone permission was refused.');});return;}
   if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
     if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
-    else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast('No recording yet. Add one in the Content manager view.');}}return;}
+    else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast(ADMIN?'No recording yet. Add one in the Content manager view.':'No recording for this phrase yet.');}}return;}
   if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
   else if(a==='script'){S.script=v;render();}
   else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('t30_theme',dark?'light':'dark');}catch(e){}render();}

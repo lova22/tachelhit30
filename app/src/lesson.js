@@ -48,6 +48,8 @@ function startLesson(id,preview){
   P={id:id,step:0,ex:buildEx(L),i:0,first:0,state:{},done:false,preview:!!preview};
   S.view='lesson';render();window.scrollTo(0,0);
 }
+/* A dialogue line plays the recording of the phrase it repeats (matched against the lesson's phrase list). No match: no button. */
+function lineKey(L,text){var t=skel(String(text||'').replace(/[?!.,]/g,''));if(!t||!L.vocab)return '';for(var i=0;i<L.vocab.length;i++){if(skel(String(L.vocab[i][0]).replace(/[?!.,]/g,''))===t)return cardKey(L,i);}return '';}
 function vLesson(){
   var L=BY[P.id];
   var head='<div class="lhead"><button class="btn btn-sm" data-act="close">'+(P.preview?'Back to editor':tx('Close','إغلاق'))+'</button><div class="dots" aria-label="Lesson progress">'+STEPS.map(function(s,i){return '<i class="'+(i<=P.step?'on':'')+'"></i>';}).join('')+'</div>'+scriptSeg()+'</div>';
@@ -58,7 +60,7 @@ function vLesson(){
     body='<div class="card">'+L.scene.map(function(l){
       if(!l[0])return '<div class="line"><div class="note">'+esc(l[1])+'</div></div>';
       var txt=L.letters?'<span class="tif" lang="zgh" style="font-size:2rem">'+esc(l[1])+'</span>':ts(l[1]);
-      return '<div class="line"><div class="wh">'+esc(l[0])+'</div><div style="flex:1;min-width:0"><div class="say">'+txt+'</div><div class="muted">'+esc(l[2])+'</div></div>'+playBtn()+'</div>';
+      return '<div class="line"><div class="wh">'+esc(l[0])+'</div><div style="flex:1;min-width:0"><div class="say">'+txt+'</div><div class="muted">'+esc(l[2])+'</div></div>'+playBtn(lineKey(L,l[1]))+'</div>';
     }).join('')+'</div>';
   }else if(s==='phrases'){
     body='<p class="muted">'+(AR?L.vocab.length+' عناصر · في نهاية الدرس ستستطيع أن '+esc(L.can):L.vocab.length+' items · By the end you can '+esc(lc(L.can)))+'</p>'+L.vocab.map(function(v,i){
