@@ -57,7 +57,7 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
   </main>
   <footer class="ftr"><div class="cols">
     <div><h4>Learn</h4><a href="/">Open the course</a><a href="/learn/">Courses</a></div>
-    <div><h4>Free tools</h4><a href="/tools/alphabet/">Tifinagh alphabet</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>
+    {(FEATURES.tutoring || FEATURES.translation) && <div><h4>Services</h4>{FEATURES.tutoring && <a href="/tutoring/">Online lessons</a>}{FEATURES.translation && <a href="/translation/">Translation</a>}</div>}<div><h4>Free tools</h4><a href="/tools/alphabet/">Tifinagh alphabet</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>
     <div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div>
   </div><div>{SITE_NAME} is an independent project. Contact: <a style="display:inline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div></footer>
   </div>
