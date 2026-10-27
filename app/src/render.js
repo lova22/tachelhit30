@@ -10,6 +10,7 @@ function render(){
   if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
   else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
   else h=(S.role==='teacher'&&ADMIN)?vTeacher():vLearner();
+  if(S.view!=='landing')h+=siteFooter();
   $('#app').innerHTML=h;fixDir();document.documentElement.lang=AR?'ar':'en';
   var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();authSubmit();});
   var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
@@ -177,7 +178,8 @@ var PLAN_IDS=['tourist','full','acad_month','acad_year'];
 function bootAuth(){
   api('/api/config').then(function(c){
     if(c.ok&&c.data)API.cfg=c.data;
-    if(S.view==='auth')render();
+    API.cfgLoaded=true;
+    if(S.view==='auth'||S.view==='landing')render();
     if(!API.cfg.auth)return;
     return api('/api/auth/get-session').then(function(s){
       var u=s.ok&&s.data&&s.data.user;
@@ -192,4 +194,4 @@ function bootAuth(){
 render();
 loadServerAudio();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
-bootAuth();
+bootAuth();
