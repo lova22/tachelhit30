@@ -13,5 +13,9 @@ database_id = "412cedf1-3236-44e9-a8fb-745d10cbfe67"
 binding = "AUDIO"
 bucket_name = "tachelhit30-audio"
 
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "tachelhit30-files"
+
 [vars]
 ADMIN_EMAILS = "rachidelaouad@gmail.com"
