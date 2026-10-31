@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Visitor suggestions and reports | Tachelhit 30" description="Content manager: suggestions and reports sent from the dictionary." noindex>
+  <h1>Suggestions and reports</h1>
+  <p class="lead">What visitors sent from the dictionary: words they suggest and problems they report. Nothing here is public.</p>
+  <p><a class="btn btn-sm" href="/manage/dictionary/">Back to the dictionary manager</a></p>
+  <div id="gate" class="note">Checking your sign-in…</div>
+  <div id="app" hidden>
+    <div class="row" id="tabs"></div>
+    <p class="sub" id="msg" aria-live="polite"></p>
+    <div id="list" class="stack" style="display:grid;gap:12px"></div>
+  </div>
+  <script>
+    const $ = id => document.getElementById(id);
+    let status = 'new', counts = {};
+    async function api(path, body) {
+      const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+      if (!r.ok) throw new Error('Error ' + r.status); return r.json();
+    }
+    function tabs() {
+      const box = $('tabs'); box.textContent = '';
+      [['new', 'New'], ['done', 'Done'], ['dismissed', 'Dismissed'], ['all', 'All']].forEach(([k, t]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm' + (status === k ? ' btn-primary' : '');
+        const n = k === 'all' ? (counts.new || 0) + (counts.done || 0) + (counts.dismissed || 0) : (counts[k] || 0);
+        b.textContent = t + ' (' + n + ')'; b.addEventListener('click', () => { status = k; load(); }); box.append(b);
+      });
+    }
+    function card(r) {
+      const d = document.createElement('div'); d.className = 'card';
+      const h = document.createElement('div'); h.className = 'row';
+      const p = document.createElement('span'); p.className = 'pill ' + (r.kind === 'add' ? 'free' : 'gold'); p.textContent = r.kind === 'add' ? 'Suggested word' : 'Problem report'; h.append(p);
+      const when = document.createElement('small'); when.className = 'muted'; when.textContent = new Date(r.created_at).toLocaleString() + ' · ' + r.status; h.append(when);
+      d.append(h);
+      if (r.word || r.slug) { const w = document.createElement('p'); w.append(document.createTextNode(r.word || r.slug)); if (r.slug) { const a = document.createElement('a'); a.href = '/dictionary/' + r.slug + '/'; a.textContent = '  open the word'; w.append(a); const e = document.createElement('a'); e.href = '/manage/dictionary/?status=all&q=' + encodeURIComponent(r.word || r.slug); e.textContent = '  · edit in the manager'; w.append(e); } d.append(w); }
+      const t = document.createElement('p'); t.style.cssText = 'color:var(--ink);white-space:pre-wrap'; t.textContent = r.text; d.append(t);
+      if (r.email) { const m = document.createElement('p'); m.className = 'muted'; m.append('Reply to: '); const a = document.createElement('a'); a.href = 'mailto:' + r.email; a.textContent = r.email; m.append(a); d.append(m); }
+      const bar = document.createElement('div'); bar.className = 'row';
+      [['done', 'Mark as done'], ['dismissed', 'Dismiss'], ['new', 'Back to new']].filter(x => x[0] !== r.status).forEach(([s, t2]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = t2;
+        b.addEventListener('click', async () => { try { await api('/api/dict-feedback-admin', { action: 'status', id: r.id, status: s }); load(); } catch (x) { $('msg').textContent = x.message; } }); bar.append(b);
+      });
+      d.append(bar); return d;
+    }
+    async function load() {
+      try { const j = await api('/api/dict-feedback-admin?status=' + status); counts = j.counts; tabs(); const l = $('list'); l.textContent = ''; j.rows.forEach(r => l.append(card(r))); $('msg').textContent = j.rows.length ? '' : 'Nothing here.'; }
+      catch (e) { $('msg').textContent = e.message; }
+    }
+    (async () => {
+      try {
+        const me = await (await fetch('/api/me')).json();
+        if (!me.admin) { $('gate').innerHTML = 'This page is for the content manager. <a href="/">Sign in</a> with the manager account, then come back.'; return; }
+        $('gate').hidden = true; $('app').hidden = false; load();
+      } catch (e) { $('gate').textContent = 'Could not check your sign-in. Please reload.'; }
+    })();
+  </script>
+</Base>

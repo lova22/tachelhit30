@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 ---
 <Base title="Dictionary and phrases manager | Tachelhit 30" description="Content manager: review and publish dictionary entries and phrases." noindex>
   <h1>Dictionary and phrases manager</h1>
-  <p class="lead">Only entries you publish here are visible to the public. A word needs Latin, Tifinagh, French, Arabic and English. A phrase needs Latin, a category, French, Arabic and English; its Tifinagh is optional.</p>
+  <p class="lead">Only entries you publish here are visible to the public. A word needs Latin, Tifinagh and at least one meaning. A phrase needs Latin, a category, French, Arabic and English; its Tifinagh is optional.</p>
+  <p><a class="btn btn-sm" href="/manage/feedback/">Suggestions and reports from visitors</a></p>
   <div id="gate" class="note">Checking your sign-in…</div>
   <div id="app" hidden>
     <div class="row" id="tabs" role="tablist" aria-label="Status"></div>
@@ -17,6 +18,7 @@ import Base from '../../layouts/Base.astro';
       <button class="btn btn-sm" data-bulk="review" type="button">Send selected to review</button>
       <button class="btn btn-sm btn-primary" data-bulk="published" type="button">Publish selected</button>
       <button class="btn btn-sm" data-bulk="draft" type="button">Back to draft</button>
+      <button class="btn btn-sm" data-bulk="reviewed" type="button">Mark selected as reviewed</button>
     </div>
     <p class="sub" id="msg" aria-live="polite"></p>
     <div id="editor"></div>
@@ -40,7 +42,8 @@ import Base from '../../layouts/Base.astro';
     import { convert } from '../../lib/tifconvert.js';
     import { PHRASE_CATS } from '../../../functions/_lib/dict.js';
     const $ = id => document.getElementById(id);
-    const state = { kind: '', status: 'draft', q: '', offset: 0, rows: [], total: 0, counts: {}, sel: new Set(), editing: null };
+    const qs = new URLSearchParams(location.search);
+    const state = { kind: '', status: qs.get('status') || 'draft', review: qs.get('review') === '1', q: qs.get('q') || '', offset: 0, rows: [], total: 0, counts: {}, sel: new Set(), editing: null };
     const MISS = { latin: 'Latin', tifinagh: 'Tifinagh', french: 'French', arabic: 'Arabic', english: 'English', category: 'Category' };
     const msg = (t, bad) => { $('msg').textContent = t || ''; $('msg').style.color = bad ? 'var(--gold)' : ''; };
     async function api(path, body) {
@@ -50,10 +53,11 @@ import Base from '../../layouts/Base.astro';
     }
     function tabs() {
       const box = $('tabs'); box.textContent = '';
-      [['draft', 'Draft'], ['review', 'In review'], ['published', 'Published'], ['all', 'All']].forEach(([k, label]) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm' + (state.status === k ? ' btn-primary' : '');
-        const n = k === 'all' ? ['draft', 'review', 'published'].reduce((a, x) => a + (state.counts[x] || 0), 0) : (state.counts[k] || 0);
-        b.textContent = label + ' (' + n + ')'; b.addEventListener('click', () => { state.status = k; msg(''); load(true); }); box.append(b);
+      [['draft', 'Draft'], ['review', 'In review'], ['published', 'Published'], ['all', 'All'], ['needs', 'Needs review']].forEach(([k, label]) => {
+        const on = k === 'needs' ? state.review : (!state.review && state.status === k);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm' + (on ? ' btn-primary' : '');
+        const n = k === 'needs' ? (state.counts.needs_review || 0) : k === 'all' ? ['draft', 'review', 'published'].reduce((a, x) => a + (state.counts[x] || 0), 0) : (state.counts[k] || 0);
+        b.textContent = label + ' (' + n + ')'; b.addEventListener('click', () => { if (k === 'needs') { state.review = true; state.status = 'all'; } else { state.review = false; state.status = k; } msg(''); load(true); }); box.append(b);
       });
     }
     function rowEl(r) {
@@ -63,9 +67,10 @@ import Base from '../../layouts/Base.astro';
       const mid = document.createElement('div');
       const w = document.createElement('div'); w.className = 'w';
       const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif || (r.kind === 'phrase' ? r.latin : '—'); w.append(tf);
-      const sm = document.createElement('small'); sm.textContent = '  ' + r.latin + (r.kind === 'phrase' ? ' · phrase' + (r.cat ? ' (' + r.cat + ')' : '') : (r.pos ? ' · ' + r.pos : '')) + ' · ' + r.status; w.append(sm);
+      const sm = document.createElement('small'); sm.textContent = '  ' + r.latin + (r.needs_review ? ' · needs review' : '') + (r.kind === 'phrase' ? ' · phrase' + (r.cat ? ' (' + r.cat + ')' : '') : (r.pos ? ' · ' + r.pos : '')) + ' · ' + r.status; w.append(sm);
       const m = document.createElement('div'); m.className = 'm'; m.textContent = [r.en, r.fr, r.ar].filter(Boolean).join(' · ');
       mid.append(w, m);
+      if (r.needs_review && r.flags) { const fl = document.createElement('div'); fl.className = 'miss'; fl.textContent = 'Flags from the source: ' + r.flags; mid.append(fl); }
       if (r.missing.length && r.status !== 'published') { const x = document.createElement('div'); x.className = 'miss'; x.textContent = 'Missing: ' + r.missing.map(k => MISS[k]).join(', '); mid.append(x); }
       const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'btn btn-sm'; ed.textContent = 'Edit'; ed.addEventListener('click', () => edit(r));
       d.append(cb, mid, ed); return d;
@@ -74,7 +79,7 @@ import Base from '../../layouts/Base.astro';
     async function load(reset) {
       if (reset) { state.offset = 0; state.rows = []; }
       try {
-        const j = await api('/api/dict-admin?status=' + state.status + (state.kind ? '&kind=' + state.kind : '') + '&q=' + encodeURIComponent(state.q) + '&offset=' + state.offset + '&limit=50');
+        const j = await api('/api/dict-admin?status=' + state.status + (state.review ? '&review=1' : '') + (state.kind ? '&kind=' + state.kind : '') + '&q=' + encodeURIComponent(state.q) + '&offset=' + state.offset + '&limit=50');
         state.counts = j.counts; state.total = j.total; state.rows = state.rows.concat(j.rows); state.offset = state.rows.length; draw();
       } catch (e) { msg(e.message, true); }
     }
@@ -102,7 +107,7 @@ import Base from '../../layouts/Base.astro';
       const h = document.createElement('h3'); h.textContent = r ? 'Edit entry' : 'New entry'; card.append(h);
       const form = document.createElement('form'); form.className = 'form';
       form.append(sel('Type', 'kind', [['word', 'Word'], ['phrase', 'Phrase']], e.kind || 'word'), sel('Phrase category (phrases only)', 'cat', [['', '—']].concat(Object.entries(PHRASE_CATS).map(([k, v]) => [k, v[0]])), e.cat || ''), field('Latin (IRCAM for words; as taught for phrases)', 'latin', e.latin), field('Tifinagh-IRCAM', 'tif', e.tif, { lang: 'zgh' }), field('Part of speech (noun, verb, adjective…)', 'pos', e.pos),
-        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }));
+        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }), field('Origin of the word (etymology), optional', 'etymology', e.etymology, { area: true, wide: true }), field('Forms and conjugation, optional', 'forms', e.forms, { area: true, wide: true }));
       const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples (shown publicly only when all four languages are filled)'; exWrap.append(exH);
       const exList = document.createElement('div'); (e.examples || []).forEach(x => exList.append(exEl(x))); exWrap.append(exList);
       const add = document.createElement('button'); add.type = 'button'; add.className = 'btn btn-sm'; add.textContent = 'Add example'; add.style.marginTop = '8px'; add.addEventListener('click', () => exList.append(exEl({}))); exWrap.append(add);
@@ -113,13 +118,14 @@ import Base from '../../layouts/Base.astro';
       const collect = () => {
         const v = n => form.elements[n] ? form.elements[n].value : '';
         const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); return o; });
-        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), examples: ex };
+        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), etymology: v('etymology'), forms: v('forms'), examples: ex };
       };
       const save = async () => (await api('/api/dict-admin', { action: 'save', entry: collect() })).entry;
       btn('Tifinagh from Latin', '', () => { const l = form.elements.latin.value; const c = convert(l); form.elements.tif.value = c.out; if (c.unknown.length) msg('Check these characters: ' + c.unknown.join(' '), true); });
       btn('Save', 'btn-primary', async () => { try { const s = await save(); msg('Saved.'); await load(true); edit(s); } catch (x) { msg(x.message, true); } });
       btn('Save and send to review', '', async () => { try { const s = await save(); await api('/api/dict-admin', { action: 'status', ids: [s.id], status: 'review' }); msg('Sent to review.'); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
       btn('Approve and publish', 'btn-primary', async () => { try { const s = await save(); const j = await api('/api/dict-admin', { action: 'status', ids: [s.id], status: 'published' }); if (j.skipped.length) { msg('Not published. Missing: ' + j.skipped[0].missing.map(k => MISS[k]).join(', '), true); await load(true); edit(s); return; } msg('Published.'); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
+      if (r && e.needs_review) btn('Mark as reviewed', '', async () => { try { await api('/api/dict-admin', { action: 'reviewed', ids: [r.id] }); msg('Marked as reviewed.'); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
       if (r && e.status === 'published') btn('Unpublish', '', async () => { await api('/api/dict-admin', { action: 'status', ids: [r.id], status: 'review' }); msg('Unpublished: back in review.'); box.textContent = ''; load(true); });
       if (r && e.status === 'draft') btn('Delete draft', '', async () => { if (!confirm('Delete this draft?')) return; try { await api('/api/dict-admin', { action: 'delete', id: r.id }); box.textContent = ''; load(true); } catch (x) { msg(x.message, true); } });
       btn('Close', '', () => { box.textContent = ''; });
@@ -129,7 +135,7 @@ import Base from '../../layouts/Base.astro';
       const ids = [...state.sel]; if (!ids.length) { msg('Select entries first.', true); return; }
       if (b.dataset.bulk === 'published' && !confirm('Publish ' + ids.length + ' entries? They become visible to everyone.')) return;
       try {
-        const j = await api('/api/dict-admin', { action: 'status', ids, status: b.dataset.bulk }); state.sel.clear();
+        const j = b.dataset.bulk === 'reviewed' ? Object.assign(await api('/api/dict-admin', { action: 'reviewed', ids }), { skipped: [] }) : await api('/api/dict-admin', { action: 'status', ids, status: b.dataset.bulk }); state.sel.clear();
         await load(true);
         msg(j.changed + ' updated.' + (j.skipped.length ? ' Not published (incomplete): ' + j.skipped.slice(0, 8).map(s => s.latin + ' [' + s.missing.join(', ') + ']').join('; ') + (j.skipped.length > 8 ? '…' : '') : ''), j.skipped.length > 0);
       } catch (x) { msg(x.message, true); }
@@ -143,7 +149,7 @@ import Base from '../../layouts/Base.astro';
       try {
         const me = await (await fetch('/api/me')).json();
         if (!me.admin) { $('gate').innerHTML = 'This page is for the content manager. <a href="/">Sign in</a> with the manager account, then come back.'; return; }
-        $('gate').hidden = true; $('app').hidden = false; load(true);
+        $('gate').hidden = true; $('app').hidden = false; $('q').value = state.q; if (state.review) state.status = 'all'; load(true);
       } catch (e) { $('gate').textContent = 'Could not check your sign-in. Please reload.'; }
     })();
   </script>

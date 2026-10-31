@@ -1,9 +1,10 @@
 ---
-// Frame for one dictionary entry. /dictionary/<slug>/ is rendered on the server (functions/dictionary/[slug].js)
-// and fills the placeholders below. This page itself is not linked, not in the sitemap and sends noindex.
+// Frame for the server-rendered dictionary pages (/dictionary/<word>/, letters, themes). The server fills the placeholders
+// below and adds the breadcrumbs and structured data itself (functions/_lib/dict-page.js). This page is not linked,
+// not in the sitemap and sends noindex.
 import Base from '../layouts/Base.astro';
 ---
-<Base title="%%TITLE%%" description="%%DESC%%" breadcrumbs={[{ name: 'Dictionary', path: '/dictionary/' }]}
-  jsonld={[{ '@context': 'https://schema.org', '@type': 'DefinedTerm', name: '%%JNAME%%', description: '%%JDESC%%', inDefinedTermSet: 'Amazigh dictionary' }]}>
+<Base title="%%TITLE%%" description="%%DESC%%">
   %%ENTRY%%
+  <script is:inline src="/js/dict-community.js" defer></script>
 </Base>

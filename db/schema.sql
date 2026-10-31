@@ -100,6 +100,13 @@ CREATE TABLE IF NOT EXISTS dictionary_entries (
   source TEXT NOT NULL DEFAULT '',     -- where the draft came from (e.g. lesson n1); never third-party text
   kind TEXT NOT NULL DEFAULT 'word',   -- 'word' | 'phrase'
   cat TEXT NOT NULL DEFAULT '',        -- phrase category
+  theme TEXT NOT NULL DEFAULT '',      -- theme key (politics, family...), see src/lib/dict-themes.json
+  letter TEXT NOT NULL DEFAULT '',     -- first Latin letter, for the A-Z pages
+  flags TEXT NOT NULL DEFAULT '',      -- notes from the source file (ocr, check, ...)
+  needs_review INTEGER NOT NULL DEFAULT 0,
+  q INTEGER NOT NULL DEFAULT 0,        -- completeness score 0-100
+  etymology TEXT NOT NULL DEFAULT '',
+  forms TEXT NOT NULL DEFAULT '',
   skel_latin TEXT NOT NULL DEFAULT '', -- normalised latin, for search
   search TEXT NOT NULL DEFAULT '',     -- normalised text of all fields, for search
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','published')),
@@ -141,3 +148,24 @@ CREATE TABLE IF NOT EXISTS translation_requests (
 );
 CREATE INDEX IF NOT EXISTS idx_tr_status ON translation_requests(status, created_at);
 CREATE INDEX IF NOT EXISTS idx_tr_ip ON translation_requests(ip_hash, created_at);
+
+CREATE INDEX IF NOT EXISTS idx_dict_status_letter ON dictionary_entries(status, kind, letter, skel_latin);
+CREATE INDEX IF NOT EXISTS idx_dict_status_theme ON dictionary_entries(status, theme, q);
+CREATE INDEX IF NOT EXISTS idx_dict_review ON dictionary_entries(needs_review, status);
+CREATE INDEX IF NOT EXISTS idx_dict_order ON dictionary_entries(status, kind, skel_latin, slug);
+-- Words with the same meaning (for the "Same meaning" links on a word page).
+CREATE TABLE IF NOT EXISTS dictionary_links (a TEXT NOT NULL, b TEXT NOT NULL, rel TEXT NOT NULL DEFAULT 'syn', PRIMARY KEY (a, b, rel));
+-- "Suggest a word" and "Report a problem" from visitors; reviewed in /manage/feedback/.
+CREATE TABLE IF NOT EXISTS dictionary_feedback (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK (kind IN ('add','report')),
+  slug TEXT NOT NULL DEFAULT '',
+  word TEXT NOT NULL DEFAULT '',
+  text TEXT NOT NULL,
+  email TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','done','dismissed')),
+  ip_hash TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_dictfb_status ON dictionary_feedback(status, created_at);

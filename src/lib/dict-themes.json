@@ -1,0 +1,302 @@
+[
+ {
+  "key": "medias-et-information",
+  "fr": "Médias et information",
+  "en": "Media and information",
+  "n": 645
+ },
+ {
+  "key": "la-pedagogie",
+  "fr": "la pédagogie",
+  "en": "Teaching and learning",
+  "n": 282
+ },
+ {
+  "key": "politique",
+  "fr": "Politique",
+  "en": "Politics",
+  "n": 266
+ },
+ {
+  "key": "geographie",
+  "fr": "Géographie",
+  "en": "Geography",
+  "n": 240
+ },
+ {
+  "key": "droit",
+  "fr": "Droit",
+  "en": "Law",
+  "n": 178
+ },
+ {
+  "key": "medecine-corps-humain-maladies-sens",
+  "fr": "Médecine (corps humain, maladies, sens)",
+  "en": "Medicine and the body",
+  "n": 172
+ },
+ {
+  "key": "histoire",
+  "fr": "Histoire",
+  "en": "History",
+  "n": 150
+ },
+ {
+  "key": "defauts-qualites-negatives",
+  "fr": "Défauts, qualités négatives",
+  "en": "Faults and negative qualities",
+  "n": 120
+ },
+ {
+  "key": "religion",
+  "fr": "Religion",
+  "en": "Religion",
+  "n": 119
+ },
+ {
+  "key": "philosophie",
+  "fr": "Philosophie",
+  "en": "Philosophy",
+  "n": 98
+ },
+ {
+  "key": "economie",
+  "fr": "Économie",
+  "en": "Economy",
+  "n": 92
+ },
+ {
+  "key": "musique-et-art",
+  "fr": "Musique et art",
+  "en": "Music and art",
+  "n": 90
+ },
+ {
+  "key": "agriculture-et-production-agricole",
+  "fr": "Agriculture et production agricole",
+  "en": "Agriculture",
+  "n": 88
+ },
+ {
+  "key": "culture-et-litterature",
+  "fr": "Culture et littérature",
+  "en": "Culture and literature",
+  "n": 85
+ },
+ {
+  "key": "la-maison-et-son-contenu",
+  "fr": "la maison et son contenu",
+  "en": "The home",
+  "n": 83
+ },
+ {
+  "key": "commerce",
+  "fr": "Commerce",
+  "en": "Trade",
+  "n": 80
+ },
+ {
+  "key": "informatique",
+  "fr": "Informatique",
+  "en": "Computing",
+  "n": 77
+ },
+ {
+  "key": "industrie-et-mines",
+  "fr": "Industrie et mines",
+  "en": "Industry and mining",
+  "n": 77
+ },
+ {
+  "key": "qualites-et-caractere-de-l-etre-humain",
+  "fr": "Qualités et caractère de l'être humain",
+  "en": "Human qualities and character",
+  "n": 75
+ },
+ {
+  "key": "la-grammaire-terminologie",
+  "fr": "la grammaire – terminologie",
+  "en": "Grammar terms",
+  "n": 73
+ },
+ {
+  "key": "les-noms-amazighs",
+  "fr": "les noms amazighs",
+  "en": "Amazigh names",
+  "n": 68
+ },
+ {
+  "key": "les-reptiles-les-oiseaux-et-les-insectes",
+  "fr": "les reptiles, les oiseaux et les insectes",
+  "en": "Reptiles, birds and insects",
+  "n": 61
+ },
+ {
+  "key": "education-et-enseignement-pedagogie",
+  "fr": "éducation et enseignement – pédagogie",
+  "en": "Education",
+  "n": 60
+ },
+ {
+  "key": "la-famille-et-les-proches",
+  "fr": "la famille et les proches",
+  "en": "Family",
+  "n": 56
+ },
+ {
+  "key": "le-temps-l-heure-la-duree",
+  "fr": "le temps – l'heure – la durée",
+  "en": "Time",
+  "n": 56
+ },
+ {
+  "key": "administration-et-services-administratifs",
+  "fr": "Administration et services administratifs",
+  "en": "Administration",
+  "n": 53
+ },
+ {
+  "key": "sciences-et-mathematiques",
+  "fr": "Sciences et mathématiques",
+  "en": "Science and mathematics",
+  "n": 52
+ },
+ {
+  "key": "sport",
+  "fr": "Sport",
+  "en": "Sport",
+  "n": 50
+ },
+ {
+  "key": "les-nombres",
+  "fr": "les nombres",
+  "en": "Numbers",
+  "n": 43
+ },
+ {
+  "key": "formules-de-politesse-et-salutations",
+  "fr": "Formules de politesse et salutations",
+  "en": "Greetings and politeness",
+  "n": 43
+ },
+ {
+  "key": "les-animaux",
+  "fr": "les animaux",
+  "en": "Animals",
+  "n": 39
+ },
+ {
+  "key": "metiers-et-professions",
+  "fr": "Métiers et professions",
+  "en": "Jobs and professions",
+  "n": 37
+ },
+ {
+  "key": "cinema-et-theatre",
+  "fr": "Cinéma et théâtre",
+  "en": "Cinema and theatre",
+  "n": 36
+ },
+ {
+  "key": "la-grammaire-prepositions-et-adverbes",
+  "fr": "la grammaire – prépositions et adverbes",
+  "en": "Prepositions and adverbs",
+  "n": 33
+ },
+ {
+  "key": "les-nombres-ordinaux",
+  "fr": "les nombres ordinaux",
+  "en": "Ordinal numbers",
+  "n": 31
+ },
+ {
+  "key": "les-aliments-et-denrees",
+  "fr": "les aliments et denrées",
+  "en": "Food",
+  "n": 30
+ },
+ {
+  "key": "la-grammaire-pronoms-possessifs",
+  "fr": "la grammaire – pronoms possessifs",
+  "en": "Possessive pronouns",
+  "n": 26
+ },
+ {
+  "key": "la-grammaire-mots-interrogatifs",
+  "fr": "la grammaire – mots interrogatifs",
+  "en": "Question words",
+  "n": 24
+ },
+ {
+  "key": "la-grammaire-formes-adverbiales-demonstratives",
+  "fr": "la grammaire – formes adverbiales démonstratives",
+  "en": "la grammaire – formes adverbiales démonstratives",
+  "n": 21
+ },
+ {
+  "key": "la-grammaire-pronoms-affixes-du-verbe",
+  "fr": "la grammaire – pronoms affixes du verbe",
+  "en": "la grammaire – pronoms affixes du verbe",
+  "n": 18
+ },
+ {
+  "key": "la-grammaire-adjectifs-et-pronoms-indefinis",
+  "fr": "la grammaire – adjectifs et pronoms indéfinis",
+  "en": "la grammaire – adjectifs et pronoms indéfinis",
+  "n": 18
+ },
+ {
+  "key": "la-grammaire-pronoms-affixes-du-nom-possession",
+  "fr": "la grammaire – pronoms affixes du nom (possession)",
+  "en": "la grammaire – pronoms affixes du nom (possession)",
+  "n": 18
+ },
+ {
+  "key": "la-grammaire-particules-demonstratives",
+  "fr": "la grammaire – particules démonstratives",
+  "en": "la grammaire – particules démonstratives",
+  "n": 18
+ },
+ {
+  "key": "la-grammaire-pronoms-des-termes-de-parente",
+  "fr": "la grammaire – pronoms des termes de parenté",
+  "en": "la grammaire – pronoms des termes de parenté",
+  "n": 15
+ },
+ {
+  "key": "les-couleurs",
+  "fr": "les couleurs",
+  "en": "Colours",
+  "n": 15
+ },
+ {
+  "key": "la-grammaire-pronoms-affixes-du-verbe-objet-indirect",
+  "fr": "la grammaire – pronoms affixes du verbe (objet indirect)",
+  "en": "la grammaire – pronoms affixes du verbe (objet indirect)",
+  "n": 13
+ },
+ {
+  "key": "la-grammaire-demonstratifs",
+  "fr": "la grammaire – démonstratifs",
+  "en": "la grammaire – démonstratifs",
+  "n": 13
+ },
+ {
+  "key": "la-grammaire-adverbes-de-lieu",
+  "fr": "la grammaire – adverbes de lieu",
+  "en": "Adverbs of place",
+  "n": 12
+ },
+ {
+  "key": "la-grammaire-adverbes-de-temps",
+  "fr": "la grammaire – adverbes de temps",
+  "en": "la grammaire – adverbes de temps",
+  "n": 11
+ },
+ {
+  "key": "la-grammaire-pronoms-independants",
+  "fr": "la grammaire – pronoms indépendants",
+  "en": "la grammaire – pronoms indépendants",
+  "n": 11
+ }
+]

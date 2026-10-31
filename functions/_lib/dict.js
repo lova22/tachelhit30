@@ -36,7 +36,7 @@ export function cleanExamples(list) {
 export function cleanEntry(b) {
   return {
     latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400),
-    note: clean(b.note, 1000), source: clean(b.source, 120), examples: cleanExamples(b.examples),
+    note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples),
     kind: b.kind === 'phrase' ? 'phrase' : 'word', cat: b.kind === 'phrase' && PHRASE_CATS[b.cat] ? b.cat : '',
   };
 }
@@ -45,6 +45,12 @@ export function missing(e) {
   const m = [];
   // A word needs Tifinagh. A phrase may be spoken-form only: Tifinagh is shown when it has been filled and reviewed.
   if (!e.latin) m.push('latin'); if (!e.tif && e.kind !== 'phrase') m.push('tifinagh'); if (e.kind === 'phrase' && !e.cat) m.push('category'); if (!e.fr) m.push('french'); if (!e.ar) m.push('arabic'); if (!e.en) m.push('english');
+  return m;
+}
+// The least an entry needs to be public: Tifinagh, Latin and at least one meaning. Imported entries may lack one language.
+export function missingMin(e) {
+  const m = [];
+  if (!e.latin) m.push('latin'); if (!e.tif && e.kind !== 'phrase') m.push('tifinagh'); if (!e.fr && !e.ar && !e.en) m.push('meaning');
   return m;
 }
 export function searchText(e) {
@@ -57,6 +63,6 @@ export function parseExamples(s) { try { const a = JSON.parse(s); return Array.i
 // Examples are public only when they are complete, like the entry itself.
 export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
 export function publicRow(r) {
-  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, examples: publicExamples(r.examples) };
+  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
 }
 export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

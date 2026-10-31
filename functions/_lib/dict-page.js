@@ -1,0 +1,74 @@
+// Shared pieces for the server-rendered dictionary pages: the page frame, letters, themes, and a short edge cache.
+import THEMES from '../../src/lib/dict-themes.json';
+import { esc } from './dict.js';
+
+// URL key <-> value stored in the letter column. gh = ɣ and 3 = ɛ (the same keyboard spellings the search uses).
+export const LETTERS = ['a','b','c','d','e','f','g','gh','h','i','j','k','l','m','n','q','r','s','t','u','w','x','y','z','3'];
+export const letterDb = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k);
+export const letterKey = d => (d === 'ɣ' ? 'gh' : d === 'ɛ' ? '3' : d);
+export const letterLabel = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : String(k).toUpperCase());
+export const THEME = Object.fromEntries(THEMES.map(t => [t.key, t]));
+export const PER_PAGE = 100;
+export const SITEMAP_CHUNK = 5000;
+// An entry is left out of Google (noindex, no sitemap) while it lacks a language or is waiting for review.
+export const INDEXABLE_SQL = "fr != '' AND ar != '' AND en != '' AND needs_review = 0";
+
+// First meaning only, without bracketed remarks, so titles stay short and never end inside a bracket.
+export const first = (s, n = 26) => String(s || '').replace(/\([^)]*\)?/g, ' ').split(/[;؛,]/)[0].replace(/\s+/g, ' ').trim().slice(0, n);
+export const jsonLd = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
+
+export function crumbs(origin, trail) {
+  const items = [{ name: 'Home', path: '/' }, { name: 'Dictionary', path: '/dictionary/' }, ...trail];
+  const html = '<div class="crumbs">' + items.map((b, i) => (i === items.length - 1 ? `<span>${esc(b.name)}</span>` : `<a href="${b.path}">${esc(b.name)}</a>`)).join(' / ') + '</div>';
+  const ld = jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: origin + b.path })) });
+  return { html, ld };
+}
+
+export function alphabetNav(current) {
+  return '<nav class="alpha-nav" aria-label="Browse the dictionary by letter">' + LETTERS.map(k => `<a href="/dictionary/letter/${k}/"${k === current ? ' aria-current="page"' : ''}>${esc(letterLabel(k))}</a>`).join('') + '</nav>';
+}
+export function themeLinks(limit = 60) {
+  return '<ul class="taglist">' + THEMES.slice(0, limit).map(t => `<li><a href="/dictionary/theme/${t.key}/">${esc(t.en)}</a></li>`).join('') + '</ul>';
+}
+export function hitRow(r) {
+  return `<a class="hit" href="/dictionary/${r.slug}/"><div class="w"><span class="tif" lang="zgh">${esc(r.tif)}</span><small>${esc(r.latin)}</small></div><div class="m"><b>${esc(first(r.en, 60))}</b> · <span>${esc(first(r.fr, 60))}</span> · <span dir="rtl" lang="ar">${esc(first(r.ar, 60))}</span></div></a>`;
+}
+export function pager(base, page, pages) {
+  if (pages <= 1) return '';
+  const link = (p, t, cur) => `<a class="btn btn-sm${cur ? ' btn-primary' : ''}" href="${base}${p === 1 ? '' : p + '/'}"${cur ? ' aria-current="page"' : ''}>${t}</a>`;
+  const set = new Set([1, pages, page - 2, page - 1, page, page + 1, page + 2]);
+  const nums = [...set].filter(p => p >= 1 && p <= pages).sort((a, b) => a - b);
+  let out = '', prev = 0;
+  for (const p of nums) { if (prev && p - prev > 1) out += '<span class="muted">…</span>'; out += link(p, p, p === page); prev = p; }
+  return `<nav class="pager row" aria-label="Pages">${page > 1 ? link(page - 1, '‹ Previous') : ''}${out}${page < pages ? link(page + 1, 'Next ›') : ''}</nav>`;
+}
+
+// Page frame: the static template page supplies header, footer and styles.
+export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 600 }) {
+  const origin = new URL(request.url).origin;
+  const tpl = await env.ASSETS.fetch(new URL('/dictionary-entry-template/', origin));
+  let html = await tpl.text();
+  html = html.replace('%%ENTRY%%', () => body)
+    .replaceAll('%%TITLE%%', () => esc(title)).replaceAll('%%DESC%%', () => esc(desc))
+    .replaceAll('/dictionary-entry-template/', path);
+  if (head) html = html.replace('</head>', () => head + '</head>');
+  const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}, s-maxage=${maxAge}` };
+  if (noindex) h['X-Robots-Tag'] = 'noindex, follow';
+  return new Response(html, { status, headers: h });
+}
+
+// Edge cache keyed by path only, so query strings never create new cache entries.
+export async function cached(ctx, build) {
+  const u = new URL(ctx.request.url);
+  const key = new Request(u.origin + u.pathname, { method: 'GET' });
+  let cache = null; try { cache = caches.default; } catch {}
+  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  const res = await build();
+  if (cache && res.status === 200) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+export const notFound = async (env, request) => {
+  const origin = new URL(request.url).origin;
+  const nf = await env.ASSETS.fetch(new URL('/dictionary/', origin));
+  return new Response(nf.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+};
