@@ -90,6 +90,7 @@ document.addEventListener('click',function(ev){
     if(!API.cfg[pv]){toast(pn+' sign-in is not connected yet. Use your email, or the demo learner, for now.');return;}
     api('/api/auth/sign-in/social',{provider:pv,callbackURL:'/app/'}).then(function(r){if(r.data&&r.data.url)location.href=r.data.url;else toast(pn+' sign-in is not available right now.');}).catch(function(){toast('No connection. Try again.');});}
   else if(a==='hero'){heroI=i;render();}
+  else if(a==='go'){location.href=t.getAttribute('data-to');}
   else if(a==='scroll'){var el=document.getElementById(t.getAttribute('data-to'));if(el)el.scrollIntoView({behavior:'smooth'});}
   else if(a==='buy'){openCheckout(t.getAttribute('data-plan')||null);}
   else if(a==='pick'){chosenPlan=v;openCheckout();}

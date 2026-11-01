@@ -171,3 +171,31 @@ details.faq p{color:var(--muted);margin:.6em 0 0}
   .bar-links .btn,.bar-links .role{justify-content:center}
   .menu-btn{display:inline-flex}
 }
+
+/* ===== Buttons v3: soft pill style ===== */
+:root{--btn-shadow:0 6px 16px -4px rgba(31,60,148,.45),inset 0 1px 0 rgba(255,255,255,.22);--btn-shadow-h:0 10px 22px -6px rgba(31,60,148,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-shadow:0 6px 16px -4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);--btn-shadow-h:0 10px 22px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}}
+:root[data-theme="dark"]{--btn-shadow:0 6px 16px -4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);--btn-shadow-h:0 10px 22px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn{border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:11px 22px;font-weight:700;letter-spacing:.005em;min-height:44px;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+.btn:hover{background:color-mix(in srgb,var(--accent-soft) 82%,var(--accent) 18%);border:0;transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-primary,a.btn-primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff) 0%,var(--accent) 100%);color:var(--accent-ink);box-shadow:var(--btn-shadow)}
+.btn-primary:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff) 0%,var(--accent) 100%);box-shadow:var(--btn-shadow-h);filter:none}
+.btn-primary:active{box-shadow:0 2px 6px -2px rgba(31,60,148,.5)}
+.btn-lg{padding:15px 30px;font-size:1.05rem;border-radius:999px;min-height:52px}
+.btn-sm{padding:7px 16px;font-size:.9rem;min-height:38px;border-radius:999px}
+.btn[disabled]{box-shadow:none;transform:none}
+.btn[aria-current=page]{background:var(--accent-soft)}
+.chip{border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 16px;font-weight:700;min-height:38px;transition:background-color .15s,transform .15s}
+.chip:hover{background:color-mix(in srgb,var(--accent-soft) 80%,var(--accent) 20%)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border:0;box-shadow:var(--btn-shadow)}
+.seg{border:0;border-radius:999px;background:var(--accent-soft);padding:4px;gap:2px}
+.seg button{border-radius:999px;padding:8px 16px;color:var(--accent);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:var(--btn-shadow)}
+button.play{border:0;background:var(--accent-soft);border-radius:999px;padding:6px 16px;font-weight:700}
+.ctaband .btn-primary,.ctaband a.btn-primary{background:#fff;color:#1F3C94;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+.ctaband .btn:not(.btn-primary){background:rgba(255,255,255,.16);color:#fff}
+@media (prefers-reduced-motion:reduce){.btn,.chip{transition:none}.btn:hover{transform:none}}
+.bar-links .btn:not(.btn-primary){background:transparent;color:var(--ink);padding:8px 14px;min-height:40px}
+.bar-links .btn:not(.btn-primary):hover{background:var(--accent-soft)}
