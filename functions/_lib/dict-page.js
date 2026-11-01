@@ -44,7 +44,7 @@ export function pager(base, page, pages) {
 }
 
 // Page frame: the static template page supplies header, footer and styles.
-export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 600 }) {
+export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 86400 }) {
   const origin = new URL(request.url).origin;
   const tpl = await env.ASSETS.fetch(new URL('/dictionary-entry-template/', origin));
   let html = await tpl.text();

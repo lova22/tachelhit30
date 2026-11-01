@@ -7,8 +7,8 @@ const cats = Object.entries(PHRASE_CATS).map(([key, [name, blurb]]) => ({ key, n
 <Base title="Useful Amazigh phrases with English, French and Arabic | Tachelhit 30"
   description="Greetings, introductions and everyday phrases in Amazigh with English, French and Arabic meanings. Every phrase is reviewed before it is published."
   breadcrumbs={[{ name: 'Free tools', path: '/tools/' }, { name: 'Phrases', path: '/phrases/' }]} noindex={!FEATURES.phrases}>
-  <h1>Useful phrases</h1>
-  <p class="lead">Everyday phrases with English, French and Arabic meanings. Pick a topic. A topic opens once its phrases have been checked by a person.</p>
+  <div class="pagehead"><h1>Useful phrases</h1>
+  <p class="lead">Everyday phrases with English, French and Arabic meanings. Pick a topic. A topic opens once its phrases have been checked by a person.</p></div>
   <div class="grid">{cats.map(c => <div class="card" data-cat={c.key}><span class="pill" data-state>Checking count…</span><h3>{c.name}</h3><p>{c.blurb}</p><div class="cta"><a class="btn btn-primary btn-block" href={`/phrases/${c.key}/`} data-open hidden>Open</a></div></div>)}</div>
   <script>
     (async () => {

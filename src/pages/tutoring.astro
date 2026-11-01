@@ -7,8 +7,8 @@ const open = !!CAL_URL;
 <Base title="One-to-one Amazigh lessons online | Tachelhit 30"
   description="Private online lessons in spoken Tashelhit or Standard Amazigh, by video call, at a time that suits you."
   breadcrumbs={[{ name: 'Tutoring', path: '/tutoring/' }]} noindex={!FEATURES.tutoring}>
-  <h1>One-to-one lessons</h1>
-  <p class="lead">Private online lessons in spoken Tashelhit or Standard Amazigh, by video call, at a time that suits you. Use them next to the course: bring your questions, practise speaking, get corrected.</p>
+  <div class="pagehead"><h1>One-to-one lessons</h1>
+  <p class="lead">Private online lessons in spoken Tashelhit or Standard Amazigh, by video call, at a time that suits you. Use them next to the course: bring your questions, practise speaking, get corrected.</p></div>
   <div class="grid" style="margin-top:22px">
     {LESSON_TYPES.map(t => <div class="card"><h3>{t.name}</h3><p class="meta">{t.minutes} minutes{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'Paid when you book.' : 'The price is shown on the booking page.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">Book</a></div>}</div>)}
   </div>

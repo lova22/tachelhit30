@@ -58,7 +58,7 @@ function vLesson(){
   var eyebrow='<div>'+(P.preview?'<span class="pill gold" style="margin-bottom:6px">Manager preview</span><br>':'')+'<span class="eyebrow">'+esc(trackOf(L.track).name)+' · '+tx('Lesson ','الدرس ')+L.n+' · '+(AR?STEPNAME_AR[s]:(ACAD&&s==='culture'?'Usage note':STEPNAME[s]))+'</span><h2 style="margin-top:6px">'+esc(L.title)+'</h2><span class="src">'+srcName(L.track)+(AR?'':', pp. '+esc(L.pages))+'</span></div>';
   if(s==='scene'){
     body='<div class="card">'+L.scene.map(function(l){
-      if(!l[0])return '<div class="line"><div class="note">'+esc(l[1])+'</div></div>';
+      if(!l[0])return '<div class="line"><div class="lnote">'+esc(l[1])+'</div></div>';
       var txt=L.letters?'<span class="tif" lang="zgh" style="font-size:2rem">'+esc(l[1])+'</span>':ts(l[1]);
       return '<div class="line"><div class="wh">'+esc(l[0])+'</div><div style="flex:1;min-width:0"><div class="say">'+txt+'</div><div class="muted">'+esc(l[2])+'</div></div>'+playBtn(lineKey(L,l[1]))+'</div>';
     }).join('')+'</div>';

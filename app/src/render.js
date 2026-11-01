@@ -1,6 +1,6 @@
 /* ---------- render ---------- */
 function fixDir(){var rx=/[؀-ۿ]/;
-  $$('#app h1,#app h2,#app h3,#app p,#app li,#app td,#app th,#app summary,#app label,#app button,#app b,#app span,#app div.q,#app div.say,#app div.muted,#app div.note,#app div.mn,#app div.wh').forEach(function(el){
+  $$('#app h1,#app h2,#app h3,#app p,#app li,#app td,#app th,#app summary,#app label,#app button,#app b,#app span,#app div.q,#app div.say,#app div.muted,#app div.lnote,#app div.mn,#app div.wh').forEach(function(el){
     if(el.hasAttribute('dir')||!rx.test(el.textContent))return;
     if(el.querySelector('div,p,ul,ol,table,h1,h2,h3,button,li,td'))return;
     el.setAttribute('dir','auto');el.classList.add('rtl');});}
@@ -10,7 +10,9 @@ function render(){
   if(S.view==='landing')h=vLanding();else if(S.view==='auth')h=vAuth();
   else if(S.view==='lesson')h=vLesson();else if(S.view==='review')h=vReview();else if(S.view==='test')h=vTest();
   else h=(S.role==='teacher'&&ADMIN)?vTeacher():vLearner();
-  if(S.view!=='landing')h+=siteFooter();
+  if(S.view==='landing'){}
+  else if(S.view==='lesson'||S.view==='test'||S.view==='review')h='<div class="wrap focus" id="main">'+h+'</div>';
+  else h=topbar()+((S.view==='app')?subbar():'')+'<main id="main" class="wrap appmain">'+h+'</main>'+siteFooter();
   $('#app').innerHTML=h;fixDir();document.documentElement.lang=AR?'ar':'en';
   var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();authSubmit();});
   var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
@@ -195,6 +197,7 @@ function bootAuth(){
   }).catch(function(){});
 }
 if(/[?&]signin=1/.test(location.search)&&!S.user){S.authMode='in';S.view='auth';}
+else if(/[?&]signup=1/.test(location.search)&&!S.user){S.authMode='up';S.view='auth';}
 render();
 loadServerAudio();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}

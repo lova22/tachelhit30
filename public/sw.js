@@ -2,7 +2,7 @@
    - Pages: network first, the last copy is kept so the app still opens offline.
    - Fonts and icons: cache first (they never change under the same name).
    - /api/*: never cached (sign-in, plans and paid lessons always come from the server). */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'tachelhit30-' + VERSION;
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {

@@ -9,12 +9,12 @@ const fill = (html, tag, text) => {
   return html.replace(tag, () => text);
 };
 // Order matters: the app files share one closure and are joined in this order.
-const style = ['style.css'];
+const style = ['../../src/styles/ds.css', 'style.css'];
 const app = ['core.js', 'ui.js', 'lesson.js', 'render.js'];
 const split = splitContent(); // public data for the bundle, paid bodies for the server
 let html = read('app/app.src.html');
 html = fill(html, '/*CSS*/', style.map(f => read('app/src/' + f)).join('\n'));
-const siteNav = 'var SITE_NAV=' + JSON.stringify(NAV.filter(n => !n.feature || FEATURES[n.feature]).map(n => ({ label: n.label, href: n.href }))) + ';\n';
+const siteNav = 'var SITE_NAV=' + JSON.stringify(NAV.filter(n => !n.feature || FEATURES[n.feature]).map(n => ({ label: n.label, href: n.href, icon: n.icon }))) + ';\n';
 // The course code and the lesson data go in one cacheable, fingerprinted file instead of ~190 KB of inline script.
 const code = split.publicJs + '\n;(function(){\n\'use strict\';\n' + siteNav + app.map(f => read('app/src/' + f)).join('\n') + '\n})();\n';
 const hash = createHash('sha256').update(code).digest('hex').slice(0, 10);

@@ -8,9 +8,10 @@ export const CONTACT_EMAIL = 'rachidelaouad@gmail.com';
 export const FEATURES = { tutoring: true, translation: true, dictionary: true, phrases: false }; // dictionary and phrases: switch on after the first entries are published
 
 export const NAV = [
-  { label: 'Courses', href: '/learn/' },
-  { label: 'Free tools', href: '/tools/' },
-  { label: 'Tutoring', href: '/tutoring/', feature: 'tutoring' },
-  { label: 'Translation', href: '/translation/', feature: 'translation' },
-  { label: 'About', href: '/about/' },
+  { label: 'Courses', href: '/learn/', icon: 'book', match: ['/learn'] },
+  { label: 'Dictionary', href: '/dictionary/', icon: 'search', feature: 'dictionary', match: ['/dictionary'] },
+  { label: 'Free tools', href: '/tools/', icon: 'tools', match: ['/tools', '/phrases'] },
+  { label: 'Tutoring', href: '/tutoring/', icon: 'chat', feature: 'tutoring', match: ['/tutoring'] },
+  { label: 'Translation', href: '/translation/', icon: 'translate', feature: 'translation', match: ['/translation'] },
+  { label: 'About', href: '/about/', icon: 'info', match: ['/about', '/contact'] },
 ];
