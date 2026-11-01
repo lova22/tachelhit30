@@ -1,15 +1,27 @@
 /* ---------- chrome ---------- */
-function scriptSeg(){return '<div class="seg" role="group" aria-label="Script"><button data-act="script" data-v="latin" aria-pressed="'+(S.script==='latin')+'">Latin</button><button data-act="script" data-v="tifinagh" aria-pressed="'+(S.script==='tifinagh')+'"><span class="tif" lang="zgh">ⵜⵉⴼⵉⵏⴰⵖ</span></button></div>';}
-function topbar(){
+function scriptSeg(){return '<div class="role"><span class="lbl">Script</span><div class="seg" role="group" aria-label="Script"><button data-act="script" data-v="latin" aria-pressed="'+(S.script==='latin')+'">Latin</button><button data-act="script" data-v="tifinagh" aria-pressed="'+(S.script==='tifinagh')+'"><span class="tif" lang="zgh">ⵜⵉⴼⵉⵏⴰⵖ</span></button></div></div>';}
+var MENU=false;
+function topbar(landing){
   var tt=document.documentElement.getAttribute('data-theme');
   var role=(S.user&&ADMIN)?'<div class="role"><span class="lbl">View as</span><div class="seg" role="group" aria-label="View as"><button data-act="role" data-v="learner" aria-pressed="'+(S.role==='learner')+'">Learner</button><button data-act="role" data-v="teacher" aria-pressed="'+(S.role==='teacher')+'">Content manager</button></div></div>':'';
-  return '<header class="bar"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+role+scriptSeg()+
+  return '<a class="skip" href="#main">Skip to content</a><header class="bar'+(MENU?' open':'')+'"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo tif" aria-hidden="true">ⵣ</span>Tachelhit 30</button><span class="spacer"></span>'+
+    '<nav class="bar-links" id="barlinks" aria-label="Main">'+role+(landing?'':scriptSeg())+
     SITE_NAV.map(function(n){return '<a class="btn btn-sm" href="'+n.href+'">'+n.label+'</a>';}).join('')+
+    '<a class="btn btn-sm" href="/dictionary/">Dictionary</a>'+
     (S.user&&ADMIN?'<a class="btn btn-sm" href="/manage/dictionary/">Dictionary manager</a>':'')+
-    '<button class="btn btn-sm" data-act="theme" aria-label="Switch light or dark theme">'+(tt==='dark'?'Light':'Dark')+'</button>'+(S.user?'<button class="btn btn-sm" data-act="logout">Sign out</button>':'<button class="btn btn-sm" data-act="auth">Sign in</button>')+'</header>';
+    '<button class="btn btn-sm" data-act="theme" aria-label="Switch light or dark theme">'+(tt==='dark'?'Light':'Dark')+'</button>'+(S.user?'<button class="btn btn-sm" data-act="logout">Sign out</button>':'')+'</nav>'+
+    (S.user?'':'<button class="btn btn-sm btn-primary" data-act="signin">Sign in</button>')+
+    '<button class="btn btn-sm menu-btn" data-act="menu" aria-expanded="'+MENU+'" aria-controls="barlinks">Menu</button></header>';
+}
+function footCols(){
+  var sv=SITE_NAV.filter(function(n){return n.href==="/tutoring/"||n.href==="/translation/";});
+  return '<div class="cols"><div><h4>Learn</h4><a href="/learn/">Courses</a><a href="/app/">Open the course</a></div>'+
+    (sv.length?'<div><h4>Services</h4>'+sv.map(function(n){return '<a href="'+n.href+'">'+n.label+'</a>';}).join('')+'</div>':'')+
+    '<div><h4>Free tools</h4><a href="/dictionary/">Amazigh dictionary</a><a href="/tools/alphabet/">Tifinagh alphabet</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>'+
+    '<div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div></div>';
 }
 /* One footer for every signed-in screen (the landing page has its own, with the sources). */
-function siteFooter(){return '<footer class="aftr"><span>Tachelhit 30 is an independent project.</span><span><a href="/tools/">Free tools</a> · <a href="/dictionary/">Dictionary</a> · <a href="/learn/">Courses</a>'+SITE_NAV.filter(function(n){return n.href==="/tutoring/"||n.href==="/translation/";}).map(function(n){return ' · <a href="'+n.href+'">'+n.label+'</a>';}).join('')+' · <a href="/about/">About</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></span></footer>';}
+function siteFooter(){return '<footer class="ftr">'+footCols()+'<div>Tachelhit 30 is an independent project.</div></footer>';}
 function proto(){if(!API.cfgLoaded||API.cfg.auth)return '';return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011); Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008). Checkout is simulated; audio plays only for phrases the content manager has recorded.</div>';}
 var MOTIF='<svg class="motif" aria-hidden="true"><defs><pattern id="mt" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M16 2L28 12L16 22L4 12Z" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><path d="M16 8L22 12L16 16L10 12Z" style="fill:var(--gold)"/></pattern></defs><rect width="100%" height="24" style="fill:url(#mt)"/></svg>';
 function sidebar(items,cur,actName,sub){
@@ -24,33 +36,53 @@ function heroKey(h){var L=BY[h[2]];return L&&L.vocab?lineKey(L,h[0]):'';}
 function vLanding(){
   var h=HERO[heroI];
   var chips=HERO.map(function(x,i){return '<button class="chip" data-act="hero" data-i="'+i+'" aria-pressed="'+(i===heroI)+'">'+esc(x[1])+'</button>';}).join('');
-  var tracks=COMM.map(function(t){var n=trackLessons(t.id).length;return '<div class="card track'+(t.id==='tourist'?' tour':'')+'"><span class="eyebrow">'+esc(t.level)+' · '+n+' lessons</span><div class="lvl">'+esc(t.name)+'</div><p class="muted">'+esc(t.blurb)+'</p></div>';}).join('');
+  var tracks=COMM.map(function(t){var n=trackLessons(t.id).length;return '<div class="card track'+(t.id==='tourist'?' tour':'')+'"><span class="eyebrow">'+esc(t.level)+' · '+n+' lessons</span><h3 class="lvl">'+esc(t.name)+'</h3><p class="muted">'+esc(t.blurb)+'</p></div>';}).join('');
   var syl=COMM.map(function(t){return '<details'+(t.id==='tourist'?' open':'')+'><summary>'+esc(t.name)+' · '+trackLessons(t.id).length+' lessons</summary><ol>'+trackLessons(t.id).map(function(L){return '<li><b style="color:var(--ink)">'+esc(L.title)+'</b>. '+esc(L.can)+' <span class="src">(book pp. '+esc(L.pages)+')</span></li>';}).join('')+'</ol></details>';}).join('');
-  var acards=ACADT.map(function(t){return '<div class="card track acad"><span class="eyebrow">'+esc(t.level)+' · '+esc(t.ch)+' · '+trackLessons(t.id).length+' lessons</span><div class="lvl">'+esc(t.short)+'</div><p class="muted">'+esc(t.blurb)+'</p></div>';}).join('');
+  var acards=ACADT.map(function(t){return '<div class="card track acad"><span class="eyebrow">'+esc(t.level)+' · '+esc(t.ch)+' · '+trackLessons(t.id).length+' lessons</span><h3 class="lvl">'+esc(t.short)+'</h3><p class="muted">'+esc(t.blurb)+'</p></div>';}).join('');
   var asyl=ACADT.map(function(t){return '<details><summary>'+esc(t.name)+' · '+trackLessons(t.id).length+' lessons</summary><ol>'+trackLessons(t.id).map(function(L){return '<li><b style="color:var(--ink)">'+esc(L.title)+'</b>. '+esc(L.can)+(L.pages?' <span class="src">(grammar pp. '+esc(L.pages)+')</span>':'')+'</li>';}).join('')+'</ol></details>';}).join('');
   var steps=[['Scene','A short dialogue from the book'],['Key phrases','Every word with its meaning'],['Pattern','The grammar point in one line'],['Practice','Eight mixed exercises'],['Say it','Repeat aloud and rate yourself'],['Culture','The book’s cultural note'],['Mission','One real task for today']].map(function(s){return '<li><b>'+s[0]+'</b><span>'+s[1]+'</span></li>';}).join('');
-  return topbar()+proto()+
-  '<section class="hero"><div><span class="eyebrow">Tashelhit for English speakers</span><h1 style="margin-top:12px">From your first trip to real conversations.</h1>'+
+  var paths=[
+    ['Travelling, or want to chat','Spoken Tashelhit','Start with the 10-lesson Tourist Express: survival phrases for taxis, shops, cafés and hotels. Then go on to Beginner, Intermediate and Advanced.','tracks','See the four levels'],
+    ['Read and write Amazigh','Standard Amazigh Academy','Tifinagh first, following the chapters of IRCAM’s grammar. For students, teachers, researchers and the diaspora.','academy','See the Academy'],
+    ['I speak Moroccan Arabic','Bridge through Darija','Standard Amazigh explained in Arabic: the 33 letters by their shapes, then everyday situations.','academy','See the bridge course']
+  ].map(function(p,i){return '<article class="card path"><span class="eyebrow">'+p[0]+'</span><h3>'+p[1]+'</h3>'+(i===2?'<p lang="ar" dir="rtl" class="arline">دورة بالعربية لمتحدثي الدارجة</p>':'')+'<p class="muted">'+p[2]+'</p><button class="btn" data-act="scroll" data-to="'+p[3]+'">'+p[4]+'</button></article>';}).join('');
+  var tools=[['/dictionary/','Amazigh dictionary','More than 17,000 words with Tifinagh, French, Arabic and English.'],['/tools/alphabet/','Tifinagh alphabet','All 33 letters with their Latin sounds.'],['/tools/keyboard/','Tifinagh keyboard','Type Tifinagh on any device.'],['/tools/converter/','Latin to Tifinagh','Convert a word or a sentence in one tap.']].map(function(t){return '<a class="card toollink" href="'+t[0]+'"><h3>'+t[1]+'</h3><p class="muted">'+t[2]+'</p></a>';}).join('');
+  var faq=[
+    ['Can I try the course before paying?','Yes. The free preview has 3 Tourist Express lessons and 2 Beginner lessons, with spaced review, and needs no card.'],
+    ['Is Tashelhit the same as Standard Amazigh?','No. Tashelhit is the spoken language of southern Morocco, and the spoken course teaches how people really talk. Standard Amazigh is the standardised form taught in Moroccan schools and used in writing, in Tifinagh. The Academy teaches it.'],
+    ['Do I need to know Arabic?','No. The spoken course is in English. The bridge course is in Arabic, for people who already speak Moroccan Arabic (Darija).'],
+    ['What are the lessons based on?','The spoken course follows the Peace Corps Morocco Tashlheet Textbook (2011). The Academy follows IRCAM’s La nouvelle grammaire de l’amazighe (2008), with explanations written for this course.'],
+    ['Can I get a refund?','The complete course has a 14-day refund. The full terms are on the refund policy page.']
+  ].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('');
+  return topbar(true)+proto()+'<main id="main">'+
+  '<section class="hero" aria-labelledby="h-hero"><div><span class="eyebrow">Tashelhit for English speakers</span><h1 id="h-hero" style="margin-top:12px">From your first trip to real conversations.</h1>'+
   '<p class="lead">A 10-lesson Tourist Express for the trip, then Beginner, Intermediate and Advanced courses: 48 lessons built on the Peace Corps Morocco Tashlheet Textbook.</p>'+
-  '<div class="cta"><button class="btn btn-primary btn-lg" data-act="start">Try 5 lessons free</button><button class="btn btn-lg" data-act="scroll" data-to="syllabus">See all 48 lessons</button><button class="btn btn-lg" data-act="scroll" data-to="academy">Standard Amazigh Academy</button></div></div>'+
-  '<div class="card phrase"><span class="eyebrow">Try it: tap a phrase, flip the script</span><div class="chips">'+chips+'</div>'+
-  '<div class="word'+(S.script==='tifinagh'?' tif':'')+'">'+(S.script==='tifinagh'?esc(toTif(h[0])):esc(h[0]))+'</div>'+
+  '<div class="cta"><button class="btn btn-primary btn-lg" data-act="start">Try 5 lessons free</button><button class="btn btn-lg" data-act="scroll" data-to="paths">Choose your path</button></div>'+
+  '<p class="fine">Free preview, no card needed.</p></div>'+
+  '<div class="card phrase"><div class="row" style="justify-content:space-between"><span class="eyebrow">Try it: tap a phrase</span>'+scriptSeg()+'</div><div class="chips">'+chips+'</div>'+
+  '<div class="word'+(S.script==='tifinagh'?' tif':'')+'"'+(S.script==='tifinagh'?' lang="zgh"':'')+'>'+(S.script==='tifinagh'?esc(toTif(h[0])):esc(h[0]))+'</div>'+
   '<div style="display:flex;align-items:center;gap:12px">'+playBtn(heroKey(h))+'<span style="font-size:1.1rem;font-weight:600">'+esc(h[1])+'</span></div>'+
   '<div class="tip">From lesson “'+esc(BY[h[2]].title)+'” · '+esc(trackOf(BY[h[2]].track).name)+'</div></div></section>'+MOTIF+
-  '<section class="section"><h2>Four tracks, one path</h2><div class="tracks">'+tracks+'</div></section>'+
-  '<section class="section" id="syllabus"><h2>All 48 lessons</h2>'+syl+'</section>'+
-  '<section class="section"><h2>How a lesson runs</h2><ol class="steps">'+steps+'</ol></section>'+
-  '<section class="section" id="academy"><span class="acadmark"><span class="tif" lang="zgh" style="font-size:1.2rem">ⵜⴰⵎⴰⵣⵉⵖⵜ</span> Academic programme</span><h2 style="margin-top:6px">Standard Amazigh Academy</h2>'+
+  '<ul class="glance" aria-label="At a glance"><li><b>'+commCount()+'</b><span>spoken lessons in 4 levels</span></li><li><b>'+acadCount()+'</b><span>Academy lessons in Tifinagh</span></li><li><b>17,000+</b><span>dictionary words</span></li><li><b>Free</b><span>Tifinagh keyboard and converter</span></li></ul>'+
+  '<section class="section" id="paths" aria-labelledby="h-paths"><h2 id="h-paths">Which path is right for you?</h2><div class="pathgrid">'+paths+'</div></section>'+
+  '<section class="section" id="tracks" aria-labelledby="h-tracks"><h2 id="h-tracks">Four spoken levels, one path</h2><div class="tracks">'+tracks+'</div></section>'+
+  '<section class="section" id="syllabus" aria-labelledby="h-syl"><h2 id="h-syl">All '+commCount()+' lessons</h2>'+syl+'</section>'+
+  '<section class="section" aria-labelledby="h-run"><h2 id="h-run">How a lesson runs</h2><ol class="steps">'+steps+'</ol></section>'+
+  '<section class="section" id="academy" aria-labelledby="h-acad"><span class="acadmark"><span class="tif" lang="zgh" style="font-size:1.2rem">ⵜⴰⵎⴰⵣⵉⵖⵜ</span> Academic programme</span><h2 id="h-acad" style="margin-top:6px">Standard Amazigh Academy</h2>'+
   '<p class="lead" style="max-width:760px">A separate subscription for students, teachers, researchers and the diaspora: Standard Amazigh as taught in Moroccan schools, Tifinagh first, following the chapters of IRCAM’s <i>La nouvelle grammaire de l’amazighe</i>. '+acadCount()+' lessons in four levels, a grammar library, a verb lab and an on-screen Tifinagh keyboard.</p>'+
   '<div class="tracks">'+acards+'</div><div style="margin-top:14px">'+asyl+'</div>'+
   '<div class="price" style="margin-top:16px"><div class="card stack acad"><h3>Academy monthly</h3><div class="amt">$12<span class="muted" style="font-size:1rem"> / month</span></div><ul><li>All '+acadCount()+' academic lessons</li><li>Grammar library and verb lab</li><li>Cancel any time</li></ul><button class="btn btn-lg" data-act="buy" data-plan="acad_month">Subscribe monthly</button></div>'+
   '<div class="card stack acad hot"><span class="pill gold" style="align-self:flex-start">2 months free</span><h3>Academy yearly</h3><div class="amt">$99<span class="muted" style="font-size:1rem"> / year</span></div><ul><li>Everything in monthly</li><li>Level certificates I–IV</li><li>Schools: ask for group licences</li></ul><button class="btn btn-primary btn-lg" data-act="buy" data-plan="acad_year">Subscribe yearly</button></div>'+
   '<div class="card stack"><h3>Try it free</h3><div class="amt">$0</div><ul><li>Tifinagh lessons I and II</li><li>Grammar chapters 1–2</li><li>Tifinagh keyboard</li></ul><button class="btn btn-lg" data-act="start">Start free</button></div></div></section>'+
-  '<section class="section" id="pricing"><h2>Spoken course: pay once, keep it</h2><div class="price">'+
+  '<section class="section" id="pricing" aria-labelledby="h-price"><h2 id="h-price">Spoken course: pay once, keep it</h2><div class="price">'+
   '<div class="card stack"><h3>Free preview</h3><div class="amt">$0</div><ul><li>3 Tourist Express lessons</li><li>2 Beginner lessons</li><li>Spaced review</li></ul><button class="btn btn-lg" data-act="start">Start free</button></div>'+
   '<div class="card stack"><h3>Tourist Express</h3><div class="amt">$19</div><ul><li>All 10 survival lessons</li><li>Bargaining, taxis, café, hotel, health</li><li>Phrase review on your phone</li></ul><button class="btn btn-lg" data-act="buy" data-plan="tourist">Get Tourist Express</button></div>'+
   '<div class="card stack hot"><span class="pill gold" style="align-self:flex-start">Launch price</span><h3>Complete course</h3><div class="amt">$29 <s>$49</s></div><ul><li>All 48 lessons, 4 tracks</li><li>Final test and certificate per level</li><li>14-day refund</li></ul><button class="btn btn-primary btn-lg" data-act="buy" data-plan="full">Get the complete course</button></div></div></section>'+
-  '<footer><span>Sources: Peace Corps Morocco, Tashlheet Textbook (2011); IRCAM, La nouvelle grammaire de l’amazighe (2008). Academy explanations are written for this course; page numbers refer to the grammar.</span><span><a href="/tools/">Free tools</a> · <a href="/dictionary/">Dictionary</a> · <a href="/tools/alphabet/">Alphabet</a> · <a href="/tools/keyboard/">Keyboard</a> · <a href="/tools/converter/">Converter</a> · <a href="/learn/">Courses</a> · <a href="/about/">About</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></span></footer>';
+  '<section class="section" aria-labelledby="h-tools"><h2 id="h-tools">Free tools and the dictionary</h2><div class="toolgrid">'+tools+'</div></section>'+
+  '<section class="section" id="faq" aria-labelledby="h-faq"><h2 id="h-faq">Questions</h2>'+faq+'</section>'+
+  '<section class="ctaband" aria-labelledby="h-go"><div><h2 id="h-go">Ready to say your first words?</h2><p class="muted">Five lessons are free. No card needed.</p></div><button class="btn btn-primary btn-lg" data-act="start">Try 5 lessons free</button></section>'+
+  '</main>'+
+  '<footer class="ftr">'+footCols()+'<div>Sources: Peace Corps Morocco, Tashlheet Textbook (2011); IRCAM, La nouvelle grammaire de l’amazighe (2008). Academy explanations are written for this course; page numbers refer to the grammar.</div></footer>';
 }
 function vAuth(){
   var real=API.cfg.auth,up=S.authMode!=='in';

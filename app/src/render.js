@@ -74,14 +74,16 @@ document.addEventListener('click',function(ev){
   if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
     if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
     else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast(ADMIN?'No recording yet. Add one in the Content manager view.':'No recording for this phrase yet.');}}return;}
-  if(a==='home'){S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
+  if(a==='home'){MENU=false;S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
   else if(a==='script'){S.script=v;render();}
   else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('t30_theme',dark?'light':'dark');}catch(e){}render();}
   else if(a==='role'){if(v==='teacher'&&!ADMIN)return;S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}
   else if(a==='lnav'){if(v==='review'){if(!Object.keys(S.cards).length){toast('Finish a lesson first: its phrases come here for review.');return;}startReview();return;}S.lpage=v;wTrack='all';toApp();}
   else if(a==='tnav'){collectDraft();S.tpage=v;render();window.scrollTo(0,0);}
   else if(a==='opentrack'){S.track=v;PICK=v;toApp('courses');}
-  else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.view='auth';render();window.scrollTo(0,0);}}
+  else if(a==='signin'){if(S.user)toApp();else{S.authMode='in';S.view='auth';MENU=false;render();window.scrollTo(0,0);}}
+  else if(a==='menu'){MENU=!MENU;render();var mb=$('.menu-btn');if(mb)mb.focus();}
+  else if(a==='auth'||a==='start'){if(S.user)toApp();else{S.authMode='up';S.view='auth';render();window.scrollTo(0,0);}}
   else if(a==='demo'){login('demo@learner.test');}
   else if(a==='authmode'){S.authMode=S.authMode==='in'?'up':'in';render();}
   else if(a==='social'){var pv=v,pn=SOCIALS.filter(function(s){return s[0]===pv;})[0][1];
@@ -191,7 +193,8 @@ function bootAuth(){
     });
   }).catch(function(){});
 }
+if(/[?&]signin=1/.test(location.search)&&!S.user){S.authMode='in';S.view='auth';}
 render();
 loadServerAudio();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
-bootAuth();
+bootAuth();

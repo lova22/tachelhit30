@@ -1,21 +1,21 @@
 /* Same design system as the course app (indigo and saffron), so moving between the site and the app feels like one product. */
 :root{
-  --bg:#EDEFF4; --surface:#FFFFFF; --surface2:#E3E7F0; --ink:#121B3A; --muted:#505A78; --line:#CBD2E2;
-  --accent:#2641A6; --accent-ink:#FFFFFF; --accent-soft:#DDE3F8; --gold:#B87800; --gold-bg:#FBEBC2;
-  --good:#1B7A4B; --good-bg:#D8F0E2;
+  --bg:#F7F2E8; --surface:#FFFDF9; --surface2:#EFE7D6; --ink:#14204A; --muted:#3A445F; --line:#D9CDB4;
+  --accent:#1F3C94; --accent-ink:#FFFFFF; --accent-soft:#E4E9F8; --gold:#634000; --gold-bg:#F8E9BE; --terra:#8E3A20;
+  --good:#145A36; --good-bg:#E3F2E8; --bad:#8C2314; --bad-bg:#FBE6DF; --warn:#6D4200; --warn-bg:#FCEFD6;
   --display:'Bricolage Grotesque',system-ui,sans-serif; --head:var(--display); --body:'Figtree',system-ui,sans-serif; --tif:'Noto Sans Tifinagh',system-ui,sans-serif; --arabic:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0E1530; --surface:#16204A; --surface2:#1E2A5C; --ink:#E9EDFA; --muted:#A3AFD0; --line:#2B386F;
-    --accent:#8FA8FF; --accent-ink:#0E1530; --accent-soft:#222F66; --gold:#F2BC45; --gold-bg:#3A3320;
-    --good:#6FD3A0; --good-bg:#173B2E; color-scheme:dark;
+    --bg:#0F1631; --surface:#17214D; --surface2:#1F2B5E; --ink:#EEF1FB; --muted:#C2CBE6; --line:#2E3C78;
+    --accent:#A9BBFF; --accent-ink:#0F1631; --accent-soft:#1D2A5C; --gold:#F2C45A; --gold-bg:#3A3320; --terra:#F0A98F;
+    --good:#7BDBA9; --good-bg:#173B2E; --bad:#FFA593; --bad-bg:#47221F; --warn:#F7CB7B; --warn-bg:#3F3015; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0E1530; --surface:#16204A; --surface2:#1E2A5C; --ink:#E9EDFA; --muted:#A3AFD0; --line:#2B386F;
-  --accent:#8FA8FF; --accent-ink:#0E1530; --accent-soft:#222F66; --gold:#F2BC45; --gold-bg:#3A3320;
-  --good:#6FD3A0; --good-bg:#173B2E; color-scheme:dark;
+  --bg:#0F1631; --surface:#17214D; --surface2:#1F2B5E; --ink:#EEF1FB; --muted:#C2CBE6; --line:#2E3C78;
+  --accent:#A9BBFF; --accent-ink:#0F1631; --accent-soft:#1D2A5C; --gold:#F2C45A; --gold-bg:#3A3320; --terra:#F0A98F;
+  --good:#7BDBA9; --good-bg:#173B2E; --bad:#FFA593; --bad-bg:#47221F; --warn:#F7CB7B; --warn-bg:#3F3015; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -156,3 +156,18 @@ details.faq p{color:var(--muted);margin:.6em 0 0}
 .fbform input,.fbform textarea{font:inherit;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .fbform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pager{flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
+
+
+/* ---- sticky header with a compact mobile menu ---- */
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:8px}
+.bar-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu-btn{display:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:60}
+.skip:focus{left:8px}
+@media (max-width:760px){
+  .bar{gap:8px}
+  .bar-links{display:none;order:10;flex-basis:100%;flex-direction:column;align-items:stretch;padding-top:6px}
+  .bar.open .bar-links{display:flex}
+  .bar-links .btn,.bar-links .role{justify-content:center}
+  .menu-btn{display:inline-flex}
+}
