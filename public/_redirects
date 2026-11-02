@@ -1,2 +1,15 @@
 # The home page is the course landing page (served from /app/ without changing the address)
 /  /app/  200
+# Old French addresses (English words) moved to French words
+/fr/learn/  /fr/cours/  301
+/fr/about/  /fr/a-propos/  301
+/fr/refunds/  /fr/remboursements/  301
+/fr/terms/  /fr/conditions/  301
+/fr/privacy/  /fr/confidentialite/  301
+/fr/tutoring/  /fr/cours-particuliers/  301
+/fr/translation/  /fr/traduction/  301
+/fr/dictionary/  /fr/dictionnaire/  301
+/fr/tools/  /fr/outils/  301
+/fr/tools/keyboard/  /fr/outils/clavier/  301
+/fr/tools/converter/  /fr/outils/convertisseur/  301
+/fr/tools/alphabet/  /fr/outils/alphabet/  301

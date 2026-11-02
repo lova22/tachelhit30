@@ -1,10 +1,10 @@
 ---
 import { SITE_NAME, NAV, FEATURES } from '../site.config.mjs';
-import { LANGS, stripLang, lp } from '../i18n/index.mjs';
+import { LANGS, enPathOf, lp } from '../i18n/index.mjs';
 import { ui } from '../i18n/ui.mjs';
 const { lang = 'en', alts = {} } = Astro.props;
 const t = ui(lang);
-const path = stripLang(Astro.url.pathname);
+const path = enPathOf(Astro.url.pathname);
 const nav = NAV.filter(n => !n.feature || FEATURES[n.feature]);
 const on = n => n.match.some(m => path.startsWith(m));
 const altList = Object.keys(alts);

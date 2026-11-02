@@ -12,17 +12,25 @@ export const TRANSLATED = {
   ar: [],
   zgh: [],
 };
+// Localised URL words. Keys are the English path segments; a language without an entry keeps the English word.
+export const SLUGS = {
+  fr: { learn: 'cours', about: 'a-propos', contact: 'contact', refunds: 'remboursements', terms: 'conditions', privacy: 'confidentialite', tools: 'outils', alphabet: 'alphabet', keyboard: 'clavier', converter: 'convertisseur', tutoring: 'cours-particuliers', translation: 'traduction', dictionary: 'dictionnaire' },
+};
+const seg = (lang, enPath) => enPath.replace(/[^/]+/g, w => (SLUGS[lang] && SLUGS[lang][w]) || w);
+const unseg = (lang, path) => { const r = Object.fromEntries(Object.entries(SLUGS[lang] || {}).map(([k, v]) => [v, k])); return path.replace(/[^/]+/g, w => r[w] || w); };
+// English path for a page address in any language (used to highlight the current menu item).
+export function enPathOf(path) { const l = langOf(path); return l === 'en' ? path : unseg(l, stripLang(path)); }
 export function langOf(path) { const m = path.match(/^\/(fr|ar|zgh)(\/|$)/); return m ? m[1] : 'en'; }
 export function stripLang(path) { return path.replace(/^\/(fr|ar|zgh)(?=\/|$)/, '') || '/'; }
 const norm = p => (p.endsWith('/') ? p : p + '/');
 // Localised URL for an internal page; falls back to the English URL when the page is not translated yet.
 export function lp(lang, path) {
   if (lang === 'en' || path.startsWith('/?') || path.startsWith('#')) return path;
-  return (TRANSLATED[lang] || []).includes(norm(path)) ? LANGS[lang].prefix + path : path;
+  return (TRANSLATED[lang] || []).includes(norm(path)) ? LANGS[lang].prefix + seg(lang, path) : path;
 }
 // hreflang alternates for an English path: every language that has the page.
 export function altsFor(enPath) {
   const p = norm(enPath), out = { en: p };
-  for (const l of Object.keys(TRANSLATED)) if (TRANSLATED[l].includes(p)) out[l] = LANGS[l].prefix + p;
+  for (const l of Object.keys(TRANSLATED)) if (TRANSLATED[l].includes(p)) out[l] = LANGS[l].prefix + seg(l, p);
   return out;
 }

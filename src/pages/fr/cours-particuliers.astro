@@ -10,7 +10,7 @@ const LEVEL_FR = { none: 'Débutant complet', some: 'Je connais quelques phrases
 ---
 <Base alts={altsFor('/tutoring/')} title="Cours particuliers d'amazigh en ligne | Tachelhit 30"
   description="Cours particuliers en ligne de tachelhit parlé ou d'amazigh standard, en visioconférence, à l'heure qui vous convient."
-  breadcrumbs={[{ name: 'Cours particuliers', path: '/fr/tutoring/' }]} noindex={!FEATURES.tutoring}>
+  breadcrumbs={[{ name: 'Cours particuliers', path: '/fr/cours-particuliers/' }]} noindex={!FEATURES.tutoring}>
   <div class="pagehead"><h1>Cours particuliers</h1>
   <p class="lead">Cours individuels en ligne de tachelhit parlé ou d'amazigh standard, en visioconférence, à l'heure qui vous convient. Utilisez-les en complément du cours : posez vos questions, pratiquez l'oral, faites-vous corriger.</p></div>
   <div class="grid" style="margin-top:22px">
@@ -34,7 +34,7 @@ const LEVEL_FR = { none: 'Débutant complet', some: 'Je connais quelques phrases
         <label>Votre niveau<select name="level">{LEVELS.map(l => <option value={l[0]}>{LEVEL_FR[l[0]] || l[1]}</option>)}</select></label>
         <label class="wide">Quelque chose à nous dire ? (facultatif)<textarea name="message" maxlength="600" rows="3"></textarea></label>
         <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <label class="wide check"><input type="checkbox" name="consent" required /><span>J'accepte d'être contacté par e-mail au sujet des cours. Voir la <a href="/fr/privacy/">politique de confidentialité</a>.</span></label>
+        <label class="wide check"><input type="checkbox" name="consent" required /><span>J'accepte d'être contacté par e-mail au sujet des cours. Voir la <a href="/fr/confidentialite/">politique de confidentialité</a>.</span></label>
         <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Rejoindre la liste d'attente</button></div>
         <p class="wide sub" id="leadmsg" role="status" aria-live="polite"></p>
       </form>

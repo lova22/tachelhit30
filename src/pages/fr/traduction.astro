@@ -8,7 +8,7 @@ const KIND_FR = { text: 'Un court texte', document: 'Un document (fichier)', oth
 ---
 <Base alts={altsFor('/translation/')} title="Traduction humaine : tachelhit, amazigh, arabe, français, anglais | Tachelhit 30"
   description="Demandez une traduction humaine entre le tachelhit, l'amazigh standard, l'arabe, le français et l'anglais. Chaque traduction est faite par une personne, jamais par une machine."
-  breadcrumbs={[{ name: 'Traduction', path: '/fr/translation/' }]} noindex={!FEATURES.translation}>
+  breadcrumbs={[{ name: 'Traduction', path: '/fr/traduction/' }]} noindex={!FEATURES.translation}>
   <div class="pagehead"><h1>Traduction</h1>
   <p class="lead">Traductions entre le tachelhit, l'amazigh standard, l'arabe, le français et l'anglais. Chaque traduction est écrite par une personne. Nous n'utilisons jamais la traduction automatique.</p></div>
   <div class="grid" style="margin-top:22px">
@@ -29,7 +29,7 @@ const KIND_FR = { text: 'Un court texte', document: 'Un document (fichier)', oth
     <label class="wide" id="filebox" hidden>Ou joignez un fichier<input name="file" type="file" accept=".pdf,.txt,.docx,.odt,.jpg,.jpeg,.png" /><small class="muted">PDF, Word, texte ou image, jusqu'à {MAX_FILE_MB} Mo.</small></label>
     <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off" /></label>
     {TURNSTILE_SITEKEY && <div class="wide cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>}
-    <label class="wide check"><input type="checkbox" name="consent" required /><span>J'accepte que mon texte ou fichier et mon e-mail soient utilisés uniquement pour établir le devis et réaliser cette traduction. Voir la <a href="/fr/privacy/">politique de confidentialité</a>.</span></label>
+    <label class="wide check"><input type="checkbox" name="consent" required /><span>J'accepte que mon texte ou fichier et mon e-mail soient utilisés uniquement pour établir le devis et réaliser cette traduction. Voir la <a href="/fr/confidentialite/">politique de confidentialité</a>.</span></label>
     <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Envoyer la demande</button></div>
     <p class="wide sub" id="trmsg" role="status" aria-live="polite"></p>
   </form>
