@@ -1,0 +1,88 @@
+---
+import '../styles/site.css';
+import { SITE_URL, SITE_NAME, NAV, FEATURES, CONTACT_EMAIL } from '../site.config.mjs';
+const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE_URL).href;
+const og = new URL('/icons/icon-512.png', SITE_URL).href;
+const nav = NAV.filter(n => !n.feature || FEATURES[n.feature]);
+const crumbList = breadcrumbs.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, SITE_URL).href })),
+} : null;
+const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <script is:inline>try{var t=localStorage.getItem('t30_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preload" href="/fonts/Figtree-latin-dab710.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BricolageGrotesque-latin-ca98c3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1F3C94" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary" />
+  {blocks.map(b => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+  <header class="bar" id="topbar">
+    <a class="brand" href="/" aria-label={`${SITE_NAME} home`}><span class="logo tif" aria-hidden="true">ⵣ</span>{SITE_NAME}</a>
+    <span class="spacer"></span>
+    <nav class="bar-links" id="barlinks" aria-label="Main">
+      {nav.map(n => <a class="btn btn-sm" href={n.href} aria-current={(path.startsWith(n.href) || (n.href === '/tools/' && (path.startsWith('/dictionary') || path.startsWith('/phrases')))) ? 'page' : undefined}>{n.label}</a>)}
+      <button class="btn btn-sm" id="themebtn" type="button" aria-label="Switch light or dark theme">Dark</button>
+      <a class="btn btn-sm" id="managelink" href="/manage/dictionary/" hidden>Manage</a>
+    </nav>
+    <a class="btn btn-sm" id="authlink" href="/?signin=1" style="visibility:hidden">Sign in</a>
+    <button class="btn btn-sm menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="barlinks">Menu</button>
+  </header>
+  <main id="main" class={narrow ? 'narrow' : ''}>
+    {breadcrumbs.length > 0 && <div class="crumbs"><a href="/">Home</a>{breadcrumbs.map((b, i) => <> / {i === breadcrumbs.length - 1 ? <span>{b.name}</span> : <a href={b.path}>{b.name}</a>}</>)}</div>}
+    <slot />
+  </main>
+  <footer class="ftr"><div class="cols">
+    <div><h4>Learn</h4><a href="/">Open the course</a><a href="/learn/">Courses</a></div>
+    {(FEATURES.tutoring || FEATURES.translation) && <div><h4>Services</h4>{FEATURES.tutoring && <a href="/tutoring/">Online lessons</a>}{FEATURES.translation && <a href="/translation/">Translation</a>}</div>}<div><h4>Free tools</h4>{FEATURES.dictionary && <a href="/dictionary/">Amazigh dictionary</a>}<a href="/tools/alphabet/">Tifinagh alphabet</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>
+    <div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div>
+  </div><div>{SITE_NAME} is an independent project. Contact: <a style="display:inline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div></footer>
+  </div>
+  <script is:inline>
+    (function(){var b=document.getElementById('themebtn'),r=document.documentElement;
+      function dark(){var c=r.getAttribute('data-theme');return c?c==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+      function label(){b.textContent=dark()?'Light':'Dark';}
+      label();
+      b.addEventListener('click',function(){var t=dark()?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('t30_theme',t);}catch(e){}label();});})();
+  </script>
+  <script is:inline>(function(){var b=document.getElementById('menubtn'),h=document.getElementById('topbar');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});})();</script>
+  <script is:inline>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <script is:inline>
+    /* Show "My space" when the visitor already has a session. The last known state is remembered so there is no flash of "Sign in". */
+    (function(){var a=document.getElementById('authlink'),m=document.getElementById('managelink');if(!a)return;
+      function show(inn){a.textContent=inn?'My space':'Sign in';a.setAttribute('href',inn?'/':'/?signin=1');a.classList.toggle('btn-primary',!!inn);a.style.visibility='visible';}
+      var hint='';try{hint=localStorage.getItem('t30_in')||'';}catch(e){}
+      if(hint)show(true);
+      if(!window.fetch){show(false);return;}
+      fetch('/api/auth/get-session',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(s){
+        var inn=!!(s&&s.user);show(inn);if(inn)a.setAttribute('title',s.user.email||'');
+        try{inn?localStorage.setItem('t30_in','1'):localStorage.removeItem('t30_in');}catch(e){}
+        if(inn)return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.admin&&m)m.hidden=false;});
+      }).catch(function(){show(!!hint);});})();
+  </script>
+</body>
+</html>
