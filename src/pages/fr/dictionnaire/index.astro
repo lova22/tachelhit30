@@ -21,9 +21,9 @@ const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
 
   <section class="rel" id="browse">
     <h2>Parcourir par lettre</h2>
-    <nav class="alpha-nav" aria-label="Parcourir le dictionnaire par lettre">{LETTERS.map(k => <a href={`/dictionary/letter/${k}/`}>{label(k)}</a>)}</nav>
+    <nav class="alpha-nav" aria-label="Parcourir le dictionnaire par lettre">{LETTERS.map(k => <a href={`/fr/dictionnaire/lettre/${k}/`}>{label(k)}</a>)}</nav>
     <h2>Parcourir par thème</h2>
-    <ul class="taglist">{THEMES.map(t => <li><a href={`/dictionary/theme/${t.key}/`}>{t.fr}</a></li>)}</ul>
+    <ul class="taglist">{THEMES.map(t => <li><a href={`/fr/dictionnaire/theme/${t.key}/`}>{t.fr}</a></li>)}</ul>
   </section>
   <section class="rel">
     <h2>Un mot manque ?</h2>
@@ -38,7 +38,7 @@ const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
     // A page that shows search results is not for Google: it points back to the dictionary home and asks not to be indexed.
     function markResults() { if (!document.querySelector('meta[name=robots]')) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex,follow'; document.head.append(m); } }
     function row(r) {
-      const a = document.createElement('a'); a.className = 'hit'; a.href = '/dictionary/' + r.slug + '/';
+      const a = document.createElement('a'); a.className = 'hit'; a.href = '/fr/dictionnaire/' + r.slug + '/';
       const w = document.createElement('div'); w.className = 'w';
       const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif; w.append(tf);
       const sm = document.createElement('small'); sm.textContent = r.latin + (r.pos ? ' · ' + r.pos : ''); w.append(sm);
@@ -56,7 +56,7 @@ const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
         // Pressing Search on a word we have exactly goes straight to its own page (a temporary redirect, not a permanent one).
         if (submitted && j.rows.length) {
           const x = j.rows[0], n = s => String(s || '').trim().toLowerCase();
-          if (n(x.latin) === n(term) || n(x.tif) === n(term) || n(x.slug) === n(term)) { location.replace('/dictionary/' + x.slug + '/'); return; }
+          if (n(x.latin) === n(term) || n(x.tif) === n(term) || n(x.slug) === n(term)) { location.replace('/fr/dictionnaire/' + x.slug + '/'); return; }
         }
         j.rows.forEach(x => res.append(row(x))); offset += j.rows.length;
         count.textContent = total === 0 ? (term ? 'Aucune entrée trouvée pour « ' + term + ' ». Vous pouvez la suggérer ci-dessous.' : '') : total + (total === 1 ? ' entrée' : ' entrées');

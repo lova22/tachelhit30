@@ -1,6 +1,8 @@
 // Shared pieces for the server-rendered dictionary pages: the page frame, letters, themes, and a short edge cache.
+// Every helper takes the language (en, fr or ar) so the pages exist in three versions.
 import THEMES from '../../src/lib/dict-themes.json';
 import { esc } from './dict.js';
+import { DL, S, wordPath, letterPath, themePath, themeName } from './dict-i18n.js';
 
 // URL key <-> value stored in the letter column. gh = ɣ and 3 = ɛ (the same keyboard spellings the search uses).
 export const LETTERS = ['a','b','c','d','e','f','g','gh','h','i','j','k','l','m','n','q','r','s','t','u','w','x','y','z','3'];
@@ -17,40 +19,46 @@ export const INDEXABLE_SQL = "fr != '' AND ar != '' AND en != '' AND needs_revie
 export const first = (s, n = 26) => String(s || '').replace(/\([^)]*\)?/g, ' ').split(/[;؛,]/)[0].replace(/\s+/g, ' ').trim().slice(0, n);
 export const jsonLd = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 
-export function crumbs(origin, trail) {
-  const items = [{ name: 'Home', path: '/' }, { name: 'Dictionary', path: '/dictionary/' }, ...trail];
+export function crumbs(origin, trail, lang = 'en') {
+  const T = S[lang], D = DL[lang];
+  const items = [{ name: T.home, path: D.home }, { name: T.dict, path: D.dict }, ...trail];
   const html = '<div class="crumbs">' + items.map((b, i) => (i === items.length - 1 ? `<span>${esc(b.name)}</span>` : `<a href="${b.path}">${esc(b.name)}</a>`)).join(' / ') + '</div>';
   const ld = jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: origin + b.path })) });
   return { html, ld };
 }
 
-export function alphabetNav(current) {
-  return '<nav class="alpha-nav" aria-label="Browse the dictionary by letter">' + LETTERS.map(k => `<a href="/dictionary/letter/${k}/"${k === current ? ' aria-current="page"' : ''}>${esc(letterLabel(k))}</a>`).join('') + '</nav>';
+export function alphabetNav(current, lang = 'en') {
+  return `<nav class="alpha-nav" aria-label="${esc(S[lang].browseLetters)}">` + LETTERS.map(k => `<a href="${letterPath(lang, k)}"${k === current ? ' aria-current="page"' : ''}>${esc(letterLabel(k))}</a>`).join('') + '</nav>';
 }
-export function themeLinks(limit = 60) {
-  return '<ul class="taglist">' + THEMES.slice(0, limit).map(t => `<li><a href="/dictionary/theme/${t.key}/">${esc(t.en)}</a></li>`).join('') + '</ul>';
+export function themeLinks(lang = 'en', limit = 60) {
+  return '<ul class="taglist">' + THEMES.slice(0, limit).map(t => `<li><a href="${themePath(lang, t.key)}">${esc(themeName(lang, t))}</a></li>`).join('') + '</ul>';
 }
-export function hitRow(r) {
-  return `<a class="hit" href="/dictionary/${r.slug}/"><div class="w"><span class="tif" lang="zgh">${esc(r.tif)}</span><small>${esc(r.latin)}</small></div><div class="m"><b>${esc(first(r.en, 60))}</b> · <span>${esc(first(r.fr, 60))}</span> · <span dir="rtl" lang="ar">${esc(first(r.ar, 60))}</span></div></a>`;
+// Meanings shown with the reader's own language first.
+const ORDER = { en: ['en', 'fr', 'ar'], fr: ['fr', 'en', 'ar'], ar: ['ar', 'fr', 'en'] };
+export const meaningOrder = lang => ORDER[lang] || ORDER.en;
+export function hitRow(r, lang = 'en') {
+  const part = k => (k === 'ar' ? `<span dir="rtl" lang="ar">${esc(first(r.ar, 60))}</span>` : k === lang ? `<b>${esc(first(r[k], 60))}</b>` : `<span>${esc(first(r[k], 60))}</span>`);
+  return `<a class="hit" href="${wordPath(lang, r.slug)}"><div class="w"><span class="tif" lang="zgh">${esc(r.tif)}</span><small>${esc(r.latin)}</small></div><div class="m">${meaningOrder(lang).map(part).join(' · ')}</div></a>`;
 }
-export function pager(base, page, pages) {
+export function pager(base, page, pages, lang = 'en') {
   if (pages <= 1) return '';
+  const T = S[lang];
   const link = (p, t, cur) => `<a class="btn btn-sm${cur ? ' btn-primary' : ''}" href="${base}${p === 1 ? '' : p + '/'}"${cur ? ' aria-current="page"' : ''}>${t}</a>`;
   const set = new Set([1, pages, page - 2, page - 1, page, page + 1, page + 2]);
   const nums = [...set].filter(p => p >= 1 && p <= pages).sort((a, b) => a - b);
   let out = '', prev = 0;
   for (const p of nums) { if (prev && p - prev > 1) out += '<span class="muted">…</span>'; out += link(p, p, p === page); prev = p; }
-  return `<nav class="pager row" aria-label="Pages">${page > 1 ? link(page - 1, '‹ Previous') : ''}${out}${page < pages ? link(page + 1, 'Next ›') : ''}</nav>`;
+  return `<nav class="pager row" aria-label="${esc(T.pages)}">${page > 1 ? link(page - 1, T.prev) : ''}${out}${page < pages ? link(page + 1, T.next) : ''}</nav>`;
 }
 
-// Page frame: the static template page supplies header, footer and styles.
-export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 86400 }) {
-  const origin = new URL(request.url).origin;
-  const tpl = await env.ASSETS.fetch(new URL('/dictionary-entry-template/', origin));
+// Page frame: the static template page of the language supplies header, footer and styles.
+export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 86400, lang = 'en' }) {
+  const origin = new URL(request.url).origin, tplPath = DL[lang].tpl;
+  const tpl = await env.ASSETS.fetch(new URL(tplPath, origin));
   let html = await tpl.text();
   html = html.replace('%%ENTRY%%', () => body)
     .replaceAll('%%TITLE%%', () => esc(title)).replaceAll('%%DESC%%', () => esc(desc))
-    .replaceAll('/dictionary-entry-template/', path);
+    .replaceAll(tplPath, path);
   if (head) html = html.replace('</head>', () => head + '</head>');
   const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}, s-maxage=${maxAge}` };
   if (noindex) h['X-Robots-Tag'] = 'noindex, follow';
@@ -67,8 +75,8 @@ export async function cached(ctx, build) {
   if (cache && res.status === 200) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
-export const notFound = async (env, request) => {
+export const notFound = async (env, request, lang = 'en') => {
   const origin = new URL(request.url).origin;
-  const nf = await env.ASSETS.fetch(new URL('/dictionary/', origin));
+  const nf = await env.ASSETS.fetch(new URL(DL[lang].dict, origin));
   return new Response(nf.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
 };

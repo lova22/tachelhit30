@@ -6,10 +6,10 @@ import { altsFor, lp } from '../../i18n/index.mjs';
 const { TRACKS, LESSONS } = loadContent();
 // French labels for the tracks. The lessons themselves are still in English until they are translated (see DECISIONS.md).
 const FR = {
-  tourist: ['Tourist Express', 'Prêt pour le voyage', 'Dix leçons de 5 minutes de phrases de survie pour un voyage. Sans grammaire.'],
-  beg: ['Beginner', 'A1', 'Salutations, personnes, nombres, achats, famille et directions, avec la grammaire qui les relie.'],
-  int: ['Intermediate', 'A2', 'Parler d’hier et du quotidien, marchander, décrire et comparer, faire ses courses alimentaires et dire ce qu’on aime.'],
-  adv: ['Advanced', 'B1', 'Projets, voyages, hôtels, santé, location, sécurité, formes verbales avancées et culture marocaine.'],
+  tourist: ['Touriste Express', 'Prêt pour le voyage', 'Dix leçons de 5 minutes de phrases de survie pour un voyage. Sans grammaire.'],
+  beg: ['Débutant', 'A1', 'Salutations, personnes, nombres, achats, famille et directions, avec la grammaire qui les relie.'],
+  int: ['Intermédiaire', 'A2', 'Parler d’hier et du quotidien, marchander, décrire et comparer, faire ses courses alimentaires et dire ce qu’on aime.'],
+  adv: ['Avancé', 'B1', 'Projets, voyages, hôtels, santé, location, sécurité, formes verbales avancées et culture marocaine.'],
   sa1: ['Écriture et sons', 'Académique A1', 'Les 33 lettres du tifinagh-IRCAM, la façon dont les sons changent à l’oral et les règles d’orthographe pour écrire les mots.'],
   sa2: ['Nom et pronom', 'Académique A2', 'Genre, pluriel, état libre et état d’annexion, nombres, pronoms personnels et possessifs.'],
   sa3: ['Le verbe', 'Académique B1', 'Terminaisons de personne, les quatre thèmes verbaux, particules d’aspect, impératif, participe et verbes dérivés.'],
@@ -24,7 +24,7 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
 <Base alts={altsFor('/learn/')} title="Apprendre le tachelhit et l’amazighe standard : cours | Tachelhit 30"
-  description="Tachelhit parlé de Tourist Express à Advanced, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Aperçu gratuit."
+  description="Tachelhit parlé de Touriste Express à Avancé, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Aperçu gratuit."
   breadcrumbs={[{ name: 'Cours', path: '/fr/cours/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Cours</h1>
   <p class="lead">Des leçons courtes avec exercices et révision espacée. Commencez par l’aperçu gratuit, sans carte bancaire.</p></div>
@@ -36,23 +36,23 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
 
   <h2>Quel cours vous convient ?</h2>
   <ol class="steps">
-    <li><b>Voyage au Maroc</b><span>Tourist Express : 10 leçons courtes de phrases de survie.</span></li>
-    <li><b>Parler avec les gens au quotidien</b><span>Tachelhit parlé, de Beginner à Advanced, en lettres latines.</span></li>
+    <li><b>Voyage au Maroc</b><span>Touriste Express : 10 leçons courtes de phrases de survie.</span></li>
+    <li><b>Parler avec les gens au quotidien</b><span>Tachelhit parlé, de Débutant à Avancé, en lettres latines.</span></li>
     <li><b>Lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>
     <li><b>Arabophone, amazighe standard</b><span>Le cours passerelle, expliqué en arabe pour les locuteurs du darija.</span></li>
   </ol>
 
   <h2>Tachelhit parlé, en lettres latines</h2>
   <p class="sub">Pour le voyage et la vie quotidienne dans le sud du Maroc. D’après le manuel <em>Tashlheet Textbook</em> du Peace Corps Maroc, avec des explications et des exercices originaux.</p>
-  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Ouvrir dans le cours'}</a></div></div>)}</div>
+  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
 
   <h2>Amazighe standard, en tifinagh</h2>
   <p class="sub">La langue standardisée enseignée dans les écoles marocaines, écrite en tifinagh-IRCAM. Suit la structure de la grammaire de l’IRCAM avec des explications originales.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Ouvrir dans le cours'}</a></div></div>)}</div>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>Pour les arabophones marocains</h2>
-    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons</p><div class="cta"><a class="btn btn-block" href="/">Ouvrir dans le cours</a></div></div>)}</div>
+    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons</p><div class="cta"><a class="btn btn-block" href="/">Commencer ce cours</a></div></div>)}</div>
   </>}
 
   <h2>Prêt à commencer ?</h2>
