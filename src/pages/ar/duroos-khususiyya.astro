@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor } from '../../i18n/index.mjs';
+import { FEATURES } from '../../site.config.mjs';
+import { CAL_URL, LESSON_TYPES, GOALS, LEVELS } from '../../tutoring.config.mjs';
+const open = !!CAL_URL;
+const TYPE_AR = { 'Short meeting': 'لقاء قصير', 'Lesson': 'درس' };
+const GOAL_AR = { travel: 'السفر في المغرب', family: 'التحدث مع العائلة أو الأصدقاء', school: 'المدرسة أو الجامعة أو البحث', tifinagh: 'قراءة تيفيناغ وكتابته', other: 'شيء آخر' };
+const LEVEL_AR = { none: 'مبتدئ تمامًا', some: 'أعرف بضع عبارات', mid: 'أستطيع إجراء محادثة قصيرة', adv: 'متقدم' };
+---
+<Base alts={altsFor('/tutoring/')} title="دروس خصوصية في الأمازيغية عبر الإنترنت | Tachelhit 30"
+  description="دروس خصوصية عبر الإنترنت في التشلحيت المنطوقة أو الأمازيغية المعيارية، بمكالمة فيديو وفي الوقت الذي يناسبك."
+  breadcrumbs={[{ name: 'دروس خصوصية', path: '/ar/duroos-khususiyya/' }]} noindex={!FEATURES.tutoring}>
+  <div class="pagehead"><h1>دروس خصوصية</h1>
+  <p class="lead">دروس فردية عبر الإنترنت في التشلحيت المنطوقة أو الأمازيغية المعيارية، بمكالمة فيديو وفي الوقت الذي يناسبك. استعملها إلى جانب الدورة: اطرح أسئلتك ومارس الكلام وصحّح أخطاءك.</p></div>
+  <div class="grid" style="margin-top:22px">
+    {LESSON_TYPES.map(t => <div class="card"><h3>{TYPE_AR[t.name] || t.name}</h3><p class="meta">{t.minutes} دقيقة{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'يُدفع عند الحجز.' : 'السعر مذكور في صفحة الحجز.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">احجز</a></div>}</div>)}
+  </div>
+  <h2>كيف يعمل</h2>
+  <ol class="steps">
+    <li><b>{open ? 'اختر موعدًا' : 'انضم إلى قائمة الانتظار'}.</b> {open ? 'اختر وقتًا شاغرًا في صفحة الحجز.' : 'أخبرنا بما تريد تعلّمه. نراسلك مرة واحدة حين يُفتح الحجز.'}</li>
+    <li><b>نلتقي عبر الإنترنت.</b> يصلك رابط مكالمة الفيديو بالبريد الإلكتروني.</li>
+    <li><b>مارس.</b> تتكلم منذ الدقيقة الأولى. أخبرنا بهدفك ونبدأ منه.</li>
+  </ol>
+  {open
+    ? <p style="margin-top:20px" class="muted">تختار وقتًا شاغرًا وتدفع في صفحة الحجز. ويصلك رابط مكالمة الفيديو بالبريد الإلكتروني.</p>
+    : <>
+      <h2 id="join">الانضمام إلى قائمة الانتظار</h2>
+      <p class="muted" style="margin-top:8px">الحجز غير مفتوح بعد. لا يُخصم أي مبلغ عند انضمامك.</p>
+      <form id="lead" class="lead-form" novalidate>
+        <label>اسمك<input name="name" autocomplete="name" maxlength="80" /></label>
+        <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" /></label>
+        <label>ماذا تريد أن تتعلم؟<select name="goal">{GOALS.map(g => <option value={g[0]}>{GOAL_AR[g[0]] || g[1]}</option>)}</select></label>
+        <label>مستواك<select name="level">{LEVELS.map(l => <option value={l[0]}>{LEVEL_AR[l[0]] || l[1]}</option>)}</select></label>
+        <label class="wide">هل من شيء تريد إخبارنا به؟ (اختياري)<textarea name="message" maxlength="600" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">موقع إلكتروني<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="wide check"><input type="checkbox" name="consent" required /><span>أوافق على أن تراسلوني بالبريد الإلكتروني بشأن الدروس. اطّلع على <a href="/ar/khususiyya/">سياسة الخصوصية</a>.</span></label>
+        <div class="wide"><button class="btn btn-primary btn-lg" type="submit">انضم إلى قائمة الانتظار</button></div>
+        <p class="wide sub" id="leadmsg" role="status" aria-live="polite"></p>
+      </form>
+    </>}
+  <h2>الإلغاء</h2>
+  <p>يمكنك إلغاء الدرس أو تأجيله حتى 24 ساعة قبل بدايته ويُرد إليك المبلغ. وخلال أقل من 24 ساعة لا يُسترجع ثمن الدرس.</p>
+  <style>
+    .steps{padding-left:1.3em;display:grid;gap:8px;margin-top:12px;color:var(--muted)}
+    .steps b{color:var(--ink)}
+    .lead-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:760px}
+    .lead-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .lead-form input,.lead-form select,.lead-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .lead-form .wide{grid-column:1/-1}
+    .lead-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .lead-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('lead'), msg = document.getElementById('leadmsg');
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)); d.consent = f.consent.checked;
+      if (!d.email || !f.email.checkValidity()) { msg.textContent = 'يرجى إدخال بريد إلكتروني صالح.'; return; }
+      if (!d.consent) { msg.textContent = 'يرجى تحديد المربع للموافقة.'; return; }
+      msg.textContent = 'جارٍ الإرسال…';
+      try {
+        const r = await fetch('/api/tutoring-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (r.ok) { f.reset(); msg.textContent = 'شكرًا. أنت على القائمة. سنراسلك حين يُفتح الحجز.'; }
+        else msg.textContent = 'عذرًا، تعذّر الحفظ. تحقق من بياناتك وحاول مرة أخرى.';
+      } catch (err) { msg.textContent = 'لا يوجد اتصال. حاول مرة أخرى.'; }
+    });
+  </script>
+</Base>

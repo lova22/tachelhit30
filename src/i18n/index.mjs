@@ -9,12 +9,13 @@ export const LANGS = {
 };
 export const TRANSLATED = {
   fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
-  ar: [],
+  ar: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
   zgh: [],
 };
 // Localised URL words. Keys are the English path segments; a language without an entry keeps the English word.
 export const SLUGS = {
   fr: { learn: 'cours', about: 'a-propos', contact: 'contact', refunds: 'remboursements', terms: 'conditions', privacy: 'confidentialite', tools: 'outils', alphabet: 'alphabet', keyboard: 'clavier', converter: 'convertisseur', tutoring: 'cours-particuliers', translation: 'traduction', dictionary: 'dictionnaire' },
+  ar: { learn: 'duroos', about: 'man-nahnu', contact: 'ittisal', refunds: 'istirjaa', terms: 'shurut', privacy: 'khususiyya', tools: 'adawat', alphabet: 'abjadiyya', keyboard: 'lawhat-al-mafatih', converter: 'muhawwil', tutoring: 'duroos-khususiyya', translation: 'tarjama', dictionary: 'qamus' },
 };
 const seg = (lang, enPath) => enPath.replace(/[^/]+/g, w => (SLUGS[lang] && SLUGS[lang][w]) || w);
 const unseg = (lang, path) => { const r = Object.fromEntries(Object.entries(SLUGS[lang] || {}).map(([k, v]) => [v, k])); return path.replace(/[^/]+/g, w => r[w] || w); };

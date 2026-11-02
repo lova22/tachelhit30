@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor, lp } from '../../i18n/index.mjs';
+---
+<Base alts={altsFor('/contact/')} title="اتصل بنا | Tachelhit 30" description="كيف تتواصل مع Tachelhit 30 لطلب مساعدة أو استرجاع أو طلب يخص الخصوصية أو للإبلاغ عن مشكلة.">
+  <div class="pagehead"><h1>اتصل بنا</h1></div>
+  <div class="prose">
+  <p class="lead">راسلنا على <a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a>. نرد خلال 3 أيام عمل.</p>
+  <h2>موضوعات يمكنك مراسلتنا فيها</h2>
+  <ul>
+    <li><strong>مساعدة في حسابك أو في عملية شراء:</strong> راسلنا من البريد الإلكتروني المرتبط بحسابك واشرح ما حدث.</li>
+    <li><strong>الاسترجاع:</strong> اطّلع على <a href={lp('ar', '/refunds/')}>سياسة الاسترجاع</a>.</li>
+    <li><strong>الطلبات المتعلقة بالبيانات الشخصية</strong> (الاطلاع والتصحيح والتصدير والحذف): يمكنك أيضًا تنزيل بياناتك أو حذفها من صفحة حسابك. اطّلع على <a href="/ar/khususiyya/">سياسة الخصوصية</a>.</li>
+    <li><strong>خطأ في درس:</strong> أخبرنا برقم الدرس والعبارة. تصحيحات المتحدثين الأصليين موضع ترحيب كبير.</li>
+    <li><strong>مشكلة أمنية:</strong> نرجو إبلاغنا بها أولًا على انفراد ومنحنا بضعة أيام لإصلاحها قبل الإفصاح عنها.</li>
+  </ul>
+  <p><a class="btn" href="/ar/">العودة إلى Tachelhit 30</a></p>
+  </div>
+</Base>

@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor } from '../../i18n/index.mjs';
+import { FEATURES } from '../../site.config.mjs';
+import { TURNSTILE_SITEKEY, LANGS, KINDS, MAX_CHARS, MAX_FILE_MB } from '../../translation.config.mjs';
+const LANG_AR = { tashelhit: 'التشلحيت', standard: 'الأمازيغية المعيارية', arabic: 'العربية', french: 'الفرنسية', english: 'الإنجليزية', other: 'أخرى (اذكرها في الملاحظات)' };
+const KIND_AR = { text: 'نص قصير', document: 'وثيقة (ملف)', other: 'شيء آخر' };
+---
+<Base alts={altsFor('/translation/')} title="ترجمة بشرية: التشلحيت والأمازيغية والعربية والفرنسية والإنجليزية | Tachelhit 30"
+  description="اطلب ترجمة بشرية بين التشلحيت والأمازيغية المعيارية والعربية والفرنسية والإنجليزية. كل ترجمة ينجزها شخص، لا آلة."
+  breadcrumbs={[{ name: 'الترجمة', path: '/ar/tarjama/' }]} noindex={!FEATURES.translation}>
+  <div class="pagehead"><h1>الترجمة</h1>
+  <p class="lead">ترجمات بين التشلحيت والأمازيغية المعيارية والعربية والفرنسية والإنجليزية. يكتب كل ترجمة شخص. ولا نستعمل الترجمة الآلية أبدًا.</p></div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><h3>أرسل نصك</h3><p>الصق نصًا قصيرًا أو أرفق وثيقة. اذكر اللغتين والغرض منها.</p></div>
+    <div class="card"><h3>احصل على عرض سعر</h3><p>نقرؤه ونرد عليك بالبريد الإلكتروني خلال 3 أيام عمل بسعر وموعد تسليم. القرار لك؛ والطلب لا يكلّف شيئًا.</p></div>
+    <div class="card"><h3>استلم الترجمة</h3><p>نرسل الترجمة المنجزة بالبريد الإلكتروني. تُحفظ ملفاتك بسرية وتُحذف بعد انتهاء العمل.</p></div>
+  </div>
+  <h2 id="request">طلب ترجمة</h2>
+  <form id="tr" class="tr-form" novalidate>
+    <label>اسمك<input name="name" autocomplete="name" maxlength="80" /></label>
+    <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" /></label>
+    <label>من<select name="from">{LANGS.map(l => <option value={l[0]}>{LANG_AR[l[0]] || l[1]}</option>)}</select></label>
+    <label>إلى<select name="to">{LANGS.map((l, i) => <option value={l[0]} selected={l[0] === 'english'}>{LANG_AR[l[0]] || l[1]}</option>)}</select></label>
+    <label>ما نوع المادة؟<select name="kind">{KINDS.map(k => <option value={k[0]}>{KIND_AR[k[0]] || k[1]}</option>)}</select></label>
+    <label>متى تحتاج إليها؟ (اختياري)<input name="deadline" maxlength="60" placeholder="مثلًا: قبل 15 ديسمبر" /></label>
+    <label class="wide">ما الغرض منها؟ (اختياري)<input name="purpose" maxlength="600" placeholder="مثلًا: مشروع مدرسي، لافتة، رسالة عائلية" /></label>
+    <label class="wide">الصق نصك<textarea name="body" rows="6" maxlength={MAX_CHARS}></textarea><small class="muted">حتى {MAX_CHARS} حرفًا.</small></label>
+    <label class="wide" id="filebox" hidden>أو أرفق ملفًا<input name="file" type="file" accept=".pdf,.txt,.docx,.odt,.jpg,.jpeg,.png" /><small class="muted">PDF أو Word أو نص أو صورة، حتى {MAX_FILE_MB} ميغابايت.</small></label>
+    <label class="hp" aria-hidden="true">موقع إلكتروني<input name="website" tabindex="-1" autocomplete="off" /></label>
+    {TURNSTILE_SITEKEY && <div class="wide cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>}
+    <label class="wide check"><input type="checkbox" name="consent" required /><span>أوافق على أن يُستعمل نصي أو ملفي وبريدي الإلكتروني فقط لإعداد عرض السعر وإنجاز هذه الترجمة. اطّلع على <a href="/ar/khususiyya/">سياسة الخصوصية</a>.</span></label>
+    <div class="wide"><button class="btn btn-primary btn-lg" type="submit">أرسل الطلب</button></div>
+    <p class="wide sub" id="trmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="note">أسئلة قبل أن ترسل شيئًا؟ <a href="/ar/ittisal/">راسلنا</a>.</div>
+  {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <style>
+    .tr-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:820px}
+    .tr-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .tr-form small{font-weight:400}
+    .tr-form input,.tr-form select,.tr-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .tr-form .wide{grid-column:1/-1}
+    .tr-form input,.tr-form select,.tr-form textarea{max-width:100%;min-width:0;width:100%}
+    .tr-form input[type=checkbox]{width:auto}
+    .tr-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .tr-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('tr'), msg = document.getElementById('trmsg');
+    fetch('/api/translation-request').then(r => r.json()).then(j => { if (j.files) document.getElementById('filebox').hidden = false; }).catch(() => {});
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.email.value || !f.email.checkValidity()) { msg.textContent = 'يرجى إدخال بريد إلكتروني صالح.'; return; }
+      if (f.from.value === f.to.value) { msg.textContent = 'يرجى اختيار لغتين مختلفتين.'; return; }
+      if (!f.body.value.trim() && !(f.file && f.file.files.length)) { msg.textContent = 'يرجى لصق نص أو إرفاق ملف.'; return; }
+      if (!f.consent.checked) { msg.textContent = 'يرجى تحديد المربع للموافقة.'; return; }
+      msg.textContent = 'جارٍ الإرسال…';
+      const fd = new FormData(f); fd.set('consent', '1');
+      try {
+        const r = await fetch('/api/translation-request', { method: 'POST', body: fd });
+        if (r.ok) { const j = await r.json(); f.reset(); msg.textContent = 'شكرًا. استلمنا طلبك (المرجع ' + j.ref + '). سنراسلك خلال 3 أيام عمل.'; if (window.turnstile) window.turnstile.reset(); }
+        else if (r.status === 429) msg.textContent = 'طلبات كثيرة من اتصالك. حاول مجددًا بعد ساعة.';
+        else if (r.status === 413) msg.textContent = 'هذا الملف كبير جدًا.';
+        else if (r.status === 415) msg.textContent = 'نوع الملف هذا غير مقبول.';
+        else msg.textContent = 'عذرًا، تعذّر الإرسال. تحقق من بياناتك وحاول مرة أخرى.';
+      } catch (err) { msg.textContent = 'لا يوجد اتصال. حاول مرة أخرى.'; }
+    });
+  </script>
+</Base>

@@ -20,6 +20,7 @@ Every progress report must end with a short **"Needs your review"** line listing
 - Four languages: **English, French, Arabic, Amazigh (Tifinagh, code zgh)**.
 - **Each language version explains in its own language.** The French site is fully French, the Arabic site fully Arabic, the Amazigh site fully Amazigh, the English site English. This includes the **lesson explanations**, not only marketing pages.
 - URLs: English has no prefix; others under `/fr/`, `/ar/`, `/zgh/`. `hreflang` links every translated page to its siblings.
+- **URL words are translated too** (map `SLUGS` in `src/i18n/index.mjs`): French `/fr/cours/`, `/fr/outils/`, `/fr/a-propos/`, `/fr/remboursements/`, `/fr/conditions/`, `/fr/confidentialite/`, `/fr/cours-particuliers/`, `/fr/traduction/`, `/fr/dictionnaire/`, tools `/fr/outils/{alphabet,clavier,convertisseur}/`. Arabic uses transliterated Latin words (`/ar/duroos/`, `/ar/adawat/`, `/ar/qamus/` ...) so links stay readable when shared. Old French URLs 301-redirect (`public/_redirects`). A new page = add it to `TRANSLATED` and `SLUGS`.
 - A link to a page that is not yet translated falls back to the English page (no 404). The language switcher only shows languages that have the current page.
 - Code: `src/i18n/index.mjs` (languages, TRANSLATED list), `src/i18n/ui.mjs` (header/footer strings), `src/i18n/tools.mjs` (tool pages), `src/views/*.astro` (shared templates).
 - Order: French (biggest market in keyword data) → Arabic → Amazigh. Static pages first, then a native `/fr/` home page, then the course (the app) in each language.
@@ -36,16 +37,18 @@ Every progress report must end with a short **"Needs your review"** line listing
 
 ## 5. Status (2026-11-02, updated)
 - Published/written: design system, landing, learner dashboard, sign-in screen, i18n core, logo → learner Home fix.
-- **French (static site) is complete**: `/fr/` home, learn, about, contact, refunds, terms, privacy, tutoring, translation, dictionary index, tools (alphabet, keyboard, converter). All listed in `TRANSLATED.fr`.
-- App (course) has an EN/Français switcher in the top bar; the app UI and lessons are still English.
-- Not translated yet: dictionary entry/letter/theme pages (server-rendered in `functions/`, 17k entries), 404, app UI, the 84 lessons, admin pages (`/manage/*`, English only by design).
-- Next: Arabic (all static pages, check RTL in `ds.css`) → Amazigh drafts (not live until native review) → app UI + lessons in batches; then admin pages, illustrations, onboarding, name generator.
-- Rachid's side: deploy the last batches (`npm run build`, `git add -A`, `git commit`, `git push`); test Google sign-in; Email Routing contact@azulamazigh.com; www CNAME; Cal.com/Stripe; Turnstile keys; Resend; Search Console sitemap; monitor D1 reads.
+- **French static site complete** (home, courses, about, contact, refunds, terms, privacy, tutoring, translation, dictionary index, 3 tools + tools index) with French URLs.
+- **Arabic static site complete** under `/ar/` (same 14 pages), right-to-left CSS block at the end of `ds.css`, Noto Sans Arabic font. Dictionary theme names are shown in French (no Arabic theme names exist yet).
+- App (course) has an EN/Français switcher; Arabic not yet added there. App UI and the 84 lessons are still English.
+- Not translated yet: dictionary entry/letter/theme pages (server-rendered in `functions/`), 404, app UI, lessons, admin pages (`/manage/*`, English only by design).
+- Next: Amazigh (zgh) drafts, not live until native review → app UI (fr/ar) → lessons in batches; then admin pages, illustrations, onboarding, name generator.
+- Rachid's side: deploy; delete old French files (see report); test Google sign-in; Email Routing contact@azulamazigh.com; www CNAME; Cal.com/Stripe; Turnstile keys; Resend; Search Console sitemap; monitor D1 reads.
 
 ## 6. Needs review (keep this list current)
 - **Amazigh (zgh) interface text**: not written yet; must be reviewed by a native speaker before publishing.
 - **French texts written by the assistant** (UI, tools, home, about, contact, refunds, tutoring, translation, dictionary): proofread.
 - **French Terms of Use and Privacy Policy are a translation of the English legal text**: have them checked by someone qualified before relying on them. The site address in both languages was changed to https://azulamazigh.com (the old text said tachelhit30.pages.dev).
-- Arabic texts: not written yet; proofread when done.
+- **Arabic texts written by the assistant** (all `/ar/` pages, tool texts, letter hints): proofread by a native Arabic reader. Arabic Terms and Privacy are translations of the English legal text: have them checked by someone qualified.
+- Arabic URL words (transliterated) are a choice: confirm or change.
 - English columns of dictionaries 2–5 are machine translation; Tifinagh in dictionaries 3–5 is OCR/unverified; permissions for dictionaries 2–5 not confirmed (do not publish those entries until confirmed).
 - Tifinagh name generator (when built): results must be checked by a native speaker; show a visible warning.

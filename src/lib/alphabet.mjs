@@ -26,7 +26,17 @@ const HINT_FR = {
   'ḥ': 'son soufflé du fond de la gorge (arabe ح)', 'ɛ': 'son serré de la gorge, sans équivalent en français (arabe ع)',
   h: 'h aspiré, comme dans l’anglais « hat »', c: 'comme « ch » dans « chat »', j: 'comme « j » dans « jour »', w: 'comme « ou » dans « oui »', y: 'comme « y » dans « yeux »',
 };
-const HINTS = { en: HINT, fr: HINT_FR };
+const HINT_AR = {
+  a: 'حركة مفتوحة مثل الفتحة الطويلة «آ»', i: 'مثل كسرة طويلة «ي»', u: 'مثل ضمة طويلة «و»', e: 'حركة قصيرة محايدة، قريبة من الشوا',
+  b: 'مثل ب', d: 'مثل د', 'ḍ': 'د مفخّمة: اللسان إلى الخلف والحلق مشدود، قريبة من ض', f: 'مثل ف',
+  l: 'مثل ل', m: 'مثل م', n: 'مثل ن', r: 'راء خفيفة مرقّقة', 'ṛ': 'راء مفخّمة',
+  s: 'مثل س', 'ṣ': 'س مفخّمة، مثل ص', t: 'مثل ت دون نفَس', 'ṭ': 'ت مفخّمة، مثل ط',
+  z: 'مثل ز', 'ẓ': 'ز مفخّمة، قريبة من ظ', g: 'كاف معقودة، مثل g في «go»', 'gʷ': 'g بشفتين مستديرتين، مثل «غو»',
+  k: 'مثل ك دون نفَس', 'kʷ': 'k بشفتين مستديرتين، مثل «كو»', 'ɣ': 'مثل غ',
+  x: 'مثل خ', q: 'مثل ق', 'ḥ': 'مثل ح', 'ɛ': 'مثل ع',
+  h: 'مثل ه', c: 'مثل ش', j: 'مثل ژ، كالجيم الفرنسية في «jour»', w: 'مثل و', y: 'مثل ي',
+};
+const HINTS = { en: HINT, fr: HINT_FR, ar: HINT_AR };
 
 export function alphabet(lang = 'en') {
   const H = HINTS[lang] || HINT;
