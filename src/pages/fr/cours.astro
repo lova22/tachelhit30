@@ -6,7 +6,7 @@ import { altsFor, lp } from '../../i18n/index.mjs';
 const { TRACKS, LESSONS } = loadContent();
 // French labels for the tracks. The lessons themselves are still in English until they are translated (see DECISIONS.md).
 const FR = {
-  tourist: ['Touriste Express', 'Prêt pour le voyage', 'Dix leçons de 5 minutes de phrases de survie pour un voyage. Sans grammaire.'],
+  tourist: ['Guide du Voyageur', 'Prêt pour le voyage', 'Dix leçons de 5 minutes de phrases de survie pour un voyage. Sans grammaire.'],
   beg: ['Débutant', 'A1', 'Salutations, personnes, nombres, achats, famille et directions, avec la grammaire qui les relie.'],
   int: ['Intermédiaire', 'A2', 'Parler d’hier et du quotidien, marchander, décrire et comparer, faire ses courses alimentaires et dire ce qu’on aime.'],
   adv: ['Avancé', 'B1', 'Projets, voyages, hôtels, santé, location, sécurité, formes verbales avancées et culture marocaine.'],
@@ -24,7 +24,7 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
 <Base alts={altsFor('/learn/')} title="Apprendre le tachelhit et l’amazighe standard : cours | Tachelhit 30"
-  description="Tachelhit parlé de Touriste Express à Avancé, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Aperçu gratuit."
+  description="Tachelhit parlé, du Guide du Voyageur à Avancé, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Aperçu gratuit."
   breadcrumbs={[{ name: 'Cours', path: '/fr/cours/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Cours</h1>
   <p class="lead">Des leçons courtes avec exercices et révision espacée. Commencez par l’aperçu gratuit, sans carte bancaire.</p></div>
@@ -36,7 +36,7 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
 
   <h2>Quel cours vous convient ?</h2>
   <ol class="steps">
-    <li><b>Voyage au Maroc</b><span>Touriste Express : 10 leçons courtes de phrases de survie.</span></li>
+    <li><b>Voyage au Maroc</b><span>Guide du Voyageur : 10 leçons courtes de phrases de survie.</span></li>
     <li><b>Parler avec les gens au quotidien</b><span>Tachelhit parlé, de Débutant à Avancé, en lettres latines.</span></li>
     <li><b>Lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>
     <li><b>Arabophone, amazighe standard</b><span>Le cours passerelle, expliqué en arabe pour les locuteurs du darija.</span></li>
