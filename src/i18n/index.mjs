@@ -8,7 +8,7 @@ export const LANGS = {
   zgh: { native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', dir: 'ltr', html: 'zgh', prefix: '/zgh' },
 };
 export const TRANSLATED = {
-  fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/'],
+  fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
   ar: [],
   zgh: [],
 };

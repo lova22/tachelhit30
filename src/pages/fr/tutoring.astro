@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor } from '../../i18n/index.mjs';
+import { FEATURES } from '../../site.config.mjs';
+import { CAL_URL, LESSON_TYPES, GOALS, LEVELS } from '../../tutoring.config.mjs';
+const open = !!CAL_URL;
+const TYPE_FR = { 'Short meeting': 'Court échange', 'Lesson': 'Leçon' };
+const GOAL_FR = { travel: 'Voyager au Maroc', family: 'Parler avec la famille ou des amis', school: 'École, université ou recherche', tifinagh: 'Lire et écrire le tifinagh', other: 'Autre chose' };
+const LEVEL_FR = { none: 'Débutant complet', some: 'Je connais quelques phrases', mid: 'Je peux tenir une courte conversation', adv: 'Avancé' };
+---
+<Base alts={altsFor('/tutoring/')} title="Cours particuliers d'amazigh en ligne | Tachelhit 30"
+  description="Cours particuliers en ligne de tachelhit parlé ou d'amazigh standard, en visioconférence, à l'heure qui vous convient."
+  breadcrumbs={[{ name: 'Cours particuliers', path: '/fr/tutoring/' }]} noindex={!FEATURES.tutoring}>
+  <div class="pagehead"><h1>Cours particuliers</h1>
+  <p class="lead">Cours individuels en ligne de tachelhit parlé ou d'amazigh standard, en visioconférence, à l'heure qui vous convient. Utilisez-les en complément du cours : posez vos questions, pratiquez l'oral, faites-vous corriger.</p></div>
+  <div class="grid" style="margin-top:22px">
+    {LESSON_TYPES.map(t => <div class="card"><h3>{TYPE_FR[t.name] || t.name}</h3><p class="meta">{t.minutes} minutes{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'Payé à la réservation.' : 'Le prix est indiqué sur la page de réservation.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">Réserver</a></div>}</div>)}
+  </div>
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+    <li><b>{open ? 'Choisissez un horaire' : "Rejoignez la liste d'attente"}.</b> {open ? 'Choisissez un créneau libre sur la page de réservation.' : "Dites-nous ce que vous voulez apprendre. Nous vous écrivons une seule fois, à l'ouverture des réservations."}</li>
+    <li><b>Rencontrez-nous en ligne.</b> Vous recevez un lien de visioconférence par e-mail.</li>
+    <li><b>Pratiquez.</b> Vous parlez dès la première minute. Dites-nous votre objectif et nous partons de là.</li>
+  </ol>
+  {open
+    ? <p style="margin-top:20px" class="muted">Vous choisissez un horaire libre et vous payez sur la page de réservation. Un lien de visioconférence arrive par e-mail.</p>
+    : <>
+      <h2 id="join">Rejoindre la liste d'attente</h2>
+      <p class="muted" style="margin-top:8px">Les réservations ne sont pas encore ouvertes. Rien n'est débité en vous inscrivant.</p>
+      <form id="lead" class="lead-form" novalidate>
+        <label>Votre nom<input name="name" autocomplete="name" maxlength="80" /></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Que voulez-vous apprendre ?<select name="goal">{GOALS.map(g => <option value={g[0]}>{GOAL_FR[g[0]] || g[1]}</option>)}</select></label>
+        <label>Votre niveau<select name="level">{LEVELS.map(l => <option value={l[0]}>{LEVEL_FR[l[0]] || l[1]}</option>)}</select></label>
+        <label class="wide">Quelque chose à nous dire ? (facultatif)<textarea name="message" maxlength="600" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="wide check"><input type="checkbox" name="consent" required /><span>J'accepte d'être contacté par e-mail au sujet des cours. Voir la <a href="/fr/privacy/">politique de confidentialité</a>.</span></label>
+        <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Rejoindre la liste d'attente</button></div>
+        <p class="wide sub" id="leadmsg" role="status" aria-live="polite"></p>
+      </form>
+    </>}
+  <h2>Annulation</h2>
+  <p>Vous pouvez annuler ou déplacer un cours jusqu'à 24 heures avant son début et vous êtes remboursé. Moins de 24 heures avant, le cours n'est pas remboursé.</p>
+  <style>
+    .steps{padding-left:1.3em;display:grid;gap:8px;margin-top:12px;color:var(--muted)}
+    .steps b{color:var(--ink)}
+    .lead-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:760px}
+    .lead-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .lead-form input,.lead-form select,.lead-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .lead-form .wide{grid-column:1/-1}
+    .lead-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .lead-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('lead'), msg = document.getElementById('leadmsg');
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)); d.consent = f.consent.checked;
+      if (!d.email || !f.email.checkValidity()) { msg.textContent = 'Veuillez saisir une adresse e-mail valide.'; return; }
+      if (!d.consent) { msg.textContent = 'Veuillez cocher la case pour accepter.'; return; }
+      msg.textContent = 'Envoi…';
+      try {
+        const r = await fetch('/api/tutoring-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (r.ok) { f.reset(); msg.textContent = "Merci. Vous êtes sur la liste. Nous vous écrirons à l'ouverture des réservations."; }
+        else msg.textContent = "Désolé, nous n'avons pas pu enregistrer. Vérifiez vos informations et réessayez.";
+      } catch (err) { msg.textContent = 'Pas de connexion. Veuillez réessayer.'; }
+    });
+  </script>
+</Base>

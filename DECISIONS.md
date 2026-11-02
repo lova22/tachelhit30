@@ -34,13 +34,18 @@ Every progress report must end with a short **"Needs your review"** line listing
 - Not done yet: OG images per page, blog/phrase pages, sitemap submission in Search Console (Rachid), Embeddable widget, name-in-Tifinagh generator.
 - Rejected ideas from an external plan: Google Indexing API (only for jobs/live streams), Supabase (we use D1), "hybrid" output (Astro 5), AudioObject for assistants.
 
-## 5. Status (2026-11-02)
-- Published/written: design system, landing, learner dashboard, sign-in screen, i18n core, French tools pages (`/fr/tools/*`), logo → learner Home fix.
-- Next: French static pages + `/fr/` home → language switcher on the app → Arabic → Amazigh; then admin pages, illustrations, onboarding, name generator.
-- Rachid's side: test Google sign-in; Email Routing contact@azulamazigh.com; www CNAME; Cal.com/Stripe; Turnstile keys; Resend; Search Console sitemap; monitor D1 reads.
+## 5. Status (2026-11-02, updated)
+- Published/written: design system, landing, learner dashboard, sign-in screen, i18n core, logo → learner Home fix.
+- **French (static site) is complete**: `/fr/` home, learn, about, contact, refunds, terms, privacy, tutoring, translation, dictionary index, tools (alphabet, keyboard, converter). All listed in `TRANSLATED.fr`.
+- App (course) has an EN/Français switcher in the top bar; the app UI and lessons are still English.
+- Not translated yet: dictionary entry/letter/theme pages (server-rendered in `functions/`, 17k entries), 404, app UI, the 84 lessons, admin pages (`/manage/*`, English only by design).
+- Next: Arabic (all static pages, check RTL in `ds.css`) → Amazigh drafts (not live until native review) → app UI + lessons in batches; then admin pages, illustrations, onboarding, name generator.
+- Rachid's side: deploy the last batches (`npm run build`, `git add -A`, `git commit`, `git push`); test Google sign-in; Email Routing contact@azulamazigh.com; www CNAME; Cal.com/Stripe; Turnstile keys; Resend; Search Console sitemap; monitor D1 reads.
 
 ## 6. Needs review (keep this list current)
 - **Amazigh (zgh) interface text**: not written yet; must be reviewed by a native speaker before publishing.
-- **French and Arabic texts written by the assistant** (UI, tool pages, hints): proofread before relying on them.
+- **French texts written by the assistant** (UI, tools, home, about, contact, refunds, tutoring, translation, dictionary): proofread.
+- **French Terms of Use and Privacy Policy are a translation of the English legal text**: have them checked by someone qualified before relying on them. The site address in both languages was changed to https://azulamazigh.com (the old text said tachelhit30.pages.dev).
+- Arabic texts: not written yet; proofread when done.
 - English columns of dictionaries 2–5 are machine translation; Tifinagh in dictionaries 3–5 is OCR/unverified; permissions for dictionaries 2–5 not confirmed (do not publish those entries until confirmed).
 - Tifinagh name generator (when built): results must be checked by a native speaker; show a visible warning.
