@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../site.config.mjs';
+import { altsFor, lp } from '../../i18n/index.mjs';
+const L = p => lp('fr', p);
+const faq = [
+  ['Puis-je essayer le cours avant de payer ?', 'Oui. L’aperçu gratuit comprend 3 leçons Tourist Express et 2 leçons Beginner, avec révision espacée, sans carte bancaire.'],
+  ['Le tachelhit est-il la même chose que l’amazighe standard ?', 'Non. Le tachelhit est la langue parlée du sud du Maroc, et le cours oral enseigne comment les gens parlent vraiment. L’amazighe standard est la forme standardisée enseignée dans les écoles marocaines et utilisée à l’écrit, en tifinagh. L’Académie l’enseigne.'],
+  ['Faut-il connaître l’arabe ?', 'Non. Le cours oral est expliqué en anglais pour l’instant. Le cours passerelle est en arabe, pour les personnes qui parlent déjà l’arabe marocain (darija).'],
+  ['Sur quoi reposent les leçons ?', 'Le cours oral suit le manuel Tashlheet Textbook du Peace Corps Maroc (2011). L’Académie suit La nouvelle grammaire de l’amazighe de l’IRCAM (2008), avec des explications rédigées pour ce cours.'],
+  ['Puis-je me faire rembourser ?', 'Le cours complet bénéficie d’un remboursement sous 14 jours. Les conditions complètes figurent sur la page de la politique de remboursement.'],
+];
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne, et amazighe standard (IRCAM) avec le tifinagh.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'] };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const tools = [
+  ['/tools/alphabet/', 'Alphabet tifinagh', 'Les 33 lettres avec leurs sons latins.', 'letters'],
+  ['/tools/keyboard/', 'Clavier tifinagh', 'Écrivez en tifinagh sur n’importe quel appareil.', 'keyboard'],
+  ['/tools/converter/', 'Latin vers tifinagh', 'Convertissez un mot ou une phrase en un geste.', 'swap'],
+  ['/dictionary/', 'Dictionnaire amazigh', 'Plus de 17 000 mots en tifinagh, avec le français, l’arabe et l’anglais.', 'search'],
+];
+---
+<Base alts={altsFor('/')} title="Apprendre le tachelhit et l’amazighe standard en ligne | Tachelhit 30"
+  description="Cours de tachelhit parlé et d’amazighe standard (tifinagh) : leçons courtes avec audio, révision espacée, dictionnaire et outils gratuits. Aperçu gratuit." jsonld={[course, faqLd]}>
+  <div class="pagehead">
+    <h1>Parlez le tachelhit. Lisez le tifinagh.</h1>
+    <p class="lead">Des leçons courtes avec audio, des exercices et une révision espacée pour garder les phrases en mémoire. Pour voyager au Maroc, parler avec les gens ou apprendre l’amazighe standard.</p>
+  </div>
+  <div class="hero">
+    <a class="btn btn-primary btn-lg" href="/?signup=1">Commencer gratuitement</a>
+    <a class="btn btn-lg" href={L('/learn/')}>Voir les cours</a>
+  </div>
+  <div class="note"><b>Un exemple de leçon :</b> <i>labas, l-ḥamdullah</i> : « Ça va, grâce à Dieu ». <i>imik s imik</i> : « Petit à petit ». Chaque phrase s’écoute, se comprend, puis se réutilise dans un dialogue.</div>
+
+  <h2>Choisissez votre parcours</h2>
+  <ol class="steps">
+    <li><b>Je voyage au Maroc</b><span>Tourist Express : 10 leçons de phrases de survie, 5 minutes chacune.</span></li>
+    <li><b>Je veux parler avec les gens</b><span>Tachelhit parlé, de Beginner (A1) à Advanced (B1), en lettres latines.</span></li>
+    <li><b>Je veux lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>
+    <li><b>Je parle l’arabe marocain</b><span>Le cours passerelle, expliqué en arabe.</span></li>
+  </ol>
+
+  <h2>Comment se déroule une leçon</h2>
+  <ol class="steps">
+    <li><b>Scène</b><span>Un court dialogue tiré du manuel.</span></li>
+    <li><b>Phrases clés</b><span>Chaque mot avec son sens.</span></li>
+    <li><b>Modèle</b><span>Le point de grammaire en une ligne.</span></li>
+    <li><b>Pratique</b><span>Huit exercices variés.</span></li>
+    <li><b>Dites-le</b><span>Répétez à voix haute et évaluez-vous.</span></li>
+    <li><b>Culture et mission</b><span>La note culturelle du manuel, puis une vraie tâche pour aujourd’hui.</span></li>
+  </ol>
+  <p class="muted">Pour l’instant, les explications des leçons sont en anglais ; la version française des 84 leçons est en préparation.</p>
+
+  <h2>Tarifs</h2>
+  <div class="grid">
+    <div class="card"><h3>Aperçu gratuit</h3><p>5 leçons gratuites et la révision espacée. Sans carte bancaire.</p></div>
+    <div class="card"><h3>Tourist Express</h3><p><b>19 $</b>, paiement unique. Les 10 leçons de survie.</p></div>
+    <div class="card"><h3>Cours complet</h3><p><b>29 $</b>, paiement unique. Les 48 leçons du cours oral, de Tourist Express à Advanced.</p></div>
+    <div class="card"><h3>Académie</h3><p>À partir de <b>12 $ par mois</b>. Amazighe standard en tifinagh, bibliothèque de grammaire et laboratoire des verbes.</p></div>
+  </div>
+
+  <h2>Outils gratuits</h2>
+  <div class="grid">{tools.map(t => <a class="card" href={L(t[0])}><span class="ico"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t[3]}`}></use></svg></span><h3>{t[1]}</h3><p class="muted">{t[2]}</p></a>)}</div>
+
+  <h2>Questions fréquentes</h2>
+  {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+
+  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1">Commencer gratuitement</a></div>
+</Base>

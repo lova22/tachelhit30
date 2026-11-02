@@ -7,7 +7,7 @@ function topbar(){
   var nav=SITE_NAV.map(function(n){return '<a href="'+n.href+'">'+icn(n.icon)+n.label+'</a>';}).join('')+
     (S.user&&ADMIN?'<a href="/manage/dictionary/">'+icn('settings')+'Manage</a>':'')+
     (S.user?'<button class="nav-auth" data-act="logout">'+icn('logout')+'<span>Sign out</span></button>':'<button class="nav-auth" data-act="signin">'+icn('user')+'<span>Sign in</span></button>');
-  var end='<button class="iconbtn" data-act="theme" aria-label="Switch between light and dark theme">'+icn(dark?'moon':'sun')+'</button>'+
+  var end='<details class="langsw"><summary class="iconbtn" aria-label="Language">'+icn('globe')+'<span class="lc">EN</span></summary><ul><li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li></ul></details><button class="iconbtn" data-act="theme" aria-label="Switch between light and dark theme">'+icn(dark?'moon':'sun')+'</button>'+
     (S.user?'<button class="btn btn-sm btn-quiet" data-act="logout">Sign out</button>':'<button class="btn btn-sm btn-quiet" data-act="signin">Sign in</button><button class="btn btn-sm btn-primary" data-act="start">Start free</button>');
   return '<a class="skip" href="#main">Skip to content</a><header class="hdr'+(MENU?' open':'')+'" id="topbar"><div class="wrap hdr-in"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo" aria-hidden="true">ⵣ</span>Tachelhit 30</button>'+
     '<nav class="hnav" id="barlinks" aria-label="Main">'+nav+'</nav><div class="hdr-end">'+end+'<button class="iconbtn menu-btn" data-act="menu" aria-expanded="'+MENU+'" aria-controls="barlinks" aria-label="Menu">'+icn(MENU?'close':'menu')+'</button></div></div></header>';

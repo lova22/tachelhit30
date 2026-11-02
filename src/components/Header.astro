@@ -11,7 +11,7 @@ const altList = Object.keys(alts);
 ---
 <header class="hdr" id="topbar">
   <div class="wrap hdr-in">
-    <a class="brand" href="/" aria-label={`${SITE_NAME} – ${t.homeLabel}`}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a>
+    <a class="brand" href={lp(lang, '/')} aria-label={`${SITE_NAME} – ${t.homeLabel}`}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a>
     <nav class="hnav" id="barlinks" aria-label={t.main}>
       {nav.map(n => <a href={lp(lang, n.href)} aria-current={on(n) ? 'page' : undefined}><svg class="ic" aria-hidden="true"><use href={`/icons/ui.svg#i-${n.icon}`}></use></svg>{t.nav[n.key]}</a>)}
       <a class="nav-auth" id="navauth" href="/?signin=1" data-in={t.myspace} data-out={t.signin}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-user"></use></svg><span>{t.signin}</span></a>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor, lp } from '../../i18n/index.mjs';
+---
+<Base alts={altsFor('/contact/')} title="Contact | Tachelhit 30" description="Comment contacter Tachelhit 30 pour une aide, un remboursement, une demande de confidentialité ou pour signaler un problème.">
+  <div class="pagehead"><h1>Contact</h1></div>
+  <div class="prose">
+  <p class="lead">Écrivez à <a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a>. Nous répondons sous 3 jours ouvrés.</p>
+  <h2>Sujets possibles</h2>
+  <ul>
+    <li><strong>Aide pour votre compte ou un achat :</strong> écrivez depuis l’adresse e-mail de votre compte et racontez ce qui s’est passé.</li>
+    <li><strong>Remboursements :</strong> voir la <a href={lp('fr', '/refunds/')}>politique de remboursement</a>.</li>
+    <li><strong>Demandes liées aux données personnelles</strong> (accès, correction, export, suppression) : vous pouvez aussi télécharger ou supprimer vos données depuis la page de votre compte. Voir la <a href="/privacy">politique de confidentialité</a>.</li>
+    <li><strong>Une erreur dans une leçon :</strong> indiquez-nous la leçon et la phrase. Les corrections de locuteurs natifs sont très bienvenues.</li>
+    <li><strong>Un problème de sécurité :</strong> merci de nous le signaler d’abord en privé et de nous laisser quelques jours pour le corriger avant de le divulguer.</li>
+  </ul>
+  <p><a class="btn" href="/">Retour à Tachelhit 30</a></p>
+  </div>
+</Base>

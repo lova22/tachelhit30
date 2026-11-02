@@ -8,7 +8,7 @@ export const LANGS = {
   zgh: { native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', dir: 'ltr', html: 'zgh', prefix: '/zgh' },
 };
 export const TRANSLATED = {
-  fr: ['/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/'],
+  fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/'],
   ar: [],
   zgh: [],
 };
@@ -17,7 +17,7 @@ export function stripLang(path) { return path.replace(/^\/(fr|ar|zgh)(?=\/|$)/, 
 const norm = p => (p.endsWith('/') ? p : p + '/');
 // Localised URL for an internal page; falls back to the English URL when the page is not translated yet.
 export function lp(lang, path) {
-  if (lang === 'en' || path === '/' || path.startsWith('/?') || path.startsWith('#')) return path;
+  if (lang === 'en' || path.startsWith('/?') || path.startsWith('#')) return path;
   return (TRANSLATED[lang] || []).includes(norm(path)) ? LANGS[lang].prefix + path : path;
 }
 // hreflang alternates for an English path: every language that has the page.
