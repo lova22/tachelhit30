@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { alphabet } from '../lib/alphabet.mjs';
+import { SITE_URL } from '../site.config.mjs';
+import { tools } from '../i18n/tools.mjs';
+import { LANGS, lp, altsFor } from '../i18n/index.mjs';
+const { lang = 'en' } = Astro.props;
+const C = tools(lang), A = C.alphabet, L = p => lp(lang, p);
+const letters = alphabet(lang);
+const here = L('/tools/alphabet/');
+const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: A.ld, url: new URL(here, SITE_URL).href, inLanguage: LANGS[lang].html };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: A.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base lang={lang} alts={altsFor('/tools/alphabet/')} title={A.title} description={A.desc}
+  breadcrumbs={[{ name: C.crumbTools, path: L('/tools/') }, { name: A.crumb, path: here }]} jsonld={[page, faqLd]}>
+  <div class="pagehead"><h1>{A.h1}</h1><p class="lead">{A.lead}</p></div>
+  <p class="row noprint"><button class="btn btn-sm" id="print" type="button">{A.print}</button> <a class="btn btn-sm" href={L('/tools/keyboard/')}>{A.kb}</a> <a class="btn btn-sm" href={L('/tools/converter/')}>{A.conv}</a></p>
+
+  <ul class="alpha" id="letters" data-play={A.play} data-playof={A.playOf}>{letters.map(l => (
+    <li data-audio={l.audio}><div class="g" lang="zgh">{l.tif}</div><div class="l">{l.latin}</div><div class="a" dir="rtl" lang="ar">{l.arabic}</div><small>{l.hint}</small></li>
+  ))}</ul>
+
+  <h2>{A.tableH}</h2>
+  <div class="tablewrap"><table>
+    <thead><tr>{A.th.map(h => <th>{h}</th>)}</tr></thead>
+    <tbody>{letters.map(l => <tr><td class="g" lang="zgh">{l.tif}</td><td><b>{l.latin}</b></td><td class="ar" dir="rtl" lang="ar">{l.arabic}</td><td>{l.hint}</td><td class="ar" dir="rtl" lang="ar">{l.shape}</td></tr>)}</tbody>
+  </table></div>
+
+  <div class="note"><b>{A.note[0]}</b> {A.note[1]}</div>
+
+  <h2>{A.neoH}</h2>
+  <p>{A.neo}</p>
+
+  <h2>{A.learnH}</h2>
+  <p>{A.learn}</p>
+  <p class="noprint"><a class="btn btn-primary btn-lg" href="/">{A.learnBtn}</a></p>
+
+  <h2>{A.faqH}</h2>
+  {A.faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+
+  <div class="toast" id="toast" role="status"></div>
+  <script is:inline>
+    document.getElementById('print').addEventListener('click',function(){window.print();});
+    /* Letter recordings: show a Play button only for letters that already have a recording. */
+    var ul=document.getElementById('letters'),PL=ul.getAttribute('data-play'),PO=ul.getAttribute('data-playof');
+    fetch('/api/audio').then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.keys)return;var have={};j.keys.forEach(function(k){have[k]=(j.versions||{})[k]||'';});
+      document.querySelectorAll('#letters li').forEach(function(li){var k=li.getAttribute('data-audio');if(k in have){
+        var b=document.createElement('button');b.type='button';b.className='play noprint';b.textContent=PL;b.setAttribute('aria-label',PO+li.querySelector('.l').textContent);
+        b.addEventListener('click',function(){new Audio('/api/audio/'+k+(have[k]?'?v='+have[k]:'')).play();});li.appendChild(b);}});
+    }).catch(function(){});
+  </script>
+</Base>

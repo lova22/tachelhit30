@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { FEATURES } from '../site.config.mjs';
+import { tools } from '../i18n/tools.mjs';
+import { lp, altsFor } from '../i18n/index.mjs';
+const { lang = 'en' } = Astro.props;
+const C = tools(lang), I = C.index, L = p => lp(lang, p);
+const list = [
+  { k: 'alphabet', href: '/tools/alphabet/', ready: true, icon: 'letters' },
+  { k: 'keyboard', href: '/tools/keyboard/', ready: true, icon: 'keyboard' },
+  { k: 'converter', href: '/tools/converter/', ready: true, icon: 'swap' },
+  { k: 'dictionary', href: '/dictionary/', ready: FEATURES.dictionary, icon: 'search' },
+  { k: 'phrases', href: '/phrases/', ready: FEATURES.phrases, icon: 'chat' },
+  { k: 'numbers', ready: false, icon: 'grid' },
+];
+---
+<Base lang={lang} alts={altsFor('/tools/')} title={I.title} description={I.desc} breadcrumbs={[{ name: C.crumbTools, path: L('/tools/') }]}>
+  <div class="pagehead"><h1>{I.h1}</h1><p class="lead">{I.lead}</p></div>
+  <div class="grid">{list.map(t => { const [name, text] = I.items[t.k]; return t.ready
+    ? <div class="card"><span class="ico"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t.icon}`}></use></svg></span><span class="pill free">{I.free}</span><h3>{name}</h3><p>{text}</p><div class="cta"><a class="btn btn-primary btn-block" href={L(t.href)}>{I.open}</a></div></div>
+    : <div class="card soon"><span class="ico gold"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t.icon}`}></use></svg></span><span class="pill gold">{I.soon}</span><h3>{name}</h3><p>{text}</p></div>; })}</div>
+</Base>

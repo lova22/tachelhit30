@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { alphabet } from '../lib/alphabet.mjs';
+import { SITE_URL } from '../site.config.mjs';
+import { tools } from '../i18n/tools.mjs';
+import { lp, altsFor } from '../i18n/index.mjs';
+const { lang = 'en' } = Astro.props;
+const C = tools(lang), K = C.keyboard, L = p => lp(lang, p);
+const keys = alphabet(lang);
+const here = L('/tools/keyboard/');
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: K.ld, url: new URL(here, SITE_URL).href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: K.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base lang={lang} alts={altsFor('/tools/keyboard/')} title={K.title} description={K.desc}
+  breadcrumbs={[{ name: C.crumbTools, path: L('/tools/') }, { name: K.crumb, path: here }]} jsonld={[app, faqLd]}>
+  <div class="pagehead"><h1>{K.h1}</h1><p class="lead">{K.lead}</p></div>
+  <label for="box" class="noprint"><b>{K.label}</b></label>
+  <textarea id="box" class="out" lang="zgh" placeholder="ⴰⵣⵓⵍ" aria-label={K.aria}></textarea>
+  <div class="row" style="margin:10px 0">
+    <button class="btn btn-primary" id="copy" type="button">{K.copy}</button>
+    <button class="btn" id="space" type="button">{K.space}</button>
+    <button class="btn" id="del" type="button">{K.del}</button>
+    <button class="btn" id="clear" type="button">{K.clear}</button>
+  </div>
+  <div class="kb" role="group" aria-label={K.kbAria}>{keys.map(k => <button type="button" data-ch={k.tif} aria-label={`${K.letter}${k.latin}`}><span class="t" lang="zgh">{k.tif}</span><small>{k.latin}</small></button>)}</div>
+  <p class="note">{K.note[0]}<a href={L('/tools/alphabet/')}>{K.note[1]}</a>{K.note[2]}<a href={L('/tools/converter/')}>{K.note[3]}</a>{K.note[4]}</p>
+  <h2>{K.faqH}</h2>
+  {K.faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  <div class="toast" id="toast" role="status" data-none={K.msg.none} data-ok={K.msg.ok} data-ctrl={K.msg.ctrl}></div>
+  <script is:inline>
+    (function(){var box=document.getElementById('box'),toast=document.getElementById('toast'),M=toast.dataset;
+      function say(t){toast.textContent=t;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');},1600);}
+      function ins(s){box.focus();var a=box.selectionStart,b=box.selectionEnd;box.setRangeText(s,a,b,'end');}
+      document.querySelectorAll('.kb button').forEach(function(b){b.addEventListener('click',function(){ins(b.getAttribute('data-ch'));});});
+      document.getElementById('space').addEventListener('click',function(){ins(' ');});
+      document.getElementById('del').addEventListener('click',function(){box.focus();var a=box.selectionStart,b=box.selectionEnd;if(a!==b){box.setRangeText('','end');return;}
+        if(a>0){var t=box.value,n=1;/* a rounded letter is two characters: letter + sign */ if(t.charAt(a-1)==='ⵯ')n=2;box.setRangeText('',a-n,a,'end');}});
+      document.getElementById('clear').addEventListener('click',function(){box.value='';box.focus();});
+      document.getElementById('copy').addEventListener('click',function(){var t=box.value;if(!t){say(M.none);return;}
+        (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say(M.ok);}).catch(function(){box.select();try{document.execCommand('copy');say(M.ok);}catch(e){say(M.ctrl);}});});
+    })();
+  </script>
+</Base>

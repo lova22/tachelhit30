@@ -860,7 +860,7 @@ document.addEventListener('click',function(ev){
   if(a==='play'){var k=t.getAttribute('data-k'),pl=$('#player');
     if(k&&AUD[k]){pl.src=AUD[k];pl.play().catch(function(){});t.classList.add('on');pl.onended=function(){t.classList.remove('on');};}
     else{t.classList.add('on');setTimeout(function(){t.classList.remove('on');},900);if(!play.t){play.t=1;toast(ADMIN?'No recording yet. Add one in the Content manager view.':'No recording for this phrase yet.');}}return;}
-  if(a==='home'){MENU=false;S.view=S.user?'app':'landing';render();window.scrollTo(0,0);}
+  if(a==='home'){MENU=false;closeModal();S.view=S.user?'app':'landing';if(S.user)S.lpage='home';render();window.scrollTo(0,0);}
   else if(a==='script'){S.script=v;render();}
   else if(a==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('t30_theme',dark?'light':'dark');}catch(e){}render();}
   else if(a==='role'){if(v==='teacher'&&!ADMIN)return;S.role=v;S.view='app';draft=null;render();window.scrollTo(0,0);}

@@ -15,14 +15,28 @@ const HINT = {
   h: 'as in “hat”', c: 'like “sh” in “shoe”', j: 'like the “s” in “measure”, or French “j”', w: 'as in “water”', y: 'as in “yes”',
 };
 
-export function alphabet() {
+const HINT_FR = {
+  a: 'voyelle ouverte, comme le « a » de « patte »', i: 'comme le « i » de « ici »', u: 'comme « ou » dans « fou »', e: 'voyelle brève et neutre, comme le « e » de « le »',
+  b: 'comme dans « bateau »', d: 'comme dans « dos »', 'ḍ': 'd emphatique : langue tirée en arrière et gorge serrée', f: 'comme dans « fil »',
+  l: 'comme dans « lune »', m: 'comme dans « mer »', n: 'comme dans « nous »', r: 'r roulé léger, comme dans l’espagnol « pero »', 'ṛ': 'r emphatique : plus lourd et plus sombre',
+  s: 'comme dans « sac »', 'ṣ': 's emphatique : plus lourd, langue tirée en arrière', t: 'comme dans « table », sans souffle', 'ṭ': 't emphatique : plus lourd, gorge serrée',
+  z: 'comme dans « zèbre »', 'ẓ': 'z emphatique : plus lourd, gorge serrée', g: 'g dur, comme dans « gare »', 'gʷ': 'g prononcé les lèvres arrondies, comme « gou »',
+  k: 'comme dans « ski », sans souffle', 'kʷ': 'k prononcé les lèvres arrondies, comme « kou »', 'ɣ': 'son voisé du fond de la gorge, proche du « r » français de « rouge » (arabe غ)',
+  x: 'son râpeux du fond de la gorge, comme le « ch » allemand de « Bach » (arabe خ)', q: 'k prononcé très en arrière dans la gorge (arabe ق)',
+  'ḥ': 'son soufflé du fond de la gorge (arabe ح)', 'ɛ': 'son serré de la gorge, sans équivalent en français (arabe ع)',
+  h: 'h aspiré, comme dans l’anglais « hat »', c: 'comme « ch » dans « chat »', j: 'comme « j » dans « jour »', w: 'comme « ou » dans « oui »', y: 'comme « y » dans « yeux »',
+};
+const HINTS = { en: HINT, fr: HINT_FR };
+
+export function alphabet(lang = 'en') {
+  const H = HINTS[lang] || HINT;
   const { LESSONS } = loadContent();
   const byId = Object.fromEntries(LESSONS.map(l => [l.id, l]));
   const out = [];
   const ar = {};
   for (const id of ['d1', 'd2', 'd3', 'd4']) for (const v of byId[id].vocab) ar[v[1]] = { ar: v[3], shape: v[2] };
   for (const id of ['s1', 's2', 's3']) byId[id].vocab.forEach((v, i) => {
-    out.push({ latin: v[0], tif: v[1], arabic: (ar[v[1]] || {}).ar || '', shape: (ar[v[1]] || {}).shape || '', hint: HINT[v[0]] || '', audio: `${id}_p${i}`, group: id });
+    out.push({ latin: v[0], tif: v[1], arabic: (ar[v[1]] || {}).ar || '', shape: (ar[v[1]] || {}).shape || '', hint: H[v[0]] || HINT[v[0]] || '', audio: `${id}_p${i}`, group: id });
   });
   return out;
 }

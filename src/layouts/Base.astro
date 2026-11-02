@@ -3,24 +3,31 @@ import '../styles/ds.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_URL, SITE_NAME } from '../site.config.mjs';
-const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false } = Astro.props;
+import { LANGS, langOf } from '../i18n/index.mjs';
+import { ui } from '../i18n/ui.mjs';
+const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false, alts = {} } = Astro.props;
+const lang = Astro.props.lang || langOf(Astro.url.pathname);
+const t = ui(lang), L = LANGS[lang];
+const homeHref = '/';
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE_URL).href;
 const og = new URL('/icons/icon-512.png', SITE_URL).href;
 const crumbList = breadcrumbs.length ? {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, SITE_URL).href })),
+  itemListElement: [{ name: t.home, path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, SITE_URL).href })),
 } : null;
 const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={L.html} dir={L.dir}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {Object.keys(alts).length > 1 && Object.keys(alts).map(l => <link rel="alternate" hreflang={LANGS[l].html} href={new URL(alts[l], SITE_URL).href} />)}
+  {Object.keys(alts).length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(alts.en, SITE_URL).href} />}
   {noindex && <meta name="robots" content="noindex" />}
   <script is:inline>try{var t=localStorage.getItem('t30_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="preload" href="/fonts/Figtree-latin-dab710.woff2" as="font" type="font/woff2" crossorigin />
@@ -31,6 +38,7 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#3338B0" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content={L.html} />
   <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -40,13 +48,13 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
   {blocks.map(b => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <Header />
+  <a class="skip" href="#main">{t.skip}</a>
+  <Header lang={lang} alts={alts} />
   <main id="main" class={narrow ? 'wrap narrow' : 'wrap'}>
-    {breadcrumbs.length > 0 && <div class="crumbs"><a href="/">Home</a>{breadcrumbs.map((b, i) => <> / {i === breadcrumbs.length - 1 ? <span>{b.name}</span> : <a href={b.path}>{b.name}</a>}</>)}</div>}
+    {breadcrumbs.length > 0 && <div class="crumbs"><a href="/">{t.home}</a>{breadcrumbs.map((b, i) => <> / {i === breadcrumbs.length - 1 ? <span>{b.name}</span> : <a href={b.path}>{b.name}</a>}</>)}</div>}
     <slot />
   </main>
-  <Footer />
+  <Footer lang={lang} />
   <script is:inline>
     (function(){var b=document.getElementById('themebtn'),r=document.documentElement;
       function dark(){var c=r.getAttribute('data-theme');return c?c==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
@@ -57,9 +65,9 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
   <script is:inline>
     /* Show "My space" when the visitor already has a session. The last known state is remembered so there is no flash of "Sign in". */
     (function(){var a=document.getElementById('authlink'),st=document.getElementById('startlink'),m=document.getElementById('managelink');if(!a)return;
-      function show(inn){a.textContent=inn?'My space':'Sign in';a.setAttribute('href',inn?'/':'/?signin=1');a.classList.toggle('btn-primary',!!inn);a.classList.toggle('btn-quiet',!inn);a.style.visibility='visible';
+      function show(inn){a.textContent=inn?a.dataset.in:a.dataset.out;a.setAttribute('href',inn?'/':'/?signin=1');a.classList.toggle('btn-primary',!!inn);a.classList.toggle('btn-quiet',!inn);a.style.visibility='visible';
         if(st){st.style.visibility='visible';st.style.display=inn?'none':'';}
-        var na=document.getElementById('navauth');if(na){na.setAttribute('href',inn?'/':'/?signin=1');na.querySelector('span').textContent=inn?'My space':'Sign in';}}
+        var na=document.getElementById('navauth');if(na){na.setAttribute('href',inn?'/':'/?signin=1');na.querySelector('span').textContent=inn?na.dataset.in:na.dataset.out;}}
       var hint='';try{hint=localStorage.getItem('t30_in')||'';}catch(e){}
       if(hint)show(true);
       if(!window.fetch){show(false);return;}

@@ -8,10 +8,10 @@ export const CONTACT_EMAIL = 'rachidelaouad@gmail.com';
 export const FEATURES = { tutoring: true, translation: true, dictionary: true, phrases: false }; // dictionary and phrases: switch on after the first entries are published
 
 export const NAV = [
-  { label: 'Courses', href: '/learn/', icon: 'book', match: ['/learn'] },
-  { label: 'Dictionary', href: '/dictionary/', icon: 'search', feature: 'dictionary', match: ['/dictionary'] },
-  { label: 'Free tools', href: '/tools/', icon: 'tools', match: ['/tools', '/phrases'] },
-  { label: 'Tutoring', href: '/tutoring/', icon: 'chat', feature: 'tutoring', match: ['/tutoring'] },
-  { label: 'Translation', href: '/translation/', icon: 'translate', feature: 'translation', match: ['/translation'] },
-  { label: 'About', href: '/about/', icon: 'info', match: ['/about', '/contact'] },
+  { key: 'courses', label: 'Courses', href: '/learn/', icon: 'book', match: ['/learn'] },
+  { key: 'dictionary', label: 'Dictionary', href: '/dictionary/', icon: 'search', feature: 'dictionary', match: ['/dictionary'] },
+  { key: 'tools', label: 'Free tools', href: '/tools/', icon: 'tools', match: ['/tools', '/phrases'] },
+  { key: 'tutoring', label: 'Tutoring', href: '/tutoring/', icon: 'chat', feature: 'tutoring', match: ['/tutoring'] },
+  { key: 'translation', label: 'Translation', href: '/translation/', icon: 'translate', feature: 'translation', match: ['/translation'] },
+  { key: 'about', label: 'About', href: '/about/', icon: 'info', match: ['/about', '/contact'] },
 ];

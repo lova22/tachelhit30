@@ -198,7 +198,7 @@ td .tifa .tif{font-size:1.15rem}
 button.brand{background:none;border:0;padding:0;cursor:pointer}
 .hdr .nav-auth,.hnav button.nav-auth{border:0;background:none;font:inherit}
 .hnav button.nav-auth{display:none;align-items:center;gap:8px;padding:13px 14px;border-radius:14px;font-weight:600;font-size:1.05rem;color:var(--ink);text-align:left}
-@media (max-width:980px){.hnav button.nav-auth{display:flex}}
+@media (max-width:1180px){.hnav button.nav-auth{display:flex}}
 .subbar{border-bottom:1px solid var(--line);background:var(--surface)}
 .subbar-in{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:8px}
 .appmain{padding-block:28px 8px}

@@ -1,21 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { FEATURES } from '../../site.config.mjs';
-const tools = [
-  { name: 'Tifinagh alphabet', href: '/tools/alphabet/', text: 'All 33 letters of Tifinagh-IRCAM with Latin and Arabic equivalents, sound hints and a printable sheet.', ready: true, icon: 'letters' },
-  { name: 'Tifinagh keyboard', href: '/tools/keyboard/', text: 'Type Tifinagh on any device. Click the letters, then copy the text.', ready: true, icon: 'keyboard' },
-  { name: 'Latin to Tifinagh converter', href: '/tools/converter/', text: 'Convert text written in Latin letters into Tifinagh characters. It changes the script only; it does not translate.', ready: true, icon: 'swap' },
-  { name: 'Amazigh dictionary', href: '/dictionary/', ready: FEATURES.dictionary, icon: 'search', text: 'Standard Amazigh in Tifinagh, with meanings in English, French and Arabic. Entries are published after review.' },
-  { name: 'Useful phrases', href: '/phrases/', ready: FEATURES.phrases, icon: 'chat', text: 'Greetings, thanks, restaurant, taxi and more, with Tifinagh and audio.' },
-  { name: 'Numbers and dates', text: 'Numbers, days, months and the Amazigh new year.', ready: false, icon: 'grid' },
-];
+import V from '../../views/ToolsIndex.astro';
 ---
-<Base title="Free Amazigh and Tifinagh tools | Tachelhit 30"
-  description="Free tools for Amazigh and Tifinagh: the alphabet with Latin and Arabic equivalents, an on-screen Tifinagh keyboard and a Latin to Tifinagh converter. No login."
-  breadcrumbs={[{ name: 'Free tools', path: '/tools/' }]}>
-  <div class="pagehead"><h1>Free tools</h1>
-  <p class="lead">Free, with no sign-in. Made for learners of Amazigh and for anyone who needs to write Tifinagh.</p></div>
-  <div class="grid">{tools.map(t => t.ready
-    ? <div class="card"><span class="ico"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t.icon}`}></use></svg></span><span class="pill free">Free</span><h3>{t.name}</h3><p>{t.text}</p><div class="cta"><a class="btn btn-primary btn-block" href={t.href}>Open</a></div></div>
-    : <div class="card soon"><span class="ico gold"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t.icon}`}></use></svg></span><span class="pill gold">Coming soon</span><h3>{t.name}</h3><p>{t.text}</p></div>)}</div>
-</Base>
+<V lang="en" />

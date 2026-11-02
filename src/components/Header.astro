@@ -1,22 +1,29 @@
 ---
 import { SITE_NAME, NAV, FEATURES } from '../site.config.mjs';
-const path = Astro.url.pathname;
+import { LANGS, stripLang, lp } from '../i18n/index.mjs';
+import { ui } from '../i18n/ui.mjs';
+const { lang = 'en', alts = {} } = Astro.props;
+const t = ui(lang);
+const path = stripLang(Astro.url.pathname);
 const nav = NAV.filter(n => !n.feature || FEATURES[n.feature]);
 const on = n => n.match.some(m => path.startsWith(m));
+const altList = Object.keys(alts);
 ---
 <header class="hdr" id="topbar">
   <div class="wrap hdr-in">
-    <a class="brand" href="/" aria-label={`${SITE_NAME} home`}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a>
-    <nav class="hnav" id="barlinks" aria-label="Main">
-      {nav.map(n => <a href={n.href} aria-current={on(n) ? 'page' : undefined}><svg class="ic" aria-hidden="true"><use href={`/icons/ui.svg#i-${n.icon}`}></use></svg>{n.label}</a>)}
-      <a class="nav-auth" id="navauth" href="/?signin=1"><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-user"></use></svg><span>Sign in</span></a>
-      <a id="managelink" href="/manage/dictionary/" hidden><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-settings"></use></svg>Manage</a>
+    <a class="brand" href="/" aria-label={`${SITE_NAME} – ${t.homeLabel}`}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a>
+    <nav class="hnav" id="barlinks" aria-label={t.main}>
+      {nav.map(n => <a href={lp(lang, n.href)} aria-current={on(n) ? 'page' : undefined}><svg class="ic" aria-hidden="true"><use href={`/icons/ui.svg#i-${n.icon}`}></use></svg>{t.nav[n.key]}</a>)}
+      <a class="nav-auth" id="navauth" href="/?signin=1" data-in={t.myspace} data-out={t.signin}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-user"></use></svg><span>{t.signin}</span></a>
+      <a id="managelink" href="/manage/dictionary/" hidden><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-settings"></use></svg>{t.manage}</a>
     </nav>
     <div class="hdr-end">
-      <button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark theme"><svg class="ic theme-ic-sun" aria-hidden="true"><use href="/icons/ui.svg#i-sun"></use></svg><svg class="ic theme-ic-moon" aria-hidden="true"><use href="/icons/ui.svg#i-moon"></use></svg></button>
-      <a class="btn btn-sm btn-quiet" id="authlink" href="/?signin=1" style="visibility:hidden">Sign in</a>
-      <a class="btn btn-sm btn-primary" id="startlink" href="/?signup=1" style="visibility:hidden">Start free</a>
-      <button class="iconbtn menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="barlinks" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-menu"></use></svg></button>
+      {altList.length > 1 && <details class="langsw"><summary class="iconbtn" aria-label={t.language}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-globe"></use></svg><span class="lc">{lang.toUpperCase()}</span></summary>
+        <ul>{altList.map(l => <li><a href={alts[l]} hreflang={LANGS[l].html} lang={LANGS[l].html} aria-current={l === lang ? 'true' : undefined}>{LANGS[l].native}</a></li>)}</ul></details>}
+      <button class="iconbtn" id="themebtn" type="button" aria-label={t.theme}><svg class="ic theme-ic-sun" aria-hidden="true"><use href="/icons/ui.svg#i-sun"></use></svg><svg class="ic theme-ic-moon" aria-hidden="true"><use href="/icons/ui.svg#i-moon"></use></svg></button>
+      <a class="btn btn-sm btn-quiet" id="authlink" href="/?signin=1" data-in={t.myspace} data-out={t.signin} style="visibility:hidden">{t.signin}</a>
+      <a class="btn btn-sm btn-primary" id="startlink" href="/?signup=1" style="visibility:hidden">{t.start}</a>
+      <button class="iconbtn menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="barlinks" aria-label={t.menu}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-menu"></use></svg></button>
     </div>
   </div>
 </header>

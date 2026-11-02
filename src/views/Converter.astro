@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_URL } from '../site.config.mjs';
+import { tools } from '../i18n/tools.mjs';
+import { lp, altsFor } from '../i18n/index.mjs';
+const { lang = 'en' } = Astro.props;
+const C = tools(lang), V = C.converter, L = p => lp(lang, p);
+const here = L('/tools/converter/');
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: V.ld, url: new URL(here, SITE_URL).href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: V.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base lang={lang} alts={altsFor('/tools/converter/')} title={V.title} description={V.desc}
+  breadcrumbs={[{ name: C.crumbTools, path: L('/tools/') }, { name: V.crumb, path: here }]} jsonld={[app, faqLd]}>
+  <div class="pagehead"><h1>{V.h1}</h1><p class="lead">{V.lead}</p></div>
+  <div class="warn"><b>{V.warn[0]}</b>{V.warn[1]}</div>
+  <label for="inp"><b>{V.inLabel}</b></label>
+  <textarea id="inp" placeholder={V.inPh} autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <label for="out" style="display:block;margin-top:14px"><b>{V.outLabel}</b></label>
+  <textarea id="out" class="out" lang="zgh" readonly aria-live="polite"></textarea>
+  <p id="warnbox" class="note" hidden></p>
+  <div class="row" style="margin:10px 0">
+    <button class="btn btn-primary" id="copy" type="button">{V.copy}</button>
+    <button class="btn" id="clear" type="button">{V.clear}</button>
+    <label><input type="checkbox" id="hy" checked /> {V.hy}</label>
+  </div>
+  <p class="noprint">{V.ex} <button class="btn btn-sm" data-ex="azul" type="button">azul</button> <button class="btn btn-sm" data-ex="tanmmirt" type="button">tanmmirt</button> <button class="btn btn-sm" data-ex="amazigh" type="button">amazigh</button></p>
+  <h2>{V.howH}</h2>
+  <p>{V.how[0]}<a href={L('/tools/alphabet/')}>{V.how[1]}</a>{V.how[2]}<a href={L('/tools/keyboard/')}>{V.how[3]}</a>{V.how[4]}</p>
+  <h2>{V.faqH}</h2>
+  {V.faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  <div class="toast" id="toast" role="status" data-none={V.msg.none} data-ok={V.msg.ok} data-ctrl={V.msg.ctrl} data-unknown={V.msg.unknown}></div>
+  <script>
+    import { convert } from '../lib/tifconvert.js';
+    const inp = document.getElementById('inp'), out = document.getElementById('out'), wb = document.getElementById('warnbox'), hy = document.getElementById('hy'), toast = document.getElementById('toast');
+    const M = toast.dataset;
+    const say = t => { toast.textContent = t; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600); };
+    const run = () => { const r = convert(inp.value, { dropHyphens: hy.checked }); out.value = r.out;
+      wb.hidden = !r.unknown.length; wb.textContent = r.unknown.length ? M.unknown + r.unknown.join(' ') : ''; };
+    inp.addEventListener('input', run); hy.addEventListener('change', run);
+    document.getElementById('clear').addEventListener('click', () => { inp.value = ''; run(); inp.focus(); });
+    document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.ex; run(); }));
+    document.getElementById('copy').addEventListener('click', async () => { if (!out.value) { say(M.none); return; }
+      try { await navigator.clipboard.writeText(out.value); say(M.ok); } catch { out.select(); try { document.execCommand('copy'); say(M.ok); } catch { say(M.ctrl); } } });
+  </script>
+</Base>

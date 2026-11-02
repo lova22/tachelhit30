@@ -1,13 +1,17 @@
 ---
 import { SITE_NAME, CONTACT_EMAIL, FEATURES } from '../site.config.mjs';
+import { lp } from '../i18n/index.mjs';
+import { ui } from '../i18n/ui.mjs';
+const { lang = 'en' } = Astro.props;
+const f = ui(lang).f, L = p => lp(lang, p);
 ---
 <footer class="ftr"><div class="wrap ftr-in">
   <div class="cols">
-    <div class="about"><a class="brand" href="/"><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a><p>Learn Tashelhit and Standard Amazigh with short spoken lessons, a Tifinagh dictionary and free tools.</p></div>
-    <div><h4>Learn</h4><a href="/">Open the course</a><a href="/learn/">Courses</a><a href="/tools/alphabet/">Tifinagh alphabet</a></div>
-    <div><h4>Free tools</h4>{FEATURES.dictionary && <a href="/dictionary/">Amazigh dictionary</a>}<a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>
-    <div><h4>Services</h4>{FEATURES.tutoring && <a href="/tutoring/">Online lessons</a>}{FEATURES.translation && <a href="/translation/">Translation</a>}</div>
-    <div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div>
+    <div class="about"><a class="brand" href="/"><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a><p>{f.tagline}</p></div>
+    <div><h4>{f.learn}</h4><a href="/">{f.openCourse}</a><a href={L('/learn/')}>{f.courses}</a><a href={L('/tools/alphabet/')}>{f.alphabet}</a></div>
+    <div><h4>{f.tools}</h4>{FEATURES.dictionary && <a href={L('/dictionary/')}>{f.dictionary}</a>}<a href={L('/tools/keyboard/')}>{f.keyboard}</a><a href={L('/tools/converter/')}>{f.converter}</a></div>
+    <div><h4>{f.services}</h4>{FEATURES.tutoring && <a href={L('/tutoring/')}>{f.lessons}</a>}{FEATURES.translation && <a href={L('/translation/')}>{f.translation}</a>}</div>
+    <div><h4>{f.about}</h4><a href={L('/about/')}>{f.aboutLink}</a><a href={L('/contact/')}>{f.contact}</a><a href={L('/terms/')}>{f.terms}</a><a href={L('/refunds/')}>{f.refunds}</a><a href={L('/privacy/')}>{f.privacy}</a></div>
   </div>
-  <div class="fine"><span>{SITE_NAME} is an independent project.</span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+  <div class="fine"><span>{SITE_NAME} {f.fine}</span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
 </div></footer>
