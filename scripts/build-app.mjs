@@ -10,13 +10,26 @@ const fill = (html, tag, text) => {
 };
 // Order matters: the app files share one closure and are joined in this order.
 const style = ['../../src/styles/ds.css', 'style.css'];
-const app = ['core.js', 'ui.js', 'lesson.js', 'render.js'];
+const app = ['i18n.js', 'core.js', 'ui.js', 'lesson.js', 'render.js'];
 const split = splitContent(); // public data for the bundle, paid bodies for the server
 let html = read('app/app.src.html');
 html = fill(html, '/*CSS*/', style.map(f => read('app/src/' + f)).join('\n'));
 const siteNav = 'var SITE_NAV=' + JSON.stringify(NAV.filter(n => !n.feature || FEATURES[n.feature]).map(n => ({ label: n.label, href: n.href, icon: n.icon }))) + ';\n';
 // The course code and the lesson data go in one cacheable, fingerprinted file instead of ~190 KB of inline script.
-const code = split.publicJs + '\n;(function(){\n\'use strict\';\n' + siteNav + app.map(f => read('app/src/' + f)).join('\n') + '\n})();\n';
+// UI dictionaries (app/i18n/<lang>.json): one small fingerprinted file per language, loaded only when that language is chosen.
+const dictFiles = {};
+for (const f of readdirSync('public/app')) if (/^i18n\.[a-z]+\.[0-9a-f]+\.js$/.test(f)) unlinkSync('public/app/' + f);
+for (const lang of ['fr', 'ar']) {
+  let d; try { d = JSON.parse(read(`app/i18n/${lang}.json`)); } catch (e) { continue; }
+  const pats = (d.p || []).map(([re, t]) => `[new RegExp(${JSON.stringify(re)}),${JSON.stringify(t)}]`).join(',');
+  const js = `(window.T30I18N=window.T30I18N||{}).${lang}={s:${JSON.stringify(d.s || {})},p:[${pats}]};\n`;
+  const h = createHash('sha256').update(js).digest('hex').slice(0, 10);
+  mkdirSync('public/app', { recursive: true });
+  writeFileSync(`public/app/i18n.${lang}.${h}.js`, js);
+  dictFiles[lang] = `/app/i18n.${lang}.${h}.js`;
+}
+const i18nFiles = 'var I18N_FILES=' + JSON.stringify(dictFiles) + ';\n';
+const code = split.publicJs + '\n;(function(){\n\'use strict\';\n' + siteNav + i18nFiles + app.map(f => read('app/src/' + f)).join('\n') + '\n})();\n';
 const hash = createHash('sha256').update(code).digest('hex').slice(0, 10);
 mkdirSync('public/app', { recursive: true });
 for (const f of readdirSync('public/app')) if (/^app\.[0-9a-f]+\.js$/.test(f)) unlinkSync('public/app/' + f);

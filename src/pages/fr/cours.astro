@@ -30,7 +30,7 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   <p class="lead">Des leçons courtes avec exercices et révision espacée. Commencez par l’aperçu gratuit, sans carte bancaire.</p></div>
   <div class="note">Les leçons sont pour l’instant expliquées en anglais ; leur version française est en préparation.</div>
   <div class="hero">
-    <a class="btn btn-primary btn-lg" href="/">Commencer l’aperçu gratuit</a>
+    <a class="btn btn-primary btn-lg" href="/?lang=fr">Commencer l’aperçu gratuit</a>
     <a class="btn btn-lg" href={lp('fr', '/tools/alphabet/')}>Gratuit : alphabet tifinagh</a>
   </div>
 
@@ -44,18 +44,18 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
 
   <h2>Tachelhit parlé, en lettres latines</h2>
   <p class="sub">Pour le voyage et la vie quotidienne dans le sud du Maroc. D’après le manuel <em>Tashlheet Textbook</em> du Peace Corps Maroc, avec des explications et des exercices originaux.</p>
-  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
+  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=fr">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
 
   <h2>Amazighe standard, en tifinagh</h2>
   <p class="sub">La langue standardisée enseignée dans les écoles marocaines, écrite en tifinagh-IRCAM. Suit la structure de la grammaire de l’IRCAM avec des explications originales.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=fr">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>Pour les arabophones marocains</h2>
-    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons</p><div class="cta"><a class="btn btn-block" href="/">Commencer ce cours</a></div></div>)}</div>
+    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons</p><div class="cta"><a class="btn btn-block" href="/?lang=fr">Commencer ce cours</a></div></div>)}</div>
   </>}
 
   <h2>Prêt à commencer ?</h2>
   <p class="sub">Tous les cours s’ouvrent dans la même application. Créez un compte gratuit pour garder votre progression sur tous vos appareils.</p>
-  <div class="hero"><a class="btn btn-primary btn-lg" href="/">Ouvrir le cours</a></div>
+  <div class="hero"><a class="btn btn-primary btn-lg" href="/?lang=fr">Ouvrir le cours</a></div>
 </Base>

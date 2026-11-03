@@ -33,7 +33,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 
   <h2>{A.learnH}</h2>
   <p>{A.learn}</p>
-  <p class="noprint"><a class="btn btn-primary btn-lg" href="/">{A.learnBtn}</a></p>
+  <p class="noprint"><a class="btn btn-primary btn-lg" href={lang === 'en' ? '/' : `/?lang=${lang}`}>{A.learnBtn}</a></p>
 
   <h2>{A.faqH}</h2>
   {A.faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}

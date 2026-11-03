@@ -14,15 +14,15 @@ const altList = Object.keys(alts);
     <a class="brand" href={lp(lang, '/')} aria-label={`${SITE_NAME} – ${t.homeLabel}`}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a>
     <nav class="hnav" id="barlinks" aria-label={t.main}>
       {nav.map(n => <a href={lp(lang, n.href)} aria-current={on(n) ? 'page' : undefined}><svg class="ic" aria-hidden="true"><use href={`/icons/ui.svg#i-${n.icon}`}></use></svg>{t.nav[n.key]}</a>)}
-      <a class="nav-auth" id="navauth" href="/?signin=1" data-in={t.myspace} data-out={t.signin}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-user"></use></svg><span>{t.signin}</span></a>
+      <a class="nav-auth" id="navauth" href={lang === 'en' ? '/?signin=1' : `/?signin=1&lang=${lang}`} data-in={t.myspace} data-out={t.signin}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-user"></use></svg><span>{t.signin}</span></a>
       <a id="managelink" href="/manage/dictionary/" hidden><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-settings"></use></svg>{t.manage}</a>
     </nav>
     <div class="hdr-end">
       {altList.length > 1 && <details class="langsw"><summary class="iconbtn" aria-label={t.language}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-globe"></use></svg><span class="lc">{lang.toUpperCase()}</span></summary>
         <ul>{altList.map(l => <li><a href={alts[l]} hreflang={LANGS[l].html} lang={LANGS[l].html} aria-current={l === lang ? 'true' : undefined}>{LANGS[l].native}</a></li>)}</ul></details>}
       <button class="iconbtn" id="themebtn" type="button" aria-label={t.theme}><svg class="ic theme-ic-sun" aria-hidden="true"><use href="/icons/ui.svg#i-sun"></use></svg><svg class="ic theme-ic-moon" aria-hidden="true"><use href="/icons/ui.svg#i-moon"></use></svg></button>
-      <a class="btn btn-sm btn-quiet" id="authlink" href="/?signin=1" data-in={t.myspace} data-out={t.signin} style="visibility:hidden">{t.signin}</a>
-      <a class="btn btn-sm btn-primary" id="startlink" href="/?signup=1" style="visibility:hidden">{t.start}</a>
+      <a class="btn btn-sm btn-quiet" id="authlink" href={lang === 'en' ? '/?signin=1' : `/?signin=1&lang=${lang}`} data-in={t.myspace} data-out={t.signin} style="visibility:hidden">{t.signin}</a>
+      <a class="btn btn-sm btn-primary" id="startlink" href={lang === 'en' ? '/?signup=1' : `/?signup=1&lang=${lang}`} style="visibility:hidden">{t.start}</a>
       <button class="iconbtn menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="barlinks" aria-label={t.menu}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-menu"></use></svg></button>
     </div>
   </div>

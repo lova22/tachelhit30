@@ -26,7 +26,7 @@ const tools = [
     <p class="lead">دروس قصيرة بالصوت وتمارين ومراجعة متباعدة لتبقى العبارات في ذاكرتك. للسفر في المغرب، أو للحديث مع الناس، أو لتعلّم الأمازيغية المعيارية.</p>
   </div>
   <div class="hero">
-    <a class="btn btn-primary btn-lg" href="/?signup=1">ابدأ مجانًا</a>
+    <a class="btn btn-primary btn-lg" href="/?signup=1&lang=ar">ابدأ مجانًا</a>
     <a class="btn btn-lg" href={L('/learn/')}>تصفّح الدورات</a>
   </div>
   <div class="note"><b>مثال من درس:</b> <i dir="ltr">labas, l-ḥamdullah</i>: «بخير، والحمد لله». <i dir="ltr">imik s imik</i>: «شيئًا فشيئًا». تُسمَع كل عبارة، ثم تُفهَم، ثم تُستعمَل في حوار.</div>
@@ -64,5 +64,5 @@ const tools = [
   <h2>أسئلة شائعة</h2>
   {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
 
-  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1">ابدأ مجانًا</a></div>
+  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1&lang=ar">ابدأ مجانًا</a></div>
 </Base>

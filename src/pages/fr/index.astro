@@ -26,7 +26,7 @@ const tools = [
     <p class="lead">Des leçons courtes avec audio, des exercices et une révision espacée pour garder les phrases en mémoire. Pour voyager au Maroc, parler avec les gens ou apprendre l’amazighe standard.</p>
   </div>
   <div class="hero">
-    <a class="btn btn-primary btn-lg" href="/?signup=1">Commencer gratuitement</a>
+    <a class="btn btn-primary btn-lg" href="/?signup=1&lang=fr">Commencer gratuitement</a>
     <a class="btn btn-lg" href={L('/learn/')}>Voir les cours</a>
   </div>
   <div class="note"><b>Un exemple de leçon :</b> <i>labas, l-ḥamdullah</i> : « Ça va, grâce à Dieu ». <i>imik s imik</i> : « Petit à petit ». Chaque phrase s’écoute, se comprend, puis se réutilise dans un dialogue.</div>
@@ -64,5 +64,5 @@ const tools = [
   <h2>Questions fréquentes</h2>
   {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
 
-  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1">Commencer gratuitement</a></div>
+  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1&lang=fr">Commencer gratuitement</a></div>
 </Base>

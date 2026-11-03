@@ -13,7 +13,7 @@ function render(){
   if(S.view==='landing'){}
   else if(S.view==='lesson'||S.view==='test'||S.view==='review')h='<div class="wrap focus" id="main">'+h+'</div>';
   else h=topbar()+((S.view==='app')?subbar():'')+'<main id="main" class="wrap appmain">'+h+'</main>'+siteFooter();
-  $('#app').innerHTML=h;fixDir();document.documentElement.lang=AR?'ar':'en';
+  $('#app').innerHTML=h;fixDir();document.documentElement.lang=AR?'ar':UIL;
   var af=$('#authform');if(af)af.addEventListener('submit',function(e){e.preventDefault();authSubmit();});
   var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
   var tf=$('#typeform');if(tf){tf.addEventListener('submit',function(e){e.preventDefault();var v=$('#ans').value;P.state.val=v;var e0=P.ex[P.i],L=BY[P.id],w=L.vocab[e0.i];

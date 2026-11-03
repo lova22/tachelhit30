@@ -30,7 +30,7 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   <p class="lead">دروس قصيرة مع تمارين ومراجعة متباعدة. ابدأ بالمعاينة المجانية دون بطاقة مصرفية.</p></div>
   <div class="note">شروح الدروس حاليًا بالإنجليزية؛ ونسختها العربية قيد الإعداد.</div>
   <div class="hero">
-    <a class="btn btn-primary btn-lg" href="/">ابدأ المعاينة المجانية</a>
+    <a class="btn btn-primary btn-lg" href="/?lang=ar">ابدأ المعاينة المجانية</a>
     <a class="btn btn-lg" href={lp('ar', '/tools/alphabet/')}>مجانًا: أبجدية تيفيناغ</a>
   </div>
 
@@ -44,18 +44,18 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
 
   <h2>التشلحيت المنطوقة، بالحروف اللاتينية</h2>
   <p class="sub">للسفر والحياة اليومية في جنوب المغرب. مبنية على كتاب <em>Tashlheet Textbook</em> لهيئة السلام الأمريكية في المغرب، مع شروح وتمارين أصلية.</p>
-  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
+  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
 
   <h2>الأمازيغية المعيارية، بحرف تيفيناغ</h2>
   <p class="sub">اللغة الموحَّدة المدرَّسة في المدارس المغربية، مكتوبة بتيفيناغ-إركام. تتبع بنية نحو إركام مع شروح أصلية.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">الأكاديمية</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">الأكاديمية</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>لمتكلمي الدارجة المغربية</h2>
-    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">الأكاديمية</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا</p><div class="cta"><a class="btn btn-block" href="/">ابدأ هذه الدورة</a></div></div>)}</div>
+    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">الأكاديمية</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">ابدأ هذه الدورة</a></div></div>)}</div>
   </>}
 
   <h2>هل أنت مستعد للبدء؟</h2>
   <p class="sub">تُفتح كل الدورات في التطبيق نفسه. أنشئ حسابًا مجانيًا لتحتفظ بتقدمك على كل أجهزتك.</p>
-  <div class="hero"><a class="btn btn-primary btn-lg" href="/">افتح الدورة</a></div>
+  <div class="hero"><a class="btn btn-primary btn-lg" href="/?lang=ar">افتح الدورة</a></div>
 </Base>
