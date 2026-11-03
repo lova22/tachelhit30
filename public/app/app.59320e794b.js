@@ -8,7 +8,7 @@ var VERBS=[{"v":"ini","en":"say","aor":"ini","acc":["nni","nna"],"neg":"nni","in
 ;(function(){
 'use strict';
 var SITE_NAV=[{"label":"Courses","href":"/learn/","icon":"book"},{"label":"Dictionary","href":"/dictionary/","icon":"search"},{"label":"Free tools","href":"/tools/","icon":"tools"},{"label":"Tutoring","href":"/tutoring/","icon":"chat"},{"label":"Translation","href":"/translation/","icon":"translate"},{"label":"About","href":"/about/","icon":"info"}];
-var I18N_FILES={"fr":"/app/i18n.fr.26103bad25.js","ar":"/app/i18n.ar.457dd73fd6.js"};
+var I18N_FILES={"fr":"/app/i18n.fr.f50d667403.js","ar":"/app/i18n.ar.10eabc57b6.js"};
 /* ---------- UI language: English by default, French / Arabic from ?lang= or the saved choice.
    Audio, lesson keys and saved progress are language-independent: only visible text is swapped. ---------- */
 var UIL=(function(){var m=/[?&]lang=(fr|ar|en)\b/.exec(location.search),v=m&&m[1];
@@ -19,7 +19,7 @@ function i18nLookup(k){
   if(!I18N)return null;
   if(Object.prototype.hasOwnProperty.call(I18N.s,k))return I18N.s[k];
   var p=I18N.p||[];
-  for(var i=0;i<p.length;i++){var m=p[i][0].exec(k);if(m)return p[i][1].replace(/\$(\d)/g,function(_,d){return m[+d]==null?'':m[+d];});}
+  for(var i=0;i<p.length;i++){var m=p[i][0].exec(k);if(m)return p[i][1].replace(/\$(t?)(\d)/g,function(_,t,d){var v=m[+d];if(v==null)return '';if(t){var r=i18nLookup(v);return r==null?v:r;}return v;});}
   return null;}
 function i18nText(n){
   if(I18N_DONE.has(n))return;

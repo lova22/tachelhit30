@@ -8,7 +8,7 @@ function i18nLookup(k){
   if(!I18N)return null;
   if(Object.prototype.hasOwnProperty.call(I18N.s,k))return I18N.s[k];
   var p=I18N.p||[];
-  for(var i=0;i<p.length;i++){var m=p[i][0].exec(k);if(m)return p[i][1].replace(/\$(\d)/g,function(_,d){return m[+d]==null?'':m[+d];});}
+  for(var i=0;i<p.length;i++){var m=p[i][0].exec(k);if(m)return p[i][1].replace(/\$(t?)(\d)/g,function(_,t,d){var v=m[+d];if(v==null)return '';if(t){var r=i18nLookup(v);return r==null?v:r;}return v;});}
   return null;}
 function i18nText(n){
   if(I18N_DONE.has(n))return;
