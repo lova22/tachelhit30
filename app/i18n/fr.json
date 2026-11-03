@@ -445,7 +445,17 @@
 "Practice mode ·": "Mode entraînement ·",
 "· final test": "· test final",
 "· practice": "· entraînement",
-"Question": "Question"
+"Question": "Question",
+"(also written Tashelhiyt or Shilha) is the Amazigh language of south-western Morocco: the Souss, the High Atlas and the Anti-Atlas. The spoken courses (Tourist Express to Advanced) teach it, with the spelling of the Peace Corps textbook.": "(aussi écrit Tashelhiyt ou chleuh) est la langue amazighe du sud-ouest du Maroc : le Souss, le Haut Atlas et l’Anti-Atlas. Les cours parlés (du Guide du Voyageur à Avancé) l’enseignent, avec l’orthographe du manuel du Peace Corps.",
+"is the written standard defined by IRCAM. It is written in Tifinagh and drawn from Tashelhit, Central Atlas Tamazight and Tarifit, so some words and sounds differ from everyday Tashelhit. The Academy courses teach it.": "est la norme écrite définie par l’IRCAM. Elle s’écrit en tifinagh et s’appuie sur le tachelhit, le tamazight du Moyen Atlas et le tarifit ; certains mots et sons diffèrent donc du tachelhit courant. Les cours de l’Académie l’enseignent.",
+"are related but have their own words and pronunciation. This site does not teach them separately. If you meet a word that differs, the meaning is usually the same idea said another way.": "sont apparentés mais ont leurs propres mots et leur propre prononciation. Ce site ne les enseigne pas séparément. Si vous rencontrez un mot différent, le sens est en général la même idée dite autrement.",
+"Write in Tifinagh": "Écrire en tifinagh",
+"Space": "Espace",
+"Delete": "Effacer",
+"Copy text": "Copier le texte",
+"Clear": "Vider",
+"Or type IRCAM Latin and read it in Tifinagh": "Ou tapez en latin IRCAM et lisez-le en tifinagh",
+"Use ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ and ʷ from the keyboard above if your device lacks them; c gives ⵛ and x gives ⵅ.": "Utilisez ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ et ʷ du clavier ci-dessus si votre appareil ne les a pas ; c donne ⵛ et x donne ⵅ."
 },
 "p": [
 [
@@ -615,6 +625,10 @@
 [
 "^(.+?) · (.+)$",
 "$t1 · $t2"
+],
+[
+"^Generated from the verb’s four stems and the person endings \\(grammar pp\\. 85–96; this verb: pp\\. (.+)\\)\\. The spelling adds e where t- meets a stem in tt- \\(tettini\\) or three identical letters would meet \\(nenna\\)\\. Regional forms may differ\\.$",
+"Généré à partir des quatre radicaux du verbe et des terminaisons de personne (grammaire p. 85–96 ; ce verbe : p. $1). L’orthographe ajoute e quand t- rencontre un radical en tt- (tettini) ou que trois lettres identiques se rencontreraient (nenna). Les formes régionales peuvent différer."
 ]
 ]
 }

@@ -445,7 +445,17 @@
 "Practice mode ·": "وضع التدريب ·",
 "· final test": "· الاختبار النهائي",
 "· practice": "· تدريب",
-"Question": "السؤال"
+"Question": "السؤال",
+"(also written Tashelhiyt or Shilha) is the Amazigh language of south-western Morocco: the Souss, the High Atlas and the Anti-Atlas. The spoken courses (Tourist Express to Advanced) teach it, with the spelling of the Peace Corps textbook.": "(ويُكتب أيضًا Tashelhiyt أو الشلحة) هي اللغة الأمازيغية في جنوب غرب المغرب: سوس والأطلس الكبير والأطلس الصغير. تعلّمها المسارات المنطوقة (من دليل المسافر إلى المتقدم) بإملاء كتاب فيلق السلام.",
+"is the written standard defined by IRCAM. It is written in Tifinagh and drawn from Tashelhit, Central Atlas Tamazight and Tarifit, so some words and sounds differ from everyday Tashelhit. The Academy courses teach it.": "هي المعيار المكتوب الذي حدّده المعهد الملكي للثقافة الأمازيغية. تُكتب بتيفيناغ وتستمد من التشلحيت والتمازيغت الأطلسية الوسطى والتاريفيت، لذلك تختلف بعض كلماتها وأصواتها عن التشلحيت اليومية. تعلّمها دورات الأكاديمية.",
+"are related but have their own words and pronunciation. This site does not teach them separately. If you meet a word that differs, the meaning is usually the same idea said another way.": "لغات قريبة لكن لها كلماتها ونطقها الخاص. لا يعلّمها هذا الموقع على حدة. وإذا صادفت كلمة مختلفة فالمعنى عادةً الفكرة نفسها بتعبير آخر.",
+"Write in Tifinagh": "اكتب بتيفيناغ",
+"Space": "مسافة",
+"Delete": "حذف",
+"Copy text": "نسخ النص",
+"Clear": "مسح",
+"Or type IRCAM Latin and read it in Tifinagh": "أو اكتب بالحروف اللاتينية الإركامية واقرأه بتيفيناغ",
+"Use ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ and ʷ from the keyboard above if your device lacks them; c gives ⵛ and x gives ⵅ.": "استعمل ɣ وɛ وḥ وṛ وṣ وṭ وḍ وẓ وʷ من لوحة المفاتيح أعلاه إن لم تكن في جهازك؛ وc تعطي ⵛ وx تعطي ⵅ."
 },
 "p": [
 [
@@ -615,6 +625,10 @@
 [
 "^(.+?) · (.+)$",
 "$t1 · $t2"
+],
+[
+"^Generated from the verb’s four stems and the person endings \\(grammar pp\\. 85–96; this verb: pp\\. (.+)\\)\\. The spelling adds e where t- meets a stem in tt- \\(tettini\\) or three identical letters would meet \\(nenna\\)\\. Regional forms may differ\\.$",
+"مولَّد من جذور الفعل الأربعة ونهايات الشخص (القواعد ص 85–96؛ هذا الفعل: ص $1). يضيف الإملاء e حين يلتقي t- بجذر يبدأ بـ tt- (tettini) أو حين تلتقي ثلاثة حروف متماثلة (nenna). وقد تختلف الصيغ الجهوية."
 ]
 ]
 }
