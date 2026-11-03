@@ -308,3 +308,6 @@ a.lp-tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-col
 
 /* RTL UI: Latin answer tiles and typed answers keep their own direction */
 html[dir=rtl] [data-act=ta],html[dir=rtl] [data-act=tr],html[dir=rtl] #ans{direction:ltr;unicode-bidi:isolate}
+
+/* Phones: the header CTA is dropped (the hero has one) so the bar never exceeds the screen. */
+@media (max-width:560px){.hdr-end .btn-primary[data-act=start]{display:none}.hdr-in{gap:8px}.brand{min-width:0}}
