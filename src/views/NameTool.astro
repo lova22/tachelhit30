@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_URL } from '../site.config.mjs';
+import { tools } from '../i18n/tools.mjs';
+import { nameTool } from '../i18n/nametool.mjs';
+import { lp, altsFor } from '../i18n/index.mjs';
+const { lang = 'en' } = Astro.props;
+const C = tools(lang), V = nameTool(lang), L = p => lp(lang, p);
+const here = L('/tools/name/');
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: V.ld, url: new URL(here, SITE_URL).href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: V.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base lang={lang} alts={altsFor('/tools/name/')} title={V.title} description={V.desc}
+  breadcrumbs={[{ name: C.crumbTools, path: L('/tools/') }, { name: V.crumb, path: here }]} jsonld={[app, faqLd]}>
+  <div class="pagehead"><h1>{V.h1}</h1><p class="lead">{V.lead}</p></div>
+  <div class="warn"><b>{V.warn[0]}</b>{V.warn[1]}</div>
+  <label for="inp"><b>{V.inLabel}</b></label>
+  <input id="inp" type="text" placeholder={V.inPh} autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" dir="ltr" style="width:100%;font-size:1.2rem;padding:12px" />
+  <label for="out" style="display:block;margin-top:14px"><b>{V.outLabel}</b></label>
+  <div id="out" class="out" lang="zgh" dir="ltr" aria-live="polite" style="font-size:3rem;min-height:5rem;padding:14px;border:1px solid var(--line,#ccc);border-radius:12px;font-family:'Noto Sans Tifinagh',sans-serif;word-break:break-word"></div>
+  <p id="warnbox" class="note" hidden></p>
+  <div class="row" style="margin:10px 0">
+    <button class="btn btn-primary" id="copy" type="button">{V.copy}</button>
+    <button class="btn" id="png" type="button">{V.png}</button>
+    <button class="btn" id="clear" type="button">{V.clear}</button>
+  </div>
+  <p class="noprint">{V.ex} <button class="btn btn-sm" data-ex="Amina" type="button">Amina</button> <button class="btn btn-sm" data-ex="Youssef" type="button">Youssef</button> <button class="btn btn-sm" data-ex="Rachid" type="button">Rachid</button></p>
+  <h2>{V.howH}</h2>
+  <p>{V.how[0]}<a href={L('/tools/alphabet/')}>{V.how[1]}</a>{V.how[2]}<a href={L('/tools/converter/')}>{V.how[3]}</a>{V.how[4]}</p>
+  <h2>{V.faqH}</h2>
+  {V.faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  <div class="toast" id="toast" role="status" data-none={V.msg.none} data-ok={V.msg.ok} data-ctrl={V.msg.ctrl} data-unknown={V.msg.unknown}></div>
+  <script>
+    import { convert } from '../lib/tifconvert.js';
+    const inp = document.getElementById('inp'), out = document.getElementById('out'), wb = document.getElementById('warnbox'), toast = document.getElementById('toast');
+    const M = toast.dataset;
+    const say = t => { toast.textContent = t; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600); };
+    // Common spellings of first names (French, English, Arabic transliteration) before the letter-by-letter conversion.
+    const prep = s => s.toLowerCase().normalize('NFC')
+      .replace(/ch/g, 'c').replace(/ou/g, 'u').replace(/[éèêë]/g, 'e').replace(/[àâä]/g, 'a').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'u').replace(/[ùûü]/g, 'u').replace(/ç/g, 's')
+      .replace(/v/g, 'f').replace(/p/g, 'b').replace(/\s+/g, ' ').trim();
+    const run = () => { const r = convert(prep(inp.value), { dropHyphens: true }); out.textContent = r.out;
+      wb.hidden = !r.unknown.length; wb.textContent = r.unknown.length ? M.unknown + r.unknown.join(' ') : ''; };
+    inp.addEventListener('input', run);
+    document.getElementById('clear').addEventListener('click', () => { inp.value = ''; run(); inp.focus(); });
+    document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.ex; run(); }));
+    document.getElementById('copy').addEventListener('click', async () => { const t = out.textContent; if (!t) { say(M.none); return; }
+      try { await navigator.clipboard.writeText(t); say(M.ok); } catch { say(M.ctrl); } });
+    document.getElementById('png').addEventListener('click', async () => { const t = out.textContent; if (!t) { say(M.none); return; }
+      try { await document.fonts.load("120px 'Noto Sans Tifinagh'", t); } catch {}
+      const c = document.createElement('canvas'), g = c.getContext('2d'); const W = 1200, H = 600; c.width = W; c.height = H;
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#3338B0'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      let size = 220; g.font = size + "px 'Noto Sans Tifinagh', sans-serif"; while (g.measureText(t).width > W - 120 && size > 40) { size -= 10; g.font = size + "px 'Noto Sans Tifinagh', sans-serif"; }
+      g.fillText(t, W / 2, H / 2 - 20); g.font = "28px 'Figtree', sans-serif"; g.fillStyle = '#6b6f99'; g.fillText('azulamazigh.com', W / 2, H - 50);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'tifinagh-name.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }); });
+  </script>
+</Base>

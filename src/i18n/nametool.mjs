@@ -1,0 +1,55 @@
+// Text of the "your name in Tifinagh" page, by language.
+export const NAME = {
+  en: {
+    title: 'Your name in Tifinagh: write any name in Tifinagh-IRCAM | Tachelhit 30',
+    desc: 'Type your first name and see it in Tifinagh. Copy it or download it as an image. Free, no sign-up. Script conversion only: have it checked before a tattoo or print.',
+    crumb: 'Your name in Tifinagh', ld: 'Your name in Tifinagh', item: ['Your name in Tifinagh', 'Type a first name, see it in Tifinagh-IRCAM, then copy it or save it as an image.'],
+    h1: 'Your name in Tifinagh', lead: 'Type a first name and see it written in Tifinagh. Copy it or save it as a picture.',
+    warn: ['Check before you print or tattoo.', ' This tool changes letters one by one. It does not know how your name is spelled in Amazigh. Ask a native speaker before you use it for something permanent.'],
+    inLabel: 'Your name (Latin letters)', inPh: 'Amina, Youssef, Sarah…', outLabel: 'Tifinagh', copy: 'Copy', png: 'Download image', clear: 'Clear', ex: 'Try:',
+    howH: 'How your name is converted',
+    how: ['Each sound becomes one Tifinagh-IRCAM letter. For names we also read common spellings: ch as sh, ou as u, é and è as e, ç as s, v as f and p as b. See the ', 'alphabet', ' for every letter, or use the ', 'converter', ' for longer texts.'],
+    faqH: 'Questions',
+    faq: [
+      ['Is this my name “in Amazigh”?', 'It is your name written with Tifinagh letters, the same sounds in another script. Many names also exist in a traditional Amazigh form; this tool does not translate or choose one.'],
+      ['Why does the result differ from what I expected?', 'The same name can be spelled in several ways in Tifinagh, depending on how it is pronounced. Short vowels and the neutral vowel are often a matter of choice, so ask a native speaker if the spelling matters.'],
+      ['Can I use it for a tattoo?', 'Only after a native speaker has checked the spelling. Tifinagh is a living script with spelling rules that a letter-by-letter converter cannot apply.'],
+    ],
+    msg: { none: 'Nothing to copy yet', ok: 'Copied', ctrl: 'Press Ctrl+C to copy', unknown: 'Not in the Tifinagh-IRCAM alphabet, left unchanged: ' },
+  },
+  fr: {
+    title: 'Votre prénom en tifinagh : écrire un prénom en tifinagh-IRCAM | Tachelhit 30',
+    desc: 'Tapez votre prénom et voyez-le en tifinagh. Copiez-le ou téléchargez-le en image. Gratuit, sans inscription. Conversion d’écriture seulement : faites vérifier avant un tatouage ou une impression.',
+    crumb: 'Votre prénom en tifinagh', ld: 'Votre prénom en tifinagh', item: ['Votre prénom en tifinagh', 'Tapez un prénom, voyez-le en tifinagh-IRCAM, puis copiez-le ou enregistrez-le en image.'],
+    h1: 'Votre prénom en tifinagh', lead: 'Tapez un prénom et voyez-le écrit en tifinagh. Copiez-le ou enregistrez-le en image.',
+    warn: ['Faites vérifier avant d’imprimer ou de vous faire tatouer.', ' Cet outil change les lettres une à une. Il ne sait pas comment votre prénom s’écrit en amazighe. Demandez à un locuteur natif avant de l’utiliser pour quelque chose de permanent.'],
+    inLabel: 'Votre prénom (lettres latines)', inPh: 'Amina, Youssef, Sarah…', outLabel: 'Tifinagh', copy: 'Copier', png: 'Télécharger l’image', clear: 'Effacer', ex: 'Essayez :',
+    howH: 'Comment votre prénom est converti',
+    how: ['Chaque son devient une lettre tifinagh-IRCAM. Pour les prénoms, nous lisons aussi les graphies courantes : ch comme sh, ou comme u, é et è comme e, ç comme s, v comme f et p comme b. Voir l’', 'alphabet', ' pour toutes les lettres, ou le ', 'convertisseur', ' pour des textes plus longs.'],
+    faqH: 'Questions',
+    faq: [
+      ['Est-ce mon prénom « en amazighe » ?', 'C’est votre prénom écrit avec des lettres tifinagh, les mêmes sons dans une autre écriture. Beaucoup de prénoms existent aussi sous une forme amazighe traditionnelle ; cet outil ne traduit pas et n’en choisit pas.'],
+      ['Pourquoi le résultat diffère-t-il de ce que j’attendais ?', 'Un même prénom peut s’écrire de plusieurs façons en tifinagh, selon sa prononciation. Les voyelles brèves et la voyelle neutre relèvent souvent d’un choix ; demandez à un locuteur natif si l’orthographe compte.'],
+      ['Puis-je l’utiliser pour un tatouage ?', 'Seulement après vérification de l’orthographe par un locuteur natif. Le tifinagh est une écriture vivante, avec des règles d’orthographe qu’un convertisseur lettre à lettre ne peut pas appliquer.'],
+    ],
+    msg: { none: 'Rien à copier pour l’instant', ok: 'Copié', ctrl: 'Appuyez sur Ctrl+C pour copier', unknown: 'Absent de l’alphabet tifinagh-IRCAM, laissé tel quel : ' },
+  },
+  ar: {
+    title: 'اسمك بتيفيناغ: اكتب أي اسم بتيفيناغ-إركام | Tachelhit 30',
+    desc: 'اكتب اسمك الأول وشاهده بحروف تيفيناغ. انسخه أو نزّله صورة. مجاني وبلا تسجيل. تحويل كتابة فقط: اعرضه على ناطق أصلي قبل الوشم أو الطباعة.',
+    crumb: 'اسمك بتيفيناغ', ld: 'اسمك بتيفيناغ', item: ['اسمك بتيفيناغ', 'اكتب اسمًا أولًا وشاهده بتيفيناغ-إركام، ثم انسخه أو احفظه صورة.'],
+    h1: 'اسمك بتيفيناغ', lead: 'اكتب اسمًا أولًا وشاهده مكتوبًا بحروف تيفيناغ. انسخه أو احفظه صورة.',
+    warn: ['تحقق قبل الطباعة أو الوشم.', ' تغيّر هذه الأداة الحروف واحدًا واحدًا، ولا تعرف كيف يُكتب اسمك بالأمازيغية. اسأل ناطقًا أصليًا قبل استعماله في شيء دائم.'],
+    inLabel: 'اسمك (بالحروف اللاتينية)', inPh: 'Amina, Youssef, Sarah…', outLabel: 'تيفيناغ', copy: 'نسخ', png: 'تنزيل الصورة', clear: 'مسح', ex: 'جرّب:',
+    howH: 'كيف يُحوَّل اسمك',
+    how: ['يتحول كل صوت إلى حرف واحد من تيفيناغ-إركام. وفي الأسماء نقرأ أيضًا الكتابات الشائعة: ch مثل sh، وou مثل u، وé وè مثل e، وç مثل s، وv مثل f، وp مثل b. انظر ', 'الأبجدية', ' لكل الحروف، أو استعمل ', 'المحوّل', ' للنصوص الأطول.'],
+    faqH: 'أسئلة',
+    faq: [
+      ['هل هذا اسمي «بالأمازيغية»؟', 'هو اسمك مكتوب بحروف تيفيناغ، أي الأصوات نفسها بكتابة أخرى. ولكثير من الأسماء صورة أمازيغية تقليدية أيضًا؛ ولا تترجم هذه الأداة ولا تختار واحدة منها.'],
+      ['لماذا تختلف النتيجة عما توقعته؟', 'قد يُكتب الاسم الواحد بطرق عدة في تيفيناغ بحسب نطقه. والصوائت القصيرة والصائت المحايد كثيرًا ما تكون مسألة اختيار، فاسأل ناطقًا أصليًا إذا كان الإملاء مهمًا.'],
+      ['هل أستعملها للوشم؟', 'فقط بعد أن يتحقق ناطق أصلي من الإملاء. فتيفيناغ كتابة حيّة لها قواعد إملاء لا يستطيع محوّل حرف بحرف تطبيقها.'],
+    ],
+    msg: { none: 'لا شيء للنسخ بعد', ok: 'تم النسخ', ctrl: 'اضغط Ctrl+C للنسخ', unknown: 'ليس في أبجدية تيفيناغ-إركام، تُرك كما هو: ' },
+  },
+};
+export const nameTool = lang => NAME[lang] || NAME.en;
