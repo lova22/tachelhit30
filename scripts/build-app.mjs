@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 
 import { createHash } from 'node:crypto';
 import { splitContent } from './split-content.mjs';
 import { NAV, FEATURES } from '../src/site.config.mjs';
+import { TRANSLATED, lp } from '../src/i18n/index.mjs';
 const read = p => readFileSync(p, 'utf8');
 const fill = (html, tag, text) => {
   if (html.split(tag).length !== 2) throw new Error(`placeholder ${tag} must appear once`);
@@ -30,7 +31,10 @@ for (const lang of ['fr', 'ar']) {
   writeFileSync(`public/app/i18n.${lang}.${h}.js`, js);
   dictFiles[lang] = `/app/i18n.${lang}.${h}.js`;
 }
-const i18nFiles = 'var I18N_FILES=' + JSON.stringify(dictFiles) + ';\n';
+// Internal links of the app (menu, footer, legal notes) point to the page in the chosen language: /learn/ -> /fr/cours/.
+const linkMap = {};
+for (const l of ['fr', 'ar']) { linkMap[l] = {}; for (const p of TRANSLATED[l]) if (p !== '/') linkMap[l][p] = lp(l, p); }
+const i18nFiles = 'var I18N_LINKS=' + JSON.stringify(linkMap) + ';\nvar I18N_FILES=' + JSON.stringify(dictFiles) + ';\n';
 const code = split.publicJs + '\n;(function(){\n\'use strict\';\n' + siteNav + i18nFiles + app.map(f => read('app/src/' + f)).join('\n') + '\n})();\n';
 const hash = createHash('sha256').update(code).digest('hex').slice(0, 10);
 mkdirSync('public/app', { recursive: true });

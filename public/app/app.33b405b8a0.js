@@ -8,6 +8,7 @@ var VERBS=[{"v":"ini","en":"say","aor":"ini","acc":["nni","nna"],"neg":"nni","in
 ;(function(){
 'use strict';
 var SITE_NAV=[{"label":"Courses","href":"/learn/","icon":"book"},{"label":"Dictionary","href":"/dictionary/","icon":"search"},{"label":"Free tools","href":"/tools/","icon":"tools"},{"label":"Tutoring","href":"/tutoring/","icon":"chat"},{"label":"Translation","href":"/translation/","icon":"translate"},{"label":"About","href":"/about/","icon":"info"}];
+var I18N_LINKS={"fr":{"/learn/":"/fr/cours/","/about/":"/fr/a-propos/","/contact/":"/fr/contact/","/refunds/":"/fr/remboursements/","/tools/":"/fr/outils/","/tools/alphabet/":"/fr/outils/alphabet/","/tools/keyboard/":"/fr/outils/clavier/","/tools/converter/":"/fr/outils/convertisseur/","/tutoring/":"/fr/cours-particuliers/","/translation/":"/fr/traduction/","/terms/":"/fr/conditions/","/privacy/":"/fr/confidentialite/","/dictionary/":"/fr/dictionnaire/"},"ar":{"/learn/":"/ar/duroos/","/about/":"/ar/man-nahnu/","/contact/":"/ar/ittisal/","/refunds/":"/ar/istirjaa/","/tools/":"/ar/adawat/","/tools/alphabet/":"/ar/adawat/abjadiyya/","/tools/keyboard/":"/ar/adawat/lawhat-al-mafatih/","/tools/converter/":"/ar/adawat/muhawwil/","/tutoring/":"/ar/duroos-khususiyya/","/translation/":"/ar/tarjama/","/terms/":"/ar/shurut/","/privacy/":"/ar/khususiyya/","/dictionary/":"/ar/qamus/"}};
 var I18N_FILES={"fr":"/app/i18n.fr.c8c61db844.js","ar":"/app/i18n.ar.68137e7000.js"};
 /* ---------- UI language: English by default, French / Arabic from ?lang= or the saved choice.
    Audio, lesson keys and saved progress are language-independent: only visible text is swapped. ---------- */
@@ -28,7 +29,13 @@ function i18nText(n){
   if(t!=null){var a=/^\s*/.exec(raw)[0],b=/\s*$/.exec(raw)[0];n.nodeValue=a+t+b;}
   I18N_DONE.add(n);}
 var I18N_ATTR=['aria-label','placeholder','title','alt','data-tip'];
+function i18nLink(el){
+  var h=el.getAttribute&&el.nodeName==='A'&&el.getAttribute('href');
+  if(!h||h.charAt(0)!=='/')return;
+  var m=/^([^?#]*)(.*)$/.exec(h),to=I18N_LINKS[UIL]&&I18N_LINKS[UIL][m[1]];
+  if(to)el.setAttribute('href',to+m[2]);}
 function i18nAttrs(el){
+  i18nLink(el);
   for(var i=0;i<I18N_ATTR.length;i++){var a=I18N_ATTR[i],v=el.getAttribute&&el.getAttribute(a);
     if(v){var t=i18nLookup(v.replace(/\s+/g,' ').trim());if(t!=null)el.setAttribute(a,t);}}}
 function i18nTree(root){

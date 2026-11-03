@@ -17,7 +17,13 @@ function i18nText(n){
   if(t!=null){var a=/^\s*/.exec(raw)[0],b=/\s*$/.exec(raw)[0];n.nodeValue=a+t+b;}
   I18N_DONE.add(n);}
 var I18N_ATTR=['aria-label','placeholder','title','alt','data-tip'];
+function i18nLink(el){
+  var h=el.getAttribute&&el.nodeName==='A'&&el.getAttribute('href');
+  if(!h||h.charAt(0)!=='/')return;
+  var m=/^([^?#]*)(.*)$/.exec(h),to=I18N_LINKS[UIL]&&I18N_LINKS[UIL][m[1]];
+  if(to)el.setAttribute('href',to+m[2]);}
 function i18nAttrs(el){
+  i18nLink(el);
   for(var i=0;i<I18N_ATTR.length;i++){var a=I18N_ATTR[i],v=el.getAttribute&&el.getAttribute(a);
     if(v){var t=i18nLookup(v.replace(/\s+/g,' ').trim());if(t!=null)el.setAttribute(a,t);}}}
 function i18nTree(root){
