@@ -305,3 +305,6 @@ a.lp-tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-col
 .authalt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 @media (max-width:560px){.authcard{padding:24px 18px}}
 @media (max-width:860px){#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* RTL UI: Latin answer tiles and typed answers keep their own direction */
+html[dir=rtl] [data-act=ta],html[dir=rtl] [data-act=tr],html[dir=rtl] #ans{direction:ltr;unicode-bidi:isolate}

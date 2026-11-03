@@ -310,7 +310,142 @@
 "(north) and": "(الشمال) و",
 "The Darija bridge course explains Standard Amazigh in Arabic for Moroccan Arabic speakers.": "تشرح دورة الجسر عبر الدارجة الأمازيغية المعيارية بالعربية لمتحدثي الدارجة المغربية.",
 "Draft": "مسودة",
-"Prepositions": "حروف الجر"
+"Prepositions": "حروف الجر",
+"Close": "إغلاق",
+"Lesson progress": "تقدّم الدرس",
+"Back": "رجوع",
+"Next": "التالي",
+"Culture note": "ملاحظة ثقافية",
+"Owner": "صاحب المحل",
+"You": "أنت",
+"A shop owner greets you at the door.": "صاحب محل يستقبلك عند الباب.",
+"The pattern": "القاعدة",
+"Play audio (placeholder)": "تشغيل الصوت (مؤقت)",
+"Play recording": "تشغيل التسجيل",
+"Correct.": "صحيح.",
+"Not quite. Try again.": "ليس تمامًا. حاول مرة أخرى.",
+"Next exercise": "التمرين التالي",
+"Match each pair": "طابِق كل زوج",
+"Your answer": "إجابتك",
+"Check": "تحقّق",
+"Type your answer": "اكتب إجابتك",
+"Type gh for ġ, sh for š, 3 for ε. Dots are optional.": "اكتب gh للحرف ġ وsh للحرف š و3 للحرف ε. النقاط اختيارية.",
+"Type in IRCAM Latin (gh for ɣ, sh for c, 3 for ɛ; dots optional) or tap the Tifinagh keys.": "اكتب باللاتينية المعيارية (gh للحرف ɣ وsh للحرف c و3 للحرف ɛ، والنقاط اختيارية) أو المس مفاتيح تيفيناغ.",
+"Listen, say each one aloud, then rate yourself. “Again” brings it back in today’s review.": "استمع وانطق كل عبارة بصوت عالٍ ثم قيّم نفسك. «مرة أخرى» تعيدها إلى مراجعة اليوم.",
+"Again": "مرة أخرى",
+"Easy": "سهل",
+"Today’s mission": "مهمة اليوم",
+"I will do this today": "سأفعل هذا اليوم",
+"Finish lesson": "أنهِ الدرس",
+"Lesson complete": "اكتمل الدرس",
+"Dashboard": "لوحة التحكم",
+"Tap to listen again": "المس للاستماع مجددًا",
+"Which sound is": "ما صوت",
+"What does": "ماذا تعني",
+"mean?": "؟",
+"Listen. What does it mean?": "استمع. ما معناها؟",
+"Preview finished": "انتهت المعاينة",
+"Nothing was saved to the learner’s progress.": "لم يُحفظ شيء في تقدّم المتعلّم.",
+"Final test": "الاختبار النهائي",
+"Leave test": "اترك الاختبار",
+"Loading the lessons…": "جارٍ تحميل الدروس…",
+"Could not load the lessons for this test.": "تعذّر تحميل دروس هذا الاختبار.",
+"Could not load the lesson. Check your connection and try again.": "تعذّر تحميل الدرس. تحقّق من اتصالك وحاول مرة أخرى.",
+"Please sign in again.": "يرجى تسجيل الدخول مرة أخرى.",
+"This lesson is not in your plan.": "هذا الدرس ليس ضمن خطتك.",
+"You passed": "نجحت",
+"Not yet": "ليس بعد",
+"Your certificate is ready.": "شهادتك جاهزة.",
+"Finish every lesson in this track to take the real test and earn the certificate.": "أنهِ كل دروس هذا المسار لتخوض الاختبار الحقيقي وتنال الشهادة.",
+"You need 80%. Review your phrases and try again.": "تحتاج إلى 80%. راجع عباراتك وحاول مرة أخرى.",
+"See my certificate": "شاهد شهادتي",
+"Back to certificates": "العودة إلى الشهادات",
+"Try again": "حاول مرة أخرى",
+"One try per question. 80% to pass.": "محاولة واحدة لكل سؤال. 80% للنجاح.",
+"Not this time.": "ليس هذه المرة.",
+"See result": "شاهد النتيجة",
+"Next question": "السؤال التالي",
+"Review finished": "انتهت المراجعة",
+"Back to dashboard": "العودة إلى لوحة التحكم",
+"Got it": "فهمت",
+"Show answer": "أظهر الإجابة",
+"Back later today.": "عُد لاحقًا اليوم.",
+"Paid plans": "الخطط المدفوعة",
+"Coming soon": "قريبًا",
+"Paid plans open soon": "تُفتح الخطط المدفوعة قريبًا",
+"Paid plans are not on sale yet.": "الخطط المدفوعة غير معروضة للبيع بعد.",
+"Leave your email and we will write to you once, when it opens. Nothing is charged.": "اترك بريدك الإلكتروني وسنراسلك مرة واحدة عند الافتتاح. لن يُخصم أي مبلغ.",
+"Notify me": "أبلغني",
+"Thank you. We will write to you when it opens.": "شكرًا لك. سنراسلك عند الافتتاح.",
+"Please check the email address.": "يرجى التحقق من عنوان البريد الإلكتروني.",
+"Could not save your email right now. Try again later.": "تعذّر حفظ بريدك الإلكتروني الآن. حاول لاحقًا.",
+"You are subscribed to the Academy": "أنت مشترك في الأكاديمية",
+"Yearly": "سنوي",
+"Monthly": "شهري",
+"Two months free, level certificates": "شهران مجانًا وشهادات المستويات",
+"Secure checkout · subscription": "دفع آمن · اشتراك",
+"Test checkout · subscription": "دفع تجريبي · اشتراك",
+"Secure checkout": "دفع آمن",
+"Test checkout": "دفع تجريبي",
+"academic lessons, grammar library, verb lab and Tifinagh keyboard. Separate from the spoken course.": "الدروس الأكاديمية ومكتبة القواعد ومختبر الأفعال ولوحة مفاتيح تيفيناغ. منفصلة عن الدورة المنطوقة.",
+"Pay with": "ادفع عبر",
+"Card (Stripe)": "بطاقة (Stripe)",
+"PayPal": "PayPal",
+"You will finish on Stripe or PayPal. Access opens as soon as the payment is confirmed.": "ستُكمل الدفع على Stripe أو PayPal. يُفتح الوصول بمجرد تأكيد الدفع.",
+"In production this opens a Stripe or PayPal subscription. Here, no payment is taken.": "في النسخة الفعلية يفتح هذا اشتراكًا عبر Stripe أو PayPal. هنا لا يُخصم أي مبلغ.",
+"In production this opens Stripe Checkout or PayPal. Here, no payment is taken.": "في النسخة الفعلية يفتح هذا Stripe Checkout أو PayPal. هنا لا يُخصم أي مبلغ.",
+"Cancel": "إلغاء",
+"You have the complete course": "لديك الدورة الكاملة",
+"10 survival lessons": "10 دروس نجاة",
+"Choose your plan": "اختر خطتك",
+"Processing...": "جارٍ المعالجة…",
+"Payment could not be started. Nothing was charged.": "تعذّر بدء الدفع. لم يُخصم أي مبلغ.",
+"No connection. Nothing was charged.": "لا اتصال. لم يُخصم أي مبلغ.",
+"No connection. Try again.": "لا اتصال. حاول مرة أخرى.",
+"No connection. Nothing was deleted.": "لا اتصال. لم يُحذف شيء.",
+"Payment canceled. Nothing was charged.": "أُلغي الدفع. لم يُخصم أي مبلغ.",
+"Welcome to the Academy": "مرحبًا بك في الأكاديمية",
+"You are in": "أنت الآن في الداخل",
+"All academic lessons, the grammar library and the verb lab are open.": "جميع الدروس الأكاديمية ومكتبة القواعد ومختبر الأفعال مفتوحة.",
+"Go to my dashboard": "اذهب إلى لوحة التحكم",
+"Start with the Tourist Express phrases, then Beginner.": "ابدأ بعبارات دليل المسافر ثم المبتدئ.",
+"You know some words already. Beginner will fill the gaps.": "تعرف بعض الكلمات أصلًا. سيسدّ المبتدئ الثغرات.",
+"You are past the basics. Intermediate is the right level.": "تجاوزتَ الأساسيات. المتوسط هو المستوى المناسب.",
+"Intermediate is easy for you. Start with Advanced.": "المتوسط سهل عليك. ابدأ بالمتقدم.",
+"Very good. Advanced fits, and you can take the final test when you are ready.": "ممتاز. المتقدم يناسبك، ويمكنك خوض الاختبار النهائي حين تكون جاهزًا.",
+"Your level:": "مستواك:",
+"Not now": "ليس الآن",
+"I do not know": "لا أعرف",
+"Profile saved.": "تم حفظ الملف الشخصي.",
+"Could not sign in. Check your details and try again.": "تعذّر تسجيل الدخول. تحقّق من بياناتك وحاول مرة أخرى.",
+"What do you want to do?": "ماذا تريد أن تفعل؟",
+"I am travelling to Morocco": "أسافر إلى المغرب",
+"Learn spoken Tashelhit from the start": "تعلّم التشلحيت المنطوقة من البداية",
+"Study Standard Amazigh (Tifinagh)": "ادرس الأمازيغية المعيارية (تيفيناغ)",
+"I know some already: find my level": "أعرف بعضها: اعرف مستواي",
+"Just look around": "أريد التجوّل فقط",
+"Paid plans open soon; nothing is charged.": "تُفتح الخطط المدفوعة قريبًا؛ ولا يُخصم أي مبلغ.",
+"You can upgrade any time from your account page.": "يمكنك الترقية في أي وقت من صفحة حسابك.",
+"Your data was downloaded.": "تم تنزيل بياناتك.",
+"Could not download your data. Sign in again and retry.": "تعذّر تنزيل بياناتك. سجّل الدخول مجددًا وأعد المحاولة.",
+"Delete your account?": "هل تحذف حسابك؟",
+"Password (leave empty if you signed in with Google)": "كلمة المرور (اتركها فارغة إن دخلت عبر Google)",
+"Delete everything": "احذف كل شيء",
+"Keep my account": "احتفظ بحسابي",
+"Could not delete the account. Sign in again and retry.": "تعذّر حذف الحساب. سجّل الدخول مجددًا وأعد المحاولة.",
+"Copied.": "تم النسخ.",
+"Demo data cleared.": "تم مسح البيانات التجريبية.",
+"Cancel from your Stripe or PayPal account. Write to us if you need help.": "ألغِ من حسابك في Stripe أو PayPal. راسلنا إن احتجت إلى مساعدة.",
+"Test subscription cancelled.": "أُلغي الاشتراك التجريبي.",
+"Stripe · subscription": "Stripe · اشتراك",
+"PayPal · subscription": "PayPal · اشتراك",
+"No recording for this phrase yet.": "لا تسجيل لهذه العبارة بعد.",
+"Nothing to export yet. Finish a lesson first.": "لا شيء للتصدير بعد. أنهِ درسًا أولًا.",
+"Card": "بطاقة",
+"Practice mode ·": "وضع التدريب ·",
+"· final test": "· الاختبار النهائي",
+"· practice": "· تدريب",
+"Question": "السؤال"
 },
 "p": [
 [
@@ -346,7 +481,7 @@
 "$t1 · الدرس $2 من $3"
 ],
 [
-"^Hello, (.+)$",
+"^Hello, ([^,]+)$",
 "مرحبًا، $1"
 ],
 [
@@ -380,6 +515,98 @@
 [
 "^say · aorist (.+?) · accompli (.+?) · inaccompli (.+)$",
 "قال · المطلق $1 · المنجَز $2 · غير المنجَز $3"
+],
+[
+"^(.+) · Lesson (\\d+) · (.+)$",
+"$t1 · الدرس $2 · $t3"
+],
+[
+"^Exercise (\\d+) of (\\d+)$",
+"التمرين $1 من $2"
+],
+[
+"^Question (\\d+) of (\\d+)$",
+"السؤال $1 من $2"
+],
+[
+"^Card (\\d+) of (\\d+)$",
+"البطاقة $1 من $2"
+],
+[
+"^Peace Corps Tashlheet Textbook, pp?\\. (.+)$",
+"كتاب Tashlheet لفيلق السلام، ص $1"
+],
+[
+"^(\\d+) items · (.+)$",
+"$1 عناصر · $t2"
+],
+[
+"^Which one means “(.+)”\\?$",
+"أيّها يعني «$t1»؟"
+],
+[
+"^Build: “(.+)”$",
+"رتّب الجملة: «$t1»"
+],
+[
+"^Type the Tashelhit for “(.+)”$",
+"اكتب بالتشلحيت: «$t1»"
+],
+[
+"^Which letter makes the sound “(.+)”\\?$",
+"أي حرف ينطق «$1»؟"
+],
+[
+"^Spell “(.+)” \\((.+)\\) in Tifinagh$",
+"اكتب «$1» ($2) بتيفيناغ"
+],
+[
+"^Type the sound of$",
+"اكتب نطق الحرف"
+],
+[
+"^The answer is:? (.+)$",
+"الإجابة: $1"
+],
+[
+"^(\\d+)% correct on the first try · \\+(\\d+) points$",
+"$1% صحيحة من المحاولة الأولى · +$2 نقطة"
+],
+[
+"^(\\d+) phrases added to your phrase bank\\.$",
+"أُضيفت $1 عبارات إلى بنك عباراتك."
+],
+[
+"^Next: (.+)$",
+"التالي: $t1"
+],
+[
+"^Next review in (.+)$",
+"المراجعة التالية بعد $1"
+],
+[
+"^Subscribe · \\$(\\d+)$",
+"اشترك · $1 دولارًا"
+],
+[
+"^Start test subscription · \\$(\\d+)$",
+"ابدأ الاشتراك التجريبي · $1 دولارًا"
+],
+[
+"^Pay · \\$(\\d+)$",
+"ادفع · $1 دولارًا"
+],
+[
+"^Complete test purchase · \\$(\\d+)$",
+"أكمل الشراء التجريبي · $1 دولارًا"
+],
+[
+"^Welcome, (.+)$",
+"مرحبًا بك، $1"
+],
+[
+"^\\. (.+)$",
+". $t1"
 ],
 [
 "^(.+?) · (\\d+)\\. (.+)$",

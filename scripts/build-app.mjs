@@ -21,6 +21,8 @@ const dictFiles = {};
 for (const f of readdirSync('public/app')) if (/^i18n\.[a-z]+\.[0-9a-f]+\.js$/.test(f)) unlinkSync('public/app/' + f);
 for (const lang of ['fr', 'ar']) {
   let d; try { d = JSON.parse(read(`app/i18n/${lang}.json`)); } catch (e) { continue; }
+  // Lesson content (titles, dialogues, meanings, notes) lives in its own file so it can be reviewed lesson by lesson.
+  try { Object.assign(d.s, JSON.parse(read(`app/i18n/lessons-${lang}.json`)).s); } catch (e) {}
   const pats = (d.p || []).map(([re, t]) => `[new RegExp(${JSON.stringify(re)}),${JSON.stringify(t)}]`).join(',');
   const js = `(window.T30I18N=window.T30I18N||{}).${lang}={s:${JSON.stringify(d.s || {})},p:[${pats}]};\n`;
   const h = createHash('sha256').update(js).digest('hex').slice(0, 10);

@@ -310,7 +310,142 @@
 "(north) and": "(nord) et",
 "The Darija bridge course explains Standard Amazigh in Arabic for Moroccan Arabic speakers.": "Le cours passerelle par la darija explique l’amazighe standard en arabe aux locuteurs de l’arabe marocain.",
 "Draft": "Brouillon",
-"Prepositions": "Prépositions"
+"Prepositions": "Prépositions",
+"Close": "Fermer",
+"Lesson progress": "Progression de la leçon",
+"Back": "Retour",
+"Next": "Suivant",
+"Culture note": "Note culturelle",
+"Owner": "Le commerçant",
+"You": "Vous",
+"A shop owner greets you at the door.": "Un commerçant vous salue à la porte.",
+"The pattern": "La structure",
+"Play audio (placeholder)": "Écouter l’audio (provisoire)",
+"Play recording": "Écouter l’enregistrement",
+"Correct.": "Correct.",
+"Not quite. Try again.": "Pas tout à fait. Réessayez.",
+"Next exercise": "Exercice suivant",
+"Match each pair": "Associez chaque paire",
+"Your answer": "Votre réponse",
+"Check": "Vérifier",
+"Type your answer": "Saisissez votre réponse",
+"Type gh for ġ, sh for š, 3 for ε. Dots are optional.": "Tapez gh pour ġ, sh pour š, 3 pour ε. Les points sont facultatifs.",
+"Type in IRCAM Latin (gh for ɣ, sh for c, 3 for ɛ; dots optional) or tap the Tifinagh keys.": "Écrivez en latin IRCAM (gh pour ɣ, sh pour c, 3 pour ɛ ; points facultatifs) ou touchez les touches tifinagh.",
+"Listen, say each one aloud, then rate yourself. “Again” brings it back in today’s review.": "Écoutez, dites chaque phrase à voix haute, puis évaluez-vous. « Encore » la ramène dans la révision d’aujourd’hui.",
+"Again": "Encore",
+"Easy": "Facile",
+"Today’s mission": "La mission du jour",
+"I will do this today": "Je le ferai aujourd’hui",
+"Finish lesson": "Terminer la leçon",
+"Lesson complete": "Leçon terminée",
+"Dashboard": "Tableau de bord",
+"Tap to listen again": "Touchez pour réécouter",
+"Which sound is": "Quel est le son de",
+"What does": "Que signifie",
+"mean?": "?",
+"Listen. What does it mean?": "Écoutez. Que signifie-t-elle ?",
+"Preview finished": "Aperçu terminé",
+"Nothing was saved to the learner’s progress.": "Rien n’a été enregistré dans la progression de l’apprenant.",
+"Final test": "Test final",
+"Leave test": "Quitter le test",
+"Loading the lessons…": "Chargement des leçons…",
+"Could not load the lessons for this test.": "Impossible de charger les leçons de ce test.",
+"Could not load the lesson. Check your connection and try again.": "Impossible de charger la leçon. Vérifiez votre connexion et réessayez.",
+"Please sign in again.": "Veuillez vous reconnecter.",
+"This lesson is not in your plan.": "Cette leçon n’est pas incluse dans votre offre.",
+"You passed": "Réussi",
+"Not yet": "Pas encore",
+"Your certificate is ready.": "Votre certificat est prêt.",
+"Finish every lesson in this track to take the real test and earn the certificate.": "Terminez toutes les leçons de ce parcours pour passer le vrai test et obtenir le certificat.",
+"You need 80%. Review your phrases and try again.": "Il faut 80 %. Révisez vos phrases et réessayez.",
+"See my certificate": "Voir mon certificat",
+"Back to certificates": "Retour aux certificats",
+"Try again": "Réessayer",
+"One try per question. 80% to pass.": "Un seul essai par question. 80 % pour réussir.",
+"Not this time.": "Pas cette fois.",
+"See result": "Voir le résultat",
+"Next question": "Question suivante",
+"Review finished": "Révision terminée",
+"Back to dashboard": "Retour au tableau de bord",
+"Got it": "Compris",
+"Show answer": "Afficher la réponse",
+"Back later today.": "Revenez plus tard aujourd’hui.",
+"Paid plans": "Offres payantes",
+"Coming soon": "Bientôt disponible",
+"Paid plans open soon": "Les offres payantes ouvrent bientôt",
+"Paid plans are not on sale yet.": "Les offres payantes ne sont pas encore en vente.",
+"Leave your email and we will write to you once, when it opens. Nothing is charged.": "Laissez votre e-mail et nous vous écrirons une seule fois, à l’ouverture. Rien n’est facturé.",
+"Notify me": "Me prévenir",
+"Thank you. We will write to you when it opens.": "Merci. Nous vous écrirons à l’ouverture.",
+"Please check the email address.": "Veuillez vérifier l’adresse e-mail.",
+"Could not save your email right now. Try again later.": "Impossible d’enregistrer votre e-mail pour le moment. Réessayez plus tard.",
+"You are subscribed to the Academy": "Vous êtes abonné à l’Académie",
+"Yearly": "Annuel",
+"Monthly": "Mensuel",
+"Two months free, level certificates": "Deux mois offerts, certificats de niveau",
+"Secure checkout · subscription": "Paiement sécurisé · abonnement",
+"Test checkout · subscription": "Paiement de test · abonnement",
+"Secure checkout": "Paiement sécurisé",
+"Test checkout": "Paiement de test",
+"academic lessons, grammar library, verb lab and Tifinagh keyboard. Separate from the spoken course.": "leçons académiques, bibliothèque de grammaire, laboratoire des verbes et clavier tifinagh. Distinct du cours oral.",
+"Pay with": "Payer avec",
+"Card (Stripe)": "Carte (Stripe)",
+"PayPal": "PayPal",
+"You will finish on Stripe or PayPal. Access opens as soon as the payment is confirmed.": "Vous terminerez sur Stripe ou PayPal. L’accès s’ouvre dès la confirmation du paiement.",
+"In production this opens a Stripe or PayPal subscription. Here, no payment is taken.": "En production, cela ouvre un abonnement Stripe ou PayPal. Ici, aucun paiement n’est prélevé.",
+"In production this opens Stripe Checkout or PayPal. Here, no payment is taken.": "En production, cela ouvre Stripe Checkout ou PayPal. Ici, aucun paiement n’est prélevé.",
+"Cancel": "Annuler",
+"You have the complete course": "Vous avez le cours complet",
+"10 survival lessons": "10 leçons de survie",
+"Choose your plan": "Choisissez votre offre",
+"Processing...": "Traitement…",
+"Payment could not be started. Nothing was charged.": "Le paiement n’a pas pu démarrer. Rien n’a été facturé.",
+"No connection. Nothing was charged.": "Pas de connexion. Rien n’a été facturé.",
+"No connection. Try again.": "Pas de connexion. Réessayez.",
+"No connection. Nothing was deleted.": "Pas de connexion. Rien n’a été supprimé.",
+"Payment canceled. Nothing was charged.": "Paiement annulé. Rien n’a été facturé.",
+"Welcome to the Academy": "Bienvenue à l’Académie",
+"You are in": "C’est fait",
+"All academic lessons, the grammar library and the verb lab are open.": "Toutes les leçons académiques, la bibliothèque de grammaire et le laboratoire des verbes sont ouverts.",
+"Go to my dashboard": "Aller à mon tableau de bord",
+"Start with the Tourist Express phrases, then Beginner.": "Commencez par les phrases du Guide du Voyageur, puis Débutant.",
+"You know some words already. Beginner will fill the gaps.": "Vous connaissez déjà quelques mots. Débutant comblera les lacunes.",
+"You are past the basics. Intermediate is the right level.": "Vous avez dépassé les bases. Intermédiaire est le bon niveau.",
+"Intermediate is easy for you. Start with Advanced.": "Intermédiaire est facile pour vous. Commencez par Avancé.",
+"Very good. Advanced fits, and you can take the final test when you are ready.": "Très bien. Avancé vous convient, et vous pouvez passer le test final quand vous êtes prêt.",
+"Your level:": "Votre niveau :",
+"Not now": "Pas maintenant",
+"I do not know": "Je ne sais pas",
+"Profile saved.": "Profil enregistré.",
+"Could not sign in. Check your details and try again.": "Connexion impossible. Vérifiez vos informations et réessayez.",
+"What do you want to do?": "Que voulez-vous faire ?",
+"I am travelling to Morocco": "Je voyage au Maroc",
+"Learn spoken Tashelhit from the start": "Apprendre le tachelhit parlé depuis le début",
+"Study Standard Amazigh (Tifinagh)": "Étudier l’amazighe standard (tifinagh)",
+"I know some already: find my level": "J’en connais déjà un peu : trouver mon niveau",
+"Just look around": "Je veux juste explorer",
+"Paid plans open soon; nothing is charged.": "Les offres payantes ouvrent bientôt ; rien n’est facturé.",
+"You can upgrade any time from your account page.": "Vous pouvez changer d’offre à tout moment depuis votre page de compte.",
+"Your data was downloaded.": "Vos données ont été téléchargées.",
+"Could not download your data. Sign in again and retry.": "Impossible de télécharger vos données. Reconnectez-vous et réessayez.",
+"Delete your account?": "Supprimer votre compte ?",
+"Password (leave empty if you signed in with Google)": "Mot de passe (laissez vide si vous vous êtes connecté avec Google)",
+"Delete everything": "Tout supprimer",
+"Keep my account": "Garder mon compte",
+"Could not delete the account. Sign in again and retry.": "Impossible de supprimer le compte. Reconnectez-vous et réessayez.",
+"Copied.": "Copié.",
+"Demo data cleared.": "Données de démonstration effacées.",
+"Cancel from your Stripe or PayPal account. Write to us if you need help.": "Annulez depuis votre compte Stripe ou PayPal. Écrivez-nous si vous avez besoin d’aide.",
+"Test subscription cancelled.": "Abonnement de test annulé.",
+"Stripe · subscription": "Stripe · abonnement",
+"PayPal · subscription": "PayPal · abonnement",
+"No recording for this phrase yet.": "Pas encore d’enregistrement pour cette phrase.",
+"Nothing to export yet. Finish a lesson first.": "Rien à exporter pour l’instant. Terminez d’abord une leçon.",
+"Card": "Carte",
+"Practice mode ·": "Mode entraînement ·",
+"· final test": "· test final",
+"· practice": "· entraînement",
+"Question": "Question"
 },
 "p": [
 [
@@ -346,7 +481,7 @@
 "$t1 · leçon $2 sur $3"
 ],
 [
-"^Hello, (.+)$",
+"^Hello, ([^,]+)$",
 "Bonjour, $1"
 ],
 [
@@ -380,6 +515,98 @@
 [
 "^say · aorist (.+?) · accompli (.+?) · inaccompli (.+)$",
 "dire · aoriste $1 · accompli $2 · inaccompli $3"
+],
+[
+"^(.+) · Lesson (\\d+) · (.+)$",
+"$t1 · Leçon $2 · $t3"
+],
+[
+"^Exercise (\\d+) of (\\d+)$",
+"Exercice $1 sur $2"
+],
+[
+"^Question (\\d+) of (\\d+)$",
+"Question $1 sur $2"
+],
+[
+"^Card (\\d+) of (\\d+)$",
+"Carte $1 sur $2"
+],
+[
+"^Peace Corps Tashlheet Textbook, pp?\\. (.+)$",
+"Manuel Tashlheet du Peace Corps, p. $1"
+],
+[
+"^(\\d+) items · (.+)$",
+"$1 éléments · $t2"
+],
+[
+"^Which one means “(.+)”\\?$",
+"Laquelle signifie « $t1 » ?"
+],
+[
+"^Build: “(.+)”$",
+"Construisez : « $t1 »"
+],
+[
+"^Type the Tashelhit for “(.+)”$",
+"Écrivez en tachelhit : « $t1 »"
+],
+[
+"^Which letter makes the sound “(.+)”\\?$",
+"Quelle lettre fait le son « $1 » ?"
+],
+[
+"^Spell “(.+)” \\((.+)\\) in Tifinagh$",
+"Épelez « $1 » ($2) en tifinagh"
+],
+[
+"^Type the sound of$",
+"Saisissez le son de"
+],
+[
+"^The answer is:? (.+)$",
+"La réponse est : $1"
+],
+[
+"^(\\d+)% correct on the first try · \\+(\\d+) points$",
+"$1 % de réussite du premier coup · +$2 points"
+],
+[
+"^(\\d+) phrases added to your phrase bank\\.$",
+"$1 phrases ajoutées à votre banque de phrases."
+],
+[
+"^Next: (.+)$",
+"Suivant : $t1"
+],
+[
+"^Next review in (.+)$",
+"Prochaine révision dans $1"
+],
+[
+"^Subscribe · \\$(\\d+)$",
+"S’abonner · $1 $"
+],
+[
+"^Start test subscription · \\$(\\d+)$",
+"Démarrer l’abonnement de test · $1 $"
+],
+[
+"^Pay · \\$(\\d+)$",
+"Payer · $1 $"
+],
+[
+"^Complete test purchase · \\$(\\d+)$",
+"Finaliser l’achat de test · $1 $"
+],
+[
+"^Welcome, (.+)$",
+"Bienvenue, $1"
+],
+[
+"^\\. (.+)$",
+". $t1"
 ],
 [
 "^(.+?) · (\\d+)\\. (.+)$",

@@ -8,7 +8,7 @@ var VERBS=[{"v":"ini","en":"say","aor":"ini","acc":["nni","nna"],"neg":"nni","in
 ;(function(){
 'use strict';
 var SITE_NAV=[{"label":"Courses","href":"/learn/","icon":"book"},{"label":"Dictionary","href":"/dictionary/","icon":"search"},{"label":"Free tools","href":"/tools/","icon":"tools"},{"label":"Tutoring","href":"/tutoring/","icon":"chat"},{"label":"Translation","href":"/translation/","icon":"translate"},{"label":"About","href":"/about/","icon":"info"}];
-var I18N_FILES={"fr":"/app/i18n.fr.f50d667403.js","ar":"/app/i18n.ar.10eabc57b6.js"};
+var I18N_FILES={"fr":"/app/i18n.fr.c8c61db844.js","ar":"/app/i18n.ar.68137e7000.js"};
 /* ---------- UI language: English by default, French / Arabic from ?lang= or the saved choice.
    Audio, lesson keys and saved progress are language-independent: only visible text is swapped. ---------- */
 var UIL=(function(){var m=/[?&]lang=(fr|ar|en)\b/.exec(location.search),v=m&&m[1];
