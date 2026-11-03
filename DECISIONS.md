@@ -35,14 +35,17 @@ Every progress report must end with a short **"Needs your review"** line listing
 - Not done yet: OG images per page, blog/phrase pages, sitemap submission in Search Console (Rachid), Embeddable widget, name-in-Tifinagh generator.
 - Rejected ideas from an external plan: Google Indexing API (only for jobs/live streams), Supabase (we use D1), "hybrid" output (Astro 5), AudioObject for assistants.
 
-## 5. Status (2026-11-02, updated)
+## 5. Status (2026-11-03, updated)
+- **NEEDS REVIEW (all of it):** everything translated so far (French and Arabic static pages, dictionary pages, app UI batches 1–2, track names) was written by the assistant and has not been proofread by a native speaker. It is published on Rachid's decision (2026-11-03); proofreading is still open. See section 6.
 - Published/written: design system, landing, learner dashboard, sign-in screen, i18n core, logo → learner Home fix.
-- **French static site complete** (home, courses, about, contact, refunds, terms, privacy, tutoring, translation, dictionary index, 3 tools + tools index) with French URLs.
-- **Arabic static site complete** under `/ar/` (same 14 pages), right-to-left CSS block at the end of `ds.css`, Noto Sans Arabic font. Dictionary theme names are shown in French (no Arabic theme names exist yet).
-- App (course) has an EN/Français switcher; Arabic not yet added there. App UI and the 84 lessons are still English.
-- Not translated yet: dictionary entry/letter/theme pages (server-rendered in `functions/`), 404, app UI, lessons, admin pages (`/manage/*`, English only by design).
-- Next: Amazigh (zgh) drafts, not live until native review → app UI (fr/ar) → lessons in batches; then admin pages, illustrations, onboarding, name generator.
-- Rachid's side: deploy; delete old French files (see report); test Google sign-in; Email Routing contact@azulamazigh.com; www CNAME; Cal.com/Stripe; Turnstile keys; Resend; Search Console sitemap; monitor D1 reads.
+- **French and Arabic static sites complete** (14 pages each + dictionary index + 3 tools), localized URLs, RTL block at the end of `ds.css`.
+- **Dictionary entry/letter/theme pages and the "Suggest a word" form are localized** (en/fr/ar) in `functions/_lib/dict-*.js`; theme names have Arabic names (`ar` field in `src/lib/dict-themes.json`). Not verified live: D1 daily read limit was exceeded on 2026-11-02 (letter pages return 503 "unavailable" until midnight UTC or a Workers Paid plan). Cause not yet diagnosed (suspects: crawlers on the new pages, LIKE search scans). The index `idx_dict_status_letter` is in `db/schema.sql`; check that it exists in production.
+- Travel track renamed: "Guide du Voyageur" (fr) / "دليل المسافر" (ar). English still says "Tourist Express" (candidate: "Traveller's Guide"). Level names: Débutant/Intermédiaire/Avancé, المبتدئ/المتوسط/المتقدم.
+- **App UI translation engine** (`app/src/i18n.js`): the code keeps English text; `app/i18n/fr.json` and `ar.json` map exact English strings (`s`) and regex patterns (`p`, `$1` groups, `$t1` = translate group 1 recursively) to French/Arabic, applied to text nodes and aria-label/placeholder/title/alt by a MutationObserver. Language comes from `?lang=fr|ar` or `localStorage t30c_lang` (static pages set it on load). Audio is keyed by the Amazigh phrase (`/api/audio/<key>`), never by UI language, so recordings and the `manage` audio tools are shared by all languages. Batches done: 1 landing/pricing/FAQ, 2 sign-in, learner home, review, my words, certificates, account, grammar library labels, verb lab labels.
+- Remaining in the app: lesson screens/exercises (lesson.js), lesson titles/summaries and content (84 lessons), grammar chapter paragraphs, test/review screens, modals, toasts/errors, bridge course UI, admin (English by design).
+- Not translated yet: 404, lessons, admin pages (`/manage/*`, English only by design).
+- Next: app lesson screens → lessons in batches (fr then ar); Amazigh (zgh) drafts, not live until native review; then admin pages, illustrations, onboarding, name generator.
+- Rachid's side: run the cmd block (delete old fr files, build, commit, push); verify deployment; Workers Paid or wait for D1 reset; test Google sign-in; Email Routing contact@azulamazigh.com; www CNAME; Cal.com/Stripe; Turnstile keys; Resend; Search Console sitemap; monitor D1 reads.
 
 ## 6. Needs review (keep this list current)
 - **Amazigh (zgh) interface text**: not written yet; must be reviewed by a native speaker before publishing.
@@ -52,3 +55,4 @@ Every progress report must end with a short **"Needs your review"** line listing
 - Arabic URL words (transliterated) are a choice: confirm or change.
 - English columns of dictionaries 2–5 are machine translation; Tifinagh in dictionaries 3–5 is OCR/unverified; permissions for dictionaries 2–5 not confirmed (do not publish those entries until confirmed).
 - Tifinagh name generator (when built): results must be checked by a native speaker; show a visible warning.
+- **App UI translations (fr/ar)** in `app/i18n/*.json` and track names: proofread. Arabic grammar terms (المطلق / المنجَز / غير المنجَز for aorist / accompli / inaccompli) are the assistant's choice: have them checked against IRCAM's Arabic terminology.
