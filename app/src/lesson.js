@@ -174,6 +174,7 @@ function openAcad(plan){
   var b=$('#paybtn');if(b)b.focus();
 }
 function openCheckout(plan){
+  if(FREE_MODE){toast('Everything is free right now.');return;}
   if(!S.user){S.next='checkout:'+(plan||'full');S.view='auth';render();return;}
   if(comingSoon()){openSoon(plan);return;}
   if(plan&&ACAD_PLANS[plan]){openAcad(plan);return;}

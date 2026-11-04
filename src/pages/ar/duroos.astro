@@ -24,13 +24,13 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
 <Base alts={altsFor('/learn/')} title="تعلّم التشلحيت والأمازيغية المعيارية: الدورات | Tachelhit 30"
-  description="التشلحيت المنطوقة من دليل المسافر إلى المتقدم، والأمازيغية المعيارية بحرف تيفيناغ وفق نحو إركام. دروس قصيرة بالصوت وبطاقات مراجعة. معاينة مجانية."
+  description="التشلحيت المنطوقة من دليل المسافر إلى المتقدم، والأمازيغية المعيارية بحرف تيفيناغ وفق نحو إركام. دروس قصيرة بالصوت وبطاقات مراجعة. والدروس مجانية."
   breadcrumbs={[{ name: 'الدورات', path: '/ar/duroos/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>الدورات</h1>
-  <p class="lead">دروس قصيرة مع تمارين ومراجعة متباعدة. ابدأ بالمعاينة المجانية دون بطاقة مصرفية.</p></div>
+  <p class="lead">دروس قصيرة مع تمارين ومراجعة متباعدة. كل الدروس مجانية في الوقت الحالي دون بطاقة مصرفية.</p></div>
   <div class="note">شروح الدروس حاليًا بالإنجليزية؛ ونسختها العربية قيد الإعداد.</div>
   <div class="hero">
-    <a class="btn btn-primary btn-lg" href="/?lang=ar">ابدأ المعاينة المجانية</a>
+    <a class="btn btn-primary btn-lg" href="/?lang=ar">ابدأ مجانًا</a>
     <a class="btn btn-lg" href={lp('ar', '/tools/alphabet/')}>مجانًا: أبجدية تيفيناغ</a>
   </div>
 

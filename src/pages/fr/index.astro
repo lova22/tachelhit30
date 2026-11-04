@@ -4,11 +4,10 @@ import { SITE_URL } from '../../site.config.mjs';
 import { altsFor, lp } from '../../i18n/index.mjs';
 const L = p => lp('fr', p);
 const faq = [
-  ['Puis-je essayer le cours avant de payer ?', 'Oui. L’aperçu gratuit comprend 3 leçons Guide du Voyageur et 2 leçons Débutant, avec révision espacée, sans carte bancaire.'],
+  ['Le cours est-il gratuit ?', 'Oui. Toutes les leçons, la bibliothèque de grammaire et le laboratoire des verbes sont gratuits pour le moment, sans carte bancaire.'],
   ['Le tachelhit est-il la même chose que l’amazighe standard ?', 'Non. Le tachelhit est la langue parlée du sud du Maroc, et le cours oral enseigne comment les gens parlent vraiment. L’amazighe standard est la forme standardisée enseignée dans les écoles marocaines et utilisée à l’écrit, en tifinagh. L’Académie l’enseigne.'],
-  ['Faut-il connaître l’arabe ?', 'Non. Le cours oral est expliqué en anglais pour l’instant. Le cours passerelle est en arabe, pour les personnes qui parlent déjà l’arabe marocain (darija).'],
+  ['Faut-il connaître l’arabe ?', 'Non. Les leçons sont expliquées en français. Le cours passerelle est en arabe, pour les personnes qui parlent déjà l’arabe marocain (darija).'],
   ['Sur quoi reposent les leçons ?', 'Le cours oral suit le manuel Tashlheet Textbook du Peace Corps Maroc (2011). L’Académie suit La nouvelle grammaire de l’amazighe de l’IRCAM (2008), avec des explications rédigées pour ce cours.'],
-  ['Puis-je me faire rembourser ?', 'Le cours complet bénéficie d’un remboursement sous 14 jours. Les conditions complètes figurent sur la page de la politique de remboursement.'],
 ];
 const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne, et amazighe standard (IRCAM) avec le tifinagh.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'] };
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -20,7 +19,7 @@ const tools = [
 ];
 ---
 <Base alts={altsFor('/')} title="Apprendre le tachelhit et l’amazighe standard en ligne | Tachelhit 30"
-  description="Cours de tachelhit parlé et d’amazighe standard (tifinagh) : leçons courtes avec audio, révision espacée, dictionnaire et outils gratuits. Aperçu gratuit." jsonld={[course, faqLd]}>
+  description="Cours de tachelhit parlé et d’amazighe standard (tifinagh) : leçons courtes avec audio, révision espacée, dictionnaire et outils gratuits. Gratuit." jsonld={[course, faqLd]}>
   <div class="pagehead">
     <h1>Parlez le tachelhit. Lisez le tifinagh.</h1>
     <p class="lead">Des leçons courtes avec audio, des exercices et une révision espacée pour garder les phrases en mémoire. Pour voyager au Maroc, parler avec les gens ou apprendre l’amazighe standard.</p>
@@ -48,14 +47,11 @@ const tools = [
     <li><b>Dites-le</b><span>Répétez à voix haute et évaluez-vous.</span></li>
     <li><b>Culture et mission</b><span>La note culturelle du manuel, puis une vraie tâche pour aujourd’hui.</span></li>
   </ol>
-  <p class="muted">Pour l’instant, les explications des leçons sont en anglais ; la version française des 84 leçons est en préparation.</p>
+  <p class="muted">Les explications des leçons sont en français ; seul le cours passerelle (12 leçons) est expliqué en arabe, pour les personnes qui parlent la darija.</p>
 
-  <h2>Tarifs</h2>
+  <h2>Gratuit</h2>
   <div class="grid">
-    <div class="card"><h3>Aperçu gratuit</h3><p>5 leçons gratuites et la révision espacée. Sans carte bancaire.</p></div>
-    <div class="card"><h3>Guide du Voyageur</h3><p><b>19 $</b>, paiement unique. Les 10 leçons de survie.</p></div>
-    <div class="card"><h3>Cours complet</h3><p><b>29 $</b>, paiement unique. Les 48 leçons du cours oral, de Guide du Voyageur à Avancé.</p></div>
-    <div class="card"><h3>Académie</h3><p>À partir de <b>12 $ par mois</b>. Amazighe standard en tifinagh, bibliothèque de grammaire et laboratoire des verbes.</p></div>
+    <div class="card"><h3>Tout est gratuit</h3><p>Toutes les leçons, la bibliothèque de grammaire et le laboratoire des verbes sont gratuits pour le moment. Sans carte bancaire.</p></div>
   </div>
 
   <h2>Outils gratuits</h2>

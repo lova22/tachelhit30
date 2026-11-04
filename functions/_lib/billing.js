@@ -1,4 +1,5 @@
 import { PLANS } from './plans.js';
+import { FREE_MODE } from './free-mode.js';
 
 // Which payment routes are open. 'demo' exists only where PAYMENTS_MODE=demo (never set on production).
 export function paymentRoutes(env) {
@@ -28,6 +29,7 @@ export async function firstTime(env, provider, eventId) {
 
 // What this member can open, decided from the subscriptions table only.
 export async function accessFor(env, userId) {
+  if (FREE_MODE) return { plan: 'full', acad: { cycle: 'acad_year', renews: null } }; // free for everyone for now
   // Demo purchases count only where demo mode is on. Preview and production share one database,
   // so without this a demo "purchase" made on a preview would unlock paid content on the live site.
   const { results } = await env.DB.prepare(

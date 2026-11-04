@@ -3,7 +3,10 @@ var store={get:function(k,d){try{var v=localStorage.getItem('t30c_'+k);return v?
   set:function(k,v){mem[k]=v;try{localStorage.setItem('t30c_'+k,JSON.stringify(v));}catch(e){}}};
 function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n:0,last:''},script:'latin',rate:{},track:'tourist',
   role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,goal:0,placed:null,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
+/* FREE_MODE: everything is open and no price is shown. Set to false (here AND in functions/_lib/free-mode.js) to bring plans and prices back. */
+var FREE_MODE=true;
 var S=store.get('state',null)||fresh();
+freeAccess();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
 function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);if(typeof queueState==='function')queueState();}
@@ -40,13 +43,15 @@ function payLive(){var p=API.cfg.pay||{};return !!(p.stripe||p.paypal);}
 function payOpen(){var p=API.cfg.pay||{};return !!(p.stripe||p.paypal||p.demo);}
 /* Signed in on the real site while no payment method is switched on: show "Coming soon" instead of a checkout that cannot work. */
 function comingSoon(){return !!(API.cfg.auth&&S.user&&S.user.real&&!payOpen());}
+/* In free mode the app behaves as if the learner owned every plan; the server grants the same (functions/_lib/billing.js). */
+function freeAccess(){if(FREE_MODE){S.plan='full';if(!S.acad)S.acad={cycle:'acad_year',since:Date.now(),renews:null};}}
 function syncAccess(){
   if(!S.user||!S.user.real)return Promise.resolve();
   return api('/api/access').then(function(r){
     if(!r.ok||!r.data)return;
     S.plan=r.data.plan||null;
     S.acad=r.data.acad?{cycle:r.data.acad.cycle,since:(S.acad&&S.acad.since)||Date.now(),renews:r.data.acad.renews||null}:null;
-    save();if(S.view==='app')render();hydrate();
+    freeAccess();save();if(S.view==='app')render();hydrate();
   }).catch(function(){});}
 function syncProgress(){
   if(!S.user||!S.user.real)return Promise.resolve();
@@ -123,14 +128,14 @@ var COMM=TRACKS.filter(function(t){return !t.acad;}),ACADT=TRACKS.filter(functio
 var ACAD_PLANS={acad_month:{name:'Standard Amazigh Academy · monthly',price:12,per:'month'},acad_year:{name:'Standard Amazigh Academy · yearly',price:99,per:'year'}};
 function acadCount(){return LESSONS.filter(function(L){return isAcad(L.track);}).length;}
 function commCount(){return LESSONS.length-acadCount();}
-function planLabel(){var a=S.plan?PLANS[S.plan].name:'Free preview';return S.acad?(S.plan?a+' · Academy':'Academy'):a;}
+function planLabel(){if(FREE_MODE)return 'Free access';var a=S.plan?PLANS[S.plan].name:'Free preview';return S.acad?(S.plan?a+' · Academy':'Academy'):a;}
 var DEFAULT_FREE=LESSONS.filter(function(L){return L.free;}).map(function(L){return L.id;});
 function freeIds(){return S.freeIds||DEFAULT_FREE;}
 function isFree(L){return freeIds().indexOf(L.id)>-1;}
-function unlocked(L){if(isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
+function unlocked(L){if(FREE_MODE||isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
 /* Which tracks the learner sees: only what they own. A free-preview learner (owns nothing) sees the tracks that have free lessons. */
 var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free"); not saved */
-function ownedTrack(t){return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
+function ownedTrack(t){if(FREE_MODE)return true;return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;
   return TRACKS.filter(function(t){return !t.acad&&trackLessons(t.id).some(isFree);});}
 function totalItems(){var n=0;LESSONS.forEach(function(L){n+=nv(L);});return n;}

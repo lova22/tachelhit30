@@ -3,10 +3,10 @@
    (page numbers = the book's printed pages). Transcription is IRCAM Latin: c = ⵛ (sh), ɣ = ⵖ (gh), x = ⵅ (kh),
    ɛ = ⵄ (ayn), ḥ = ⵃ, ʷ = ⵯ (lip-rounding), dot below = emphatic, e = neutral vowel ⴻ. */
 TRACKS.push(
-  {id:'sa1',acad:true,name:'Standard I · Script & sound',short:'Script & sound',blurb:'The 33 letters of Tifinagh-IRCAM, how sounds change in speech, and the spelling rules for writing words.',level:'Academic A1',ch:'Ch. 1–2'},
-  {id:'sa2',acad:true,name:'Standard II · Noun & pronoun',short:'Noun & pronoun',blurb:'Gender, plural, the free and annexed states, numbers, personal and possessive pronouns.',level:'Academic A2',ch:'Ch. 3–4'},
-  {id:'sa3',acad:true,name:'Standard III · The verb',short:'The verb',blurb:'Person endings, the four verb stems, aspect particles, imperative, participle and derived verbs.',level:'Academic B1',ch:'Ch. 5'},
-  {id:'sa4',acad:true,name:'Standard IV · The sentence',short:'The sentence',blurb:'Prepositions, adverbs, negation and questions, relative clauses, focus and subordinate clauses.',level:'Academic B2',ch:'Ch. 6–9'}
+  {id:'sa1',acad:true,name:'Standard I · Script & sound',short:'Script & sound',blurb:'The 33 letters of Tifinagh-IRCAM, how sounds change in speech, and the spelling rules for writing words.',level:'Standard A1',ch:'Ch. 1–2'},
+  {id:'sa2',acad:true,name:'Standard II · Noun & pronoun',short:'Noun & pronoun',blurb:'Gender, plural, the free and annexed states, numbers, personal and possessive pronouns.',level:'Standard A2',ch:'Ch. 3–4'},
+  {id:'sa3',acad:true,name:'Standard III · The verb',short:'The verb',blurb:'Person endings, the four verb stems, aspect particles, imperative, participle and derived verbs.',level:'Standard B1',ch:'Ch. 5'},
+  {id:'sa4',acad:true,name:'Standard IV · The sentence',short:'The sentence',blurb:'Prepositions, adverbs, negation and questions, relative clauses, focus and subordinate clauses.',level:'Standard B2',ch:'Ch. 6–9'}
 );
 
 LESSONS.push(

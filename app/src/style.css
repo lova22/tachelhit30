@@ -311,3 +311,5 @@ html[dir=rtl] [data-act=ta],html[dir=rtl] [data-act=tr],html[dir=rtl] #ans{direc
 
 /* Phones: the header CTA is dropped (the hero has one) so the bar never exceeds the screen. */
 @media (max-width:560px){.hdr-end .btn-primary[data-act=start]{display:none}.hdr-in{gap:8px}.brand{min-width:0}}
+
+.lp-aprice .card h3{color:var(--ink)}

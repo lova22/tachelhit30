@@ -24,13 +24,13 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
 <Base alts={altsFor('/learn/')} title="Apprendre le tachelhit et l’amazighe standard : cours | Tachelhit 30"
-  description="Tachelhit parlé, du Guide du Voyageur à Avancé, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Aperçu gratuit."
+  description="Tachelhit parlé, du Guide du Voyageur à Avancé, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Le tout gratuit."
   breadcrumbs={[{ name: 'Cours', path: '/fr/cours/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Cours</h1>
-  <p class="lead">Des leçons courtes avec exercices et révision espacée. Commencez par l’aperçu gratuit, sans carte bancaire.</p></div>
+  <p class="lead">Des leçons courtes avec exercices et révision espacée. Toutes les leçons sont gratuites pour le moment, sans carte bancaire.</p></div>
   <div class="note">Les leçons sont pour l’instant expliquées en anglais ; leur version française est en préparation.</div>
   <div class="hero">
-    <a class="btn btn-primary btn-lg" href="/?lang=fr">Commencer l’aperçu gratuit</a>
+    <a class="btn btn-primary btn-lg" href="/?lang=fr">Commencer gratuitement</a>
     <a class="btn btn-lg" href={lp('fr', '/tools/alphabet/')}>Gratuit : alphabet tifinagh</a>
   </div>
 
