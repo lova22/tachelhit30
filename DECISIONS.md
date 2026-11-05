@@ -11,3 +11,9 @@
 - Kept: Spoken Tashelhit (4 levels, 48 lessons), dictionary, free tools (alphabet, keyboard, converter, name tool). Services pages (tutoring, translation) and legal pages still mention Standard Amazigh/grammar library: left as is, to review.
 - Everything stays free (FREE_MODE=true).
 - D1 over-limit fixes (pending push): word pages cached 24 h, cheaper related-words query, sitemaps cached 24 h, robots.txt blocks AI-training crawlers (keeps Google/Bing). Cloudflare rate-limit rule (1 rule, 10 s window) is active. Re-check D1 metrics ~1 day after deploy.
+
+## 2026-11-05 — Visuals and phrase cards
+- 10 hand-built SVG illustrations (public/illus/t1–t10.svg, built by scripts/make-illus.py) in the site palette, one per Tourist Express lesson. Fixed colours (used as <img>).
+- Landing section "Ten situations, ten phrases": picture, then the phrase in Tashelhit, then the meaning. Phrases are copied verbatim from the lessons (PCARDS in app/src/core.js). Tifinagh line shows only when the Tifinagh script toggle is on, because the course transcription is not IRCAM Latin.
+- Optional Workers AI artwork: scripts/gen-images.mjs (needs CF_ACCOUNT_ID and CF_API_TOKEN set by the owner in his terminal). Rule: no text/Tifinagh inside images, no logos or known characters, review every image.
+- Arabic writing rule: "تشلحيت" without the article (not "التشلحيت").

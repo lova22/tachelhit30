@@ -141,6 +141,7 @@ function freeIds(){return S.freeIds||DEFAULT_FREE;}
 function isFree(L){return freeIds().indexOf(L.id)>-1;}
 function unlocked(L){if(FREE_MODE||isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
 /* Which tracks the learner sees: only what they own. A free-preview learner (owns nothing) sees the tracks that have free lessons. */
+var PCARDS=[['t1','s-salamu εalaykum','Peace be upon you (hello)'],['t2','isminu ...','My name is ...'],['t3','ur fhmġ','I don’t understand'],['t4','εšra','Ten'],['t5','taqrεit n waman','A bottle of water'],['t6','iġla bzzaf','It’s too expensive'],['t7','sir nišan','Go straight'],['t8','l-kas n watay s n-nεnaε','A glass of mint tea'],['t9','bdd ġid εafak','Stop here, please'],['t10','is darun kra n l-bit?','Do you have a room?']];
 var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free"); not saved */
 function ownedTrack(t){if(FREE_MODE)return true;return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;

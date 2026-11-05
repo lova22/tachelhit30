@@ -9,7 +9,7 @@ var VERBS=[{"v":"ini","en":"say","aor":"ini","acc":["nni","nna"],"neg":"nni","in
 'use strict';
 var SITE_NAV=[{"label":"Courses","href":"/learn/","icon":"book"},{"label":"Dictionary","href":"/dictionary/","icon":"search"},{"label":"Free tools","href":"/tools/","icon":"tools"},{"label":"Tutoring","href":"/tutoring/","icon":"chat"},{"label":"Translation","href":"/translation/","icon":"translate"},{"label":"About","href":"/about/","icon":"info"}];
 var I18N_LINKS={"fr":{"/learn/":"/fr/cours/","/about/":"/fr/a-propos/","/contact/":"/fr/contact/","/refunds/":"/fr/remboursements/","/tools/":"/fr/outils/","/tools/alphabet/":"/fr/outils/alphabet/","/tools/keyboard/":"/fr/outils/clavier/","/tools/converter/":"/fr/outils/convertisseur/","/tools/name/":"/fr/outils/prenom/","/tutoring/":"/fr/cours-particuliers/","/translation/":"/fr/traduction/","/terms/":"/fr/conditions/","/privacy/":"/fr/confidentialite/","/dictionary/":"/fr/dictionnaire/"},"ar":{"/learn/":"/ar/duroos/","/about/":"/ar/man-nahnu/","/contact/":"/ar/ittisal/","/refunds/":"/ar/istirjaa/","/tools/":"/ar/adawat/","/tools/alphabet/":"/ar/adawat/abjadiyya/","/tools/keyboard/":"/ar/adawat/lawhat-al-mafatih/","/tools/converter/":"/ar/adawat/muhawwil/","/tools/name/":"/ar/adawat/ismuk/","/tutoring/":"/ar/duroos-khususiyya/","/translation/":"/ar/tarjama/","/terms/":"/ar/shurut/","/privacy/":"/ar/khususiyya/","/dictionary/":"/ar/qamus/"}};
-var I18N_FILES={"fr":"/app/i18n.fr.8aadc54d10.js","ar":"/app/i18n.ar.ffb5021104.js"};
+var I18N_FILES={"fr":"/app/i18n.fr.2c7d6800f4.js","ar":"/app/i18n.ar.5c6f9e93be.js"};
 /* ---------- UI language: English by default, French / Arabic from ?lang= or the saved choice.
    Audio, lesson keys and saved progress are language-independent: only visible text is swapped. ---------- */
 var UIL=(function(){var m=/[?&]lang=(fr|ar|en)\b/.exec(location.search),v=m&&m[1];
@@ -206,6 +206,7 @@ function freeIds(){return S.freeIds||DEFAULT_FREE;}
 function isFree(L){return freeIds().indexOf(L.id)>-1;}
 function unlocked(L){if(FREE_MODE||isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
 /* Which tracks the learner sees: only what they own. A free-preview learner (owns nothing) sees the tracks that have free lessons. */
+var PCARDS=[['t1','s-salamu εalaykum','Peace be upon you (hello)'],['t2','isminu ...','My name is ...'],['t3','ur fhmġ','I don’t understand'],['t4','εšra','Ten'],['t5','taqrεit n waman','A bottle of water'],['t6','iġla bzzaf','It’s too expensive'],['t7','sir nišan','Go straight'],['t8','l-kas n watay s n-nεnaε','A glass of mint tea'],['t9','bdd ġid εafak','Stop here, please'],['t10','is darun kra n l-bit?','Do you have a room?']];
 var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free"); not saved */
 function ownedTrack(t){if(FREE_MODE)return true;return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;
@@ -330,7 +331,7 @@ function vLanding(){
   var sw=S.script==='tifinagh';
   return topbar()+proto()+'<main id="main">'+
   '<section class="lp-hero" aria-labelledby="h-hero"><div class="wrap lp-hero-in"><div class="lp-copy"><h1 id="h-hero">From your first trip to real conversations</h1>'+
-  '<p class="lead">Short, spoken lessons with audio: '+commCount()+' lessons in four levels'+(SHOW_ACADEMY?', then Standard Amazigh in Tifinagh. Built on the Peace Corps Morocco Tashlheet Textbook and IRCAM’s grammar.':'. Built on the Peace Corps Morocco Tashlheet Textbook.')+'</p>'+
+  (SHOW_ACADEMY?'<p class="lead">Short, spoken lessons with audio: '+commCount()+' lessons in four levels, then Standard Amazigh in Tifinagh. Built on the Peace Corps Morocco Tashlheet Textbook and IRCAM’s grammar.</p>':'<p class="lead">Learn Tashelhit for your trip to Morocco. Short spoken lessons with audio, starting with 10 survival lessons, then Beginner to Advanced.</p>')+
   '<div class="lp-cta"><button class="btn btn-primary btn-lg" data-act="start">'+(FREE_MODE?'Start learning free':'Try 5 lessons free')+icn('arrow')+'</button><button class="btn btn-lg" data-act="scroll" data-to="courses">Browse courses</button></div>'+
   '<p class="lp-facts">'+(FREE_MODE?'All lessons free, no card needed. ':'Free preview, no card needed. ')+commCount()+' spoken lessons, '+(SHOW_ACADEMY?acadCount()+' Academy lessons, ':'')+'17,000+ dictionary words.</p></div>'+
   '<div class="lp-stage"><div class="card phrase"><div class="lp-phead"><b>Try it: tap a phrase</b>'+scriptSeg()+'</div><div class="chips">'+chips+'</div>'+
@@ -345,6 +346,7 @@ function vLanding(){
 
   '<section class="lp-sec" id="courses" aria-labelledby="h-courses"><div class="wrap"><div class="lp-shead"><h2 id="h-courses">Spoken Tashelhit: four levels</h2><button class="btn btn-sm" data-act="scroll" data-to="syllabus">All '+commCount()+' lessons</button></div><div class="lp-ladder" id="tracks">'+ladder+'</div></div></section>'+
 
+  '<section class="lp-sec" id="phrases" aria-labelledby="h-cards"><div class="wrap"><h2 id="h-cards">Ten situations, ten phrases for your trip</h2><p class="lead">One phrase from each Tourist Express lesson, as people say it in Souss.</p><div class="lp-cards">'+PCARDS.map(function(c,i){return '<article class="pcard"><img src="/illus/'+c[0]+'.svg" alt="" width="480" height="320" loading="lazy"><div class="pc-b"><span class="pc-n">'+(i+1)+'</span><b class="pc-l" dir="ltr">'+esc(c[1])+'</b>'+(S.script==='tifinagh'?'<span class="pc-t tif" lang="zgh">'+esc(toTif(c[1]))+'</span>':'')+'<span class="pc-e">'+esc(c[2])+'</span></div></article>';}).join('')+'</div></div></section>'+
   '<section class="lp-sec" aria-labelledby="h-prev"><div class="wrap lp-prev"><div><h2 id="h-prev">A clear path, lesson by lesson</h2><p class="lead">Each lesson takes about five minutes. You always see where you are, and hard phrases come back for review.</p><ol class="lp-flow">'+flow+'</ol></div>'+
   '<div class="card lp-plist" aria-label="Preview of the Tourist Express lessons"><div class="lp-ph"><b>Tourist Express</b><span class="pill blue">Preview</span></div>'+prev+'</div></div></section>'+
 

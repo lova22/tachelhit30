@@ -313,3 +313,19 @@ html[dir=rtl] [data-act=ta],html[dir=rtl] [data-act=tr],html[dir=rtl] #ans{direc
 @media (max-width:560px){.hdr-end .btn-primary[data-act=start]{display:none}.hdr-in{gap:8px}.brand{min-width:0}}
 
 .lp-aprice .card h3{color:var(--ink)}
+
+/* phrase cards: illustration, then the phrase in Tashelhit (Latin + Tifinagh), then the meaning */
+.lp-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+@media (min-width:760px){.lp-cards{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.lp-cards{grid-template-columns:repeat(5,1fr)}}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-1);display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:3/2;background:var(--surface2)}
+.pc-b{display:grid;gap:3px;padding:14px 16px 16px;position:relative}
+.pc-n{position:absolute;top:-14px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--gold-fill);color:#151A3C;font:700 .85rem var(--display);display:grid;place-items:center}
+.pc-l{font-family:var(--display);font-size:1.15rem;color:var(--ink)}
+.pc-t{color:var(--accent);font-size:1.05rem}
+.pc-e{color:var(--muted);font-size:.95rem}
+[dir=rtl] .pc-n{right:auto;left:14px}
+@media (prefers-reduced-motion:reduce){.pcard{transition:none}.pcard:hover{transform:none}}
+[dir=rtl] .pc-l{text-align:right}
