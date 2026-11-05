@@ -9,10 +9,10 @@ const GOAL_AR = { travel: 'السفر في المغرب', family: 'التحدث 
 const LEVEL_AR = { none: 'مبتدئ تمامًا', some: 'أعرف بضع عبارات', mid: 'أستطيع إجراء محادثة قصيرة', adv: 'متقدم' };
 ---
 <Base alts={altsFor('/tutoring/')} title="دروس خصوصية في الأمازيغية عبر الإنترنت | Tachelhit 30"
-  description="دروس خصوصية عبر الإنترنت في التشلحيت المنطوقة أو الأمازيغية المعيارية، بمكالمة فيديو وفي الوقت الذي يناسبك."
+  description="دروس خصوصية عبر الإنترنت في تشلحيت المنطوقة أو الأمازيغية المعيارية، بمكالمة فيديو وفي الوقت الذي يناسبك."
   breadcrumbs={[{ name: 'دروس خصوصية', path: '/ar/duroos-khususiyya/' }]} noindex={!FEATURES.tutoring}>
   <div class="pagehead"><h1>دروس خصوصية</h1>
-  <p class="lead">دروس فردية عبر الإنترنت في التشلحيت المنطوقة أو الأمازيغية المعيارية، بمكالمة فيديو وفي الوقت الذي يناسبك. استعملها إلى جانب الدورة: اطرح أسئلتك ومارس الكلام وصحّح أخطاءك.</p></div>
+  <p class="lead">دروس فردية عبر الإنترنت في تشلحيت المنطوقة أو الأمازيغية المعيارية، بمكالمة فيديو وفي الوقت الذي يناسبك. استعملها إلى جانب الدورة: اطرح أسئلتك ومارس الكلام وصحّح أخطاءك.</p></div>
   <div class="grid" style="margin-top:22px">
     {LESSON_TYPES.map(t => <div class="card"><h3>{TYPE_AR[t.name] || t.name}</h3><p class="meta">{t.minutes} دقيقة{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'يُدفع عند الحجز.' : 'السعر مذكور في صفحة الحجز.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">احجز</a></div>}</div>)}
   </div>

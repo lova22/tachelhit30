@@ -66,7 +66,7 @@ export const S = {
     std: 'الأمازيغية المعيارية', origin: 'الأصل', forms: 'الصيغ والتصريف', examples: 'أمثلة', noExample: 'لا توجد جملة مثال بعد.', suggestExample: 'اقترح مثالًا', sugAn: 'جملة مثال',
     originAsk: 'أصل هذه الكلمة', formsAsk: 'صيغ هذه الكلمة', notYet: 'لم يُضف بعد.', suggest: w => `اقترح ${w}`,
     near: 'بجوارها في القاموس', same: 'المعنى نفسه', moreTheme: n => `كلمات أخرى: ${n}`, begin: p => `كلمات تبدأ مثل «${p}»`, browse: 'تصفّح القاموس',
-    allLetter: L => `كل الكلمات التي تبدأ بـ ${L}`, allTheme: n => `كل الكلمات: ${n}`, search: 'ابحث في القاموس', phrases: '', learn: 'تعلّم التشلحيت',
+    allLetter: L => `كل الكلمات التي تبدأ بـ ${L}`, allTheme: n => `كل الكلمات: ${n}`, search: 'ابحث في القاموس', phrases: '', learn: 'تعلّم تشلحيت',
     spelling: 'يتبع الإملاء تيفيناغ-إركام.', reportLink: 'أبلغ عن مشكلة', withWord: 'في هذه الكلمة.', correction: 'تصحيحًا',
     lTitle: (L, page) => `كلمات أمازيغية تبدأ بالحرف ${L}${page > 1 ? ` (صفحة ${page})` : ''} | قاموس Tachelhit 30`,
     lDesc: (L, total, page, pages) => `${total} كلمة أمازيغية تبدأ بالحرف ${L}، بحرف تيفيناغ وبالحروف اللاتينية، مع معانيها بالإنجليزية والفرنسية والعربية.${page > 1 ? ` صفحة ${page} من ${pages}.` : ''}`,

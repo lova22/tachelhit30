@@ -19,12 +19,12 @@ const AR = {
 const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = AR[t.id] || [t.name, t.level, t.blurb];
   return { id: t.id, name: f[0], level: f[1], blurb: f[2], n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad }; });
 const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'التشلحيت المنطوقة للسفر والحياة اليومية.',
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'تشلحيت المنطوقة للسفر والحياة اليومية.',
   provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
-<Base alts={altsFor('/learn/')} title="تعلّم التشلحيت: الدورات | Tachelhit 30"
-  description="التشلحيت المنطوقة من دليل المسافر إلى المتقدم. دروس قصيرة بالصوت وبطاقات مراجعة. والدروس مجانية."
+<Base alts={altsFor('/learn/')} title="تعلّم تشلحيت: الدورات | Tachelhit 30"
+  description="تشلحيت المنطوقة من دليل المسافر إلى المتقدم. دروس قصيرة بالصوت وبطاقات مراجعة. والدروس مجانية."
   breadcrumbs={[{ name: 'الدورات', path: '/ar/duroos/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>الدورات</h1>
   <p class="lead">دروس قصيرة مع تمارين ومراجعة متباعدة. كل الدروس مجانية في الوقت الحالي دون بطاقة مصرفية.</p></div>
@@ -37,12 +37,12 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   <h2>أي دورة تناسبك؟</h2>
   <ol class="steps">
     <li><b>سفر إلى المغرب</b><span>دليل المسافر: 10 دروس قصيرة من عبارات النجاة.</span></li>
-    <li><b>التحدث مع الناس يوميًا</b><span>التشلحيت المنطوقة، من المبتدئ إلى المتقدم، بالحروف اللاتينية.</span></li>
+    <li><b>التحدث مع الناس يوميًا</b><span>تشلحيت المنطوقة، من المبتدئ إلى المتقدم، بالحروف اللاتينية.</span></li>
     {SHOW_ACADEMY && <li><b>قراءة الأمازيغية وكتابتها</b><span>الأكاديمية: الأمازيغية المعيارية بحرف تيفيناغ، وفق نحو إركام.</span></li>}
     {SHOW_ACADEMY && <li><b>ناطق بالعربية، أمازيغية معيارية</b><span>الدورة الجسر، مشروحة بالعربية لمتكلمي الدارجة.</span></li>}
   </ol>
 
-  <h2>التشلحيت المنطوقة، بالحروف اللاتينية</h2>
+  <h2>تشلحيت المنطوقة، بالحروف اللاتينية</h2>
   <p class="sub">للسفر والحياة اليومية في جنوب المغرب. مبنية على كتاب <em>Tashlheet Textbook</em> لهيئة السلام الأمريكية في المغرب، مع شروح وتمارين أصلية.</p>
   <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
 

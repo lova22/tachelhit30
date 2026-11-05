@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import { altsFor } from '../../i18n/index.mjs';
 import { FEATURES } from '../../site.config.mjs';
 import { TURNSTILE_SITEKEY, LANGS, KINDS, MAX_CHARS, MAX_FILE_MB } from '../../translation.config.mjs';
-const LANG_AR = { tashelhit: 'التشلحيت', standard: 'الأمازيغية المعيارية', arabic: 'العربية', french: 'الفرنسية', english: 'الإنجليزية', other: 'أخرى (اذكرها في الملاحظات)' };
+const LANG_AR = { tashelhit: 'تشلحيت', standard: 'الأمازيغية المعيارية', arabic: 'العربية', french: 'الفرنسية', english: 'الإنجليزية', other: 'أخرى (اذكرها في الملاحظات)' };
 const KIND_AR = { text: 'نص قصير', document: 'وثيقة (ملف)', other: 'شيء آخر' };
 ---
-<Base alts={altsFor('/translation/')} title="ترجمة بشرية: التشلحيت والأمازيغية والعربية والفرنسية والإنجليزية | Tachelhit 30"
-  description="اطلب ترجمة بشرية بين التشلحيت والأمازيغية المعيارية والعربية والفرنسية والإنجليزية. كل ترجمة ينجزها شخص، لا آلة."
+<Base alts={altsFor('/translation/')} title="ترجمة بشرية: تشلحيت والأمازيغية والعربية والفرنسية والإنجليزية | Tachelhit 30"
+  description="اطلب ترجمة بشرية بين تشلحيت والأمازيغية المعيارية والعربية والفرنسية والإنجليزية. كل ترجمة ينجزها شخص، لا آلة."
   breadcrumbs={[{ name: 'الترجمة', path: '/ar/tarjama/' }]} noindex={!FEATURES.translation}>
   <div class="pagehead"><h1>الترجمة</h1>
-  <p class="lead">ترجمات بين التشلحيت والأمازيغية المعيارية والعربية والفرنسية والإنجليزية. يكتب كل ترجمة شخص. ولا نستعمل الترجمة الآلية أبدًا.</p></div>
+  <p class="lead">ترجمات بين تشلحيت والأمازيغية المعيارية والعربية والفرنسية والإنجليزية. يكتب كل ترجمة شخص. ولا نستعمل الترجمة الآلية أبدًا.</p></div>
   <div class="grid" style="margin-top:22px">
     <div class="card"><h3>أرسل نصك</h3><p>الصق نصًا قصيرًا أو أرفق وثيقة. اذكر اللغتين والغرض منها.</p></div>
     <div class="card"><h3>احصل على عرض سعر</h3><p>نقرؤه ونرد عليك بالبريد الإلكتروني خلال 3 أيام عمل بسعر وموعد تسليم. القرار لك؛ والطلب لا يكلّف شيئًا.</p></div>

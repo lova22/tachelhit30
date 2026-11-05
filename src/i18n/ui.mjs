@@ -16,7 +16,7 @@ export const UI = {
     skip: 'انتقل إلى المحتوى', home: 'الرئيسية', homeLabel: 'الرئيسية', theme: 'التبديل بين الوضع الفاتح والداكن', menu: 'القائمة', main: 'الرئيسية', language: 'اللغة',
     nav: { courses: 'الدورات', dictionary: 'القاموس', tools: 'أدوات مجانية', tutoring: 'دروس خصوصية', translation: 'الترجمة', about: 'من نحن' },
     signin: 'تسجيل الدخول', start: 'ابدأ مجانًا', myspace: 'فضائي', manage: 'الإدارة',
-    f: { tagline: 'تعلّم التشلحيت بدروس صوتية قصيرة وقاموس بحرف تيفيناغ وأدوات مجانية.', learn: 'تعلّم', openCourse: 'افتح الدورة', courses: 'الدورات', alphabet: 'أبجدية تيفيناغ', tools: 'أدوات مجانية', dictionary: 'القاموس الأمازيغي', keyboard: 'لوحة مفاتيح تيفيناغ', converter: 'من اللاتينية إلى تيفيناغ', services: 'الخدمات', lessons: 'دروس عبر الإنترنت', translation: 'الترجمة', about: 'من نحن', aboutLink: 'من نحن', contact: 'اتصل بنا', terms: 'شروط الاستخدام', refunds: 'سياسة الاسترجاع', privacy: 'سياسة الخصوصية', fine: 'مشروع مستقل.' },
+    f: { tagline: 'تعلّم تشلحيت بدروس صوتية قصيرة وقاموس بحرف تيفيناغ وأدوات مجانية.', learn: 'تعلّم', openCourse: 'افتح الدورة', courses: 'الدورات', alphabet: 'أبجدية تيفيناغ', tools: 'أدوات مجانية', dictionary: 'القاموس الأمازيغي', keyboard: 'لوحة مفاتيح تيفيناغ', converter: 'من اللاتينية إلى تيفيناغ', services: 'الخدمات', lessons: 'دروس عبر الإنترنت', translation: 'الترجمة', about: 'من نحن', aboutLink: 'من نحن', contact: 'اتصل بنا', terms: 'شروط الاستخدام', refunds: 'سياسة الاسترجاع', privacy: 'سياسة الخصوصية', fine: 'مشروع مستقل.' },
   },
 };
 export const ui = lang => UI[lang] || UI.en;
