@@ -2,7 +2,7 @@
 import { LANGS, DL, wordPath, letterPath, themePath } from '../../_lib/dict-i18n.js';
 import { INDEXABLE_SQL, SITEMAP_CHUNK, LETTERS, PER_PAGE, letterDb, THEME } from '../../_lib/dict-page.js';
 const xml = u => `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`;
-const H = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' };
+const H = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400, s-maxage=86400' };
 // One <url> per version of a page, each listing all versions (en, fr, ar + x-default) as hreflang alternates.
 const alts = (origin, make, suffix = '') => LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${DL[l].html}" href="${origin}${make(l)}${suffix}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${make('en')}${suffix}"/>`;
 const urls = (origin, make, suffix, lastmod) => LANGS.map(l => `<url><loc>${origin}${make(l)}${suffix}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alts(origin, make, suffix)}</url>`).join('');

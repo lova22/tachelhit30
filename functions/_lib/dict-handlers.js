@@ -82,7 +82,7 @@ ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
 <p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
 </article>`;
     const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1;
-    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug)), path: wordPath(lang, slug), noindex, maxAge: 600, lang });
+    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug)), path: wordPath(lang, slug), noindex, maxAge: 86400, lang });
   });
 }
 
