@@ -1,7 +1,48 @@
+# Search engines and AI assistants that cite their sources may read everything public.
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /manage/
+
+# Crawlers that collect text only to train AI models are not allowed.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+# AI search and answer assistants that link back to the source stay allowed
+# (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User): they follow the * rules above.
 
 Sitemap: https://azulamazigh.com/sitemap-index.xml
 Sitemap: https://azulamazigh.com/sitemap-dictionary.xml
