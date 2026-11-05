@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadContent } from '../../lib/content.mjs';
-import { SITE_URL } from '../../site.config.mjs';
+import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
 import { altsFor, lp } from '../../i18n/index.mjs';
 const { TRACKS, LESSONS } = loadContent();
 // Arabic labels for the tracks. The lessons themselves are still in English until they are translated (see DECISIONS.md).
@@ -16,19 +16,19 @@ const AR = {
   sa4: ['الجملة', 'أكاديمي B2', 'حروف الجر والظروف، والنفي والاستفهام، والجمل الموصولة، والتركيز، والجمل التابعة.'],
   sd: ['الجسر عبر الدارجة', 'جسر · A0–A2', 'مشروح بالعربية لمتكلمي الدارجة المغربية.'],
 };
-const rows = TRACKS.map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = AR[t.id] || [t.name, t.level, t.blurb];
+const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = AR[t.id] || [t.name, t.level, t.blurb];
   return { id: t.id, name: f[0], level: f[1], blurb: f[2], n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad }; });
 const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'التشلحيت المنطوقة للسفر والحياة اليومية، والأمازيغية المعيارية (إركام) بحرف تيفيناغ.',
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'التشلحيت المنطوقة للسفر والحياة اليومية.',
   provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
-<Base alts={altsFor('/learn/')} title="تعلّم التشلحيت والأمازيغية المعيارية: الدورات | Tachelhit 30"
-  description="التشلحيت المنطوقة من دليل المسافر إلى المتقدم، والأمازيغية المعيارية بحرف تيفيناغ وفق نحو إركام. دروس قصيرة بالصوت وبطاقات مراجعة. والدروس مجانية."
+<Base alts={altsFor('/learn/')} title="تعلّم التشلحيت: الدورات | Tachelhit 30"
+  description="التشلحيت المنطوقة من دليل المسافر إلى المتقدم. دروس قصيرة بالصوت وبطاقات مراجعة. والدروس مجانية."
   breadcrumbs={[{ name: 'الدورات', path: '/ar/duroos/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>الدورات</h1>
   <p class="lead">دروس قصيرة مع تمارين ومراجعة متباعدة. كل الدروس مجانية في الوقت الحالي دون بطاقة مصرفية.</p></div>
-  <div class="note">شروح الدروس حاليًا بالإنجليزية؛ ونسختها العربية قيد الإعداد.</div>
+  <div class="note">شروح الدروس بالعربية الفصحى.</div>
   <div class="hero">
     <a class="btn btn-primary btn-lg" href="/?lang=ar">ابدأ مجانًا</a>
     <a class="btn btn-lg" href={lp('ar', '/tools/alphabet/')}>مجانًا: أبجدية تيفيناغ</a>
@@ -38,17 +38,19 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   <ol class="steps">
     <li><b>سفر إلى المغرب</b><span>دليل المسافر: 10 دروس قصيرة من عبارات النجاة.</span></li>
     <li><b>التحدث مع الناس يوميًا</b><span>التشلحيت المنطوقة، من المبتدئ إلى المتقدم، بالحروف اللاتينية.</span></li>
-    <li><b>قراءة الأمازيغية وكتابتها</b><span>الأكاديمية: الأمازيغية المعيارية بحرف تيفيناغ، وفق نحو إركام.</span></li>
-    <li><b>ناطق بالعربية، أمازيغية معيارية</b><span>الدورة الجسر، مشروحة بالعربية لمتكلمي الدارجة.</span></li>
+    {SHOW_ACADEMY && <li><b>قراءة الأمازيغية وكتابتها</b><span>الأكاديمية: الأمازيغية المعيارية بحرف تيفيناغ، وفق نحو إركام.</span></li>}
+    {SHOW_ACADEMY && <li><b>ناطق بالعربية، أمازيغية معيارية</b><span>الدورة الجسر، مشروحة بالعربية لمتكلمي الدارجة.</span></li>}
   </ol>
 
   <h2>التشلحيت المنطوقة، بالحروف اللاتينية</h2>
   <p class="sub">للسفر والحياة اليومية في جنوب المغرب. مبنية على كتاب <em>Tashlheet Textbook</em> لهيئة السلام الأمريكية في المغرب، مع شروح وتمارين أصلية.</p>
   <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
 
+  {SHOW_ACADEMY && <>
   <h2>الأمازيغية المعيارية، بحرف تيفيناغ</h2>
   <p class="sub">اللغة الموحَّدة المدرَّسة في المدارس المغربية، مكتوبة بتيفيناغ-إركام. تتبع بنية نحو إركام مع شروح أصلية.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">الأكاديمية</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">الأكاديمية</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} درسًا{r.free > 0 && <> · {r.free} مجانية</>}
+  </>}</p><div class="cta"><a class="btn btn-block" href="/?lang=ar">{r.free > 0 ? 'جرّب الدروس المجانية' : 'ابدأ هذه الدورة'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>لمتكلمي الدارجة المغربية</h2>

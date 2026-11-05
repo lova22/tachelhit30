@@ -1,19 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadContent } from '../lib/content.mjs';
-import { SITE_URL } from '../site.config.mjs';
+import { SITE_URL, SHOW_ACADEMY } from '../site.config.mjs';
 const { TRACKS, LESSONS } = loadContent();
-const rows = TRACKS.map(t => {
+const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => {
   const ls = LESSONS.filter(l => l.track === t.id);
   return { id: t.id, name: t.acad ? t.short || t.name : t.name, level: t.level, blurb: t.blurb, n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad };
 });
 const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Spoken Tashelhit for travel and daily life, and Standard Amazigh (IRCAM) with Tifinagh.',
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Spoken Tashelhit for travel and daily life.',
   provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
-<Base title="Learn Tashelhit and Standard Amazigh: courses | Tachelhit 30"
-  description="Spoken Tashelhit from Tourist Express to Advanced, and Standard Amazigh in Tifinagh with IRCAM grammar. Short lessons with audio and review cards. Free to learn."
+<Base title="Learn Tashelhit: courses | Tachelhit 30"
+  description="Spoken Tashelhit from Tourist Express to Advanced. Short lessons with audio and review cards. Free to learn."
   breadcrumbs={[{ name: 'Courses', path: '/learn/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Courses</h1>
   <p class="lead">Short lessons with exercises and spaced-repetition review. Every lesson is free for now, no card needed.</p></div>
@@ -26,17 +26,19 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   <ol class="steps">
     <li><b>Travelling to Morocco</b><span>Tourist Express: 10 short lessons of survival phrases.</span></li>
     <li><b>Speaking with people day to day</b><span>Spoken Tashelhit, Beginner to Advanced, in Latin letters.</span></li>
-    <li><b>Reading and writing Amazigh</b><span>The Academy: Standard Amazigh in Tifinagh, following IRCAM grammar.</span></li>
-    <li><b>Arabic speaker, Standard Amazigh</b><span>The bridge course, explained in Arabic for Darija speakers.</span></li>
+    {SHOW_ACADEMY && <li><b>Reading and writing Amazigh</b><span>The Academy: Standard Amazigh in Tifinagh, following IRCAM grammar.</span></li>}
+    {SHOW_ACADEMY && <li><b>Arabic speaker, Standard Amazigh</b><span>The bridge course, explained in Arabic for Darija speakers.</span></li>}
   </ol>
 
   <h2>Spoken Tashelhit, in Latin letters</h2>
   <p class="sub">For travel and daily life in southern Morocco. Based on the Peace Corps Morocco <em>Tashlheet Textbook</em> with original explanations and exercises.</p>
   <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lessons{r.free > 0 && <> · {r.free} free</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Try the free lessons' : 'Open in the course'}</a></div></div>)}</div>
 
+  {SHOW_ACADEMY && <>
   <h2>Standard Amazigh, in Tifinagh</h2>
   <p class="sub">The standardised language taught in Moroccan schools, written in Tifinagh-IRCAM. Follows the structure of IRCAM's grammar with original explanations.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lessons{r.free > 0 && <> · {r.free} free</>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Try the free lessons' : 'Open in the course'}</a></div></div>)}</div>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academy</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lessons{r.free > 0 && <> · {r.free} free</>}
+  </>}</p><div class="cta"><a class="btn btn-block" href="/">{r.free > 0 ? 'Try the free lessons' : 'Open in the course'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>For Moroccan Arabic speakers</h2>

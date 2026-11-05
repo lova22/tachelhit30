@@ -2,6 +2,8 @@
 // After buying the domain: set SITE_URL, rebuild, and update public/robots.txt (the Sitemap line).
 export const SITE_URL = 'https://azulamazigh.com';
 export const SITE_NAME = 'Tachelhit 30';
+// Standard Amazigh Academy + Darija bridge: hidden for now. Set true here AND in app/src/core.js (SHOW_ACADEMY) to bring them back.
+export const SHOW_ACADEMY = false;
 export const CONTACT_EMAIL = 'rachidelaouad@gmail.com';
 
 // Services switch on here when they are ready. A switched-off service is not shown in the menu and has no page.

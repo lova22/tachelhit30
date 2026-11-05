@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadContent } from '../../lib/content.mjs';
-import { SITE_URL } from '../../site.config.mjs';
+import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
 import { altsFor, lp } from '../../i18n/index.mjs';
 const { TRACKS, LESSONS } = loadContent();
 // French labels for the tracks. The lessons themselves are still in English until they are translated (see DECISIONS.md).
@@ -16,19 +16,19 @@ const FR = {
   sa4: ['La phrase', 'Académique B2', 'Prépositions, adverbes, négation et questions, propositions relatives, focalisation et subordonnées.'],
   sd: ['Passerelle par le darija', 'Passerelle · A0–A2', 'Expliqué en arabe pour les locuteurs de l’arabe marocain.'],
 };
-const rows = TRACKS.map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = FR[t.id] || [t.name, t.level, t.blurb];
+const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = FR[t.id] || [t.name, t.level, t.blurb];
   return { id: t.id, name: f[0], level: f[1], blurb: f[2], n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad }; });
 const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne, et amazighe standard (IRCAM) avec le tifinagh.',
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne.',
   provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
-<Base alts={altsFor('/learn/')} title="Apprendre le tachelhit et l’amazighe standard : cours | Tachelhit 30"
-  description="Tachelhit parlé, du Guide du Voyageur à Avancé, et amazighe standard en tifinagh avec la grammaire de l’IRCAM. Leçons courtes avec audio et cartes de révision. Le tout gratuit."
+<Base alts={altsFor('/learn/')} title="Apprendre le tachelhit : cours | Tachelhit 30"
+  description="Tachelhit parlé, du Guide du Voyageur à Avancé. Leçons courtes avec audio et cartes de révision. Le tout gratuit."
   breadcrumbs={[{ name: 'Cours', path: '/fr/cours/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Cours</h1>
   <p class="lead">Des leçons courtes avec exercices et révision espacée. Toutes les leçons sont gratuites pour le moment, sans carte bancaire.</p></div>
-  <div class="note">Les leçons sont pour l’instant expliquées en anglais ; leur version française est en préparation.</div>
+  <div class="note">Les leçons sont expliquées en français.</div>
   <div class="hero">
     <a class="btn btn-primary btn-lg" href="/?lang=fr">Commencer gratuitement</a>
     <a class="btn btn-lg" href={lp('fr', '/tools/alphabet/')}>Gratuit : alphabet tifinagh</a>
@@ -38,17 +38,19 @@ const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tac
   <ol class="steps">
     <li><b>Voyage au Maroc</b><span>Guide du Voyageur : 10 leçons courtes de phrases de survie.</span></li>
     <li><b>Parler avec les gens au quotidien</b><span>Tachelhit parlé, de Débutant à Avancé, en lettres latines.</span></li>
-    <li><b>Lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>
-    <li><b>Arabophone, amazighe standard</b><span>Le cours passerelle, expliqué en arabe pour les locuteurs du darija.</span></li>
+    {SHOW_ACADEMY && <li><b>Lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>}
+    {SHOW_ACADEMY && <li><b>Arabophone, amazighe standard</b><span>Le cours passerelle, expliqué en arabe pour les locuteurs du darija.</span></li>}
   </ol>
 
   <h2>Tachelhit parlé, en lettres latines</h2>
   <p class="sub">Pour le voyage et la vie quotidienne dans le sud du Maroc. D’après le manuel <em>Tashlheet Textbook</em> du Peace Corps Maroc, avec des explications et des exercices originaux.</p>
   <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=fr">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
 
+  {SHOW_ACADEMY && <>
   <h2>Amazighe standard, en tifinagh</h2>
   <p class="sub">La langue standardisée enseignée dans les écoles marocaines, écrite en tifinagh-IRCAM. Suit la structure de la grammaire de l’IRCAM avec des explications originales.</p>
-  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=fr">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Académie</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} leçons{r.free > 0 && <> · {r.free} gratuites</>}
+  </>}</p><div class="cta"><a class="btn btn-block" href="/?lang=fr">{r.free > 0 ? 'Essayer les leçons gratuites' : 'Commencer ce cours'}</a></div></div>)}</div>
 
   {bridge.length > 0 && <>
     <h2>Pour les arabophones marocains</h2>

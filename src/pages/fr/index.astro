@@ -1,15 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SITE_URL } from '../../site.config.mjs';
+import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
 import { altsFor, lp } from '../../i18n/index.mjs';
 const L = p => lp('fr', p);
 const faq = [
-  ['Le cours est-il gratuit ?', 'Oui. Toutes les leçons, la bibliothèque de grammaire et le laboratoire des verbes sont gratuits pour le moment, sans carte bancaire.'],
-  ['Le tachelhit est-il la même chose que l’amazighe standard ?', 'Non. Le tachelhit est la langue parlée du sud du Maroc, et le cours oral enseigne comment les gens parlent vraiment. L’amazighe standard est la forme standardisée enseignée dans les écoles marocaines et utilisée à l’écrit, en tifinagh. L’Académie l’enseigne.'],
-  ['Faut-il connaître l’arabe ?', 'Non. Les leçons sont expliquées en français. Le cours passerelle est en arabe, pour les personnes qui parlent déjà l’arabe marocain (darija).'],
-  ['Sur quoi reposent les leçons ?', 'Le cours oral suit le manuel Tashlheet Textbook du Peace Corps Maroc (2011). L’Académie suit La nouvelle grammaire de l’amazighe de l’IRCAM (2008), avec des explications rédigées pour ce cours.'],
+  ['Le cours est-il gratuit ?', 'Oui. Toutes les leçons sont gratuites pour le moment, sans carte bancaire.'],
+  ['Est-ce le tachelhit que l’on parle au Maroc ?', 'Oui. Les leçons enseignent le tachelhit parlé au quotidien, la langue amazighe du Souss, du Haut Atlas et de l’Anti-Atlas, telle que les gens la disent vraiment.'],
+  ['Faut-il connaître l’arabe ?', 'Non. Les leçons sont expliquées en français : aucune connaissance de l’arabe n’est nécessaire.'],
+  ['Sur quoi reposent les leçons ?', 'Les leçons suivent le manuel Tashlheet Textbook du Peace Corps Maroc (2011).'],
 ];
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne, et amazighe standard (IRCAM) avec le tifinagh.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'] };
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'] };
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const tools = [
   ['/tools/alphabet/', 'Alphabet tifinagh', 'Les 33 lettres avec leurs sons latins.', 'letters'],
@@ -18,11 +18,11 @@ const tools = [
   ['/dictionary/', 'Dictionnaire amazigh', 'Plus de 17 000 mots en tifinagh, avec le français, l’arabe et l’anglais.', 'search'],
 ];
 ---
-<Base alts={altsFor('/')} title="Apprendre le tachelhit et l’amazighe standard en ligne | Tachelhit 30"
-  description="Cours de tachelhit parlé et d’amazighe standard (tifinagh) : leçons courtes avec audio, révision espacée, dictionnaire et outils gratuits. Gratuit." jsonld={[course, faqLd]}>
+<Base alts={altsFor('/')} title="Apprendre le tachelhit en ligne | Tachelhit 30"
+  description="Cours de tachelhit parlé : leçons courtes avec audio, révision espacée, dictionnaire et outils gratuits. Gratuit." jsonld={[course, faqLd]}>
   <div class="pagehead">
     <h1>Parlez le tachelhit. Lisez le tifinagh.</h1>
-    <p class="lead">Des leçons courtes avec audio, des exercices et une révision espacée pour garder les phrases en mémoire. Pour voyager au Maroc, parler avec les gens ou apprendre l’amazighe standard.</p>
+    <p class="lead">Des leçons courtes avec audio, des exercices et une révision espacée pour garder les phrases en mémoire. Pour voyager au Maroc et parler avec les gens.</p>
   </div>
   <div class="hero">
     <a class="btn btn-primary btn-lg" href="/?signup=1&lang=fr">Commencer gratuitement</a>
@@ -34,8 +34,8 @@ const tools = [
   <ol class="steps">
     <li><b>Je voyage au Maroc</b><span>Guide du Voyageur : 10 leçons de phrases de survie, 5 minutes chacune.</span></li>
     <li><b>Je veux parler avec les gens</b><span>Tachelhit parlé, de Débutant (A1) à Avancé (B1), en lettres latines.</span></li>
-    <li><b>Je veux lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>
-    <li><b>Je parle l’arabe marocain</b><span>Le cours passerelle, expliqué en arabe.</span></li>
+    {SHOW_ACADEMY && <li><b>Je veux lire et écrire l’amazigh</b><span>L’Académie : amazighe standard en tifinagh, selon la grammaire de l’IRCAM.</span></li>}
+    {SHOW_ACADEMY && <li><b>Je parle l’arabe marocain</b><span>Le cours passerelle, expliqué en arabe.</span></li>}
   </ol>
 
   <h2>Comment se déroule une leçon</h2>
@@ -47,11 +47,10 @@ const tools = [
     <li><b>Dites-le</b><span>Répétez à voix haute et évaluez-vous.</span></li>
     <li><b>Culture et mission</b><span>La note culturelle du manuel, puis une vraie tâche pour aujourd’hui.</span></li>
   </ol>
-  <p class="muted">Les explications des leçons sont en français ; seul le cours passerelle (12 leçons) est expliqué en arabe, pour les personnes qui parlent la darija.</p>
 
   <h2>Gratuit</h2>
   <div class="grid">
-    <div class="card"><h3>Tout est gratuit</h3><p>Toutes les leçons, la bibliothèque de grammaire et le laboratoire des verbes sont gratuits pour le moment. Sans carte bancaire.</p></div>
+    <div class="card"><h3>Tout est gratuit</h3><p>Toutes les leçons sont gratuites pour le moment. Sans carte bancaire.</p></div>
   </div>
 
   <h2>Outils gratuits</h2>

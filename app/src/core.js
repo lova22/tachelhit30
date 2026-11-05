@@ -5,10 +5,17 @@ function fresh(){return {user:null,plan:null,progress:{},cards:{},xp:0,streak:{n
   role:'learner',lpage:'home',tpage:'overview',receipts:[],certs:{},activity:{},edits:{},status:{},audioNames:{},welcomed:false,goal:0,placed:null,freeIds:null,editId:'t1',ttrack:'all',acad:null,vlab:'ini',gopen:'g1'};}
 /* FREE_MODE: everything is open and no price is shown. Set to false (here AND in functions/_lib/free-mode.js) to bring plans and prices back. */
 var FREE_MODE=true;
+/* SHOW_ACADEMY: false hides the Standard Amazigh Academy (sa1-sa4, grammar, verb lab) and the Darija bridge (sd). Nothing is deleted; set to true to bring them back. */
+var SHOW_ACADEMY=false;
+if(!SHOW_ACADEMY){for(var hi=TRACKS.length-1;hi>=0;hi--){if(TRACKS[hi].acad)TRACKS.splice(hi,1);}
+  for(var hj=LESSONS.length-1;hj>=0;hj--){var hk=LESSONS[hj].track;if(hk==='sd'||/^sa/.test(hk))LESSONS.splice(hj,1);}
+  GRAMMAR.length=0;VERBS.length=0;}
 var S=store.get('state',null)||fresh();
 freeAccess();
 var F=fresh();for(var fk in F){if(!(fk in S))S[fk]=F[fk];}
 S.view=S.user?'app':'landing';
+if(!trackOf(S.track))S.track='tourist';
+if(!SHOW_ACADEMY&&(S.lpage==='grammar'||S.lpage==='verbs'))S.lpage='home';
 function save(){var c={};for(var k in S){if(k!=='view')c[k]=S[k];}store.set('state',c);if(typeof queueState==='function')queueState();}
 var NOCOLLECT=false; /* editor: skip re-reading the (stale) form once after add/move/remove */
 var AUD={}; /* audio URLs: blob URLs (this tab) or /api/audio/<key> (server) */
