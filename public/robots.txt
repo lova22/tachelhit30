@@ -1,9 +1,9 @@
-# Search engines and AI assistants that cite their sources may read everything public.
+﻿# Search engines and AI assistants that cite their sources may read everything public.
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /manage/
-
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 # Crawlers that collect text only to train AI models are not allowed.
 User-agent: GPTBot
 Disallow: /
