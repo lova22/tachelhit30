@@ -11,5 +11,11 @@ export async function onRequestGet({ request, env }) {
   for (const r of rows) { const k = partKey(r.letter); byKey[k] = byKey[k] || { n: 0, u: 0 }; byKey[k].n += r.n; byKey[k].u = Math.max(byKey[k].u, r.u); }
   const items = [`<sitemap><loc>${origin}/sitemaps/dictionary/hubs.xml</loc></sitemap>`];
   for (const k of Object.keys(byKey).sort()) for (let i = 1; i <= Math.ceil(byKey[k].n / SITEMAP_CHUNK); i++) items.push(`<sitemap><loc>${origin}/sitemaps/dictionary/${k}-${i}.xml</loc><lastmod>${new Date(byKey[k].u).toISOString().slice(0, 10)}</lastmod></sitemap>`);
+  if (env.REVERSE_PAGES === '1') {
+    try {
+      const c = (await env.DB.prepare('SELECT COUNT(*) n FROM (SELECT 1 FROM dictionary_terms GROUP BY lang, term)').first()).n;
+      for (let i = 1; i <= Math.ceil(c / SITEMAP_CHUNK); i++) items.push(`<sitemap><loc>${origin}/sitemaps/dictionary/terms-${i}.xml</loc></sitemap>`);
+    } catch {}
+  }
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items.join('')}</sitemapindex>`, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400, s-maxage=86400' } });
 }

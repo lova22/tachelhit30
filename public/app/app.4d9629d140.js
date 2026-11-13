@@ -207,6 +207,9 @@ function isFree(L){return freeIds().indexOf(L.id)>-1;}
 function unlocked(L){if(FREE_MODE||isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
 /* Which tracks the learner sees: only what they own. A free-preview learner (owns nothing) sees the tracks that have free lessons. */
 var PCARDS=[['t1','s-salamu εalaykum','Peace be upon you (hello)'],['t2','isminu ...','My name is ...'],['t3','ur fhmġ','I don’t understand'],['t4','εšra','Ten'],['t5','taqrεit n waman','A bottle of water'],['t6','iġla bzzaf','It’s too expensive'],['t7','sir nišan','Go straight'],['t8','l-kas n watay s n-nεnaε','A glass of mint tea'],['t9','bdd ġid εafak','Stop here, please'],['t10','is darun kra n l-bit?','Do you have a room?']];
+var LIMG={t1:1,t2:1,t3:1,t4:1,t5:1,t6:1,t7:1,t8:1,t9:1,t10:1}; /* lessons that have an illustration in /illus/<id>.svg; add ids here when new artwork is added */
+function pinUrl(c){var u='https://azulamazigh.com/',d='Say "'+c[1]+'" ('+c[2]+') in Tashelhit, the Amazigh language of Souss, Morocco. Free lessons with audio. #Tashelhit #Amazigh #Morocco #LearnLanguages #TravelMorocco';return 'https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(u+'app/#phrases')+'&media='+encodeURIComponent(u+'pins/'+c[0]+'.png')+'&description='+encodeURIComponent(d);}
+function limg(L,cls){return L&&LIMG[L.id]?'<img class="'+cls+'" src="/illus/'+L.id+'.svg" alt="" width="480" height="320" loading="lazy">':'';}
 var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free"); not saved */
 function ownedTrack(t){if(FREE_MODE)return true;return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;
@@ -346,7 +349,7 @@ function vLanding(){
 
   '<section class="lp-sec" id="courses" aria-labelledby="h-courses"><div class="wrap"><div class="lp-shead"><h2 id="h-courses">Spoken Tashelhit: four levels</h2><button class="btn btn-sm" data-act="scroll" data-to="syllabus">All '+commCount()+' lessons</button></div><div class="lp-ladder" id="tracks">'+ladder+'</div></div></section>'+
 
-  '<section class="lp-sec" id="phrases" aria-labelledby="h-cards"><div class="wrap"><h2 id="h-cards">Ten situations, ten phrases for your trip</h2><p class="lead">One phrase from each Tourist Express lesson, as people say it in Souss.</p><div class="lp-cards">'+PCARDS.map(function(c,i){return '<article class="pcard"><img src="/illus/'+c[0]+'.svg" alt="" width="480" height="320" loading="lazy"><div class="pc-b"><span class="pc-n">'+(i+1)+'</span><b class="pc-l" dir="ltr">'+esc(c[1])+'</b>'+(S.script==='tifinagh'?'<span class="pc-t tif" lang="zgh">'+esc(toTif(c[1]))+'</span>':'')+'<span class="pc-e">'+esc(c[2])+'</span></div></article>';}).join('')+'</div></div></section>'+
+  '<section class="lp-sec" id="phrases" aria-labelledby="h-cards"><div class="wrap"><h2 id="h-cards">Ten situations, ten phrases for your trip</h2><p class="lead">One phrase from each Tourist Express lesson, as people say it in Souss.</p><div class="lp-cards">'+PCARDS.map(function(c,i){return '<article class="pcard"><img src="/illus/'+c[0]+'.svg" alt="" width="480" height="320" loading="lazy"><div class="pc-b"><span class="pc-n">'+(i+1)+'</span><b class="pc-l" dir="ltr">'+esc(c[1])+'</b>'+(S.script==='tifinagh'?'<span class="pc-t tif" lang="zgh">'+esc(toTif(c[1]))+'</span>':'')+'<span class="pc-e">'+esc(c[2])+'</span><a class="pc-pin" href="'+pinUrl(c)+'" target="_blank" rel="noopener" aria-label="Save to Pinterest: '+esc(c[1])+'">'+icn('pin')+'<span>Pin</span></a></div></article>';}).join('')+'</div></div></section>'+
   '<section class="lp-sec" aria-labelledby="h-prev"><div class="wrap lp-prev"><div><h2 id="h-prev">A clear path, lesson by lesson</h2><p class="lead">Each lesson takes about five minutes. You always see where you are, and hard phrases come back for review.</p><ol class="lp-flow">'+flow+'</ol></div>'+
   '<div class="card lp-plist" aria-label="Preview of the Tourist Express lessons"><div class="lp-ph"><b>Tourist Express</b><span class="pill blue">Preview</span></div>'+prev+'</div></div></section>'+
 
@@ -447,7 +450,7 @@ function lWords(){
     var bars='';for(var i=1;i<=5;i++)bars+='<i class="'+(i<=c.box?'on':'')+'"></i>';
     var due=c.due<=now?'<span class="pill warn">Due now</span>':'<span class="src">in '+Math.max(1,Math.round((c.due-now)/86400000))+' d</span>';
     var hay=(v[0]+' '+v[1]+' '+L.title).toLowerCase();
-    return '<tr data-hay="'+esc(hay)+'" data-track="'+L.track+'"><td class="wrap"><b>'+(L.letters?'<span class="big-glyph" style="font-size:1.6rem">'+v[1]+'</span>':ts(v[0]))+'</b></td><td class="wrap">'+esc(L.letters?'sound “'+v[0]+'”':v[1])+'</td><td>'+playBtn(k)+'</td><td><span class="strength" title="Box '+c.box+' of 5">'+bars+'</span></td><td>'+due+'</td><td class="wrap src">'+esc(L.title)+'</td></tr>';}).join('');ACAD=false;
+    return '<tr data-hay="'+esc(hay)+'" data-track="'+L.track+'"><td class="wrap"><b>'+(L.letters?'<span class="big-glyph" style="font-size:1.6rem">'+v[1]+'</span>':ts(v[0]))+'</b></td><td class="wrap">'+esc(L.letters?'sound “'+v[0]+'”':v[1])+'</td><td>'+playBtn(k)+'</td><td><span class="strength" title="Box '+c.box+' of 5">'+bars+'</span></td><td>'+due+'</td><td class="wrap src">'+limg(L,'wthumb')+esc(L.title)+'</td></tr>';}).join('');ACAD=false;
   var chips='<div class="chips"><button class="chip" data-act="wfilter" data-v="all" aria-pressed="true">All</button>'+TRACKS.filter(function(t){return keys.some(function(k){return itemOf(k).L.track===t.id;});}).map(function(t){return '<button class="chip" data-act="wfilter" data-v="'+t.id+'" aria-pressed="false">'+esc(t.acad?t.short:t.name)+'</button>';}).join('')+'</div>';
   return '<div class="ph"><div class="t"><h1>Your phrase bank</h1></div><button class="btn btn-primary" data-act="review">Review due phrases</button></div>'+
    '<div class="card row"><span class="muted" style="flex:1;min-width:180px">Take your phrases with you:</span><button class="btn btn-sm" data-act="wexport" data-v="csv">Excel / CSV</button><button class="btn btn-sm" data-act="wexport" data-v="anki">Anki file</button><button class="btn btn-sm" data-act="wexport" data-v="print">Print / PDF</button></div>'+
@@ -683,6 +686,7 @@ function vLesson(){
   if(P.done)return head+'<div class="stage">'+vDone()+'</div>';
   var s=STEPS[P.step],body='',nav='';
   var eyebrow='<div>'+(P.preview?'<span class="pill gold" style="margin-bottom:6px">Manager preview</span><br>':'')+'<span class="eyebrow">'+esc(trackOf(L.track).name)+' · '+tx('Lesson ','الدرس ')+L.n+' · '+(AR?STEPNAME_AR[s]:(ACAD&&s==='culture'?'Usage note':STEPNAME[s]))+'</span><h2 style="margin-top:6px">'+esc(L.title)+'</h2><span class="src">'+srcName(L.track)+(AR?'':', pp. '+esc(L.pages))+'</span></div>';
+  if(s==='scene')eyebrow=limg(L,'l-hero')+eyebrow;
   if(s==='scene'){
     body='<div class="card">'+L.scene.map(function(l){
       if(!l[0])return '<div class="line"><div class="lnote">'+esc(l[1])+'</div></div>';
@@ -775,7 +779,7 @@ function vReview(){
   var k=R.q[R.i],it=itemOf(k),v=it.v,c=S.cards[k],L=it.L;ACAD=isAcad(L.track);AR=isAr(L.track);
   var front=L.letters?'<div class="big-glyph" style="font-size:3.4rem">'+v[1]+'</div>':'<div class="say" style="font-size:1.7rem">'+esc(v[1])+'</div>';
   var back=L.letters?'<div class="say">'+esc(snd(v))+'</div>':'<div class="say" style="font-size:2rem">'+ts(v[0])+'</div>';
-  return head+'<div class="stage"><div class="muted" style="font-weight:600">'+(R.practice?'Practice mode · ':'')+'Card '+(R.i+1)+' of '+R.q.length+' · '+esc(L.title)+'</div><div class="card stack big">'+
+  return head+'<div class="stage"><div class="muted" style="font-weight:600">'+(R.practice?'Practice mode · ':'')+'Card '+(R.i+1)+' of '+R.q.length+' · '+esc(L.title)+'</div><div class="card stack big">'+limg(L,'fc-img')+
     '<span class="eyebrow">Box '+c.box+' of 5</span>'+front+(R.show?'<div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">'+back+playBtn(k)+'</div>':'')+'</div>'+
     (R.show?'<div class="nav"><button class="btn btn-lg" data-act="grade" data-v="again">'+tx('Again','أعد')+'</button><button class="btn btn-primary btn-lg" data-act="grade" data-v="good">'+tx('Got it','فهمتها')+'</button></div>':'<div class="nav"><span></span><button class="btn btn-primary btn-lg" data-act="reveal">'+tx('Show answer','أظهر الجواب')+'</button></div>')+'</div>';
 }

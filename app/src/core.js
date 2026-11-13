@@ -142,6 +142,9 @@ function isFree(L){return freeIds().indexOf(L.id)>-1;}
 function unlocked(L){if(FREE_MODE||isFree(L))return true;if(isAcad(L.track))return !!S.acad;if(!S.plan)return false;return PLANS[S.plan].covers.indexOf(L.track)>-1;}
 /* Which tracks the learner sees: only what they own. A free-preview learner (owns nothing) sees the tracks that have free lessons. */
 var PCARDS=[['t1','s-salamu εalaykum','Peace be upon you (hello)'],['t2','isminu ...','My name is ...'],['t3','ur fhmġ','I don’t understand'],['t4','εšra','Ten'],['t5','taqrεit n waman','A bottle of water'],['t6','iġla bzzaf','It’s too expensive'],['t7','sir nišan','Go straight'],['t8','l-kas n watay s n-nεnaε','A glass of mint tea'],['t9','bdd ġid εafak','Stop here, please'],['t10','is darun kra n l-bit?','Do you have a room?']];
+var LIMG={t1:1,t2:1,t3:1,t4:1,t5:1,t6:1,t7:1,t8:1,t9:1,t10:1}; /* lessons that have an illustration in /illus/<id>.svg; add ids here when new artwork is added */
+function pinUrl(c){var u='https://azulamazigh.com/',d='Say "'+c[1]+'" ('+c[2]+') in Tashelhit, the Amazigh language of Souss, Morocco. Free lessons with audio. #Tashelhit #Amazigh #Morocco #LearnLanguages #TravelMorocco';return 'https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(u+'app/#phrases')+'&media='+encodeURIComponent(u+'pins/'+c[0]+'.png')+'&description='+encodeURIComponent(d);}
+function limg(L,cls){return L&&LIMG[L.id]?'<img class="'+cls+'" src="/illus/'+L.id+'.svg" alt="" width="480" height="320" loading="lazy">':'';}
 var PICK=null; /* track the learner opened on purpose (e.g. "Try Tifinagh free"); not saved */
 function ownedTrack(t){if(FREE_MODE)return true;return isAcad(t)?!!S.acad:(S.plan?PLANS[S.plan].covers.indexOf(t)>-1:false);}
 function visibleTracks(){var own=TRACKS.filter(function(t){return ownedTrack(t.id);});if(own.length)return own;

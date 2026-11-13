@@ -329,3 +329,10 @@ html[dir=rtl] [data-act=ta],html[dir=rtl] [data-act=tr],html[dir=rtl] #ans{direc
 [dir=rtl] .pc-n{right:auto;left:14px}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}.pcard:hover{transform:none}}
 [dir=rtl] .pc-l{text-align:right}
+
+.l-hero{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:3/2;border-radius:var(--r-m);margin:0 0 12px;box-shadow:var(--shadow-1)}
+.fc-img{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:3/2;border-radius:12px;margin:0 auto 6px}
+.wthumb{width:48px;height:32px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-inline-end:8px}
+.pc-pin{margin-top:8px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:.85rem;font-weight:700;text-decoration:none;color:#fff;background:#C4553A;padding:6px 12px;border-radius:999px}
+.pc-pin:hover{background:#A9432B}
+.pc-pin .ic{width:16px;height:16px;stroke:#fff}

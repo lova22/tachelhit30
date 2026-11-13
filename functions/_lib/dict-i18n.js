@@ -2,13 +2,14 @@
 // English keeps its old addresses (/dictionary/...). French lives under /fr/dictionnaire/..., Arabic under /ar/qamus/...
 export const LANGS = ['en', 'fr', 'ar'];
 export const DL = {
-  en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/' },
-  fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/' },
-  ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/' },
+  en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/', revSeg: 'translate' },
+  fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/', revSeg: 'traduction' },
+  ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/', revSeg: 'tarjama' },
 };
 export const wordPath = (lang, slug) => `${DL[lang].dict}${slug}/`;
 export const letterPath = (lang, k) => `${DL[lang].dict}${DL[lang].letterSeg}/${k}/`;
 export const themePath = (lang, k) => `${DL[lang].dict}${DL[lang].themeSeg}/${k}/`;
+export const termPath = (lang, slug) => `${DL[lang].dict}${DL[lang].revSeg}/${slug}/`;
 export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : th.en);
 
 export const S = {
@@ -17,7 +18,7 @@ export const S = {
     pos: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', pron: 'pronoun', num: 'number', other: '' },
     siteName: 'Tachelhit 30 Amazigh dictionary',
     // word page
-    wTitle: (e, parts) => `${e.latin} (${e.tif}): ${parts} | Amazigh dictionary`,
+    wTitle: (e, parts) => `${e.latin} (${e.tif}) meaning: ${parts} | Amazigh dictionary`,
     wDesc: e => `${e.latin} (${e.tif}) in Amazigh${e.en ? ' means “' + e.en + '” in English' : ''}${e.fr ? ', “' + e.fr + '” in French' : ''}${e.ar ? ' and “' + e.ar + '” in Arabic' : ''}. Related words and spelling in the Tachelhit 30 dictionary.`,
     std: 'Standard Amazigh', origin: 'Origin', forms: 'Forms and conjugation', examples: 'Examples', noExample: 'No example sentence yet.', suggestExample: 'Suggest an example', sugAn: 'an example sentence',
     originAsk: 'the origin of this word', formsAsk: 'forms of this word', notYet: 'Not added yet.', suggest: w => `Suggest ${w}`,
@@ -34,6 +35,11 @@ export const S = {
     tTitle: (n, total, page) => `${n} in Amazigh: ${total} words with Tifinagh and meanings${page > 1 ? ` (page ${page})` : ''} | Tachelhit 30`,
     tDesc: (th, total) => `Amazigh vocabulary on “${th.en}” (${th.fr}): ${total} words in Tifinagh and Latin letters, with meanings in English, French and Arabic.`,
     tH1: n => `${n} in Amazigh`,
+    // reverse page (a meaning -> the Amazigh words). NEEDS NATIVE REVIEW before REVERSE_PAGES is switched on.
+    rTitle: (t, latins) => `${t} in Amazigh (Tashelhit): ${latins} | Tachelhit 30 dictionary`,
+    rDesc: (t, total, latins) => `How to say “${t}” in Amazigh (Tashelhit): ${latins}. ${total} ${total === 1 ? 'word' : 'words'} with Tifinagh, Latin spelling and related words.`,
+    rH1: t => `“${t}” in Amazigh`, rLead: (t, total) => `${total} Amazigh ${total === 1 ? 'word means' : 'words mean'} “${t}”. Click a word for all its meanings.`,
+    rLabel: 'Translation',
     tLead: (total, page, pages, th) => `${total} words on this theme${pages > 1 ? ` · page ${page} of ${pages}` : ''}. In French: <i>${th.fr}</i>.`,
   },
   fr: {
@@ -55,6 +61,10 @@ export const S = {
     tTitle: (n, total, page) => `${n} en amazigh : ${total} mots avec tifinagh et sens${page > 1 ? ` (page ${page})` : ''} | Tachelhit 30`,
     tDesc: (th, total) => `Vocabulaire amazigh sur « ${th.fr} » : ${total} mots en tifinagh et en lettres latines, avec leur sens en anglais, français et arabe.`,
     tH1: n => `${n} en amazigh`,
+    rTitle: (t, latins) => `${t} en amazigh (tachelhit) : ${latins} | Dictionnaire Tachelhit 30`,
+    rDesc: (t, total, latins) => `Comment dire « ${t} » en amazigh (tachelhit) : ${latins}. ${total} ${total === 1 ? 'mot' : 'mots'} avec tifinagh, orthographe latine et mots liés.`,
+    rH1: t => `« ${t} » en amazigh`, rLead: (t, total) => `${total} ${total === 1 ? 'mot amazigh signifie' : 'mots amazighs signifient'} « ${t} ». Cliquez sur un mot pour voir tous ses sens.`,
+    rLabel: 'Traduction',
     tLead: (total, page, pages) => `${total} mots sur ce thème${pages > 1 ? ` · page ${page} sur ${pages}` : ''}.`,
   },
   ar: {
@@ -76,6 +86,10 @@ export const S = {
     tTitle: (n, total, page) => `${n} في الأمازيغية: ${total} كلمة بحرف تيفيناغ ومعانيها${page > 1 ? ` (صفحة ${page})` : ''} | Tachelhit 30`,
     tDesc: (th, total) => `مفردات أمازيغية في موضوع «${th.ar || th.fr}»: ${total} كلمة بحرف تيفيناغ وبالحروف اللاتينية، مع معانيها بالإنجليزية والفرنسية والعربية.`,
     tH1: n => `${n} في الأمازيغية`,
+    rTitle: (t, latins) => `${t} بالأمازيغية (تشلحيت): ${latins} | قاموس تشلحيت 30`,
+    rDesc: (t, total, latins) => `كيف تقول «${t}» بالأمازيغية (تشلحيت): ${latins}. ${total} كلمة بحرف تيفيناغ وبالحروف اللاتينية مع الكلمات المرتبطة.`,
+    rH1: t => `«${t}» بالأمازيغية`, rLead: (t, total) => `${total} كلمة أمازيغية معناها «${t}». اضغط على الكلمة لترى كل معانيها.`,
+    rLabel: 'الترجمة',
     tLead: (total, page, pages) => `${total} كلمة في هذا الموضوع${pages > 1 ? ` · صفحة ${page} من ${pages}` : ''}.`,
   },
 };

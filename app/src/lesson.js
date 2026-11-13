@@ -56,6 +56,7 @@ function vLesson(){
   if(P.done)return head+'<div class="stage">'+vDone()+'</div>';
   var s=STEPS[P.step],body='',nav='';
   var eyebrow='<div>'+(P.preview?'<span class="pill gold" style="margin-bottom:6px">Manager preview</span><br>':'')+'<span class="eyebrow">'+esc(trackOf(L.track).name)+' · '+tx('Lesson ','الدرس ')+L.n+' · '+(AR?STEPNAME_AR[s]:(ACAD&&s==='culture'?'Usage note':STEPNAME[s]))+'</span><h2 style="margin-top:6px">'+esc(L.title)+'</h2><span class="src">'+srcName(L.track)+(AR?'':', pp. '+esc(L.pages))+'</span></div>';
+  if(s==='scene')eyebrow=limg(L,'l-hero')+eyebrow;
   if(s==='scene'){
     body='<div class="card">'+L.scene.map(function(l){
       if(!l[0])return '<div class="line"><div class="lnote">'+esc(l[1])+'</div></div>';
@@ -148,7 +149,7 @@ function vReview(){
   var k=R.q[R.i],it=itemOf(k),v=it.v,c=S.cards[k],L=it.L;ACAD=isAcad(L.track);AR=isAr(L.track);
   var front=L.letters?'<div class="big-glyph" style="font-size:3.4rem">'+v[1]+'</div>':'<div class="say" style="font-size:1.7rem">'+esc(v[1])+'</div>';
   var back=L.letters?'<div class="say">'+esc(snd(v))+'</div>':'<div class="say" style="font-size:2rem">'+ts(v[0])+'</div>';
-  return head+'<div class="stage"><div class="muted" style="font-weight:600">'+(R.practice?'Practice mode · ':'')+'Card '+(R.i+1)+' of '+R.q.length+' · '+esc(L.title)+'</div><div class="card stack big">'+
+  return head+'<div class="stage"><div class="muted" style="font-weight:600">'+(R.practice?'Practice mode · ':'')+'Card '+(R.i+1)+' of '+R.q.length+' · '+esc(L.title)+'</div><div class="card stack big">'+limg(L,'fc-img')+
     '<span class="eyebrow">Box '+c.box+' of 5</span>'+front+(R.show?'<div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">'+back+playBtn(k)+'</div>':'')+'</div>'+
     (R.show?'<div class="nav"><button class="btn btn-lg" data-act="grade" data-v="again">'+tx('Again','أعد')+'</button><button class="btn btn-primary btn-lg" data-act="grade" data-v="good">'+tx('Got it','فهمتها')+'</button></div>':'<div class="nav"><span></span><button class="btn btn-primary btn-lg" data-act="reveal">'+tx('Show answer','أظهر الجواب')+'</button></div>')+'</div>';
 }

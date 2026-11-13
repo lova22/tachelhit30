@@ -1,5 +1,5 @@
 // GET /sitemaps/dictionary/<letter>-<n>.xml (words) and /sitemaps/dictionary/hubs.xml (letter, theme and phrase pages).
-import { LANGS, DL, wordPath, letterPath, themePath } from '../../_lib/dict-i18n.js';
+import { LANGS, DL, wordPath, letterPath, themePath, termPath } from '../../_lib/dict-i18n.js';
 import { INDEXABLE_SQL, SITEMAP_CHUNK, LETTERS, PER_PAGE, letterDb, THEME } from '../../_lib/dict-page.js';
 const xml = u => `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`;
 const H = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400, s-maxage=86400' };
@@ -23,6 +23,16 @@ export async function onRequestGet({ params, request, env }) {
     for (const r of T) if (THEME[r.theme]) pagesOf(l => themePath(l, r.theme), r.n, r.u);
     for (const r of P) out.push(`<url><loc>${origin}/phrases/${r.cat}/</loc><lastmod>${day(r.u)}</lastmod></url>`);
     return new Response(xml(out.join('')), { headers: H });
+  }
+  const tm = /^terms-(\d{1,3})$/.exec(part);
+  if (tm) {
+    // Reverse pages: only when switched on. Each term has its own address per language, so no hreflang pairs here.
+    const n = parseInt(tm[1], 10);
+    if (env.REVERSE_PAGES !== '1' || n < 1) return new Response('not found', { status: 404 });
+    let rows = [];
+    try { rows = (await env.DB.prepare(`SELECT lang, term FROM dictionary_terms GROUP BY lang, term ORDER BY lang, term LIMIT ${SITEMAP_CHUNK} OFFSET ${(n - 1) * SITEMAP_CHUNK}`).all()).results; } catch {}
+    if (!rows.length) return new Response('not found', { status: 404 });
+    return new Response(xml(rows.map(r => `<url><loc>${origin}${termPath(r.lang, r.term.replace(/ /g, '-'))}</loc></url>`).join('')), { headers: H });
   }
   const m = /^([a-z0-9]+)-(\d{1,3})$/.exec(part);
   if (!m) return new Response('not found', { status: 404 });
