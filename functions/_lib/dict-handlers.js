@@ -15,6 +15,19 @@ function chips(list, lang) {
 const block = (title, list, lang, cls = '') => (list && list.length ? `<section class="rel ${cls}"><h2>${esc(title)}</h2><ul class="chips">${chips(list, lang)}</ul></section>` : '');
 const empty = (T, title, what) => `<section class="card sec empty"><h3>${esc(title)}</h3><p class="muted">${esc(T.notYet)} <a href="#report" data-open-report="${esc(what)}">${esc(T.suggest(what))}</a></p></section>`;
 
+// One numbered row per meaning, only when English, French and Arabic split into the same number of parts (a safe sign that
+// the parts line up). Otherwise the meaning stays as one row, exactly as written.
+const cut = v => String(v || '').split(/[;؛]/).map(x => x.trim()).filter(Boolean);
+export function senses(e) {
+  const a = cut(e.en), b = cut(e.fr), c = cut(e.ar);
+  const n = a.length;
+  if (n > 1 && n <= 8 && b.length === n && c.length === n) return a.map((_, i) => ({ en: a[i], fr: b[i], ar: c[i] }));
+  return [{ en: e.en, fr: e.fr, ar: e.ar }];
+}
+const sensesHtml = (list, ord) => `<div class="means">${list.map((m, i) => `<div class="mean">${list.length > 1 ? `<span class="n">${i + 1}</span>` : ''}<div class="langs">${ord.map(k => m[k] ? (k === 'ar'
+  ? `<div><small>${LABEL.ar}</small><b dir="rtl" lang="ar" class="ar-v">${esc(m.ar)}</b></div>`
+  : `<div><small>${LABEL[k]}</small><b>${esc(m[k])}</b></div>`) : '').join('')}</div></div>`).join('')}</div>`;
+
 export async function wordPage(ctx, lang) {
   const { params, request, env, next } = ctx;
   const slug = String(params.slug || '').toLowerCase();
@@ -55,17 +68,12 @@ export async function wordPage(ctx, lang) {
       description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar].filter(Boolean).join(' | '),
       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
     });
-    const exHtml = e.examples.map(x => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
-    const cards = ord.map(k => e[k] ? (k === 'ar'
-      ? `<div class="card"><span class="pill blue">${LABEL.ar}</span><p dir="rtl" lang="ar" style="font-size:1.3rem;color:var(--ink);font-family:var(--arabic)">${esc(e.ar)}</p></div>`
-      : `<div class="card"><span class="pill blue">${LABEL[k]}</span><p style="font-size:1.2rem;color:var(--ink)">${esc(e[k])}</p></div>`) : '').join('\n');
+    const exHtml = e.examples.map((x, i) => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${x.audio ? `<audio controls preload="none" src="/api/audio/d${row.id}_e${i + 1}" aria-label="${esc(x.latin || x.tif)}"></audio>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
     const body = `${bc.html}<article>
 <p class="eyebrow muted">${esc(T.std)}${pos ? ' · ' + esc(pos) : ''}${th ? ` · <a href="${themePath(lang, th.key)}">${esc(tn)}</a>` : ''}</p>
 <h1 class="tif" lang="zgh" style="font-size:clamp(2.6rem,9vw,4.4rem)">${esc(e.tif)}</h1>
 <p class="lead" style="margin-top:6px">${esc(e.latin)}</p>
-<div class="grid">
-${cards}
-</div>
+<section class="card meanings">${sensesHtml(senses(e), ord)}</section>
 ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
 <div class="grid secs">
 ${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : empty(T, T.origin, T.originAsk)}

@@ -31,6 +31,7 @@ export function cleanExamples(list) {
   if (!Array.isArray(list)) return [];
   return list.slice(0, 8).map(x => ({
     tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400),
+    audio: x && x.audio ? 1 : 0, // 1 once a recording of this sentence is stored in R2 (key d<entry id>_e<n>)
   })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
 }
 export function cleanEntry(b) {

@@ -1,0 +1,77 @@
+diff --git a/functions/_lib/dict-handlers.js b/functions/_lib/dict-handlers.js
+index d12fb1e..315ef4d 100644
+--- a/functions/_lib/dict-handlers.js
++++ b/functions/_lib/dict-handlers.js
+@@ -15,6 +15,19 @@ function chips(list, lang) {
+ const block = (title, list, lang, cls = '') => (list && list.length ? `<section class="rel ${cls}"><h2>${esc(title)}</h2><ul class="chips">${chips(list, lang)}</ul></section>` : '');
+ const empty = (T, title, what) => `<section class="card sec empty"><h3>${esc(title)}</h3><p class="muted">${esc(T.notYet)} <a href="#report" data-open-report="${esc(what)}">${esc(T.suggest(what))}</a></p></section>`;
+ 
++// One numbered row per meaning, only when English, French and Arabic split into the same number of parts (a safe sign that
++// the parts line up). Otherwise the meaning stays as one row, exactly as written.
++const cut = v => String(v || '').split(/[;؛]/).map(x => x.trim()).filter(Boolean);
++export function senses(e) {
++  const a = cut(e.en), b = cut(e.fr), c = cut(e.ar);
++  const n = a.length;
++  if (n > 1 && n <= 8 && b.length === n && c.length === n) return a.map((_, i) => ({ en: a[i], fr: b[i], ar: c[i] }));
++  return [{ en: e.en, fr: e.fr, ar: e.ar }];
++}
++const sensesHtml = (list, ord) => `<div class="means">${list.map((m, i) => `<div class="mean">${list.length > 1 ? `<span class="n">${i + 1}</span>` : ''}<div class="langs">${ord.map(k => m[k] ? (k === 'ar'
++  ? `<div><small>${LABEL.ar}</small><b dir="rtl" lang="ar" class="ar-v">${esc(m.ar)}</b></div>`
++  : `<div><small>${LABEL[k]}</small><b>${esc(m[k])}</b></div>`) : '').join('')}</div></div>`).join('')}</div>`;
++
+ export async function wordPage(ctx, lang) {
+   const { params, request, env, next } = ctx;
+   const slug = String(params.slug || '').toLowerCase();
+@@ -55,17 +68,12 @@ export async function wordPage(ctx, lang) {
+       description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar].filter(Boolean).join(' | '),
+       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
+     });
+-    const exHtml = e.examples.map(x => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
+-    const cards = ord.map(k => e[k] ? (k === 'ar'
+-      ? `<div class="card"><span class="pill blue">${LABEL.ar}</span><p dir="rtl" lang="ar" style="font-size:1.3rem;color:var(--ink);font-family:var(--arabic)">${esc(e.ar)}</p></div>`
+-      : `<div class="card"><span class="pill blue">${LABEL[k]}</span><p style="font-size:1.2rem;color:var(--ink)">${esc(e[k])}</p></div>`) : '').join('\n');
++    const exHtml = e.examples.map((x, i) => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${x.audio ? `<audio controls preload="none" src="/api/audio/d${row.id}_e${i + 1}" aria-label="${esc(x.latin || x.tif)}"></audio>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
+     const body = `${bc.html}<article>
+ <p class="eyebrow muted">${esc(T.std)}${pos ? ' · ' + esc(pos) : ''}${th ? ` · <a href="${themePath(lang, th.key)}">${esc(tn)}</a>` : ''}</p>
+ <h1 class="tif" lang="zgh" style="font-size:clamp(2.6rem,9vw,4.4rem)">${esc(e.tif)}</h1>
+ <p class="lead" style="margin-top:6px">${esc(e.latin)}</p>
+-<div class="grid">
+-${cards}
+-</div>
++<section class="card meanings">${sensesHtml(senses(e), ord)}</section>
+ ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
+ <div class="grid secs">
+ ${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : empty(T, T.origin, T.originAsk)}
+diff --git a/functions/_lib/dict.js b/functions/_lib/dict.js
+index d3ce8c0..d930160 100644
+--- a/functions/_lib/dict.js
++++ b/functions/_lib/dict.js
+@@ -31,6 +31,7 @@ export function cleanExamples(list) {
+   if (!Array.isArray(list)) return [];
+   return list.slice(0, 8).map(x => ({
+     tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400),
++    audio: x && x.audio ? 1 : 0, // 1 once a recording of this sentence is stored in R2 (key d<entry id>_e<n>)
+   })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
+ }
+ export function cleanEntry(b) {
+diff --git a/src/styles/ds.css b/src/styles/ds.css
+index 96179a2..03d7f49 100644
+--- a/src/styles/ds.css
++++ b/src/styles/ds.css
+@@ -278,3 +278,16 @@ html[dir=rtl] .skip{left:auto;right:-999px}
+ html[dir=rtl] .skip:focus{right:8px}
+ html[dir=rtl] [lang=zgh],html[dir=rtl] .g{direction:ltr}
+ html[dir=rtl] .hp{left:auto;right:-9999px}
++/* Word page: numbered meanings and example audio */
++.meanings{margin:22px 0 0}
++.means{display:grid;gap:14px}
++.mean{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line)}
++.mean:last-child{border:0;padding-bottom:0}
++.mean:not(:has(.n)){grid-template-columns:1fr}
++.mean .n{width:28px;height:28px;border-radius:50%;background:var(--gold-bg);color:var(--ink);font-size:.85rem;font-weight:700;display:grid;place-items:center}
++.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
++.langs>div{background:var(--surface2);border-radius:12px;padding:10px 12px;min-width:0}
++.langs small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
++.langs b{font-size:1.1rem;color:var(--ink)}
++.langs .ar-v{font-family:var(--arabic)}
++.card audio{width:100%;max-width:340px;margin-top:6px}

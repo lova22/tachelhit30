@@ -278,3 +278,16 @@ html[dir=rtl] .skip{left:auto;right:-999px}
 html[dir=rtl] .skip:focus{right:8px}
 html[dir=rtl] [lang=zgh],html[dir=rtl] .g{direction:ltr}
 html[dir=rtl] .hp{left:auto;right:-9999px}
+/* Word page: numbered meanings and example audio */
+.meanings{margin:22px 0 0}
+.means{display:grid;gap:14px}
+.mean{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mean:last-child{border:0;padding-bottom:0}
+.mean:not(:has(.n)){grid-template-columns:1fr}
+.mean .n{width:28px;height:28px;border-radius:50%;background:var(--gold-bg);color:var(--ink);font-size:.85rem;font-weight:700;display:grid;place-items:center}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.langs>div{background:var(--surface2);border-radius:12px;padding:10px 12px;min-width:0}
+.langs small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.langs b{font-size:1.1rem;color:var(--ink)}
+.langs .ar-v{font-family:var(--arabic)}
+.card audio{width:100%;max-width:340px;margin-top:6px}
