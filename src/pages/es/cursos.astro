@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../lib/content.mjs';
+import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
+import { altsFor, lp } from '../../i18n/index.mjs';
+const { TRACKS, LESSONS } = loadContent();
+// Spanish labels for the tracks. The lessons themselves are still in English until they are translated (see DECISIONS.md).
+const ES = {
+  tourist: ['Guía del viajero', 'Listo para viajar', 'Diez lecciones de 5 minutos con frases de supervivencia para un viaje. Sin gramática.'],
+  beg: ['Principiante', 'A1', 'Saludos, personas, números, compras, familia e indicaciones, con la gramática que los une.'],
+  int: ['Intermedio', 'A2', 'Hablar del pasado y de la vida diaria, regatear, describir y comparar, hacer la compra de alimentos y decir lo que te gusta.'],
+  adv: ['Avanzado', 'B1', 'Planes, viajes, hoteles, salud, alquiler, seguridad, formas verbales avanzadas y cultura marroquí.'],
+  sa1: ['Escritura y sonidos', 'Académico A1', 'Las 33 letras del tifinagh-IRCAM, cómo cambian los sonidos al hablar y las reglas de ortografía para escribir las palabras.'],
+  sa2: ['Nombre y pronombre', 'Académico A2', 'Género, plural, estado libre y estado de anexión, numerales, pronombres personales y posesivos.'],
+  sa3: ['El verbo', 'Académico B1', 'Terminaciones de persona, los cuatro temas verbales, partículas de aspecto, imperativo, participio y verbos derivados.'],
+  sa4: ['La oración', 'Académico B2', 'Preposiciones, adverbios, negación y preguntas, oraciones de relativo, focalización y subordinadas.'],
+  sd: ['Puente desde el darija', 'Puente · A0–A2', 'Explicado en árabe para los hablantes de árabe marroquí.'],
+};
+const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = ES[t.id] || [t.name, t.level, t.blurb];
+  return { id: t.id, name: f[0], level: f[1], blurb: f[2], n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad }; });
+const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tashelhit hablado para viajar y para la vida diaria.',
+  provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'es'],
+  hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
+---
+<Base alts={altsFor('/learn/')} title="Aprender tashelhit: cursos | Tachelhit 30"
+  description="Tashelhit hablado, de la Guía del viajero a Avanzado. Lecciones cortas con audio y tarjetas de repaso. Todo gratis."
+  breadcrumbs={[{ name: 'Cursos', path: '/es/cursos/' }]} jsonld={[course]}>
+  <div class="pagehead"><h1>Cursos</h1>
+  <p class="lead">Lecciones cortas con ejercicios y repaso espaciado. Todas las lecciones son gratuitas por ahora, sin tarjeta bancaria.</p></div>
+  <div class="note">Por ahora las lecciones se explican en inglés; la versión en español está en preparación.</div>
+  <div class="hero">
+    <a class="btn btn-primary btn-lg" href="/?lang=es">Empezar gratis</a>
+    <a class="btn btn-lg" href={lp('es', '/tools/alphabet/')}>Gratis: alfabeto tifinagh</a>
+  </div>
+
+  <h2>¿Qué curso te conviene?</h2>
+  <ol class="steps">
+    <li><b>Viajo a Marruecos</b><span>Guía del viajero: 10 lecciones cortas de frases de supervivencia.</span></li>
+    <li><b>Hablar con la gente a diario</b><span>Tashelhit hablado, de Principiante a Avanzado, en letras latinas.</span></li>
+    {SHOW_ACADEMY && <li><b>Leer y escribir amazigh</b><span>La Academia: amazigh estándar en tifinagh, según la gramática del IRCAM.</span></li>}
+    {SHOW_ACADEMY && <li><b>Hablante de árabe, amazigh estándar</b><span>El curso puente, explicado en árabe para los hablantes de darija.</span></li>}
+  </ol>
+
+  <h2>Tashelhit hablado, en letras latinas</h2>
+  <p class="sub">Para viajar y para la vida diaria en el sur de Marruecos. Basado en el manual <em>Tashlheet Textbook</em> del Cuerpo de Paz de Marruecos, con explicaciones y ejercicios originales.</p>
+  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lecciones{r.free > 0 && <> · {r.free} gratuitas</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=es">{r.free > 0 ? 'Probar las lecciones gratuitas' : 'Empezar este curso'}</a></div></div>)}</div>
+
+  {SHOW_ACADEMY && <>
+  <h2>Amazigh estándar, en tifinagh</h2>
+  <p class="sub">La lengua estandarizada que se enseña en las escuelas marroquíes, escrita en tifinagh-IRCAM. Sigue la estructura de la gramática del IRCAM con explicaciones originales.</p>
+  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academia</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lecciones{r.free > 0 && <> · {r.free} gratuitas</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=es">{r.free > 0 ? 'Probar las lecciones gratuitas' : 'Empezar este curso'}</a></div></div>)}</div>
+
+  {bridge.length > 0 && <>
+    <h2>Para hablantes de árabe marroquí</h2>
+    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Academia</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lecciones</p><div class="cta"><a class="btn btn-block" href="/?lang=es">Empezar este curso</a></div></div>)}</div>
+  </>}
+  </>}
+
+  <h2>¿Listo para empezar?</h2>
+  <p class="sub">Todos los cursos se abren en la misma aplicación. Crea una cuenta gratuita para conservar tu progreso en todos tus dispositivos.</p>
+  <div class="hero"><a class="btn btn-primary btn-lg" href="/?lang=es">Abrir el curso</a></div>
+</Base>

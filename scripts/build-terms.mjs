@@ -18,13 +18,13 @@ let rows;
 if (arg && arg.endsWith('.json')) rows = JSON.parse(readFileSync(arg, 'utf8'));
 else {
   // Only entries Google may index (all three languages, reviewed), the same rule as the sitemap.
-  const q = "SELECT slug, fr, ar, en FROM dictionary_entries WHERE status='published' AND kind='word' AND fr!='' AND ar!='' AND en!='' AND needs_review=0";
+  const q = "SELECT slug, fr, ar, en, es FROM dictionary_entries WHERE status='published' AND kind='word' AND fr!='' AND ar!='' AND en!='' AND needs_review=0";
   const j = JSON.parse(sh(`npx wrangler d1 execute ${DB} --remote --json --command "${q}"`));
   rows = j[0].results;
 }
 const lit = s => "'" + String(s).replace(/'/g, "''") + "'";
 const tuples = [];
-for (const r of rows) for (const lang of ['en', 'fr', 'ar']) for (const t of termsOf(lang, r[lang])) tuples.push(`(${lit(lang)},${lit(t)},${lit(r.slug)})`);
+for (const r of rows) for (const lang of ['en', 'fr', 'ar', 'es']) for (const t of termsOf(lang, r[lang])) tuples.push(`(${lit(lang)},${lit(t)},${lit(r.slug)})`);
 mkdirSync(OUT, { recursive: true });
 const CH = 400; let n = 0;
 for (let i = 0; i < tuples.length; i += CH) { n++; writeFileSync(`${OUT}/part-${String(n).padStart(3, '0')}.sql`, 'INSERT OR IGNORE INTO dictionary_terms (lang, term, slug) VALUES\n' + tuples.slice(i, i + CH).join(',\n') + ';\n'); }

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor } from '../../i18n/index.mjs';
+import { tif } from '../../i18n/ui.mjs';
+---
+<Base alts={altsFor('/contact/')} title={tif('Anermis') + ' | Tachelhit 30'} description={tif('Anermis ɣer Tachelhit 30.')}>
+  <div class="pagehead"><h1>{tif('Anermis')}</h1></div>
+  <div class="prose">
+  <p class="lead"><a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></p>
+  <p><a class="btn" href="/zgh/">{tif('Asebter amezwaru')}</a></p>
+  </div>
+</Base>

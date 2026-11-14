@@ -1,0 +1,73 @@
+---
+import { altsFor } from '../../../i18n/index.mjs';
+import { tif } from '../../../i18n/ui.mjs';
+import Base from '../../../layouts/Base.astro';
+import { FEATURES } from '../../../site.config.mjs';
+import { zghThemeName } from '../../../../functions/_lib/dict-zgh.js';
+import THEMES from '../../../lib/dict-themes.json';
+const LETTERS = ['a','b','c','d','e','f','g','gh','h','i','j','k','l','m','n','q','r','s','t','u','w','x','y','z','3'];
+const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
+---
+<Base alts={altsFor('/dictionary/')} title={tif('Amawal n tmaziɣt') + ' | Tachelhit 30'}
+  description={tif('Amawal n tmaziɣt s tifinaɣ, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.')}
+  breadcrumbs={[{ name: tif('Amawal'), path: '/zgh/amawal/' }]} noindex={!FEATURES.dictionary}>
+  <div class="pagehead"><h1>{tif('Amawal n tmaziɣt')}</h1>
+  <p class="lead">{tif('Rzu s tifinaɣ, s yisekkilen inaṭinen (gh, sh, kh, 3 d 7 ttwarun daɣen), neɣ s tanglizit, tafransist, tasbnyulit neɣ taɛrabt.')}</p></div>
+  <form class="search" id="f" role="search" style="margin-top:18px">
+    <input type="text" id="q" name="q" placeholder={tif('Rzu awal…')} aria-label={tif('Rzu g umawal')} autocomplete="off" />
+    <button class="btn btn-primary" type="submit">{tif('Rzu')}</button>
+  </form>
+  <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
+  <div class="res" id="res"></div>
+  <p><button class="btn" id="more" type="button" hidden>+</button></p>
+
+  <section class="rel" id="browse">
+    <h2>{tif('Snirem s usekkil')}</h2>
+    <nav class="alpha-nav" aria-label={tif('Snirem amawal s yisekkilen')}>{LETTERS.map(k => <a href={`/zgh/amawal/asekkil/${k}/`}>{label(k)}</a>)}</nav>
+    <h2>{tif('Snirem s usentel')}</h2>
+    <ul class="taglist">{THEMES.map(t => <li><a href={`/zgh/amawal/asentel/${t.key}/`}>{zghThemeName(t.key) || t.en}</a></li>)}</ul>
+  </section>
+  <section class="rel">
+    <h2>{tif('Yella wawal ur illi?')}</h2>
+    <div id="suggest-word"></div>
+  </section>
+  <div class="note"><a href="/zgh/anermis/">{tif('Anermis')}</a></div>
+  <script is:inline src="/js/dict-community.js" defer></script>
+  <script>
+    const q = document.getElementById('q'), res = document.getElementById('res'), count = document.getElementById('count'), more = document.getElementById('more');
+    let offset = 0, term = '', t, total = 0;
+    // A page that shows search results is not for Google: it points back to the dictionary home and asks not to be indexed.
+    function markResults() { if (!document.querySelector('meta[name=robots]')) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex,follow'; document.head.append(m); } }
+    function row(r) {
+      const a = document.createElement('a'); a.className = 'hit'; a.href = '/zgh/amawal/' + r.slug + '/';
+      const w = document.createElement('div'); w.className = 'w';
+      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif; w.append(tf);
+      const sm = document.createElement('small'); sm.textContent = r.latin + (r.pos ? ' · ' + r.pos : ''); w.append(sm);
+      const m = document.createElement('div'); m.className = 'm';
+      m.innerHTML = '<b></b> · <span></span> · <span></span> · <span dir="rtl" lang="ar"></span>';
+      m.children[0].textContent = r.en; m.children[1].textContent = r.fr; m.children[2].textContent = r.es; m.children[3].textContent = r.ar;
+      a.append(w, m); return a;
+    }
+    async function load(reset, submitted) {
+      if (reset) { offset = 0; res.textContent = ''; }
+      if (term) markResults();
+      try {
+        const r = await fetch('/api/dictionary?limit=24&offset=' + offset + '&q=' + encodeURIComponent(term));
+        const j = await r.json(); total = j.total || 0;
+        // Pressing Search on a word we have exactly goes straight to its own page (a temporary redirect, not a permanent one).
+        if (submitted && j.rows.length) {
+          const x = j.rows[0], n = s => String(s || '').trim().toLowerCase();
+          if (n(x.latin) === n(term) || n(x.tif) === n(term) || n(x.slug) === n(term)) { location.replace('/zgh/amawal/' + x.slug + '/'); return; }
+        }
+        j.rows.forEach(x => res.append(row(x))); offset += j.rows.length;
+        count.textContent = total === 0 ? (term ? '«' + term + '» ∅' : '') : total + '';
+        more.hidden = offset >= total;
+      } catch (e) { count.textContent = '…'; }
+    }
+    document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); term = q.value.trim(); load(true, true); });
+    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { term = q.value.trim(); if (term) load(true, false); else { res.textContent = ''; count.textContent = ''; more.hidden = true; } }, 250); });
+    more.addEventListener('click', () => load(false));
+    const initial = new URLSearchParams(location.search).get('q');
+    if (initial) { q.value = initial; term = initial.trim(); load(true, false); }
+  </script>
+</Base>

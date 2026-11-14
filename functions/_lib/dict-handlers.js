@@ -2,11 +2,11 @@
 // The route files under functions/dictionary, functions/fr/dictionnaire and functions/ar/qamus only call these.
 import { esc, publicRow, fold, arNorm } from './dict.js';
 import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
-import { DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
+import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
 
-const COLS = 'slug, latin, tif, fr, ar, en';
-const LABEL = { en: 'English', fr: 'Français', ar: 'العربية' };
-const EX = { en: 'EN', fr: 'FR', ar: 'AR' };
+const COLS = 'slug, latin, tif, fr, ar, en, es';
+const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' };
+const EX = { en: 'EN', fr: 'FR', ar: 'AR', es: 'ES', zgh: 'ZGH' };
 
 function chips(list, lang) {
   const o = meaningOrder(lang);
@@ -17,7 +17,7 @@ const empty = (T, title, what) => `<section class="card sec empty"><h3>${esc(tit
 
 // The meaning fields come from imported dictionaries and carry numbering, brackets, articles and plurals ("pupil / pupils; 1) student 2) apprentice").
 // tidy() turns one such text into a short list of clean, distinct meanings: no numbers, no brackets, no articles, no plural twins.
-const strip = (lang, t) => (lang === 'ar' ? t.replace(/^ال/, '') : lang === 'fr' ? t.replace(/^(l['’]|(?:les|le|la|un|une|des)\s+)/i, '') : t.replace(/^(the|a|an)\s+/i, ''));
+const strip = (lang, t) => (lang === 'ar' ? t.replace(/^ال/, '') : lang === 'fr' ? t.replace(/^(l['’]|(?:les|le|la|un|une|des)\s+)/i, '') : lang === 'es' ? t.replace(/^(?:el|la|los|las|un|una|unos|unas)\s+/i, '') : t.replace(/^(the|a|an)\s+/i, ''));
 export function tidy(text, lang, max = 6) {
   const raw = String(text || '').replace(/\([^)]*\)?/g, ' ').replace(/\[[^\]]*\]?/g, ' ').replace(/\d+\s*[).]\s*/g, ';').split(/[;؛,،\/|\n]/);
   const seen = new Map();
@@ -54,7 +54,7 @@ export async function wordPage(ctx, lang) {
     const stmts = [
       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND (skel_latin < ?1 OR (skel_latin = ?1 AND slug < ?2)) ORDER BY skel_latin DESC, slug DESC LIMIT 2`).bind(sk, slug),
       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND (skel_latin > ?1 OR (skel_latin = ?1 AND slug > ?2)) ORDER BY skel_latin, slug LIMIT 2`).bind(sk, slug),
-      env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en FROM dictionary_links l JOIN dictionary_entries e ON e.slug = l.b WHERE l.a = ?1 AND e.status = 'published' LIMIT 8`).bind(slug),
+      env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en, e.es FROM dictionary_links l JOIN dictionary_entries e ON e.slug = l.b WHERE l.a = ?1 AND e.status = 'published' LIMIT 8`).bind(slug),
       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND theme = ?1 AND theme != '' AND slug != ?2 AND id > ?3 ORDER BY id LIMIT 8`).bind(row.theme || '', slug, row.id),
       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND skel_latin >= ?1 AND skel_latin < ?2 AND slug != ?3 ORDER BY skel_latin, slug LIMIT 8`).bind(pre, pre + '￿', slug),
     ];
@@ -76,7 +76,7 @@ export async function wordPage(ctx, lang) {
     const bc = crumbs(origin, trail, lang);
     const term = jsonLd({
       '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh',
-      description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar].filter(Boolean).join(' | '),
+      description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar, e.es && 'Español: ' + e.es].filter(Boolean).join(' | '),
       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
     });
     const exHtml = e.examples.map((x, i) => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${x.audio ? `<audio controls preload="none" src="/api/audio/d${row.id}_e${i + 1}" aria-label="${esc(x.latin || x.tif)}"></audio>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
@@ -100,8 +100,8 @@ ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
 <div id="report" class="fbbox" data-slug="${esc(slug)}" data-word="${esc(e.latin)}"></div>
 <p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
 </article>`;
-    const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1;
-    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
+    const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1 || (lang === 'es' && !row.es) || (lang === 'zgh' && env.ZGH_PUBLIC !== '1');
+    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug), indexed(env).filter(l => l !== 'es' || row.es)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
   });
 }
 
@@ -117,7 +117,7 @@ export async function letterPage(ctx, lang) {
     let total = 0, rows = [];
     try {
       total = (await env.DB.prepare("SELECT COUNT(*) n FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND letter = ?1").bind(db).first()).n;
-      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND letter = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(db, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
+      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en, es FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND letter = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(db, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
     } catch { return new Response('unavailable', { status: 503 }); }
     const pages = Math.max(1, Math.ceil(total / PER_PAGE));
     if (page > pages) return notFound(env, request, lang);
@@ -130,7 +130,7 @@ ${alphabetNav(key, lang)}
 ${pager(base, page, pages, lang)}
 <section class="rel"><h2>${esc(T.byTheme)}</h2>${themeLinks(lang)}</section>`;
     const path = page > 1 ? `${base}${page}/` : base;
-    return frame(env, request, { title: T.lTitle(L, page), desc: T.lDesc(L, total, page, pages), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key))), path, alt: l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), lang });
+    return frame(env, request, { title: T.lTitle(L, page), desc: T.lDesc(L, total, page, pages), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), indexed(env)), path, alt: l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), noindex: lang === 'zgh' && env.ZGH_PUBLIC !== '1', lang });
   });
 }
 const letterLabelOf = k => letterLabel(k);
@@ -148,7 +148,7 @@ export async function themePage(ctx, lang) {
     let total = 0, rows = [];
     try {
       total = (await env.DB.prepare("SELECT COUNT(*) n FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme = ?1").bind(key).first()).n;
-      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(key, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
+      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en, es FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(key, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
     } catch { return new Response('unavailable', { status: 503 }); }
     const pages = Math.max(1, Math.ceil(total / PER_PAGE));
     if (page > pages) return notFound(env, request, lang);
@@ -161,6 +161,6 @@ ${pager(base, page, pages, lang)}
 <section class="rel"><h2>${esc(T.otherThemes)}</h2>${themeLinks(lang)}</section>
 <section class="rel"><h2>${esc(T.byLetter)}</h2>${alphabetNav('', lang)}</section>`;
     const path = page > 1 ? `${base}${page}/` : base;
-    return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key))), path, alt: l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), lang });
+    return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), indexed(env)), path, alt: l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), noindex: lang === 'zgh' && env.ZGH_PUBLIC !== '1', lang });
   });
 }

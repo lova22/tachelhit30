@@ -1,0 +1,1833 @@
+diff --git a/db/014-dictionary-es.sql b/db/014-dictionary-es.sql
+new file mode 100644
+index 0000000..90edc63
+--- /dev/null
++++ b/db/014-dictionary-es.sql
+@@ -0,0 +1,3 @@
++-- Spanish (standard, worldwide) meanings for the dictionary. Run once on the remote D1 BEFORE deploying the code that reads it:
++--   npx wrangler d1 execute tachelhit30-db --remote --file=db/014-dictionary-es.sql
++ALTER TABLE dictionary_entries ADD COLUMN es TEXT NOT NULL DEFAULT '';
+diff --git a/db/dict-es/batch-001.json b/db/dict-es/batch-001.json
+new file mode 100644
+index 0000000..23b4288
+--- /dev/null
++++ b/db/dict-es/batch-001.json
+@@ -0,0 +1 @@
++{"392":"zorro","487":"ardilla","575":"serpiente grande; cobra","608":"multicolor; moteado","718":"oso","724":"primo (hijo de la tía paterna)","841":"verde; espuma; alga","930":"viudo","933":"yerno; cuñado; parientes políticos","990":"queso","1538":"merienda","1556":"harina","1620":"ternero","1701":"ratón; rata","1757":"desayuno","1766":"cocodrilo","1776":"burro; asno","1867":"millón","2138":"restaurante","2156":"hijo; niño; chico","2535":"gemelos","2845":"cordero","2853":"naranja","2885":"cuñado (hermano del marido)","2980":"morado; violeta","3045":"padres; padre","3126":"leopardo; guepardo","3160":"número; números","3167":"amigo","3184":"jirafa","3515":"amlou (pasta de almendra, argán y miel); almendra tostada molida","3625":"dorado","4108":"búfalo; ganado vacuno","4164":"gato","4198":"cero; nada","4439":"tío materno","4696":"encuentro; reunión","4760":"buena suerte","4866":"bienvenidos","4878":"tío paterno","4883":"adolescente (chico)","4914":"primo paterno; ritmo; primo (por parte de la tía materna)","4946":"castor","5151":"hasta mañana","5159":"hasta la próxima","5160":"adiós","5161":"hasta pronto","5162":"camello","5197":"niños; hijos","5759":"negro","5776":"feliz año nuevo","5936":"medio hermano (por parte de padre)","5940":"rubio","5946":"sobras de comida","6247":"sopa","6487":"perdón","6545":"invitación; acogida; recepción","6631":"bienvenida; acogida; recepción","6698":"compromiso; esponsales","6704":"mulo","7205":"marrón; caballo de pelaje dorado","7238":"conejo; liebre","7260":"saludar","7273":"perro","7306":"miembros de la familia","7320":"caballo","7324":"bien; ¡bravo!; enhorabuena","7365":"niño; chico","7371":"plateado","7444":"rojo","7470":"toro; buey; ganado vacuno","7475":"azul; verde","7605":"gacela","7640":"rata","7713":"cebra","7766":"rosa","7781":"gato salvaje","7980":"berkukes (pasta gruesa); cuscús de grano grueso","8141":"abuelo; hermano mayor","8142":"abuelo paterno","8680":"hermano; mi hermano","8681":"hermano de leche","8682":"hermano carnal","8974":"gris","9048":"mil","9049":"mil millones","9075":"hiena","9125":"lo honró","9126":"me honró","9141":"por favor","9205":"huérfano","9267":"hijos; niños","9397":"mi hija; hija","9415":"elefante","9536":"almuerzo; comida","9547":"tierno; fresco","9565":"cena","9637":"almorzar","9938":"pez; peces","9974":"acoger; dar la bienvenida","10021":"casado","10028":"comer","10126":"oveja; carnero","10145":"león","10290":"catorce","10294":"cuarenta","10326":"tres","10327":"trece","10332":"treinta","10334":"treinta y cuatro","10335":"treinta y tres","10336":"treinta y siete","10337":"treinta y seis","10338":"treinta y dos","10339":"treinta y cinco","10340":"treinta y ocho","10341":"treinta y nueve","10342":"treinta y uno","10416":"señora; maestra; mi señora","10585":"abuela","10595":"¿cómo estás?","10604":"¿cómo estás? (a un hombre)","10605":"¿cómo estás? (a una mujer)","10606":"¿cómo estáis? (hombres)","10607":"¿cómo estáis? (mujeres)","11438":"felices fiestas","11441":"con gusto; con alegría","11448":"cortésmente","11454":"encantado de conocerte","11460":"adiós (que vayas en paz)","11472":"diecisiete","11488":"setenta","11561":"dieciséis","11562":"sesenta","11870":"veinte","11871":"veinticuatro","11872":"veintitrés","11873":"veintisiete","11874":"veintiséis","11875":"veintidós","11876":"veinticinco","11877":"veintiocho","11878":"veintinueve","11879":"veintiuno","11880":"doce","12122":"quince","12123":"cincuenta","12195":"doscientos","12757":"permíteme; disculpa","12930":"tía paterna","12991":"serpiente","13040":"prima (hija de la tía paterna)","13119":"suegra","13312":"vaca","13353":"dote nupcial; fuerza","13386":"cabra","13511":"gachas (asida)","13630":"hija; niña","13745":"coesposa; rival","13794":"cita; límite","13806":"salchichas","13833":"nacimiento; parto","13853":"víbora; serpiente","13891":"sopa de habas","13939":"cuñada (hermana del marido)","13945":"dieciocho","14075":"amiga","14107":"boda; fiesta de boda; fiesta","14191":"miel","14192":"ochenta","14386":"cortesía; saludos; señal; indicación","14492":"tía materna","14504":"soltera; solterona","14584":"muchas gracias","14628":"adolescente (chica)","14643":"cuñada (esposa del hermano del marido)","14647":"prima paterna","14695":"sesión; reunión","14800":"marrón oscuro","14881":"que tengas un buen día","14895":"visita","15168":"lactante; bebé","15205":"compañera","15481":"familia","15501":"hermanos; fraternidad","15540":"vejez","15689":"verduras; vegetación","15918":"buenos días; luces","15942":"chicle","16055":"huérfana","16217":"abuelo materno","16229":"buenas tardes","16245":"cien","16250":"dulces; pasteles","16285":"parentesco","16296":"buenas noches; buenas tardes","16317":"bebidas","16438":"hospitalidad","16477":"alimentos y comestibles","16504":"alimentación equilibrada","16633":"bebida; riego; acción de beber","16740":"zumo; jugo; maleza","16742":"leona","16754":"que la paz sea contigo; hola (a ti)","16755":"que la paz sea con vosotros; hola (a vosotros)","16826":"casada","17067":"bienvenida; bienvenidos","17147":"diecinueve","17148":"noventa","17310":"divorcio; repudio","17431":"lobo; chacal","17526":"tigre","17568":"rinoceronte","17576":"ciervo","17579":"mantequilla clarificada (smen)","17582":"encantado de conocerte","17633":"blanco","17635":"menú","17665":"comida; alimento","17684":"once","17690":"erizo","17691":"mi hijo","17693":"sobrino (hijo del hermano)","17694":"sobrino (hijo de la hermana)","17699":"fue honrado","17719":"mono"}
+diff --git a/db/dict-es/sql/es-001.sql b/db/dict-es/sql/es-001.sql
+new file mode 100644
+index 0000000..f92d016
+--- /dev/null
++++ b/db/dict-es/sql/es-001.sql
+@@ -0,0 +1,226 @@
++UPDATE dictionary_entries SET es = 'zorro', search = search || ' ' || 'zorro' WHERE id = 392 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'ardilla', search = search || ' ' || 'ardilla' WHERE id = 487 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'serpiente grande; cobra', search = search || ' ' || 'serpiente grande; cobra' WHERE id = 575 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'multicolor; moteado', search = search || ' ' || 'multicolor; moteado' WHERE id = 608 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'oso', search = search || ' ' || 'oso' WHERE id = 718 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'primo (hijo de la tía paterna)', search = search || ' ' || 'primo (hijo de la tia paterna)' WHERE id = 724 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'verde; espuma; alga', search = search || ' ' || 'verde; espuma; alga' WHERE id = 841 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'viudo', search = search || ' ' || 'viudo' WHERE id = 930 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'yerno; cuñado; parientes políticos', search = search || ' ' || 'yerno; cunado; parientes politicos' WHERE id = 933 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'queso', search = search || ' ' || 'queso' WHERE id = 990 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'merienda', search = search || ' ' || 'merienda' WHERE id = 1538 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'harina', search = search || ' ' || 'harina' WHERE id = 1556 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'ternero', search = search || ' ' || 'ternero' WHERE id = 1620 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'ratón; rata', search = search || ' ' || 'raton; rata' WHERE id = 1701 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'desayuno', search = search || ' ' || 'desayuno' WHERE id = 1757 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cocodrilo', search = search || ' ' || 'cocodrilo' WHERE id = 1766 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'burro; asno', search = search || ' ' || 'burro; asno' WHERE id = 1776 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'millón', search = search || ' ' || 'millon' WHERE id = 1867 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'restaurante', search = search || ' ' || 'restaurante' WHERE id = 2138 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hijo; niño; chico', search = search || ' ' || 'hijo; nino; chico' WHERE id = 2156 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'gemelos', search = search || ' ' || 'gemelos' WHERE id = 2535 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cordero', search = search || ' ' || 'cordero' WHERE id = 2845 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'naranja', search = search || ' ' || 'naranja' WHERE id = 2853 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cuñado (hermano del marido)', search = search || ' ' || 'cunado (hermano del marido)' WHERE id = 2885 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'morado; violeta', search = search || ' ' || 'morado; violeta' WHERE id = 2980 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'padres; padre', search = search || ' ' || 'padres; padre' WHERE id = 3045 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'leopardo; guepardo', search = search || ' ' || 'leopardo; guepardo' WHERE id = 3126 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'número; números', search = search || ' ' || 'numero; numeros' WHERE id = 3160 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'amigo', search = search || ' ' || 'amigo' WHERE id = 3167 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'jirafa', search = search || ' ' || 'jirafa' WHERE id = 3184 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'amlou (pasta de almendra, argán y miel); almendra tostada molida', search = search || ' ' || 'amlou (pasta de almendra, argan y miel); almendra tostada molida' WHERE id = 3515 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'dorado', search = search || ' ' || 'dorado' WHERE id = 3625 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'búfalo; ganado vacuno', search = search || ' ' || 'bufalo; ganado vacuno' WHERE id = 4108 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'gato', search = search || ' ' || 'gato' WHERE id = 4164 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cero; nada', search = search || ' ' || 'cero; nada' WHERE id = 4198 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tío materno', search = search || ' ' || 'tio materno' WHERE id = 4439 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'encuentro; reunión', search = search || ' ' || 'encuentro; reunion' WHERE id = 4696 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'buena suerte', search = search || ' ' || 'buena suerte' WHERE id = 4760 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'bienvenidos', search = search || ' ' || 'bienvenidos' WHERE id = 4866 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tío paterno', search = search || ' ' || 'tio paterno' WHERE id = 4878 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'adolescente (chico)', search = search || ' ' || 'adolescente (chico)' WHERE id = 4883 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'primo paterno; ritmo; primo (por parte de la tía materna)', search = search || ' ' || 'primo paterno; ritmo; primo (por parte de la tia materna)' WHERE id = 4914 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'castor', search = search || ' ' || 'castor' WHERE id = 4946 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hasta mañana', search = search || ' ' || 'hasta manana' WHERE id = 5151 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hasta la próxima', search = search || ' ' || 'hasta la proxima' WHERE id = 5159 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'adiós', search = search || ' ' || 'adios' WHERE id = 5160 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hasta pronto', search = search || ' ' || 'hasta pronto' WHERE id = 5161 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'camello', search = search || ' ' || 'camello' WHERE id = 5162 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'niños; hijos', search = search || ' ' || 'ninos; hijos' WHERE id = 5197 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'negro', search = search || ' ' || 'negro' WHERE id = 5759 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'feliz año nuevo', search = search || ' ' || 'feliz ano nuevo' WHERE id = 5776 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'medio hermano (por parte de padre)', search = search || ' ' || 'medio hermano (por parte de padre)' WHERE id = 5936 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'rubio', search = search || ' ' || 'rubio' WHERE id = 5940 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sobras de comida', search = search || ' ' || 'sobras de comida' WHERE id = 5946 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sopa', search = search || ' ' || 'sopa' WHERE id = 6247 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'perdón', search = search || ' ' || 'perdon' WHERE id = 6487 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'invitación; acogida; recepción', search = search || ' ' || 'invitacion; acogida; recepcion' WHERE id = 6545 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'bienvenida; acogida; recepción', search = search || ' ' || 'bienvenida; acogida; recepcion' WHERE id = 6631 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'compromiso; esponsales', search = search || ' ' || 'compromiso; esponsales' WHERE id = 6698 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mulo', search = search || ' ' || 'mulo' WHERE id = 6704 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'marrón; caballo de pelaje dorado', search = search || ' ' || 'marron; caballo de pelaje dorado' WHERE id = 7205 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'conejo; liebre', search = search || ' ' || 'conejo; liebre' WHERE id = 7238 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'saludar', search = search || ' ' || 'saludar' WHERE id = 7260 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'perro', search = search || ' ' || 'perro' WHERE id = 7273 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'miembros de la familia', search = search || ' ' || 'miembros de la familia' WHERE id = 7306 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'caballo', search = search || ' ' || 'caballo' WHERE id = 7320 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'bien; ¡bravo!; enhorabuena', search = search || ' ' || 'bien; ¡bravo!; enhorabuena' WHERE id = 7324 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'niño; chico', search = search || ' ' || 'nino; chico' WHERE id = 7365 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'plateado', search = search || ' ' || 'plateado' WHERE id = 7371 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'rojo', search = search || ' ' || 'rojo' WHERE id = 7444 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'toro; buey; ganado vacuno', search = search || ' ' || 'toro; buey; ganado vacuno' WHERE id = 7470 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'azul; verde', search = search || ' ' || 'azul; verde' WHERE id = 7475 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'gacela', search = search || ' ' || 'gacela' WHERE id = 7605 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'rata', search = search || ' ' || 'rata' WHERE id = 7640 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cebra', search = search || ' ' || 'cebra' WHERE id = 7713 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'rosa', search = search || ' ' || 'rosa' WHERE id = 7766 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'gato salvaje', search = search || ' ' || 'gato salvaje' WHERE id = 7781 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'berkukes (pasta gruesa); cuscús de grano grueso', search = search || ' ' || 'berkukes (pasta gruesa); cuscus de grano grueso' WHERE id = 7980 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'abuelo; hermano mayor', search = search || ' ' || 'abuelo; hermano mayor' WHERE id = 8141 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'abuelo paterno', search = search || ' ' || 'abuelo paterno' WHERE id = 8142 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hermano; mi hermano', search = search || ' ' || 'hermano; mi hermano' WHERE id = 8680 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hermano de leche', search = search || ' ' || 'hermano de leche' WHERE id = 8681 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hermano carnal', search = search || ' ' || 'hermano carnal' WHERE id = 8682 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'gris', search = search || ' ' || 'gris' WHERE id = 8974 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mil', search = search || ' ' || 'mil' WHERE id = 9048 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mil millones', search = search || ' ' || 'mil millones' WHERE id = 9049 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hiena', search = search || ' ' || 'hiena' WHERE id = 9075 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'lo honró', search = search || ' ' || 'lo honro' WHERE id = 9125 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'me honró', search = search || ' ' || 'me honro' WHERE id = 9126 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'por favor', search = search || ' ' || 'por favor' WHERE id = 9141 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'huérfano', search = search || ' ' || 'huerfano' WHERE id = 9205 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hijos; niños', search = search || ' ' || 'hijos; ninos' WHERE id = 9267 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mi hija; hija', search = search || ' ' || 'mi hija; hija' WHERE id = 9397 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'elefante', search = search || ' ' || 'elefante' WHERE id = 9415 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'almuerzo; comida', search = search || ' ' || 'almuerzo; comida' WHERE id = 9536 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tierno; fresco', search = search || ' ' || 'tierno; fresco' WHERE id = 9547 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cena', search = search || ' ' || 'cena' WHERE id = 9565 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'almorzar', search = search || ' ' || 'almorzar' WHERE id = 9637 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'pez; peces', search = search || ' ' || 'pez; peces' WHERE id = 9938 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'acoger; dar la bienvenida', search = search || ' ' || 'acoger; dar la bienvenida' WHERE id = 9974 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'casado', search = search || ' ' || 'casado' WHERE id = 10021 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'comer', search = search || ' ' || 'comer' WHERE id = 10028 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'oveja; carnero', search = search || ' ' || 'oveja; carnero' WHERE id = 10126 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'león', search = search || ' ' || 'leon' WHERE id = 10145 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'catorce', search = search || ' ' || 'catorce' WHERE id = 10290 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cuarenta', search = search || ' ' || 'cuarenta' WHERE id = 10294 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tres', search = search || ' ' || 'tres' WHERE id = 10326 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'trece', search = search || ' ' || 'trece' WHERE id = 10327 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta', search = search || ' ' || 'treinta' WHERE id = 10332 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y cuatro', search = search || ' ' || 'treinta y cuatro' WHERE id = 10334 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y tres', search = search || ' ' || 'treinta y tres' WHERE id = 10335 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y siete', search = search || ' ' || 'treinta y siete' WHERE id = 10336 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y seis', search = search || ' ' || 'treinta y seis' WHERE id = 10337 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y dos', search = search || ' ' || 'treinta y dos' WHERE id = 10338 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y cinco', search = search || ' ' || 'treinta y cinco' WHERE id = 10339 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y ocho', search = search || ' ' || 'treinta y ocho' WHERE id = 10340 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y nueve', search = search || ' ' || 'treinta y nueve' WHERE id = 10341 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'treinta y uno', search = search || ' ' || 'treinta y uno' WHERE id = 10342 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'señora; maestra; mi señora', search = search || ' ' || 'senora; maestra; mi senora' WHERE id = 10416 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'abuela', search = search || ' ' || 'abuela' WHERE id = 10585 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = '¿cómo estás?', search = search || ' ' || '¿como estas?' WHERE id = 10595 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = '¿cómo estás? (a un hombre)', search = search || ' ' || '¿como estas? (a un hombre)' WHERE id = 10604 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = '¿cómo estás? (a una mujer)', search = search || ' ' || '¿como estas? (a una mujer)' WHERE id = 10605 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = '¿cómo estáis? (hombres)', search = search || ' ' || '¿como estais? (hombres)' WHERE id = 10606 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = '¿cómo estáis? (mujeres)', search = search || ' ' || '¿como estais? (mujeres)' WHERE id = 10607 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'felices fiestas', search = search || ' ' || 'felices fiestas' WHERE id = 11438 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'con gusto; con alegría', search = search || ' ' || 'con gusto; con alegria' WHERE id = 11441 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cortésmente', search = search || ' ' || 'cortesmente' WHERE id = 11448 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'encantado de conocerte', search = search || ' ' || 'encantado de conocerte' WHERE id = 11454 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'adiós (que vayas en paz)', search = search || ' ' || 'adios (que vayas en paz)' WHERE id = 11460 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'diecisiete', search = search || ' ' || 'diecisiete' WHERE id = 11472 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'setenta', search = search || ' ' || 'setenta' WHERE id = 11488 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'dieciséis', search = search || ' ' || 'dieciseis' WHERE id = 11561 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sesenta', search = search || ' ' || 'sesenta' WHERE id = 11562 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veinte', search = search || ' ' || 'veinte' WHERE id = 11870 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veinticuatro', search = search || ' ' || 'veinticuatro' WHERE id = 11871 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintitrés', search = search || ' ' || 'veintitres' WHERE id = 11872 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintisiete', search = search || ' ' || 'veintisiete' WHERE id = 11873 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintiséis', search = search || ' ' || 'veintiseis' WHERE id = 11874 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintidós', search = search || ' ' || 'veintidos' WHERE id = 11875 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veinticinco', search = search || ' ' || 'veinticinco' WHERE id = 11876 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintiocho', search = search || ' ' || 'veintiocho' WHERE id = 11877 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintinueve', search = search || ' ' || 'veintinueve' WHERE id = 11878 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'veintiuno', search = search || ' ' || 'veintiuno' WHERE id = 11879 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'doce', search = search || ' ' || 'doce' WHERE id = 11880 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'quince', search = search || ' ' || 'quince' WHERE id = 12122 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cincuenta', search = search || ' ' || 'cincuenta' WHERE id = 12123 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'doscientos', search = search || ' ' || 'doscientos' WHERE id = 12195 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'permíteme; disculpa', search = search || ' ' || 'permiteme; disculpa' WHERE id = 12757 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tía paterna', search = search || ' ' || 'tia paterna' WHERE id = 12930 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'serpiente', search = search || ' ' || 'serpiente' WHERE id = 12991 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'prima (hija de la tía paterna)', search = search || ' ' || 'prima (hija de la tia paterna)' WHERE id = 13040 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'suegra', search = search || ' ' || 'suegra' WHERE id = 13119 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'vaca', search = search || ' ' || 'vaca' WHERE id = 13312 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'dote nupcial; fuerza', search = search || ' ' || 'dote nupcial; fuerza' WHERE id = 13353 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cabra', search = search || ' ' || 'cabra' WHERE id = 13386 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'gachas (asida)', search = search || ' ' || 'gachas (asida)' WHERE id = 13511 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hija; niña', search = search || ' ' || 'hija; nina' WHERE id = 13630 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'coesposa; rival', search = search || ' ' || 'coesposa; rival' WHERE id = 13745 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cita; límite', search = search || ' ' || 'cita; limite' WHERE id = 13794 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'salchichas', search = search || ' ' || 'salchichas' WHERE id = 13806 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'nacimiento; parto', search = search || ' ' || 'nacimiento; parto' WHERE id = 13833 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'víbora; serpiente', search = search || ' ' || 'vibora; serpiente' WHERE id = 13853 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sopa de habas', search = search || ' ' || 'sopa de habas' WHERE id = 13891 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cuñada (hermana del marido)', search = search || ' ' || 'cunada (hermana del marido)' WHERE id = 13939 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'dieciocho', search = search || ' ' || 'dieciocho' WHERE id = 13945 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'amiga', search = search || ' ' || 'amiga' WHERE id = 14075 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'boda; fiesta de boda; fiesta', search = search || ' ' || 'boda; fiesta de boda; fiesta' WHERE id = 14107 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'miel', search = search || ' ' || 'miel' WHERE id = 14191 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'ochenta', search = search || ' ' || 'ochenta' WHERE id = 14192 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cortesía; saludos; señal; indicación', search = search || ' ' || 'cortesia; saludos; senal; indicacion' WHERE id = 14386 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tía materna', search = search || ' ' || 'tia materna' WHERE id = 14492 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'soltera; solterona', search = search || ' ' || 'soltera; solterona' WHERE id = 14504 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'muchas gracias', search = search || ' ' || 'muchas gracias' WHERE id = 14584 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'adolescente (chica)', search = search || ' ' || 'adolescente (chica)' WHERE id = 14628 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cuñada (esposa del hermano del marido)', search = search || ' ' || 'cunada (esposa del hermano del marido)' WHERE id = 14643 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'prima paterna', search = search || ' ' || 'prima paterna' WHERE id = 14647 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sesión; reunión', search = search || ' ' || 'sesion; reunion' WHERE id = 14695 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'marrón oscuro', search = search || ' ' || 'marron oscuro' WHERE id = 14800 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'que tengas un buen día', search = search || ' ' || 'que tengas un buen dia' WHERE id = 14881 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'visita', search = search || ' ' || 'visita' WHERE id = 14895 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'lactante; bebé', search = search || ' ' || 'lactante; bebe' WHERE id = 15168 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'compañera', search = search || ' ' || 'companera' WHERE id = 15205 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'familia', search = search || ' ' || 'familia' WHERE id = 15481 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hermanos; fraternidad', search = search || ' ' || 'hermanos; fraternidad' WHERE id = 15501 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'vejez', search = search || ' ' || 'vejez' WHERE id = 15540 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'verduras; vegetación', search = search || ' ' || 'verduras; vegetacion' WHERE id = 15689 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'buenos días; luces', search = search || ' ' || 'buenos dias; luces' WHERE id = 15918 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'chicle', search = search || ' ' || 'chicle' WHERE id = 15942 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'huérfana', search = search || ' ' || 'huerfana' WHERE id = 16055 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'abuelo materno', search = search || ' ' || 'abuelo materno' WHERE id = 16217 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'buenas tardes', search = search || ' ' || 'buenas tardes' WHERE id = 16229 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'cien', search = search || ' ' || 'cien' WHERE id = 16245 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'dulces; pasteles', search = search || ' ' || 'dulces; pasteles' WHERE id = 16250 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'parentesco', search = search || ' ' || 'parentesco' WHERE id = 16285 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'buenas noches; buenas tardes', search = search || ' ' || 'buenas noches; buenas tardes' WHERE id = 16296 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'bebidas', search = search || ' ' || 'bebidas' WHERE id = 16317 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'hospitalidad', search = search || ' ' || 'hospitalidad' WHERE id = 16438 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'alimentos y comestibles', search = search || ' ' || 'alimentos y comestibles' WHERE id = 16477 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'alimentación equilibrada', search = search || ' ' || 'alimentacion equilibrada' WHERE id = 16504 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'bebida; riego; acción de beber', search = search || ' ' || 'bebida; riego; accion de beber' WHERE id = 16633 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'zumo; jugo; maleza', search = search || ' ' || 'zumo; jugo; maleza' WHERE id = 16740 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'leona', search = search || ' ' || 'leona' WHERE id = 16742 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'que la paz sea contigo; hola (a ti)', search = search || ' ' || 'que la paz sea contigo; hola (a ti)' WHERE id = 16754 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'que la paz sea con vosotros; hola (a vosotros)', search = search || ' ' || 'que la paz sea con vosotros; hola (a vosotros)' WHERE id = 16755 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'casada', search = search || ' ' || 'casada' WHERE id = 16826 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'bienvenida; bienvenidos', search = search || ' ' || 'bienvenida; bienvenidos' WHERE id = 17067 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'diecinueve', search = search || ' ' || 'diecinueve' WHERE id = 17147 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'noventa', search = search || ' ' || 'noventa' WHERE id = 17148 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'divorcio; repudio', search = search || ' ' || 'divorcio; repudio' WHERE id = 17310 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'lobo; chacal', search = search || ' ' || 'lobo; chacal' WHERE id = 17431 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'tigre', search = search || ' ' || 'tigre' WHERE id = 17526 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'rinoceronte', search = search || ' ' || 'rinoceronte' WHERE id = 17568 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'ciervo', search = search || ' ' || 'ciervo' WHERE id = 17576 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mantequilla clarificada (smen)', search = search || ' ' || 'mantequilla clarificada (smen)' WHERE id = 17579 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'encantado de conocerte', search = search || ' ' || 'encantado de conocerte' WHERE id = 17582 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'blanco', search = search || ' ' || 'blanco' WHERE id = 17633 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'menú', search = search || ' ' || 'menu' WHERE id = 17635 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'comida; alimento', search = search || ' ' || 'comida; alimento' WHERE id = 17665 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'once', search = search || ' ' || 'once' WHERE id = 17684 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'erizo', search = search || ' ' || 'erizo' WHERE id = 17690 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mi hijo', search = search || ' ' || 'mi hijo' WHERE id = 17691 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sobrino (hijo del hermano)', search = search || ' ' || 'sobrino (hijo del hermano)' WHERE id = 17693 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'sobrino (hijo de la hermana)', search = search || ' ' || 'sobrino (hijo de la hermana)' WHERE id = 17694 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'fue honrado', search = search || ' ' || 'fue honrado' WHERE id = 17699 AND es = '' AND status = 'published';
++UPDATE dictionary_entries SET es = 'mono', search = search || ' ' || 'mono' WHERE id = 17719 AND es = '' AND status = 'published';
+diff --git a/functions/_lib/dict-handlers.js b/functions/_lib/dict-handlers.js
+index 61cf037..27549ea 100644
+--- a/functions/_lib/dict-handlers.js
++++ b/functions/_lib/dict-handlers.js
+@@ -2,11 +2,11 @@
+ // The route files under functions/dictionary, functions/fr/dictionnaire and functions/ar/qamus only call these.
+ import { esc, publicRow, fold, arNorm } from './dict.js';
+ import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
+-import { DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
++import { LANGS, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
+ 
+-const COLS = 'slug, latin, tif, fr, ar, en';
+-const LABEL = { en: 'English', fr: 'Français', ar: 'العربية' };
+-const EX = { en: 'EN', fr: 'FR', ar: 'AR' };
++const COLS = 'slug, latin, tif, fr, ar, en, es';
++const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español' };
++const EX = { en: 'EN', fr: 'FR', ar: 'AR', es: 'ES' };
+ 
+ function chips(list, lang) {
+   const o = meaningOrder(lang);
+@@ -17,7 +17,7 @@ const empty = (T, title, what) => `<section class="card sec empty"><h3>${esc(tit
+ 
+ // The meaning fields come from imported dictionaries and carry numbering, brackets, articles and plurals ("pupil / pupils; 1) student 2) apprentice").
+ // tidy() turns one such text into a short list of clean, distinct meanings: no numbers, no brackets, no articles, no plural twins.
+-const strip = (lang, t) => (lang === 'ar' ? t.replace(/^ال/, '') : lang === 'fr' ? t.replace(/^(l['’]|(?:les|le|la|un|une|des)\s+)/i, '') : t.replace(/^(the|a|an)\s+/i, ''));
++const strip = (lang, t) => (lang === 'ar' ? t.replace(/^ال/, '') : lang === 'fr' ? t.replace(/^(l['’]|(?:les|le|la|un|une|des)\s+)/i, '') : lang === 'es' ? t.replace(/^(?:el|la|los|las|un|una|unos|unas)\s+/i, '') : t.replace(/^(the|a|an)\s+/i, ''));
+ export function tidy(text, lang, max = 6) {
+   const raw = String(text || '').replace(/\([^)]*\)?/g, ' ').replace(/\[[^\]]*\]?/g, ' ').replace(/\d+\s*[).]\s*/g, ';').split(/[;؛,،\/|\n]/);
+   const seen = new Map();
+@@ -54,7 +54,7 @@ export async function wordPage(ctx, lang) {
+     const stmts = [
+       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND (skel_latin < ?1 OR (skel_latin = ?1 AND slug < ?2)) ORDER BY skel_latin DESC, slug DESC LIMIT 2`).bind(sk, slug),
+       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND (skel_latin > ?1 OR (skel_latin = ?1 AND slug > ?2)) ORDER BY skel_latin, slug LIMIT 2`).bind(sk, slug),
+-      env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en FROM dictionary_links l JOIN dictionary_entries e ON e.slug = l.b WHERE l.a = ?1 AND e.status = 'published' LIMIT 8`).bind(slug),
++      env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en, e.es FROM dictionary_links l JOIN dictionary_entries e ON e.slug = l.b WHERE l.a = ?1 AND e.status = 'published' LIMIT 8`).bind(slug),
+       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND theme = ?1 AND theme != '' AND slug != ?2 AND id > ?3 ORDER BY id LIMIT 8`).bind(row.theme || '', slug, row.id),
+       env.DB.prepare(`SELECT ${COLS} FROM dictionary_entries WHERE ${OKS} AND skel_latin >= ?1 AND skel_latin < ?2 AND slug != ?3 ORDER BY skel_latin, slug LIMIT 8`).bind(pre, pre + '￿', slug),
+     ];
+@@ -76,7 +76,7 @@ export async function wordPage(ctx, lang) {
+     const bc = crumbs(origin, trail, lang);
+     const term = jsonLd({
+       '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh',
+-      description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar].filter(Boolean).join(' | '),
++      description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar, e.es && 'Español: ' + e.es].filter(Boolean).join(' | '),
+       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
+     });
+     const exHtml = e.examples.map((x, i) => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${x.audio ? `<audio controls preload="none" src="/api/audio/d${row.id}_e${i + 1}" aria-label="${esc(x.latin || x.tif)}"></audio>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
+@@ -100,8 +100,8 @@ ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
+ <div id="report" class="fbbox" data-slug="${esc(slug)}" data-word="${esc(e.latin)}"></div>
+ <p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
+ </article>`;
+-    const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1;
+-    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
++    const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1 || (lang === 'es' && !row.es);
++    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug), LANGS.filter(l => l !== 'es' || row.es)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
+   });
+ }
+ 
+@@ -117,7 +117,7 @@ export async function letterPage(ctx, lang) {
+     let total = 0, rows = [];
+     try {
+       total = (await env.DB.prepare("SELECT COUNT(*) n FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND letter = ?1").bind(db).first()).n;
+-      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND letter = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(db, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
++      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en, es FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND letter = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(db, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
+     } catch { return new Response('unavailable', { status: 503 }); }
+     const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+     if (page > pages) return notFound(env, request, lang);
+@@ -148,7 +148,7 @@ export async function themePage(ctx, lang) {
+     let total = 0, rows = [];
+     try {
+       total = (await env.DB.prepare("SELECT COUNT(*) n FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme = ?1").bind(key).first()).n;
+-      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(key, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
++      rows = (await env.DB.prepare("SELECT slug, latin, tif, fr, ar, en, es FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme = ?1 ORDER BY skel_latin, slug LIMIT ?2 OFFSET ?3").bind(key, PER_PAGE, (page - 1) * PER_PAGE).all()).results;
+     } catch { return new Response('unavailable', { status: 503 }); }
+     const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+     if (page > pages) return notFound(env, request, lang);
+diff --git a/functions/_lib/dict-i18n.js b/functions/_lib/dict-i18n.js
+index 7b05f11..2b338bb 100644
+--- a/functions/_lib/dict-i18n.js
++++ b/functions/_lib/dict-i18n.js
+@@ -1,16 +1,17 @@
+ // Languages of the server-rendered dictionary pages (word, letter and theme pages): addresses and every piece of text.
+ // English keeps its old addresses (/dictionary/...). French lives under /fr/dictionnaire/..., Arabic under /ar/qamus/...
+-export const LANGS = ['en', 'fr', 'ar'];
++export const LANGS = ['en', 'fr', 'ar', 'es'];
+ export const DL = {
+   en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/', revSeg: 'translate' },
+   fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/', revSeg: 'traduction' },
++  es: { html: 'es', dir: 'ltr', dict: '/es/diccionario/', letterSeg: 'letra', themeSeg: 'tema', home: '/es/', learn: '/es/cursos/', phrases: '', tpl: '/es/diccionario-entry-template/', revSeg: 'traduccion' },
+   ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/', revSeg: 'tarjama' },
+ };
+ export const wordPath = (lang, slug) => `${DL[lang].dict}${slug}/`;
+ export const letterPath = (lang, k) => `${DL[lang].dict}${DL[lang].letterSeg}/${k}/`;
+ export const themePath = (lang, k) => `${DL[lang].dict}${DL[lang].themeSeg}/${k}/`;
+ export const termPath = (lang, slug) => `${DL[lang].dict}${DL[lang].revSeg}/${slug}/`;
+-export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : th.en);
++export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : lang === 'es' ? (th.es || th.en) : th.en);
+ 
+ export const S = {
+   en: {
+@@ -67,6 +68,31 @@ export const S = {
+     rLabel: 'Traduction',
+     tLead: (total, page, pages) => `${total} mots sur ce thème${pages > 1 ? ` · page ${page} sur ${pages}` : ''}.`,
+   },
++  es: {
++    home: 'Inicio', dict: 'Diccionario', letter: L => `Letra ${L}`, page: n => `Página ${n}`, browseLetters: 'Explorar el diccionario por letra', pages: 'Páginas', prev: '‹ Anterior', next: 'Siguiente ›',
++    pos: { noun: 'sustantivo', verb: 'verbo', adj: 'adjetivo', adv: 'adverbio', prep: 'preposición', pron: 'pronombre', num: 'numeral', other: '' },
++    siteName: 'Diccionario amazigh Tachelhit 30',
++    wTitle: (e, parts) => `${e.latin} (${e.tif}) significado: ${parts} | Diccionario amazigh`,
++    wDesc: e => { const m = [e.es && `«${e.es}» en español`, e.en && `«${e.en}» en inglés`, e.fr && `«${e.fr}» en francés`, e.ar && `«${e.ar}» en árabe`].filter(Boolean); return `Definición y significado de ${e.latin} (${e.tif}) en amazigh${m.length ? ': ' + (m.length > 1 ? m.slice(0, -1).join(', ') + ' y ' : '') + m[m.length - 1] : ''}. Palabras relacionadas y ortografía en el diccionario Tachelhit 30.`; },
++    std: 'Amazigh estándar', origin: 'Origen', forms: 'Formas y conjugación', examples: 'Ejemplos', noExample: 'Todavía no hay frase de ejemplo.', suggestExample: 'Proponer un ejemplo', sugAn: 'una frase de ejemplo',
++    originAsk: 'el origen de esta palabra', formsAsk: 'las formas de esta palabra', notYet: 'Todavía no se ha añadido.', suggest: w => `Proponer ${w}`,
++    near: 'Junto a ella en el diccionario', same: 'Mismo significado', moreTheme: n => `Más palabras: ${n}`, begin: p => `Palabras que empiezan como «${p}»`, browse: 'Explorar el diccionario',
++    allLetter: L => `Todas las palabras que empiezan por ${L}`, allTheme: n => `Todas las palabras: ${n}`, search: 'Buscar en el diccionario', phrases: '', learn: 'Aprender tashelhit',
++    spelling: 'La ortografía sigue el tifinagh-IRCAM.', reportLink: 'Informar de un problema', withWord: 'con esta palabra.', correction: 'una corrección',
++    lTitle: (L, page) => `Palabras amazigs que empiezan por ${L}${page > 1 ? ` (página ${page})` : ''} | Diccionario Tachelhit 30`,
++    lDesc: (L, total, page, pages) => `${total} palabras amazigs que empiezan por ${L}, en tifinagh y en letras latinas, con su significado en español, inglés, francés y árabe.${page > 1 ? ` Página ${page} de ${pages}.` : ''}`,
++    lH1: L => `Palabras amazigs que empiezan por ${L}`,
++    lLead: (total, page, pages) => `${total} palabras, en orden alfabético${pages > 1 ? ` · página ${page} de ${pages}` : ''}. Haz clic en una palabra para ver sus significados y las palabras relacionadas.`,
++    byTheme: 'Explorar por tema', byLetter: 'Por letra', otherThemes: 'Otros temas',
++    tTitle: (n, total, page) => `${n} en amazigh: ${total} palabras con tifinagh y significado${page > 1 ? ` (página ${page})` : ''} | Tachelhit 30`,
++    tDesc: (th, total) => `Vocabulario amazigh sobre «${th.es || th.en}»: ${total} palabras en tifinagh y en letras latinas, con su significado en español, inglés, francés y árabe.`,
++    tH1: n => `${n} en amazigh`,
++    rTitle: (t, latins) => `${t} en amazigh (tashelhit): ${latins} | Diccionario Tachelhit 30`,
++    rDesc: (t, total, latins) => `Cómo se dice «${t}» en amazigh (tashelhit): ${latins}. ${total} ${total === 1 ? 'palabra' : 'palabras'} con tifinagh, ortografía latina y palabras relacionadas.`,
++    rH1: t => `«${t}» en amazigh`, rLead: (t, total, w) => (total === 1 && w ? `${w.tif} (${w.latin}) significa «${t}». Haz clic en la palabra para ver todos sus significados.` : `${total} palabras amazigs significan «${t}». Haz clic en una palabra para ver todos sus significados.`),
++    rLabel: 'Traducción',
++    tLead: (total, page, pages) => `${total} palabras de este tema${pages > 1 ? ` · página ${page} de ${pages}` : ''}.`,
++  },
+   ar: {
+     home: 'الرئيسية', dict: 'القاموس', letter: L => `الحرف ${L}`, page: n => `صفحة ${n}`, browseLetters: 'تصفّح القاموس بحسب الحرف', pages: 'الصفحات', prev: 'السابق ›', next: '‹ التالي',
+     pos: { noun: 'اسم', verb: 'فعل', adj: 'صفة', adv: 'ظرف', prep: 'حرف جر', pron: 'ضمير', num: 'عدد', other: '' },
+@@ -94,8 +120,8 @@ export const S = {
+   },
+ };
+ // <link rel="alternate" hreflang> for the three versions of a page. `make(lang)` returns that version's path.
+-export function altLinks(origin, make) {
+-  const l = LANGS.map(x => `<link rel="alternate" hreflang="${DL[x].html}" href="${origin}${make(x)}">`);
++export function altLinks(origin, make, langs = LANGS) {
++  const l = langs.map(x => `<link rel="alternate" hreflang="${DL[x].html}" href="${origin}${make(x)}">`);
+   l.push(`<link rel="alternate" hreflang="x-default" href="${origin}${make('en')}">`);
+   return l.join('');
+ }
+diff --git a/functions/_lib/dict-page.js b/functions/_lib/dict-page.js
+index b00c42d..0ba908f 100644
+--- a/functions/_lib/dict-page.js
++++ b/functions/_lib/dict-page.js
+@@ -34,7 +34,7 @@ export function themeLinks(lang = 'en', limit = 60) {
+   return '<ul class="taglist">' + THEMES.slice(0, limit).map(t => `<li><a href="${themePath(lang, t.key)}">${esc(themeName(lang, t))}</a></li>`).join('') + '</ul>';
+ }
+ // Meanings shown with the reader's own language first.
+-const ORDER = { en: ['en', 'fr', 'ar'], fr: ['fr', 'en', 'ar'], ar: ['ar', 'fr', 'en'] };
++const ORDER = { en: ['en', 'fr', 'ar', 'es'], fr: ['fr', 'en', 'ar', 'es'], ar: ['ar', 'fr', 'en', 'es'], es: ['es', 'en', 'fr', 'ar'] };
+ export const meaningOrder = lang => ORDER[lang] || ORDER.en;
+ export function hitRow(r, lang = 'en') {
+   const part = k => (k === 'ar' ? `<span dir="rtl" lang="ar">${esc(first(r.ar, 60))}</span>` : k === lang ? `<b>${esc(first(r[k], 60))}</b>` : `<span>${esc(first(r[k], 60))}</span>`);
+@@ -60,7 +60,7 @@ export async function frame(env, request, { title, desc, body, head = '', path,
+     .replaceAll('%%TITLE%%', () => esc(title)).replaceAll('%%DESC%%', () => esc(desc))
+     .replaceAll(tplPath, path);
+   // The language switcher in the header points to the same page in each language (or to that language's dictionary home).
+-  for (const l of ['en', 'fr', 'ar']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
++  for (const l of ['en', 'fr', 'ar', 'es']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
+   if (head) html = html.replace('</head>', () => head + '</head>');
+   const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}, s-maxage=${maxAge}` };
+   if (noindex) h['X-Robots-Tag'] = 'noindex, follow';
+diff --git a/functions/_lib/dict-reverse.js b/functions/_lib/dict-reverse.js
+index 33e8637..a319dc9 100644
+--- a/functions/_lib/dict-reverse.js
++++ b/functions/_lib/dict-reverse.js
+@@ -17,7 +17,7 @@ export async function reversePage(ctx, lang) {
+   return cached(ctx, async () => {
+     let rows = [];
+     try {
+-      rows = (await env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en FROM dictionary_terms t JOIN dictionary_entries e ON e.slug = t.slug WHERE t.lang = ?1 AND t.term = ?2 AND e.status = 'published' AND e.kind = 'word' AND ${INDEXABLE_SQL.replace(/\b(fr|ar|en|needs_review)\b/g, 'e.$1')} ORDER BY e.skel_latin LIMIT 40`).bind(lang, term).all()).results;
++      rows = (await env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en, e.es FROM dictionary_terms t JOIN dictionary_entries e ON e.slug = t.slug WHERE t.lang = ?1 AND t.term = ?2 AND e.status = 'published' AND e.kind = 'word' AND ${INDEXABLE_SQL.replace(/\b(fr|ar|en|needs_review)\b/g, 'e.$1')} ORDER BY e.skel_latin LIMIT 40`).bind(lang, term).all()).results;
+     } catch { return new Response('unavailable', { status: 503 }); }
+     if (!rows.length) return notFound(env, request, lang);
+     const origin = new URL(request.url).origin, path = termPath(lang, slug);
+diff --git a/functions/_lib/dict-terms.js b/functions/_lib/dict-terms.js
+index 8e99755..99dfef9 100644
+--- a/functions/_lib/dict-terms.js
++++ b/functions/_lib/dict-terms.js
+@@ -12,11 +12,12 @@ export const slugToTerm = s => String(s || '').replace(/-/g, ' ').replace(/\s+/g
+ // A usable term is one to three words, no digits, at least two letters, not an obvious sentence.
+ export function termsOf(lang, meaning) {
+   const out = new Set();
+-  const parts = String(meaning || '').replace(/\([^)]*\)?/g, ' ').replace(/\[[^\]]*\]?/g, ' ').split(/[;,،؛\/|]|\s+ou\s+|\s+or\s+|\s+أو\s+/);
++  const parts = String(meaning || '').replace(/\([^)]*\)?/g, ' ').replace(/\[[^\]]*\]?/g, ' ').split(/[;,،؛\/|]|\s+ou\s+|\s+or\s+|\s+o\s+|\s+أو\s+/);
+   for (let p of parts) {
+     p = p.trim();
+     if (lang === 'en') p = p.replace(/^(to be|to|a|an|the)\s+/i, '');
+     if (lang === 'fr') p = p.replace(/^(le|la|les|l'|l’|un|une|des)\s*/i, '').replace(/^(se|s'|s’)\s*/i, '');
++    if (lang === 'es') p = p.replace(/^(el|la|los|las|un|una|unos|unas)\s+/i, '').replace(/^(se)\s+/i, '');
+     if (lang === 'ar') p = p.replace(/^ال/, '');
+     const t = normTerm(lang, p);
+     if (t.length < 2 || t.length > 32 || /\d/.test(t) || t.split(' ').length > 3) continue;
+diff --git a/functions/_lib/dict.js b/functions/_lib/dict.js
+index d930160..65dfc5d 100644
+--- a/functions/_lib/dict.js
++++ b/functions/_lib/dict.js
+@@ -30,13 +30,13 @@ const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u00
+ export function cleanExamples(list) {
+   if (!Array.isArray(list)) return [];
+   return list.slice(0, 8).map(x => ({
+-    tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400),
++    tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400), es: clean(x && x.es, 400),
+     audio: x && x.audio ? 1 : 0, // 1 once a recording of this sentence is stored in R2 (key d<entry id>_e<n>)
+   })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
+ }
+ export function cleanEntry(b) {
+   return {
+-    latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400),
++    latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400), es: clean(b.es, 400),
+     note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples),
+     kind: b.kind === 'phrase' ? 'phrase' : 'word', cat: b.kind === 'phrase' && PHRASE_CATS[b.cat] ? b.cat : '',
+   };
+@@ -55,7 +55,7 @@ export function missingMin(e) {
+   return m;
+ }
+ export function searchText(e) {
+-  return [skel(e.latin), e.tif, fold(e.fr), arNorm(e.ar), fold(e.en)].filter(Boolean).join(' ');
++  return [skel(e.latin), e.tif, fold(e.fr), arNorm(e.ar), fold(e.en), fold(e.es)].filter(Boolean).join(' ');
+ }
+ export function slugOf(latin) {
+   return skel(latin).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'entry';
+@@ -64,6 +64,6 @@ export function parseExamples(s) { try { const a = JSON.parse(s); return Array.i
+ // Examples are public only when they are complete, like the entry itself.
+ export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
+ export function publicRow(r) {
+-  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
++  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, es: r.es || '', note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
+ }
+ export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+diff --git a/functions/api/dictionary/index.js b/functions/api/dictionary/index.js
+index cabb9f9..08202e6 100644
+--- a/functions/api/dictionary/index.js
++++ b/functions/api/dictionary/index.js
+@@ -33,7 +33,7 @@ async function run(u, env) {
+       order = `CASE WHEN skel_latin = ?${k} THEN 0 WHEN skel_latin LIKE ?${k} || '%' THEN 1 ELSE 2 END, skel_latin`;
+     }
+     const cnt = await env.DB.prepare('SELECT COUNT(*) n FROM dictionary_entries WHERE ' + where).bind(...args.slice(0, bindCount)).first();
+-    const { results } = await env.DB.prepare(`SELECT slug, kind, cat, latin, tif, pos, fr, ar, en FROM dictionary_entries WHERE ${where} ORDER BY ${order} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
++    const { results } = await env.DB.prepare(`SELECT slug, kind, cat, latin, tif, pos, fr, ar, en, es FROM dictionary_entries WHERE ${where} ORDER BY ${order} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
+     return Response.json({ total: cnt ? cnt.n : 0, rows: results }, { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=86400' } });
+   } catch (e) { return Response.json({ total: 0, rows: [], error: 'unavailable' }, { status: 503 }); }
+ }
+diff --git a/functions/es/diccionario/[slug].js b/functions/es/diccionario/[slug].js
+new file mode 100644
+index 0000000..ff35938
+--- /dev/null
++++ b/functions/es/diccionario/[slug].js
+@@ -0,0 +1,2 @@
++import { wordPage } from '../../_lib/dict-handlers.js';
++export const onRequestGet = ctx => wordPage(ctx, 'es');
+diff --git a/functions/es/diccionario/letra/[[path]].js b/functions/es/diccionario/letra/[[path]].js
+new file mode 100644
+index 0000000..a15d237
+--- /dev/null
++++ b/functions/es/diccionario/letra/[[path]].js
+@@ -0,0 +1,2 @@
++import { letterPage } from '../../../_lib/dict-handlers.js';
++export const onRequestGet = ctx => letterPage(ctx, 'es');
+diff --git a/functions/es/diccionario/tema/[[path]].js b/functions/es/diccionario/tema/[[path]].js
+new file mode 100644
+index 0000000..99346b0
+--- /dev/null
++++ b/functions/es/diccionario/tema/[[path]].js
+@@ -0,0 +1,2 @@
++import { themePage } from '../../../_lib/dict-handlers.js';
++export const onRequestGet = ctx => themePage(ctx, 'es');
+diff --git a/functions/es/diccionario/traduccion/[term].js b/functions/es/diccionario/traduccion/[term].js
+new file mode 100644
+index 0000000..465494a
+--- /dev/null
++++ b/functions/es/diccionario/traduccion/[term].js
+@@ -0,0 +1,3 @@
++// GET reverse page (a meaning -> Amazigh words). Off until REVERSE_PAGES=1. Logic: _lib/dict-reverse.js
++import { reversePage } from '../../../_lib/dict-reverse.js';
++export const onRequestGet = ctx => reversePage(ctx, 'es');
+diff --git a/functions/sitemaps/dictionary/[part].js b/functions/sitemaps/dictionary/[part].js
+index 65e22d4..5b8a446 100644
+--- a/functions/sitemaps/dictionary/[part].js
++++ b/functions/sitemaps/dictionary/[part].js
+@@ -4,8 +4,8 @@ import { INDEXABLE_SQL, SITEMAP_CHUNK, LETTERS, PER_PAGE, letterDb, THEME } from
+ const xml = u => `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`;
+ const H = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400, s-maxage=86400' };
+ // One <url> per version of a page, each listing all versions (en, fr, ar + x-default) as hreflang alternates.
+-const alts = (origin, make, suffix = '') => LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${DL[l].html}" href="${origin}${make(l)}${suffix}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${make('en')}${suffix}"/>`;
+-const urls = (origin, make, suffix, lastmod) => LANGS.map(l => `<url><loc>${origin}${make(l)}${suffix}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alts(origin, make, suffix)}</url>`).join('');
++const alts = (origin, make, suffix = '', langs = LANGS) => langs.map(l => `<xhtml:link rel="alternate" hreflang="${DL[l].html}" href="${origin}${make(l)}${suffix}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${make('en')}${suffix}"/>`;
++const urls = (origin, make, suffix, lastmod, langs = LANGS) => langs.map(l => `<url><loc>${origin}${make(l)}${suffix}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alts(origin, make, suffix, langs)}</url>`).join('');
+ const day = t => new Date(t).toISOString().slice(0, 10);
+ 
+ export async function onRequestGet({ params, request, env }) {
+@@ -41,9 +41,9 @@ export async function onRequestGet({ params, request, env }) {
+   const cond = key === 'other' ? "letter NOT IN (" + LETTERS.map(k => `'${letterDb(k)}'`).join(',') + ")" : 'letter = ?1';
+   let rows = [];
+   try {
+-    const st = env.DB.prepare(`SELECT slug, updated_at FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND ${INDEXABLE_SQL} AND ${cond} ORDER BY skel_latin, slug LIMIT ${SITEMAP_CHUNK} OFFSET ${(n - 1) * SITEMAP_CHUNK}`);
++    const st = env.DB.prepare(`SELECT slug, updated_at, es FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND ${INDEXABLE_SQL} AND ${cond} ORDER BY skel_latin, slug LIMIT ${SITEMAP_CHUNK} OFFSET ${(n - 1) * SITEMAP_CHUNK}`);
+     rows = (key === 'other' ? await st.all() : await st.bind(letterDb(key)).all()).results;
+   } catch {}
+   if (!rows.length) return new Response('not found', { status: 404 });
+-  return new Response(xml(rows.map(r => urls(origin, l => wordPath(l, r.slug), '', day(r.updated_at))).join('')), { headers: H });
++  return new Response(xml(rows.map(r => urls(origin, l => wordPath(l, r.slug), '', day(r.updated_at), LANGS.filter(l => l !== 'es' || r.es))).join('')), { headers: H });
+ }
+diff --git a/public/js/dict-community.js b/public/js/dict-community.js
+index 820e306..5b1b5eb 100644
+--- a/public/js/dict-community.js
++++ b/public/js/dict-community.js
+@@ -4,6 +4,7 @@
+   var TX = {
+     en: { add: 'Suggest a word', report: 'Report a problem with this word', word: 'The word (Latin letters or Tifinagh)', meaning: 'Its meaning, in any language (and where it is used, if you know)', wrong: 'What is wrong or missing? A correction, a better meaning, a spelling…', email: 'Your email (optional, only if you want an answer)', site: 'Website', send: 'Send', req: T.req, sending: T.sending, thanks: T.thanks, rate: T.rate, bad: T.bad, fail: T.fail, suggest: T.suggest, edit: T.edit },
+     fr: { add: 'Proposer un mot', report: 'Signaler un problème avec ce mot', word: 'Le mot (lettres latines ou tifinagh)', meaning: 'Son sens, dans la langue de votre choix (et où il est utilisé, si vous le savez)', wrong: 'Qu’est-ce qui est faux ou manquant ? Une correction, un meilleur sens, une orthographe…', email: 'Votre e-mail (facultatif, seulement si vous voulez une réponse)', site: 'Site web', send: 'Envoyer', req: 'Veuillez remplir les champs obligatoires.', sending: 'Envoi…', thanks: 'Merci ! Nous allons le vérifier. Rien n’est publié avant relecture.', rate: 'Vous avez déjà envoyé plusieurs messages. Veuillez réessayer plus tard.', bad: 'Cette adresse e-mail semble incorrecte.', fail: 'Désolé, l’envoi a échoué. Veuillez réessayer.', suggest: 'Je peux proposer ', edit: 'Modifier ce mot (gestionnaire)' },
++    es: { add: 'Proponer una palabra', report: 'Informar de un problema con esta palabra', word: 'La palabra (letras latinas o tifinagh)', meaning: 'Su significado, en el idioma que prefieras (y dónde se usa, si lo sabes)', wrong: '¿Qué es incorrecto o falta? Una corrección, un significado mejor, una ortografía…', email: 'Tu correo electrónico (opcional, solo si quieres una respuesta)', site: 'Sitio web', send: 'Enviar', req: 'Rellena los campos obligatorios.', sending: 'Enviando…', thanks: '¡Gracias! Lo revisaremos. No se publica nada antes de su revisión.', rate: 'Ya has enviado varios mensajes. Inténtalo de nuevo más tarde.', bad: 'Esa dirección de correo electrónico no parece correcta.', fail: 'Lo sentimos, el envío ha fallado. Inténtalo de nuevo.', suggest: 'Puedo proponer ', edit: 'Editar esta palabra (gestor)' },
+     ar: { add: 'اقترح كلمة', report: 'أبلغ عن مشكلة في هذه الكلمة', word: 'الكلمة (بالحروف اللاتينية أو تيفيناغ)', meaning: 'معناها بأي لغة (ومكان استعمالها إن كنت تعرفه)', wrong: 'ما الخطأ أو النقص؟ تصحيح أو معنى أفضل أو إملاء…', email: 'بريدك الإلكتروني (اختياري، فقط إن أردت ردًا)', site: 'موقع إلكتروني', send: 'أرسل', req: 'يرجى ملء الحقول المطلوبة.', sending: 'جارٍ الإرسال…', thanks: 'شكرًا! سنتحقق منها. لا يُنشر شيء قبل مراجعته.', rate: 'أرسلت عدة رسائل بالفعل. حاول مرة أخرى لاحقًا.', bad: 'عنوان البريد الإلكتروني لا يبدو صحيحًا.', fail: 'عذرًا، لم تُرسَل الرسالة. حاول مرة أخرى.', suggest: 'يمكنني أن أقترح ', edit: 'تعديل هذه الكلمة (المدير)' }
+   };
+   var T = TX[LG] || TX.en;
+diff --git a/scripts/build-es.mjs b/scripts/build-es.mjs
+new file mode 100644
+index 0000000..e1f30de
+--- /dev/null
++++ b/scripts/build-es.mjs
+@@ -0,0 +1,22 @@
++// Turns the Spanish batches (db/dict-es/batch-*.json, {"<entry id>": "es meaning"}) into SQL files in db/dict-es/sql/.
++// An entry is only filled when its es column is still empty, so a reviewed Spanish text is never overwritten.
++// The search column gets the folded Spanish text too, so Spanish words are found by the dictionary search.
++//   node scripts/build-es.mjs
++//   npx wrangler d1 execute tachelhit30-db --remote --file=db/dict-es/sql/es-001.sql      (once per file)
++import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { fold } from '../functions/_lib/dict.js';
++const IN = 'db/dict-es', OUT = IN + '/sql';
++mkdirSync(OUT, { recursive: true });
++const lit = s => "'" + String(s).replace(/'/g, "''") + "'";
++let total = 0;
++for (const f of readdirSync(IN).filter(f => /^batch-\d+\.json$/.test(f)).sort()) {
++  const d = JSON.parse(readFileSync(`${IN}/${f}`, 'utf8'));
++  const lines = Object.entries(d).map(([id, es]) => {
++    const t = String(es).trim();
++    if (!/^\d+$/.test(id) || !t) throw new Error('bad row ' + id);
++    total++;
++    return `UPDATE dictionary_entries SET es = ${lit(t)}, search = search || ' ' || ${lit(fold(t))} WHERE id = ${id} AND es = '' AND status = 'published';`;
++  });
++  writeFileSync(`${OUT}/es-${f.match(/\d+/)[0]}.sql`, lines.join('\n') + '\n');
++}
++console.log(total, 'entries written to', OUT);
+diff --git a/scripts/build-terms.mjs b/scripts/build-terms.mjs
+index e8da9b1..e767f09 100644
+--- a/scripts/build-terms.mjs
++++ b/scripts/build-terms.mjs
+@@ -18,13 +18,13 @@ let rows;
+ if (arg && arg.endsWith('.json')) rows = JSON.parse(readFileSync(arg, 'utf8'));
+ else {
+   // Only entries Google may index (all three languages, reviewed), the same rule as the sitemap.
+-  const q = "SELECT slug, fr, ar, en FROM dictionary_entries WHERE status='published' AND kind='word' AND fr!='' AND ar!='' AND en!='' AND needs_review=0";
++  const q = "SELECT slug, fr, ar, en, es FROM dictionary_entries WHERE status='published' AND kind='word' AND fr!='' AND ar!='' AND en!='' AND needs_review=0";
+   const j = JSON.parse(sh(`npx wrangler d1 execute ${DB} --remote --json --command "${q}"`));
+   rows = j[0].results;
+ }
+ const lit = s => "'" + String(s).replace(/'/g, "''") + "'";
+ const tuples = [];
+-for (const r of rows) for (const lang of ['en', 'fr', 'ar']) for (const t of termsOf(lang, r[lang])) tuples.push(`(${lit(lang)},${lit(t)},${lit(r.slug)})`);
++for (const r of rows) for (const lang of ['en', 'fr', 'ar', 'es']) for (const t of termsOf(lang, r[lang])) tuples.push(`(${lit(lang)},${lit(t)},${lit(r.slug)})`);
+ mkdirSync(OUT, { recursive: true });
+ const CH = 400; let n = 0;
+ for (let i = 0; i < tuples.length; i += CH) { n++; writeFileSync(`${OUT}/part-${String(n).padStart(3, '0')}.sql`, 'INSERT OR IGNORE INTO dictionary_terms (lang, term, slug) VALUES\n' + tuples.slice(i, i + CH).join(',\n') + ';\n'); }
+diff --git a/src/i18n/index.mjs b/src/i18n/index.mjs
+index 9a2b315..6eed276 100644
+--- a/src/i18n/index.mjs
++++ b/src/i18n/index.mjs
+@@ -5,15 +5,18 @@ export const LANGS = {
+   en: { native: 'English', dir: 'ltr', html: 'en', prefix: '' },
+   fr: { native: 'Français', dir: 'ltr', html: 'fr', prefix: '/fr' },
+   ar: { native: 'العربية', dir: 'rtl', html: 'ar', prefix: '/ar' },
++  es: { native: 'Español', dir: 'ltr', html: 'es', prefix: '/es' },
+   zgh: { native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', dir: 'ltr', html: 'zgh', prefix: '/zgh' },
+ };
+ export const TRANSLATED = {
+   fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
+   ar: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
++  es: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/terms/', '/privacy/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/dictionary/'],
+   zgh: [],
+ };
+ // Localised URL words. Keys are the English path segments; a language without an entry keeps the English word.
+ export const SLUGS = {
++  es: { learn: 'cursos', about: 'acerca-de', contact: 'contacto', refunds: 'reembolsos', terms: 'condiciones', privacy: 'privacidad', tools: 'herramientas', alphabet: 'alfabeto', keyboard: 'teclado', converter: 'convertidor', name: 'nombre', tutoring: 'clases-particulares', translation: 'traduccion', dictionary: 'diccionario' },
+   fr: { learn: 'cours', about: 'a-propos', contact: 'contact', refunds: 'remboursements', terms: 'conditions', privacy: 'confidentialite', tools: 'outils', alphabet: 'alphabet', keyboard: 'clavier', converter: 'convertisseur', name: 'prenom', tutoring: 'cours-particuliers', translation: 'traduction', dictionary: 'dictionnaire' },
+   ar: { learn: 'duroos', about: 'man-nahnu', contact: 'ittisal', refunds: 'istirjaa', terms: 'shurut', privacy: 'khususiyya', tools: 'adawat', alphabet: 'abjadiyya', keyboard: 'lawhat-al-mafatih', converter: 'muhawwil', name: 'ismuk', tutoring: 'duroos-khususiyya', translation: 'tarjama', dictionary: 'qamus' },
+ };
+@@ -21,8 +24,8 @@ const seg = (lang, enPath) => enPath.replace(/[^/]+/g, w => (SLUGS[lang] && SLUG
+ const unseg = (lang, path) => { const r = Object.fromEntries(Object.entries(SLUGS[lang] || {}).map(([k, v]) => [v, k])); return path.replace(/[^/]+/g, w => r[w] || w); };
+ // English path for a page address in any language (used to highlight the current menu item).
+ export function enPathOf(path) { const l = langOf(path); return l === 'en' ? path : unseg(l, stripLang(path)); }
+-export function langOf(path) { const m = path.match(/^\/(fr|ar|zgh)(\/|$)/); return m ? m[1] : 'en'; }
+-export function stripLang(path) { return path.replace(/^\/(fr|ar|zgh)(?=\/|$)/, '') || '/'; }
++export function langOf(path) { const m = path.match(/^\/(fr|ar|es|zgh)(\/|$)/); return m ? m[1] : 'en'; }
++export function stripLang(path) { return path.replace(/^\/(fr|ar|es|zgh)(?=\/|$)/, '') || '/'; }
+ const norm = p => (p.endsWith('/') ? p : p + '/');
+ // Localised URL for an internal page; falls back to the English URL when the page is not translated yet.
+ export function lp(lang, path) {
+diff --git a/src/i18n/nametool.mjs b/src/i18n/nametool.mjs
+index 4206a14..3a30034 100644
+--- a/src/i18n/nametool.mjs
++++ b/src/i18n/nametool.mjs
+@@ -34,6 +34,23 @@ export const NAME = {
+     ],
+     msg: { none: 'Rien à copier pour l’instant', ok: 'Copié', ctrl: 'Appuyez sur Ctrl+C pour copier', unknown: 'Absent de l’alphabet tifinagh-IRCAM, laissé tel quel : ' },
+   },
++  es: {
++    title: 'Tu nombre en tifinagh: escribe cualquier nombre en tifinagh-IRCAM | Tachelhit 30',
++    desc: 'Escribe tu nombre de pila y míralo en tifinagh. Cópialo o descárgalo como imagen. Gratis, sin registro. Solo conversión de escritura: haz que lo revisen antes de un tatuaje o una impresión.',
++    crumb: 'Tu nombre en tifinagh', ld: 'Tu nombre en tifinagh', item: ['Tu nombre en tifinagh', 'Escribe un nombre de pila, míralo en tifinagh-IRCAM y luego cópialo o guárdalo como imagen.'],
++    h1: 'Tu nombre en tifinagh', lead: 'Escribe un nombre de pila y míralo escrito en tifinagh. Cópialo o guárdalo como imagen.',
++    warn: ['Haz que lo revisen antes de imprimir o tatuarte.', ' Esta herramienta cambia las letras una a una. No sabe cómo se escribe tu nombre en amazigh. Pregunta a un hablante nativo antes de usarlo para algo permanente.'],
++    inLabel: 'Tu nombre (letras latinas)', inPh: 'Amina, Youssef, Sarah…', outLabel: 'Tifinagh', copy: 'Copiar', png: 'Descargar la imagen', clear: 'Borrar', ex: 'Prueba:',
++    howH: 'Cómo se convierte tu nombre',
++    how: ['Cada sonido se convierte en una letra tifinagh-IRCAM. En los nombres también leemos las grafías habituales: ch como sh, ou como u, é y è como e, ç como s, v como f y p como b. Consulta el ', 'alfabeto', ' para ver todas las letras, o el ', 'conversor', ' para textos más largos.'],
++    faqH: 'Preguntas',
++    faq: [
++      ['¿Es este mi nombre «en amazigh»?', 'Es tu nombre escrito con letras tifinagh, los mismos sonidos en otra escritura. Muchos nombres existen también en una forma amazigh tradicional; esta herramienta no traduce ni elige ninguna.'],
++      ['¿Por qué el resultado difiere de lo que esperaba?', 'Un mismo nombre puede escribirse de varias formas en tifinagh, según su pronunciación. Las vocales breves y la vocal neutra suelen ser cuestión de elección; pregunta a un hablante nativo si la ortografía importa.'],
++      ['¿Puedo usarlo para un tatuaje?', 'Solo después de que un hablante nativo haya revisado la ortografía. El tifinagh es una escritura viva, con reglas de ortografía que un conversor letra por letra no puede aplicar.'],
++    ],
++    msg: { none: 'Todavía no hay nada que copiar', ok: 'Copiado', ctrl: 'Pulsa Ctrl+C para copiar', unknown: 'No figura en el alfabeto tifinagh-IRCAM, se deja tal cual: ' },
++  },
+   ar: {
+     title: 'اسمك بتيفيناغ: اكتب أي اسم بتيفيناغ-إركام | Tachelhit 30',
+     desc: 'اكتب اسمك الأول وشاهده بحروف تيفيناغ. انسخه أو نزّله صورة. مجاني وبلا تسجيل. تحويل كتابة فقط: اعرضه على ناطق أصلي قبل الوشم أو الطباعة.',
+diff --git a/src/i18n/tools.mjs b/src/i18n/tools.mjs
+index 715bd0c..2b82048 100644
+--- a/src/i18n/tools.mjs
++++ b/src/i18n/tools.mjs
+@@ -136,6 +136,74 @@ export const TOOLS = {
+       ],
+     },
+   },
++  es: {
++    crumbTools: 'Herramientas gratuitas',
++    index: {
++      title: 'Herramientas gratuitas de amazigh y tifinagh | Tachelhit 30',
++      desc: 'Herramientas gratuitas de amazigh y tifinagh: el alfabeto con equivalentes latinos y árabes, un teclado tifinagh en pantalla y un conversor del latín al tifinagh. Sin registro.',
++      h1: 'Herramientas gratuitas', lead: 'Gratuitas y sin registro. Pensadas para quienes aprenden amazigh y para cualquiera que necesite escribir en tifinagh.',
++      free: 'Gratis', soon: 'Próximamente', open: 'Abrir',
++      items: {
++        alphabet: ['Alfabeto tifinagh', 'Las 33 letras del tifinagh-IRCAM con equivalentes latinos y árabes, pistas de pronunciación y una ficha imprimible.'],
++        keyboard: ['Teclado tifinagh', 'Escribe en tifinagh en cualquier dispositivo. Haz clic en las letras y luego copia el texto.'],
++        converter: ['Conversor del latín al tifinagh', 'Convierte un texto escrito en letras latinas en caracteres tifinagh. Solo cambia la escritura; no traduce.'],
++        name: ['Tu nombre en tifinagh', 'Escribe un nombre de pila, míralo en tifinagh-IRCAM y luego cópialo o guárdalo como imagen.'],
++        dictionary: ['Diccionario amazigh', 'Amazigh estándar en tifinagh, con significados en español, inglés, francés y árabe. Las entradas se publican tras su revisión.'],
++        phrases: ['Frases útiles', 'Saludos, agradecimientos, restaurante, taxi y más, con tifinagh y audio.'],
++        numbers: ['Números y fechas', 'Los números, los días, los meses y el Año Nuevo amazigh.'],
++      },
++    },
++    alphabet: {
++      title: 'Alfabeto tifinagh (IRCAM): 33 letras con transcripción latina y árabe | Tachelhit 30',
++      desc: 'El alfabeto tifinagh del amazigh estándar: 33 letras con transcripción latina, equivalentes árabes, pistas de pronunciación y una tabla imprimible. Gratis.',
++      crumb: 'Alfabeto tifinagh', ld: 'Alfabeto tifinagh (IRCAM): 33 letras',
++      h1: 'Alfabeto tifinagh: las 33 letras del tifinagh-IRCAM',
++      lead: 'La escritura del amazigh estándar, con la transcripción latina, un equivalente árabe y una pista de pronunciación para cada letra.',
++      print: 'Imprimir o guardar como PDF', kb: 'Teclado tifinagh', conv: 'Del latín al tifinagh',
++      tableH: 'Las letras en una tabla', th: ['Tifinagh', 'Latín', 'Árabe (aprox.)', 'Pronunciación', 'Forma (nota en árabe)'],
++      note: ['Sobre la transcripción.', 'Las letras latinas siguen la transcripción del IRCAM. Las pistas de pronunciación son aproximadas: el amazigh tiene sonidos que el español no tiene, así que escucha a un hablante nativo en cuanto puedas. El audio de cada letra aparecerá aquí a medida que se graben.'],
++      neoH: 'Neotifinagh y escritura antigua',
++      neo: 'El tifinagh es un antiguo sistema de escritura del pueblo amazigh. La versión que se presenta aquí, llamada a menudo neotifinagh o tifinagh-IRCAM, se normalizó para el amazigh estándar de Marruecos; es la que se usa en las escuelas marroquíes y en los letreros oficiales. Otras tradiciones del tifinagh, como la escritura tuareg, emplean algunos signos y reglas distintos. En la Cabilia, el amazigh se escribe sobre todo con letras latinas.',
++      learnH: 'Aprender a leer tifinagh', learn: 'Las primeras lecciones de la Academia enseñan estas letras en grupos pequeños, con ejercicios, y las dos primeras lecciones son gratuitas.', learnBtn: 'Empezar las lecciones gratuitas de tifinagh',
++      faqH: 'Preguntas', play: 'Escuchar', playOf: 'Escuchar el sonido de ',
++      faq: [
++        ['¿Cuántas letras tiene el alfabeto tifinagh?', 'El alfabeto tifinagh-IRCAM que se usa para el amazigh estándar en Marruecos tiene 33 letras: 4 signos vocálicos (a, e, i, u) y las consonantes, entre ellas las letras enfáticas y las dos letras labializadas gʷ y kʷ.'],
++        ['¿Qué es el neotifinagh?', 'El neotifinagh es la forma moderna de la escritura tifinagh. Fue normalizado para el amazigh estándar por el IRCAM (Instituto Real de la Cultura Amazigh) y es la escritura que se enseña en las escuelas marroquíes. Se basa en los signos tradicionales del tifinagh.'],
++        ['¿El tifinagh se lee de izquierda a derecha?', 'Sí. El tifinagh-IRCAM se escribe de izquierda a derecha, como el español, con espacios entre las palabras.'],
++        ['¿Qué son las letras enfáticas?', 'Las letras enfáticas (ḍ, ṛ, ṣ, ṭ, ẓ) se pronuncian con la lengua echada hacia atrás y la garganta tensa: una versión más pesada de d, r, s, t y z. Los hablantes de árabe conocen el mismo efecto con ض, ص, ط y ظ.'],
++        ['¿Hay una tabla del alfabeto para imprimir?', 'Sí. Usa el botón de imprimir de esta página para imprimir la tabla o guardarla como PDF.'],
++      ],
++    },
++    keyboard: {
++      title: 'Teclado tifinagh en línea: escribe en tifinagh y copia | Tachelhit 30',
++      desc: 'Teclado tifinagh en línea gratuito. Haz clic en las letras del alfabeto tifinagh-IRCAM para escribir y luego copia el texto. Funciona en el móvil y en el ordenador, sin instalar nada.',
++      crumb: 'Teclado tifinagh', ld: 'Teclado tifinagh', h1: 'Teclado tifinagh', lead: 'Escribe en tifinagh haciendo clic en las letras. Copia tu texto cuando hayas terminado.',
++      label: 'Tu texto', aria: 'Texto en tifinagh', copy: 'Copiar', space: 'Espacio', del: 'Borrar', clear: 'Borrar todo', kbAria: 'Letras tifinagh', letter: 'Letra ',
++      note: ['El teclado contiene las 33 letras del tifinagh-IRCAM. ', 'Ver el alfabeto con equivalentes latinos y árabes', ', o ', 'convertir texto latino a tifinagh', '.'],
++      faqH: 'Preguntas', msg: { none: 'Todavía no hay nada que copiar', ok: 'Copiado', ctrl: 'Pulsa Ctrl+C para copiar' },
++      faq: [
++        ['¿Cómo se escribe en tifinagh?', 'Haz clic en las letras del teclado de arriba. Aparecen en el cuadro de texto. Después pulsa Copiar y pega el texto donde lo necesites. No se instala nada y no se envía nada.'],
++        ['¿Se ven las letras en mi móvil o en mi ordenador?', 'La mayoría de los dispositivos recientes muestran el tifinagh. Si ves cuadros vacíos, falta una fuente tifinagh: actualiza el sistema o instala una fuente como Noto Sans Tifinagh.'],
++        ['¿Puedo escribir en letras latinas y obtener tifinagh?', 'Sí. Usa el conversor del latín al tifinagh, que transforma un texto escrito en letras latinas en caracteres tifinagh. Solo convierte la escritura; no traduce.'],
++      ],
++    },
++    converter: {
++      title: 'Conversor del latín al tifinagh (IRCAM) | Tachelhit 30',
++      desc: 'Conversor gratuito del latín al tifinagh. Escribe el amazigh en letras latinas y cópialo en tifinagh-IRCAM. Solo convierte la escritura; no traduce.',
++      crumb: 'Del latín al tifinagh', ld: 'Conversor del latín al tifinagh', h1: 'Conversor del latín al tifinagh', lead: 'Escribe el amazigh en letras latinas y obtenlo en tifinagh. Solo conversión de escritura.',
++      warn: ['Esta herramienta no traduce.', ' Transforma letras en letras tifinagh, nada más. Pide a un hablante nativo que revise el resultado antes de imprimirlo, publicarlo o tatuártelo.'],
++      inLabel: 'Texto latino (transcripción IRCAM)', inPh: 'azul, tanmmirt, amazigh', outLabel: 'Tifinagh', copy: 'Copiar el tifinagh', clear: 'Borrar', hy: 'Quitar los guiones y los apóstrofos', ex: 'Ejemplos:',
++      howH: 'Cómo funciona',
++      how: ['Cada letra latina se sustituye por la letra tifinagh-IRCAM del mismo valor. Consulta el ', 'alfabeto', ' para ver la lista completa, o escribe directamente con el ', 'teclado tifinagh', '. Las letras dobles siguen siendo dobles y se conservan los espacios y la puntuación.'],
++      faqH: 'Preguntas', msg: { none: 'Todavía no hay nada que copiar', ok: 'Copiado', ctrl: 'Pulsa Ctrl+C para copiar', unknown: 'No figura en el alfabeto tifinagh-IRCAM, se deja tal cual: ' },
++      faq: [
++        ['¿Esta herramienta traduce mi texto al amazigh?', 'No. Solo convierte la escritura: las letras del alfabeto latino se convierten en las letras tifinagh correspondientes. No traduce. Si escribes en español o en inglés, obtendrás palabras españolas o inglesas escritas en tifinagh, lo cual no es amazigh.'],
++        ['¿Qué ortografía latina debo usar?', 'La transcripción IRCAM del amazigh estándar, por ejemplo azul, tanmmirt, ɣ para el sonido gutural y ɛ para el sonido faríngeo. También puedes escribir gh para ɣ, sh para c, kh para x, 3 para ɛ y 7 para ḥ.'],
++        ['¿Por qué debo revisar el resultado?', 'Una conversión letra por letra no conoce las reglas de ortografía, ni los límites de las palabras, ni la pronunciación. Haz que un hablante nativo revise siempre los textos importantes, los nombres y los tatuajes antes de usarlos.'],
++        ['¿Y p, v y o?', 'El amazigh estándar no tiene letras distintas para ellas. El conversor transforma o en u, como en el alfabeto del IRCAM, y deja p y v sin cambiar para que las veas.'],
++      ],
++    },
++  },
+   ar: {
+     crumbTools: 'أدوات مجانية',
+     index: {
+diff --git a/src/i18n/ui.mjs b/src/i18n/ui.mjs
+index 2c3c404..ea8dc75 100644
+--- a/src/i18n/ui.mjs
++++ b/src/i18n/ui.mjs
+@@ -12,6 +12,12 @@ export const UI = {
+     signin: 'Se connecter', start: 'Commencer', myspace: 'Mon espace', manage: 'Gérer',
+     f: { tagline: 'Apprenez le tachelhit avec de courtes leçons parlées, un dictionnaire en tifinagh et des outils gratuits.', learn: 'Apprendre', openCourse: 'Ouvrir le cours', courses: 'Cours', alphabet: 'Alphabet tifinagh', tools: 'Outils gratuits', dictionary: 'Dictionnaire amazigh', keyboard: 'Clavier tifinagh', converter: 'Latin vers tifinagh', services: 'Services', lessons: 'Cours en ligne', translation: 'Traduction', about: 'À propos', aboutLink: 'À propos', contact: 'Contact', terms: 'Conditions d’utilisation', refunds: 'Politique de remboursement', privacy: 'Politique de confidentialité', fine: 'est un projet indépendant.' },
+   },
++  es: {
++    skip: 'Ir al contenido', home: 'Inicio', homeLabel: 'inicio', theme: 'Cambiar entre tema claro y oscuro', menu: 'Menú', main: 'Principal', language: 'Idioma',
++    nav: { courses: 'Cursos', dictionary: 'Diccionario', tools: 'Herramientas', tutoring: 'Clases', translation: 'Traducción', about: 'Acerca de' },
++    signin: 'Iniciar sesión', start: 'Empezar gratis', myspace: 'Mi espacio', manage: 'Gestionar',
++    f: { tagline: 'Aprende tashelhit con lecciones habladas cortas, un diccionario en tifinagh y herramientas gratuitas.', learn: 'Aprender', openCourse: 'Abrir el curso', courses: 'Cursos', alphabet: 'Alfabeto tifinagh', tools: 'Herramientas gratuitas', dictionary: 'Diccionario amazigh', keyboard: 'Teclado tifinagh', converter: 'Del latín al tifinagh', services: 'Servicios', lessons: 'Clases en línea', translation: 'Traducción', about: 'Acerca de', aboutLink: 'Acerca de', contact: 'Contacto', terms: 'Condiciones de uso', refunds: 'Política de reembolsos', privacy: 'Política de privacidad', fine: 'es un proyecto independiente.' },
++  },
+   ar: {
+     skip: 'انتقل إلى المحتوى', home: 'الرئيسية', homeLabel: 'الرئيسية', theme: 'التبديل بين الوضع الفاتح والداكن', menu: 'القائمة', main: 'الرئيسية', language: 'اللغة',
+     nav: { courses: 'الدورات', dictionary: 'القاموس', tools: 'أدوات مجانية', tutoring: 'دروس خصوصية', translation: 'الترجمة', about: 'من نحن' },
+diff --git a/src/lib/dict-themes.json b/src/lib/dict-themes.json
+index ad1a704..8658294 100644
+--- a/src/lib/dict-themes.json
++++ b/src/lib/dict-themes.json
+@@ -1,352 +1 @@
+-[
+- {
+-  "key": "medias-et-information",
+-  "fr": "Médias et information",
+-  "en": "Media and information",
+-  "n": 645,
+-  "ar": "الإعلام والمعلومات"
+- },
+- {
+-  "key": "la-pedagogie",
+-  "fr": "la pédagogie",
+-  "en": "Teaching and learning",
+-  "n": 282,
+-  "ar": "التربية والتعليم"
+- },
+- {
+-  "key": "politique",
+-  "fr": "Politique",
+-  "en": "Politics",
+-  "n": 266,
+-  "ar": "السياسة"
+- },
+- {
+-  "key": "geographie",
+-  "fr": "Géographie",
+-  "en": "Geography",
+-  "n": 240,
+-  "ar": "الجغرافيا"
+- },
+- {
+-  "key": "droit",
+-  "fr": "Droit",
+-  "en": "Law",
+-  "n": 178,
+-  "ar": "القانون"
+- },
+- {
+-  "key": "medecine-corps-humain-maladies-sens",
+-  "fr": "Médecine (corps humain, maladies, sens)",
+-  "en": "Medicine and the body",
+-  "n": 172,
+-  "ar": "الطب (جسم الإنسان والأمراض والحواس)"
+- },
+- {
+-  "key": "histoire",
+-  "fr": "Histoire",
+-  "en": "History",
+-  "n": 150,
+-  "ar": "التاريخ"
+- },
+- {
+-  "key": "defauts-qualites-negatives",
+-  "fr": "Défauts, qualités négatives",
+-  "en": "Faults and negative qualities",
+-  "n": 120,
+-  "ar": "العيوب والصفات السلبية"
+- },
+- {
+-  "key": "religion",
+-  "fr": "Religion",
+-  "en": "Religion",
+-  "n": 119,
+-  "ar": "الدين"
+- },
+- {
+-  "key": "philosophie",
+-  "fr": "Philosophie",
+-  "en": "Philosophy",
+-  "n": 98,
+-  "ar": "الفلسفة"
+- },
+- {
+-  "key": "economie",
+-  "fr": "Économie",
+-  "en": "Economy",
+-  "n": 92,
+-  "ar": "الاقتصاد"
+- },
+- {
+-  "key": "musique-et-art",
+-  "fr": "Musique et art",
+-  "en": "Music and art",
+-  "n": 90,
+-  "ar": "الموسيقى والفن"
+- },
+- {
+-  "key": "agriculture-et-production-agricole",
+-  "fr": "Agriculture et production agricole",
+-  "en": "Agriculture",
+-  "n": 88,
+-  "ar": "الفلاحة والإنتاج الفلاحي"
+- },
+- {
+-  "key": "culture-et-litterature",
+-  "fr": "Culture et littérature",
+-  "en": "Culture and literature",
+-  "n": 85,
+-  "ar": "الثقافة والأدب"
+- },
+- {
+-  "key": "la-maison-et-son-contenu",
+-  "fr": "la maison et son contenu",
+-  "en": "The home",
+-  "n": 83,
+-  "ar": "البيت ومحتوياته"
+- },
+- {
+-  "key": "commerce",
+-  "fr": "Commerce",
+-  "en": "Trade",
+-  "n": 80,
+-  "ar": "التجارة"
+- },
+- {
+-  "key": "informatique",
+-  "fr": "Informatique",
+-  "en": "Computing",
+-  "n": 77,
+-  "ar": "المعلوميات"
+- },
+- {
+-  "key": "industrie-et-mines",
+-  "fr": "Industrie et mines",
+-  "en": "Industry and mining",
+-  "n": 77,
+-  "ar": "الصناعة والمناجم"
+- },
+- {
+-  "key": "qualites-et-caractere-de-l-etre-humain",
+-  "fr": "Qualités et caractère de l'être humain",
+-  "en": "Human qualities and character",
+-  "n": 75,
+-  "ar": "صفات الإنسان وطباعه"
+- },
+- {
+-  "key": "la-grammaire-terminologie",
+-  "fr": "la grammaire – terminologie",
+-  "en": "Grammar terms",
+-  "n": 73,
+-  "ar": "النحو: المصطلحات"
+- },
+- {
+-  "key": "les-noms-amazighs",
+-  "fr": "les noms amazighs",
+-  "en": "Amazigh names",
+-  "n": 68,
+-  "ar": "الأسماء الأمازيغية"
+- },
+- {
+-  "key": "les-reptiles-les-oiseaux-et-les-insectes",
+-  "fr": "les reptiles, les oiseaux et les insectes",
+-  "en": "Reptiles, birds and insects",
+-  "n": 61,
+-  "ar": "الزواحف والطيور والحشرات"
+- },
+- {
+-  "key": "education-et-enseignement-pedagogie",
+-  "fr": "éducation et enseignement – pédagogie",
+-  "en": "Education",
+-  "n": 60,
+-  "ar": "التربية والتعليم والبيداغوجيا"
+- },
+- {
+-  "key": "la-famille-et-les-proches",
+-  "fr": "la famille et les proches",
+-  "en": "Family",
+-  "n": 56,
+-  "ar": "الأسرة والأقارب"
+- },
+- {
+-  "key": "le-temps-l-heure-la-duree",
+-  "fr": "le temps – l'heure – la durée",
+-  "en": "Time",
+-  "n": 56,
+-  "ar": "الزمن والساعة والمدة"
+- },
+- {
+-  "key": "administration-et-services-administratifs",
+-  "fr": "Administration et services administratifs",
+-  "en": "Administration",
+-  "n": 53,
+-  "ar": "الإدارة والخدمات الإدارية"
+- },
+- {
+-  "key": "sciences-et-mathematiques",
+-  "fr": "Sciences et mathématiques",
+-  "en": "Science and mathematics",
+-  "n": 52,
+-  "ar": "العلوم والرياضيات"
+- },
+- {
+-  "key": "sport",
+-  "fr": "Sport",
+-  "en": "Sport",
+-  "n": 50,
+-  "ar": "الرياضة"
+- },
+- {
+-  "key": "les-nombres",
+-  "fr": "les nombres",
+-  "en": "Numbers",
+-  "n": 43,
+-  "ar": "الأعداد"
+- },
+- {
+-  "key": "formules-de-politesse-et-salutations",
+-  "fr": "Formules de politesse et salutations",
+-  "en": "Greetings and politeness",
+-  "n": 43,
+-  "ar": "عبارات المجاملة والتحية"
+- },
+- {
+-  "key": "les-animaux",
+-  "fr": "les animaux",
+-  "en": "Animals",
+-  "n": 39,
+-  "ar": "الحيوانات"
+- },
+- {
+-  "key": "metiers-et-professions",
+-  "fr": "Métiers et professions",
+-  "en": "Jobs and professions",
+-  "n": 37,
+-  "ar": "الحرف والمهن"
+- },
+- {
+-  "key": "cinema-et-theatre",
+-  "fr": "Cinéma et théâtre",
+-  "en": "Cinema and theatre",
+-  "n": 36,
+-  "ar": "السينما والمسرح"
+- },
+- {
+-  "key": "la-grammaire-prepositions-et-adverbes",
+-  "fr": "la grammaire – prépositions et adverbes",
+-  "en": "Prepositions and adverbs",
+-  "n": 33,
+-  "ar": "النحو: حروف الجر والظروف"
+- },
+- {
+-  "key": "les-nombres-ordinaux",
+-  "fr": "les nombres ordinaux",
+-  "en": "Ordinal numbers",
+-  "n": 31,
+-  "ar": "الأعداد الترتيبية"
+- },
+- {
+-  "key": "les-aliments-et-denrees",
+-  "fr": "les aliments et denrées",
+-  "en": "Food",
+-  "n": 30,
+-  "ar": "الأطعمة والمواد الغذائية"
+- },
+- {
+-  "key": "la-grammaire-pronoms-possessifs",
+-  "fr": "la grammaire – pronoms possessifs",
+-  "en": "Possessive pronouns",
+-  "n": 26,
+-  "ar": "النحو: ضمائر الملكية"
+- },
+- {
+-  "key": "la-grammaire-mots-interrogatifs",
+-  "fr": "la grammaire – mots interrogatifs",
+-  "en": "Question words",
+-  "n": 24,
+-  "ar": "النحو: أدوات الاستفهام"
+- },
+- {
+-  "key": "la-grammaire-formes-adverbiales-demonstratives",
+-  "fr": "la grammaire – formes adverbiales démonstratives",
+-  "en": "la grammaire – formes adverbiales démonstratives",
+-  "n": 21,
+-  "ar": "النحو: الصيغ الظرفية الإشارية"
+- },
+- {
+-  "key": "la-grammaire-pronoms-affixes-du-verbe",
+-  "fr": "la grammaire – pronoms affixes du verbe",
+-  "en": "la grammaire – pronoms affixes du verbe",
+-  "n": 18,
+-  "ar": "النحو: ضمائر اللواحق الفعلية"
+- },
+- {
+-  "key": "la-grammaire-adjectifs-et-pronoms-indefinis",
+-  "fr": "la grammaire – adjectifs et pronoms indéfinis",
+-  "en": "la grammaire – adjectifs et pronoms indéfinis",
+-  "n": 18,
+-  "ar": "النحو: الصفات والضمائر غير المحددة"
+- },
+- {
+-  "key": "la-grammaire-pronoms-affixes-du-nom-possession",
+-  "fr": "la grammaire – pronoms affixes du nom (possession)",
+-  "en": "la grammaire – pronoms affixes du nom (possession)",
+-  "n": 18,
+-  "ar": "النحو: ضمائر لواحق الاسم (الملكية)"
+- },
+- {
+-  "key": "la-grammaire-particules-demonstratives",
+-  "fr": "la grammaire – particules démonstratives",
+-  "en": "la grammaire – particules démonstratives",
+-  "n": 18,
+-  "ar": "النحو: أدوات الإشارة"
+- },
+- {
+-  "key": "la-grammaire-pronoms-des-termes-de-parente",
+-  "fr": "la grammaire – pronoms des termes de parenté",
+-  "en": "la grammaire – pronoms des termes de parenté",
+-  "n": 15,
+-  "ar": "النحو: ضمائر ألفاظ القرابة"
+- },
+- {
+-  "key": "les-couleurs",
+-  "fr": "les couleurs",
+-  "en": "Colours",
+-  "n": 15,
+-  "ar": "الألوان"
+- },
+- {
+-  "key": "la-grammaire-pronoms-affixes-du-verbe-objet-indirect",
+-  "fr": "la grammaire – pronoms affixes du verbe (objet indirect)",
+-  "en": "la grammaire – pronoms affixes du verbe (objet indirect)",
+-  "n": 13,
+-  "ar": "النحو: ضمائر لواحق الفعل (المفعول غير المباشر)"
+- },
+- {
+-  "key": "la-grammaire-demonstratifs",
+-  "fr": "la grammaire – démonstratifs",
+-  "en": "la grammaire – démonstratifs",
+-  "n": 13,
+-  "ar": "النحو: أسماء الإشارة"
+- },
+- {
+-  "key": "la-grammaire-adverbes-de-lieu",
+-  "fr": "la grammaire – adverbes de lieu",
+-  "en": "Adverbs of place",
+-  "n": 12,
+-  "ar": "النحو: ظروف المكان"
+- },
+- {
+-  "key": "la-grammaire-adverbes-de-temps",
+-  "fr": "la grammaire – adverbes de temps",
+-  "en": "la grammaire – adverbes de temps",
+-  "n": 11,
+-  "ar": "النحو: ظروف الزمان"
+- },
+- {
+-  "key": "la-grammaire-pronoms-independants",
+-  "fr": "la grammaire – pronoms indépendants",
+-  "en": "la grammaire – pronoms indépendants",
+-  "n": 11,
+-  "ar": "النحو: الضمائر المنفصلة"
+- }
+-]
+\ No newline at end of file
++[{"key": "medias-et-information", "fr": "Médias et information", "en": "Media and information", "n": 645, "ar": "الإعلام والمعلومات", "es": "Medios e información"}, {"key": "la-pedagogie", "fr": "la pédagogie", "en": "Teaching and learning", "n": 282, "ar": "التربية والتعليم", "es": "Enseñanza y aprendizaje"}, {"key": "politique", "fr": "Politique", "en": "Politics", "n": 266, "ar": "السياسة", "es": "Política"}, {"key": "geographie", "fr": "Géographie", "en": "Geography", "n": 240, "ar": "الجغرافيا", "es": "Geografía"}, {"key": "droit", "fr": "Droit", "en": "Law", "n": 178, "ar": "القانون", "es": "Derecho"}, {"key": "medecine-corps-humain-maladies-sens", "fr": "Médecine (corps humain, maladies, sens)", "en": "Medicine and the body", "n": 172, "ar": "الطب (جسم الإنسان والأمراض والحواس)", "es": "Medicina y cuerpo humano"}, {"key": "histoire", "fr": "Histoire", "en": "History", "n": 150, "ar": "التاريخ", "es": "Historia"}, {"key": "defauts-qualites-negatives", "fr": "Défauts, qualités négatives", "en": "Faults and negative qualities", "n": 120, "ar": "العيوب والصفات السلبية", "es": "Defectos y cualidades negativas"}, {"key": "religion", "fr": "Religion", "en": "Religion", "n": 119, "ar": "الدين", "es": "Religión"}, {"key": "philosophie", "fr": "Philosophie", "en": "Philosophy", "n": 98, "ar": "الفلسفة", "es": "Filosofía"}, {"key": "economie", "fr": "Économie", "en": "Economy", "n": 92, "ar": "الاقتصاد", "es": "Economía"}, {"key": "musique-et-art", "fr": "Musique et art", "en": "Music and art", "n": 90, "ar": "الموسيقى والفن", "es": "Música y arte"}, {"key": "agriculture-et-production-agricole", "fr": "Agriculture et production agricole", "en": "Agriculture", "n": 88, "ar": "الفلاحة والإنتاج الفلاحي", "es": "Agricultura"}, {"key": "culture-et-litterature", "fr": "Culture et littérature", "en": "Culture and literature", "n": 85, "ar": "الثقافة والأدب", "es": "Cultura y literatura"}, {"key": "la-maison-et-son-contenu", "fr": "la maison et son contenu", "en": "The home", "n": 83, "ar": "البيت ومحتوياته", "es": "La casa y sus enseres"}, {"key": "commerce", "fr": "Commerce", "en": "Trade", "n": 80, "ar": "التجارة", "es": "Comercio"}, {"key": "informatique", "fr": "Informatique", "en": "Computing", "n": 77, "ar": "المعلوميات", "es": "Informática"}, {"key": "industrie-et-mines", "fr": "Industrie et mines", "en": "Industry and mining", "n": 77, "ar": "الصناعة والمناجم", "es": "Industria y minería"}, {"key": "qualites-et-caractere-de-l-etre-humain", "fr": "Qualités et caractère de l'être humain", "en": "Human qualities and character", "n": 75, "ar": "صفات الإنسان وطباعه", "es": "Cualidades y carácter de la persona"}, {"key": "la-grammaire-terminologie", "fr": "la grammaire – terminologie", "en": "Grammar terms", "n": 73, "ar": "النحو: المصطلحات", "es": "Gramática: terminología"}, {"key": "les-noms-amazighs", "fr": "les noms amazighs", "en": "Amazigh names", "n": 68, "ar": "الأسماء الأمازيغية", "es": "Nombres amazigs"}, {"key": "les-reptiles-les-oiseaux-et-les-insectes", "fr": "les reptiles, les oiseaux et les insectes", "en": "Reptiles, birds and insects", "n": 61, "ar": "الزواحف والطيور والحشرات", "es": "Reptiles, aves e insectos"}, {"key": "education-et-enseignement-pedagogie", "fr": "éducation et enseignement – pédagogie", "en": "Education", "n": 60, "ar": "التربية والتعليم والبيداغوجيا", "es": "Educación"}, {"key": "la-famille-et-les-proches", "fr": "la famille et les proches", "en": "Family", "n": 56, "ar": "الأسرة والأقارب", "es": "La familia y los allegados"}, {"key": "le-temps-l-heure-la-duree", "fr": "le temps – l'heure – la durée", "en": "Time", "n": 56, "ar": "الزمن والساعة والمدة", "es": "El tiempo, la hora y la duración"}, {"key": "administration-et-services-administratifs", "fr": "Administration et services administratifs", "en": "Administration", "n": 53, "ar": "الإدارة والخدمات الإدارية", "es": "Administración y servicios administrativos"}, {"key": "sciences-et-mathematiques", "fr": "Sciences et mathématiques", "en": "Science and mathematics", "n": 52, "ar": "العلوم والرياضيات", "es": "Ciencias y matemáticas"}, {"key": "sport", "fr": "Sport", "en": "Sport", "n": 50, "ar": "الرياضة", "es": "Deporte"}, {"key": "les-nombres", "fr": "les nombres", "en": "Numbers", "n": 43, "ar": "الأعداد", "es": "Números"}, {"key": "formules-de-politesse-et-salutations", "fr": "Formules de politesse et salutations", "en": "Greetings and politeness", "n": 43, "ar": "عبارات المجاملة والتحية", "es": "Fórmulas de cortesía y saludos"}, {"key": "les-animaux", "fr": "les animaux", "en": "Animals", "n": 39, "ar": "الحيوانات", "es": "Animales"}, {"key": "metiers-et-professions", "fr": "Métiers et professions", "en": "Jobs and professions", "n": 37, "ar": "الحرف والمهن", "es": "Oficios y profesiones"}, {"key": "cinema-et-theatre", "fr": "Cinéma et théâtre", "en": "Cinema and theatre", "n": 36, "ar": "السينما والمسرح", "es": "Cine y teatro"}, {"key": "la-grammaire-prepositions-et-adverbes", "fr": "la grammaire – prépositions et adverbes", "en": "Prepositions and adverbs", "n": 33, "ar": "النحو: حروف الجر والظروف", "es": "Gramática: preposiciones y adverbios"}, {"key": "les-nombres-ordinaux", "fr": "les nombres ordinaux", "en": "Ordinal numbers", "n": 31, "ar": "الأعداد الترتيبية", "es": "Números ordinales"}, {"key": "les-aliments-et-denrees", "fr": "les aliments et denrées", "en": "Food", "n": 30, "ar": "الأطعمة والمواد الغذائية", "es": "Alimentos"}, {"key": "la-grammaire-pronoms-possessifs", "fr": "la grammaire – pronoms possessifs", "en": "Possessive pronouns", "n": 26, "ar": "النحو: ضمائر الملكية", "es": "Gramática: pronombres posesivos"}, {"key": "la-grammaire-mots-interrogatifs", "fr": "la grammaire – mots interrogatifs", "en": "Question words", "n": 24, "ar": "النحو: أدوات الاستفهام", "es": "Gramática: palabras interrogativas"}, {"key": "la-grammaire-formes-adverbiales-demonstratives", "fr": "la grammaire – formes adverbiales démonstratives", "en": "la grammaire – formes adverbiales démonstratives", "n": 21, "ar": "النحو: الصيغ الظرفية الإشارية", "es": "Gramática: formas adverbiales demostrativas"}, {"key": "la-grammaire-pronoms-affixes-du-verbe", "fr": "la grammaire – pronoms affixes du verbe", "en": "la grammaire – pronoms affixes du verbe", "n": 18, "ar": "النحو: ضمائر اللواحق الفعلية", "es": "Gramática: pronombres afijos del verbo"}, {"key": "la-grammaire-adjectifs-et-pronoms-indefinis", "fr": "la grammaire – adjectifs et pronoms indéfinis", "en": "la grammaire – adjectifs et pronoms indéfinis", "n": 18, "ar": "النحو: الصفات والضمائر غير المحددة", "es": "Gramática: adjetivos y pronombres indefinidos"}, {"key": "la-grammaire-pronoms-affixes-du-nom-possession", "fr": "la grammaire – pronoms affixes du nom (possession)", "en": "la grammaire – pronoms affixes du nom (possession)", "n": 18, "ar": "النحو: ضمائر لواحق الاسم (الملكية)", "es": "Gramática: pronombres afijos del nombre (posesión)"}, {"key": "la-grammaire-particules-demonstratives", "fr": "la grammaire – particules démonstratives", "en": "la grammaire – particules démonstratives", "n": 18, "ar": "النحو: أدوات الإشارة", "es": "Gramática: partículas demostrativas"}, {"key": "la-grammaire-pronoms-des-termes-de-parente", "fr": "la grammaire – pronoms des termes de parenté", "en": "la grammaire – pronoms des termes de parenté", "n": 15, "ar": "النحو: ضمائر ألفاظ القرابة", "es": "Gramática: pronombres de los términos de parentesco"}, {"key": "les-couleurs", "fr": "les couleurs", "en": "Colours", "n": 15, "ar": "الألوان", "es": "Colores"}, {"key": "la-grammaire-pronoms-affixes-du-verbe-objet-indirect", "fr": "la grammaire – pronoms affixes du verbe (objet indirect)", "en": "la grammaire – pronoms affixes du verbe (objet indirect)", "n": 13, "ar": "النحو: ضمائر لواحق الفعل (المفعول غير المباشر)", "es": "Gramática: pronombres afijos del verbo (complemento indirecto)"}, {"key": "la-grammaire-demonstratifs", "fr": "la grammaire – démonstratifs", "en": "la grammaire – démonstratifs", "n": 13, "ar": "النحو: أسماء الإشارة", "es": "Gramática: demostrativos"}, {"key": "la-grammaire-adverbes-de-lieu", "fr": "la grammaire – adverbes de lieu", "en": "Adverbs of place", "n": 12, "ar": "النحو: ظروف المكان", "es": "Adverbios de lugar"}, {"key": "la-grammaire-adverbes-de-temps", "fr": "la grammaire – adverbes de temps", "en": "la grammaire – adverbes de temps", "n": 11, "ar": "النحو: ظروف الزمان", "es": "Gramática: adverbios de tiempo"}, {"key": "la-grammaire-pronoms-independants", "fr": "la grammaire – pronoms indépendants", "en": "la grammaire – pronoms indépendants", "n": 11, "ar": "النحو: الضمائر المنفصلة", "es": "Gramática: pronombres independientes"}]
+\ No newline at end of file
+diff --git a/src/pages/ar/qamus-entry-template.astro b/src/pages/ar/qamus-entry-template.astro
+index ca70ba1..78fdcca 100644
+--- a/src/pages/ar/qamus-entry-template.astro
++++ b/src/pages/ar/qamus-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>
+diff --git a/src/pages/dictionary-entry-template.astro b/src/pages/dictionary-entry-template.astro
+index 74847d1..4a7feee 100644
+--- a/src/pages/dictionary-entry-template.astro
++++ b/src/pages/dictionary-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>
+diff --git a/src/pages/es/acerca-de.astro b/src/pages/es/acerca-de.astro
+new file mode 100644
+index 0000000..dc6126f
+--- /dev/null
++++ b/src/pages/es/acerca-de.astro
+@@ -0,0 +1,27 @@
++---
++import { SHOW_ACADEMY } from '../../site.config.mjs';
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++---
++<Base alts={altsFor('/about/')} title="Acerca de | Tachelhit 30" description="Qué enseña Tachelhit 30, qué variedad de la lengua cubre cada itinerario y las fuentes de las lecciones.">
++  <div class="pagehead"><h1>Acerca de Tachelhit 30</h1></div>
++  <div class="prose">
++  <p class="lead">Tachelhit 30 es un curso en línea para quienes quieren hablar tashelhit. Las lecciones son cortas, con audio, ejercicios y repaso espaciado para que las frases nuevas se queden en la memoria.</p>
++
++  <h2>Qué enseña el curso</h2>
++  <p><strong>El curso oral</strong> (Guía del viajero, Principiante, Intermedio, Avanzado) enseña el tashelhit hablado en Marruecos, escrito en letras latinas, para viajar y para la vida diaria. Se apoya en el manual <em>Tashlheet Textbook</em> del Cuerpo de Paz de Marruecos (2011), con explicaciones y ejercicios redactados para este curso.</p>
++  {SHOW_ACADEMY && <p><strong>La Academia de amazigh estándar</strong> enseña la lengua estandarizada escrita en tifinagh-IRCAM: las 33 letras, los cambios de sonidos, los nombres, los verbos y las frases. Sigue la estructura de <em>La nueva gramática del amazigh</em> del IRCAM (2008) con explicaciones originales, e incluye un itinerario explicado en árabe para los hablantes de árabe marroquí (darija).</p>}
++  <p>Las variedades regionales difieren. Cada itinerario indica la variedad que enseña, y algunas formas están marcadas como pendientes de revisión por un hablante nativo antes de ser definitivas.</p>
++
++  <h2>Fuentes y créditos</h2>
++  <ul>
++    <li>Cuerpo de Paz de Marruecos, <em>Tashlheet Textbook</em> (2011): las lecciones orales se apoyan en este libro.</li>
++    {SHOW_ACADEMY && <li>IRCAM (Instituto Real de la Cultura Amazigh), <em>La nueva gramática del amazigh</em> (2008): los capítulos de la Academia remiten a esta gramática por número de página.</li>}
++  </ul>
++  <p>Tachelhit 30 es un proyecto independiente, no afiliado al Cuerpo de Paz ni al IRCAM, y no cuenta con su respaldo. Sus obras siguen siendo propiedad de sus autores y editores.</p>
++
++  <h2>Contacto</h2>
++  <p>Preguntas, correcciones y comentarios: <a href="/es/contacto/">Contacto</a>.</p>
++  <p><a class="btn" href="/app/?lang=es">Abrir el curso</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/es/clases-particulares.astro b/src/pages/es/clases-particulares.astro
+new file mode 100644
+index 0000000..612186f
+--- /dev/null
++++ b/src/pages/es/clases-particulares.astro
+@@ -0,0 +1,70 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++import { FEATURES } from '../../site.config.mjs';
++import { CAL_URL, LESSON_TYPES, GOALS, LEVELS } from '../../tutoring.config.mjs';
++const open = !!CAL_URL;
++const TYPE_ES = { 'Short meeting': 'Breve encuentro', 'Lesson': 'Clase' };
++const GOAL_ES = { travel: 'Viajar a Marruecos', family: 'Hablar con la familia o los amigos', school: 'Escuela, universidad o investigación', tifinagh: 'Leer y escribir tifinagh', other: 'Otra cosa' };
++const LEVEL_ES = { none: 'Principiante total', some: 'Conozco algunas frases', mid: 'Puedo mantener una conversación corta', adv: 'Avanzado' };
++---
++<Base alts={altsFor('/tutoring/')} title="Clases particulares de amazigh en línea | Tachelhit 30"
++  description="Clases particulares en línea de tashelhit hablado o de amazigh estándar, por videollamada, a la hora que te convenga."
++  breadcrumbs={[{ name: 'Clases particulares', path: '/es/clases-particulares/' }]} noindex={!FEATURES.tutoring}>
++  <div class="pagehead"><h1>Clases particulares</h1>
++  <p class="lead">Clases individuales en línea de tashelhit hablado o de amazigh estándar, por videollamada, a la hora que te convenga. Úsalas como complemento del curso: haz tus preguntas, practica la expresión oral y que te corrijan.</p></div>
++  <div class="grid" style="margin-top:22px">
++    {LESSON_TYPES.map(t => <div class="card"><h3>{TYPE_ES[t.name] || t.name}</h3><p class="meta">{t.minutes} minutos{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'Se paga al reservar.' : 'El precio figura en la página de reservas.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">Reservar</a></div>}</div>)}
++  </div>
++  <h2>Cómo funciona</h2>
++  <ol class="steps">
++    <li><b>{open ? 'Elige un horario' : 'Únete a la lista de espera'}.</b> {open ? 'Elige un hueco libre en la página de reservas.' : 'Cuéntanos qué quieres aprender. Te escribimos una sola vez, cuando se abran las reservas.'}</li>
++    <li><b>Nos vemos en línea.</b> Recibes un enlace de videollamada por correo electrónico.</li>
++    <li><b>Practica.</b> Hablas desde el primer minuto. Cuéntanos tu objetivo y partimos de ahí.</li>
++  </ol>
++  {open
++    ? <p style="margin-top:20px" class="muted">Eliges un horario libre y pagas en la página de reservas. Te llega un enlace de videollamada por correo electrónico.</p>
++    : <>
++      <h2 id="join">Unirse a la lista de espera</h2>
++      <p class="muted" style="margin-top:8px">Las reservas todavía no están abiertas. No se cobra nada al apuntarte.</p>
++      <form id="lead" class="lead-form" novalidate>
++        <label>Tu nombre<input name="name" autocomplete="name" maxlength="80" /></label>
++        <label>Correo electrónico<input name="email" type="email" required autocomplete="email" /></label>
++        <label>¿Qué quieres aprender?<select name="goal">{GOALS.map(g => <option value={g[0]}>{GOAL_ES[g[0]] || g[1]}</option>)}</select></label>
++        <label>Tu nivel<select name="level">{LEVELS.map(l => <option value={l[0]}>{LEVEL_ES[l[0]] || l[1]}</option>)}</select></label>
++        <label class="wide">¿Algo que quieras decirnos? (opcional)<textarea name="message" maxlength="600" rows="3"></textarea></label>
++        <label class="hp" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label>
++        <label class="wide check"><input type="checkbox" name="consent" required /><span>Acepto que me contacten por correo electrónico sobre las clases. Consulta la <a href="/es/privacidad/">política de privacidad</a>.</span></label>
++        <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Unirme a la lista de espera</button></div>
++        <p class="wide sub" id="leadmsg" role="status" aria-live="polite"></p>
++      </form>
++    </>}
++  <h2>Cancelación</h2>
++  <p>Puedes cancelar o cambiar una clase hasta 24 horas antes de su comienzo y se te reembolsa. Con menos de 24 horas de antelación, la clase no se reembolsa.</p>
++  <style>
++    .steps{padding-left:1.3em;display:grid;gap:8px;margin-top:12px;color:var(--muted)}
++    .steps b{color:var(--ink)}
++    .lead-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:760px}
++    .lead-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
++    .lead-form input,.lead-form select,.lead-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
++    .lead-form .wide{grid-column:1/-1}
++    .lead-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
++    .lead-form .check input{margin-top:4px}
++    .hp{position:absolute;left:-9999px}
++  </style>
++  <script>
++    const f = document.getElementById('lead'), msg = document.getElementById('leadmsg');
++    if (f) f.addEventListener('submit', async (e) => {
++      e.preventDefault();
++      const d = Object.fromEntries(new FormData(f)); d.consent = f.consent.checked;
++      if (!d.email || !f.email.checkValidity()) { msg.textContent = 'Introduce una dirección de correo electrónico válida.'; return; }
++      if (!d.consent) { msg.textContent = 'Marca la casilla para aceptar.'; return; }
++      msg.textContent = 'Enviando…';
++      try {
++        const r = await fetch('/api/tutoring-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
++        if (r.ok) { f.reset(); msg.textContent = "Gracias. Estás en la lista. Te escribiremos cuando se abran las reservas."; }
++        else msg.textContent = "Lo sentimos, no hemos podido guardarlo. Revisa tus datos e inténtalo de nuevo.";
++      } catch (err) { msg.textContent = 'Sin conexión. Inténtalo de nuevo.'; }
++    });
++  </script>
++</Base>
+diff --git a/src/pages/es/condiciones.astro b/src/pages/es/condiciones.astro
+new file mode 100644
+index 0000000..7b687e6
+--- /dev/null
++++ b/src/pages/es/condiciones.astro
+@@ -0,0 +1,53 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++const updated = '26 de octubre de 2026';
++---
++<Base alts={altsFor('/terms/')} title="Condiciones de uso | Tachelhit 30" description="Las reglas de uso de Tachelhit 30: cuentas, compras, suscripciones, licencia de contenido y uso aceptable." narrow>
++  <div class="pagehead"><h1>Condiciones de uso</h1></div>
++  <div class="prose">
++  <p class="lead"><em>Última actualización: {updated}</em></p>
++  <p>Estas condiciones se aplican al uso que haces de Tachelhit 30 (el «servicio») en <a href="https://azulamazigh.com">https://azulamazigh.com</a>. Al crear una cuenta o usar el servicio, las aceptas. Si no las aceptas, por favor no uses el servicio.</p>
++
++  <h2>1. El servicio</h2>
++  <p>Tachelhit 30 es un curso en línea para aprender tashelhit hablado y amazigh estándar (tifinagh-IRCAM). Incluye lecciones, audio, ejercicios, repaso con repetición espaciada, una biblioteca de gramática y certificados de finalización. Los certificados acreditan que has completado un curso en este sitio; no son títulos oficiales.</p>
++
++  <h2>2. Tu cuenta</h2>
++  <p>Puedes iniciar sesión con un correo electrónico y una contraseña o con Google. Proporciona información veraz, mantén tu contraseña en secreto y avísanos si crees que otra persona usa tu cuenta. Eres responsable de lo que ocurra en tu cuenta. Debes tener al menos 13 años, o contar con la autorización de un progenitor o tutor.</p>
++
++  <h2>3. Vista previa gratuita, ofertas y precios</h2>
++  <p>Algunas lecciones son gratuitas. Otras están incluidas en ofertas de pago. Los precios se muestran en dólares estadounidenses antes del pago. Una oferta de pago único da acceso a los itinerarios indicados mientras el servicio exista. La Academia de amazigh estándar es una suscripción recurrente (mensual o anual) que se renueva hasta que se cancela. Cuando las ofertas de pago todavía no están abiertas, el sitio lo indica y no se cobra nada.</p>
++
++  <h2>4. Pagos</h2>
++  <p>Los pagos los gestionan Stripe y PayPal. Pagas en sus páginas seguras; nosotros nunca vemos ni conservamos los datos de tu tarjeta ni de tu cuenta de PayPal. El acceso se abre cuando el proveedor de pago confirma tu pago. Pueden añadirse impuestos cuando la ley lo exija.</p>
++
++  <h2>5. Suscripciones y cancelación</h2>
++  <p>Puedes cancelar una suscripción a la Academia en cualquier momento desde tu cuenta de Stripe o PayPal, o escribiéndonos. Tras la cancelación, conservas el acceso hasta el final del período ya pagado y no se te vuelve a cobrar. Consulta la <a href="/es/reembolsos/">política de reembolsos</a>.</p>
++
++  <h2>6. Contenido y licencia</h2>
++  <p>Te concedemos una licencia personal, no exclusiva e intransferible para usar las lecciones, el audio y el resto de contenidos para tu propio aprendizaje. No puedes copiar, revender, republicar, extraer de forma masiva ni compartir el contenido de pago ni tu cuenta con otras personas, ni usarlo para entrenar programas informáticos, sin nuestra autorización por escrito. Las explicaciones y los ejercicios están redactados para este curso. Las obras de referencia y sus autores se citan en la página <a href="/es/acerca-de/">Acerca de</a> y siguen siendo propiedad de sus titulares.</p>
++
++  <h2>7. Contenido didáctico y exactitud</h2>
++  <p>Nos esforzamos por que el contenido sea correcto, pero el tashelhit y el amazigh tienen variedades regionales, y las grafías y las formas difieren según las fuentes y los hablantes. Algunas formas están marcadas como pendientes de revisión por un hablante nativo. El contenido sirve para aprender; no te fíes de él para comunicaciones jurídicas, médicas o críticas para la seguridad.</p>
++
++  <h2>8. Uso aceptable</h2>
++  <p>No ataques ni sobrecargues el servicio, no busques vulnerabilidades sin nuestra autorización, no intentes acceder a las cuentas o los datos de otras personas, no subas contenido dañino o ilegal y no uses el servicio para acosar a otros. Si descubres un problema de seguridad, escríbenos a la dirección indicada en la página <a href="/es/contacto/">Contacto</a>.</p>
++
++  <h2>9. Fin del uso</h2>
++  <p>Puedes eliminar tu cuenta en cualquier momento desde la página de tu cuenta (consulta la <a href="/es/privacidad/">política de privacidad</a>). Podemos suspender o cerrar una cuenta que infrinja estas condiciones. Si cerramos una cuenta sin que hayas incumplido nada, reembolsamos cualquier período pagado y no utilizado.</p>
++
++  <h2>10. Nuestra responsabilidad</h2>
++  <p>El servicio se ofrece «tal cual» y puede interrumpirse por mantenimiento o por acontecimientos ajenos a nuestro control. En la medida que permita la ley, no somos responsables de pérdidas indirectas o consecuentes, y nuestra responsabilidad total hacia ti por cualquier reclamación se limita al importe que nos hayas pagado en los 12 meses anteriores a la reclamación. Nada en estas condiciones limita los derechos que la ley te reconoce como consumidor ni una responsabilidad que la ley no permita limitar.</p>
++
++  <h2>11. Cambios</h2>
++  <p>Podemos actualizar estas condiciones. Publicaremos la nueva versión aquí y cambiaremos la fecha de arriba. Si el cambio es importante, te avisaremos en la aplicación o por correo electrónico. Si sigues usando el servicio después de un cambio, lo aceptas.</p>
++
++  <h2>12. Ley aplicable</h2>
++  <p>Estas condiciones se rigen por la ley del país donde esté establecido el responsable del servicio, sin perjuicio de los derechos imperativos de los consumidores de los que disfrutes allí donde vivas.</p>
++
++  <h2>13. Contacto</h2>
++  <p>Preguntas sobre estas condiciones: <a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></p>
++
++  <p><a class="btn" href="/es/">Volver a Tachelhit 30</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/es/contacto.astro b/src/pages/es/contacto.astro
+new file mode 100644
+index 0000000..a3c4726
+--- /dev/null
++++ b/src/pages/es/contacto.astro
+@@ -0,0 +1,19 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor, lp } from '../../i18n/index.mjs';
++---
++<Base alts={altsFor('/contact/')} title="Contacto | Tachelhit 30" description="Cómo contactar con Tachelhit 30 para pedir ayuda, un reembolso, una solicitud de privacidad o informar de un problema.">
++  <div class="pagehead"><h1>Contacto</h1></div>
++  <div class="prose">
++  <p class="lead">Escribe a <a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a>. Respondemos en un plazo de 3 días laborables.</p>
++  <h2>Temas posibles</h2>
++  <ul>
++    <li><strong>Ayuda con tu cuenta o una compra:</strong> escribe desde la dirección de correo de tu cuenta y cuéntanos qué ha pasado.</li>
++    <li><strong>Reembolsos:</strong> consulta la <a href={lp('es', '/refunds/')}>política de reembolsos</a>.</li>
++    <li><strong>Solicitudes sobre datos personales</strong> (acceso, corrección, exportación, eliminación): también puedes descargar o eliminar tus datos desde la página de tu cuenta. Consulta la <a href="/es/privacidad/">política de privacidad</a>.</li>
++    <li><strong>Un error en una lección:</strong> indícanos la lección y la frase. Las correcciones de hablantes nativos son muy bienvenidas.</li>
++    <li><strong>Un problema de seguridad:</strong> por favor, infórmanos primero en privado y danos unos días para corregirlo antes de divulgarlo.</li>
++  </ul>
++  <p><a class="btn" href="/es/">Volver a Tachelhit 30</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/es/cursos.astro b/src/pages/es/cursos.astro
+new file mode 100644
+index 0000000..e13d0dc
+--- /dev/null
++++ b/src/pages/es/cursos.astro
+@@ -0,0 +1,63 @@
++---
++import Base from '../../layouts/Base.astro';
++import { loadContent } from '../../lib/content.mjs';
++import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
++import { altsFor, lp } from '../../i18n/index.mjs';
++const { TRACKS, LESSONS } = loadContent();
++// Spanish labels for the tracks. The lessons themselves are still in English until they are translated (see DECISIONS.md).
++const ES = {
++  tourist: ['Guía del viajero', 'Listo para viajar', 'Diez lecciones de 5 minutos con frases de supervivencia para un viaje. Sin gramática.'],
++  beg: ['Principiante', 'A1', 'Saludos, personas, números, compras, familia e indicaciones, con la gramática que los une.'],
++  int: ['Intermedio', 'A2', 'Hablar del pasado y de la vida diaria, regatear, describir y comparar, hacer la compra de alimentos y decir lo que te gusta.'],
++  adv: ['Avanzado', 'B1', 'Planes, viajes, hoteles, salud, alquiler, seguridad, formas verbales avanzadas y cultura marroquí.'],
++  sa1: ['Escritura y sonidos', 'Académico A1', 'Las 33 letras del tifinagh-IRCAM, cómo cambian los sonidos al hablar y las reglas de ortografía para escribir las palabras.'],
++  sa2: ['Nombre y pronombre', 'Académico A2', 'Género, plural, estado libre y estado de anexión, numerales, pronombres personales y posesivos.'],
++  sa3: ['El verbo', 'Académico B1', 'Terminaciones de persona, los cuatro temas verbales, partículas de aspecto, imperativo, participio y verbos derivados.'],
++  sa4: ['La oración', 'Académico B2', 'Preposiciones, adverbios, negación y preguntas, oraciones de relativo, focalización y subordinadas.'],
++  sd: ['Puente desde el darija', 'Puente · A0–A2', 'Explicado en árabe para los hablantes de árabe marroquí.'],
++};
++const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = ES[t.id] || [t.name, t.level, t.blurb];
++  return { id: t.id, name: f[0], level: f[1], blurb: f[2], n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad }; });
++const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
++const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tashelhit hablado para viajar y para la vida diaria.',
++  provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'es'],
++  hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
++---
++<Base alts={altsFor('/learn/')} title="Aprender tashelhit: cursos | Tachelhit 30"
++  description="Tashelhit hablado, de la Guía del viajero a Avanzado. Lecciones cortas con audio y tarjetas de repaso. Todo gratis."
++  breadcrumbs={[{ name: 'Cursos', path: '/es/cursos/' }]} jsonld={[course]}>
++  <div class="pagehead"><h1>Cursos</h1>
++  <p class="lead">Lecciones cortas con ejercicios y repaso espaciado. Todas las lecciones son gratuitas por ahora, sin tarjeta bancaria.</p></div>
++  <div class="note">Por ahora las lecciones se explican en inglés; la versión en español está en preparación.</div>
++  <div class="hero">
++    <a class="btn btn-primary btn-lg" href="/?lang=es">Empezar gratis</a>
++    <a class="btn btn-lg" href={lp('es', '/tools/alphabet/')}>Gratis: alfabeto tifinagh</a>
++  </div>
++
++  <h2>¿Qué curso te conviene?</h2>
++  <ol class="steps">
++    <li><b>Viajo a Marruecos</b><span>Guía del viajero: 10 lecciones cortas de frases de supervivencia.</span></li>
++    <li><b>Hablar con la gente a diario</b><span>Tashelhit hablado, de Principiante a Avanzado, en letras latinas.</span></li>
++    {SHOW_ACADEMY && <li><b>Leer y escribir amazigh</b><span>La Academia: amazigh estándar en tifinagh, según la gramática del IRCAM.</span></li>}
++    {SHOW_ACADEMY && <li><b>Hablante de árabe, amazigh estándar</b><span>El curso puente, explicado en árabe para los hablantes de darija.</span></li>}
++  </ol>
++
++  <h2>Tashelhit hablado, en letras latinas</h2>
++  <p class="sub">Para viajar y para la vida diaria en el sur de Marruecos. Basado en el manual <em>Tashlheet Textbook</em> del Cuerpo de Paz de Marruecos, con explicaciones y ejercicios originales.</p>
++  <div class="grid">{spoken.map(r => <div class="card"><span class="pill blue">{r.level}</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lecciones{r.free > 0 && <> · {r.free} gratuitas</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=es">{r.free > 0 ? 'Probar las lecciones gratuitas' : 'Empezar este curso'}</a></div></div>)}</div>
++
++  {SHOW_ACADEMY && <>
++  <h2>Amazigh estándar, en tifinagh</h2>
++  <p class="sub">La lengua estandarizada que se enseña en las escuelas marroquíes, escrita en tifinagh-IRCAM. Sigue la estructura de la gramática del IRCAM con explicaciones originales.</p>
++  <div class="grid">{academy.map(r => <div class="card"><span class="pill gold">Academia</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lecciones{r.free > 0 && <> · {r.free} gratuitas</>}</p><div class="cta"><a class="btn btn-block" href="/?lang=es">{r.free > 0 ? 'Probar las lecciones gratuitas' : 'Empezar este curso'}</a></div></div>)}</div>
++
++  {bridge.length > 0 && <>
++    <h2>Para hablantes de árabe marroquí</h2>
++    <div class="grid">{bridge.map(r => <div class="card"><span class="pill gold">Academia</span><h3>{r.name}</h3><p>{r.blurb}</p><p class="meta">{r.n} lecciones</p><div class="cta"><a class="btn btn-block" href="/?lang=es">Empezar este curso</a></div></div>)}</div>
++  </>}
++  </>}
++
++  <h2>¿Listo para empezar?</h2>
++  <p class="sub">Todos los cursos se abren en la misma aplicación. Crea una cuenta gratuita para conservar tu progreso en todos tus dispositivos.</p>
++  <div class="hero"><a class="btn btn-primary btn-lg" href="/?lang=es">Abrir el curso</a></div>
++</Base>
+diff --git a/src/pages/es/diccionario-entry-template.astro b/src/pages/es/diccionario-entry-template.astro
+new file mode 100644
+index 0000000..78fdcca
+--- /dev/null
++++ b/src/pages/es/diccionario-entry-template.astro
+@@ -0,0 +1,10 @@
++---
++// Frame for the server-rendered dictionary pages (/dictionary/<word>/, letters, themes). The server fills the placeholders
++// below and adds the breadcrumbs and structured data itself (functions/_lib/dict-page.js). This page is not linked,
++// not in the sitemap and sends noindex.
++import Base from '../../layouts/Base.astro';
++---
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
++  %%ENTRY%%
++  <script is:inline src="/js/dict-community.js" defer></script>
++</Base>
+diff --git a/src/pages/es/diccionario/index.astro b/src/pages/es/diccionario/index.astro
+new file mode 100644
+index 0000000..9528ee4
+--- /dev/null
++++ b/src/pages/es/diccionario/index.astro
+@@ -0,0 +1,72 @@
++---
++import { altsFor } from '../../../i18n/index.mjs';
++import Base from '../../../layouts/Base.astro';
++import { FEATURES } from '../../../site.config.mjs';
++import THEMES from '../../../lib/dict-themes.json';
++const LETTERS = ['a','b','c','d','e','f','g','gh','h','i','j','k','l','m','n','q','r','s','t','u','w','x','y','z','3'];
++const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
++---
++<Base alts={altsFor('/dictionary/')} title="Diccionario amazigh: tifinagh, latín, español, inglés, francés y árabe | Tachelhit 30"
++  description="Busca más de 17 000 palabras amazigs en tifinagh y en letras latinas, con su significado en español, inglés, francés y árabe. Explora por letra o por tema."
++  breadcrumbs={[{ name: 'Diccionario', path: '/es/diccionario/' }]} noindex={!FEATURES.dictionary}>
++  <div class="pagehead"><h1>Diccionario amazigh</h1>
++  <p class="lead">El amazigh estándar en tifinagh-IRCAM, con su significado en español, inglés, francés y árabe. Escribe en tifinagh, en letras latinas (gh, sh, kh, 3 y 7 también funcionan) o en español, inglés, francés o árabe.</p></div>
++  <form class="search" id="f" role="search" style="margin-top:18px">
++    <input type="text" id="q" name="q" placeholder="Buscar una palabra…" aria-label="Buscar en el diccionario" autocomplete="off" />
++    <button class="btn btn-primary" type="submit">Buscar</button>
++  </form>
++  <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
++  <div class="res" id="res"></div>
++  <p><button class="btn" id="more" type="button" hidden>Mostrar más</button></p>
++
++  <section class="rel" id="browse">
++    <h2>Explorar por letra</h2>
++    <nav class="alpha-nav" aria-label="Explorar el diccionario por letra">{LETTERS.map(k => <a href={`/es/diccionario/letra/${k}/`}>{label(k)}</a>)}</nav>
++    <h2>Explorar por tema</h2>
++    <ul class="taglist">{THEMES.map(t => <li><a href={`/es/diccionario/tema/${t.key}/`}>{t.es}</a></li>)}</ul>
++  </section>
++  <section class="rel">
++    <h2>¿Falta una palabra?</h2>
++    <p class="sub">Indícanos una palabra que no tengamos. Revisamos cada sugerencia antes de añadirla.</p>
++    <div id="suggest-word"></div>
++  </section>
++  <div class="note">Las entradas proceden de diccionarios de referencia y las vamos revisando con el tiempo. ¿Hay un error? Abre la palabra y usa «Informar de un problema», o <a href="/es/contacto/">escríbenos</a>.</div>
++  <script is:inline src="/js/dict-community.js" defer></script>
++  <script>
++    const q = document.getElementById('q'), res = document.getElementById('res'), count = document.getElementById('count'), more = document.getElementById('more');
++    let offset = 0, term = '', t, total = 0;
++    // A page that shows search results is not for Google: it points back to the dictionary home and asks not to be indexed.
++    function markResults() { if (!document.querySelector('meta[name=robots]')) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex,follow'; document.head.append(m); } }
++    function row(r) {
++      const a = document.createElement('a'); a.className = 'hit'; a.href = '/es/diccionario/' + r.slug + '/';
++      const w = document.createElement('div'); w.className = 'w';
++      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif; w.append(tf);
++      const sm = document.createElement('small'); sm.textContent = r.latin + (r.pos ? ' · ' + r.pos : ''); w.append(sm);
++      const m = document.createElement('div'); m.className = 'm';
++      m.innerHTML = '<b></b> · <span></span> · <span></span> · <span dir="rtl" lang="ar"></span>';
++      m.children[0].textContent = r.es || r.en; m.children[1].textContent = r.en; m.children[2].textContent = r.fr; m.children[3].textContent = r.ar;
++      a.append(w, m); return a;
++    }
++    async function load(reset, submitted) {
++      if (reset) { offset = 0; res.textContent = ''; }
++      if (term) markResults();
++      try {
++        const r = await fetch('/api/dictionary?limit=24&offset=' + offset + '&q=' + encodeURIComponent(term));
++        const j = await r.json(); total = j.total || 0;
++        // Pressing Search on a word we have exactly goes straight to its own page (a temporary redirect, not a permanent one).
++        if (submitted && j.rows.length) {
++          const x = j.rows[0], n = s => String(s || '').trim().toLowerCase();
++          if (n(x.latin) === n(term) || n(x.tif) === n(term) || n(x.slug) === n(term)) { location.replace('/es/diccionario/' + x.slug + '/'); return; }
++        }
++        j.rows.forEach(x => res.append(row(x))); offset += j.rows.length;
++        count.textContent = total === 0 ? (term ? 'No se ha encontrado ninguna entrada para «' + term + '». Puedes sugerirla más abajo.' : '') : total + (total === 1 ? ' entrada' : ' entradas');
++        more.hidden = offset >= total;
++      } catch (e) { count.textContent = 'El diccionario no está disponible por ahora. Inténtalo de nuevo.'; }
++    }
++    document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); term = q.value.trim(); load(true, true); });
++    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { term = q.value.trim(); if (term) load(true, false); else { res.textContent = ''; count.textContent = ''; more.hidden = true; } }, 250); });
++    more.addEventListener('click', () => load(false));
++    const initial = new URLSearchParams(location.search).get('q');
++    if (initial) { q.value = initial; term = initial.trim(); load(true, false); }
++  </script>
++</Base>
+diff --git a/src/pages/es/herramientas/alfabeto.astro b/src/pages/es/herramientas/alfabeto.astro
+new file mode 100644
+index 0000000..fce3120
+--- /dev/null
++++ b/src/pages/es/herramientas/alfabeto.astro
+@@ -0,0 +1,4 @@
++---
++import V from "../../../views/Alphabet.astro";
++---
++<V lang="es" />
+diff --git a/src/pages/es/herramientas/convertidor.astro b/src/pages/es/herramientas/convertidor.astro
+new file mode 100644
+index 0000000..52a12dd
+--- /dev/null
++++ b/src/pages/es/herramientas/convertidor.astro
+@@ -0,0 +1,4 @@
++---
++import V from "../../../views/Converter.astro";
++---
++<V lang="es" />
+diff --git a/src/pages/es/herramientas/index.astro b/src/pages/es/herramientas/index.astro
+new file mode 100644
+index 0000000..df614bb
+--- /dev/null
++++ b/src/pages/es/herramientas/index.astro
+@@ -0,0 +1,4 @@
++---
++import V from "../../../views/ToolsIndex.astro";
++---
++<V lang="es" />
+diff --git a/src/pages/es/herramientas/nombre.astro b/src/pages/es/herramientas/nombre.astro
+new file mode 100644
+index 0000000..374341b
+--- /dev/null
++++ b/src/pages/es/herramientas/nombre.astro
+@@ -0,0 +1,4 @@
++---
++import V from "../../../views/NameTool.astro";
++---
++<V lang="es" />
+diff --git a/src/pages/es/herramientas/teclado.astro b/src/pages/es/herramientas/teclado.astro
+new file mode 100644
+index 0000000..f3d3f69
+--- /dev/null
++++ b/src/pages/es/herramientas/teclado.astro
+@@ -0,0 +1,4 @@
++---
++import V from "../../../views/Keyboard.astro";
++---
++<V lang="es" />
+diff --git a/src/pages/es/index.astro b/src/pages/es/index.astro
+new file mode 100644
+index 0000000..ceb4baa
+--- /dev/null
++++ b/src/pages/es/index.astro
+@@ -0,0 +1,63 @@
++---
++import Base from '../../layouts/Base.astro';
++import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
++import { altsFor, lp } from '../../i18n/index.mjs';
++const L = p => lp('es', p);
++const faq = [
++  ['¿El curso es gratuito?', 'Sí. Todas las lecciones son gratuitas por ahora, sin tarjeta bancaria.'],
++  ['¿Es el tashelhit que se habla en Marruecos?', 'Sí. Las lecciones enseñan el tashelhit hablado a diario, la lengua amazigh del Sus, el Alto Atlas y el Antiatlas, tal como la dice la gente de verdad.'],
++  ['¿Hace falta saber árabe?', 'No. No se necesita ningún conocimiento de árabe. Por ahora las lecciones se explican en inglés; la versión en español está en preparación.'],
++  ['¿En qué se basan las lecciones?', 'Las lecciones siguen el manual Tashlheet Textbook del Cuerpo de Paz de Marruecos (2011).'],
++];
++const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tashelhit hablado para viajar y para la vida diaria.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'es'] };
++const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
++const tools = [
++  ['/tools/alphabet/', 'Alfabeto tifinagh', 'Las 33 letras con sus sonidos latinos.', 'letters'],
++  ['/tools/keyboard/', 'Teclado tifinagh', 'Escribe en tifinagh en cualquier dispositivo.', 'keyboard'],
++  ['/tools/converter/', 'Del latín al tifinagh', 'Convierte una palabra o una frase con un gesto.', 'swap'],
++  ['/dictionary/', 'Diccionario amazigh', 'Más de 17 000 palabras en tifinagh, con español, inglés, francés y árabe.', 'search'],
++];
++---
++<Base alts={altsFor('/')} title="Aprender tashelhit en línea | Tachelhit 30"
++  description="Curso de tashelhit hablado: lecciones cortas con audio, repaso espaciado, diccionario y herramientas gratuitas. Gratis." jsonld={[course, faqLd]}>
++  <div class="pagehead">
++    <h1>Habla tashelhit. Lee tifinagh.</h1>
++    <p class="lead">Lecciones cortas con audio, ejercicios y repaso espaciado para mantener las frases en la memoria. Para viajar por Marruecos y hablar con la gente.</p>
++  </div>
++  <div class="hero">
++    <a class="btn btn-primary btn-lg" href="/?signup=1&lang=es">Empezar gratis</a>
++    <a class="btn btn-lg" href={L('/learn/')}>Ver los cursos</a>
++  </div>
++  <div class="note"><b>Un ejemplo de lección:</b> <i>labas, l-ḥamdullah</i>: «Bien, gracias a Dios». <i>imik s imik</i>: «Poco a poco». Cada frase se escucha, se entiende y después se reutiliza en un diálogo.</div>
++
++  <h2>Elige tu itinerario</h2>
++  <ol class="steps">
++    <li><b>Viajo a Marruecos</b><span>Guía del viajero: 10 lecciones de frases de supervivencia, 5 minutos cada una.</span></li>
++    <li><b>Quiero hablar con la gente</b><span>Tashelhit hablado, de Principiante (A1) a Avanzado (B1), en letras latinas.</span></li>
++    {SHOW_ACADEMY && <li><b>Quiero leer y escribir amazigh</b><span>La Academia: amazigh estándar en tifinagh, según la gramática del IRCAM.</span></li>}
++    {SHOW_ACADEMY && <li><b>Hablo árabe marroquí</b><span>El curso puente, explicado en árabe.</span></li>}
++  </ol>
++
++  <h2>Cómo es una lección</h2>
++  <ol class="steps">
++    <li><b>Escena</b><span>Un diálogo corto sacado del manual.</span></li>
++    <li><b>Frases clave</b><span>Cada palabra con su significado.</span></li>
++    <li><b>Modelo</b><span>El punto de gramática en una línea.</span></li>
++    <li><b>Práctica</b><span>Ocho ejercicios variados.</span></li>
++    <li><b>Dilo</b><span>Repite en voz alta y evalúate.</span></li>
++    <li><b>Cultura y misión</b><span>La nota cultural del manual y una tarea real para hoy.</span></li>
++  </ol>
++
++  <h2>Gratis</h2>
++  <div class="grid">
++    <div class="card"><h3>Todo es gratis</h3><p>Todas las lecciones son gratuitas por ahora. Sin tarjeta bancaria.</p></div>
++  </div>
++
++  <h2>Herramientas gratuitas</h2>
++  <div class="grid">{tools.map(t => <a class="card" href={L(t[0])}><span class="ico"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t[3]}`}></use></svg></span><h3>{t[1]}</h3><p class="muted">{t[2]}</p></a>)}</div>
++
++  <h2>Preguntas frecuentes</h2>
++  {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
++
++  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1&lang=es">Empezar gratis</a></div>
++</Base>
+diff --git a/src/pages/es/privacidad.astro b/src/pages/es/privacidad.astro
+new file mode 100644
+index 0000000..34beb26
+--- /dev/null
++++ b/src/pages/es/privacidad.astro
+@@ -0,0 +1,64 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++const updated = '26 de octubre de 2026';
++---
++<Base alts={altsFor('/privacy/')} title="Política de privacidad | Tachelhit 30" description="Cómo Tachelhit 30 recoge, usa y protege tu información personal, incluidos los datos de inicio de sesión de Google." narrow>
++  <div class="pagehead"><h1>Política de privacidad</h1></div>
++  <div class="prose">
++  <p class="lead"><em>Última actualización: {updated}</em></p>
++
++  <p>Tachelhit 30 («nosotros») es un curso en línea para aprender tashelhit y amazigh estándar, disponible en <a href="https://azulamazigh.com">https://azulamazigh.com</a>. Esta política explica qué información personal recogemos, por qué, y qué opciones tienes.</p>
++
++  <h2>1. Información que recogemos</h2>
++  <p><strong>Información de la cuenta.</strong> Cuando creas una cuenta o inicias sesión, recogemos tu dirección de correo electrónico y, si inicias sesión con Google, tu nombre y tu foto de perfil facilitados por Google. No recibimos tu contraseña de Google.</p>
++  <p><strong>Datos de aprendizaje.</strong> Conservamos tu progreso, los resultados de tus lecciones, tu historial de repaso, tus certificados y el estado de tu oferta o suscripción, para que puedas retomarlo donde lo dejaste en cualquier dispositivo.</p>
++  <p><strong>Información de pago.</strong> Las ofertas de pago las procesan proveedores externos (como Stripe y PayPal). Los datos de tu tarjeta o de PayPal se introducen en sus páginas y nunca se almacenan en nuestros servidores. Solo recibimos la confirmación del pago, tu oferta y una referencia de cliente.</p>
++  <p><strong>Lista de espera.</strong> Si pides que te avisemos cuando se abran las ofertas de pago, conservamos tu dirección de correo electrónico y la oferta que te interesaba, únicamente para enviarte ese aviso. Puedes pedir que se elimine en cualquier momento.</p>
++  <p><strong>Solicitudes de clases y de traducción.</strong> Si te apuntas a la lista de espera de las clases, conservamos tu nombre, correo electrónico, objetivo, nivel y la nota que añadas. Si solicitas una traducción, conservamos tu nombre, correo electrónico, los idiomas, tu texto o archivo y la nota que añadas. Los archivos de traducción se guardan en un almacenamiento privado, no público, que solo nosotros podemos leer, y se eliminan en los 30 días siguientes a la finalización del trabajo. Los textos y archivos se usan únicamente para preparar el presupuesto y hacer el trabajo, por una persona, nunca con traducción automática. Puedes pedir que se eliminen en cualquier momento.</p>
++  <p><strong>Datos técnicos.</strong> Nuestro proveedor de alojamiento puede registrar información técnica habitual, como la dirección IP, el tipo de navegador y las páginas solicitadas, en registros del servidor por motivos de seguridad y fiabilidad.</p>
++  <p><strong>Almacenamiento local.</strong> La aplicación guarda tus ajustes y tu progreso en el almacenamiento local de tu navegador, en tu dispositivo. No usamos cookies publicitarias ni seguimiento entre sitios.</p>
++  <p><strong>Estadísticas de visitas.</strong> Usamos Cloudflare Web Analytics para contar las visitas y ver qué páginas se usan. No utiliza cookies y no te sigue en otros sitios. Registra datos técnicos como la página, el país y el tipo de navegador, no tu nombre ni tu correo electrónico.</p>
++
++  <h2>2. Cómo usamos tu información</h2>
++  <ul>
++    <li>Para crear y proteger tu cuenta y permitirte iniciar sesión.</li>
++    <li>Para guardar y sincronizar tu progreso y desbloquear las lecciones incluidas en tu oferta.</li>
++    <li>Para procesar los pagos y enviar recibos o mensajes esenciales para el servicio.</li>
++    <li>Para mantener el servicio seguro, prevenir abusos y corregir problemas.</li>
++    <li>Para responder a tus preguntas y solicitudes de asistencia.</li>
++  </ul>
++  <p>No vendemos tu información personal ni la usamos para publicidad.</p>
++
++  <h2>3. Inicio de sesión con Google y datos de usuario de Google</h2>
++  <p>Si eliges «Iniciar sesión con Google», solo solicitamos los permisos básicos necesarios para identificarte: tu dirección de correo electrónico, tu nombre y tu foto de perfil (<code>openid</code>, <code>email</code>, <code>profile</code>). Usamos esta información únicamente para crear tu cuenta y permitirte iniciar sesión. No accedemos a tu Gmail, Drive, contactos ni calendario, ni a ningún otro dato de Google.</p>
++  <p>El uso por parte de Tachelhit 30, y la transferencia a cualquier otra aplicación, de la información recibida de las API de Google se ajustará a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, incluidos los requisitos de uso limitado. No usamos los datos de usuario de Google para publicidad, no los vendemos y no permitimos que personas los lean, salvo con tu consentimiento, por motivos de seguridad o para cumplir la ley.</p>
++  <p>Puedes retirar el acceso de Tachelhit 30 en cualquier momento desde tu cuenta de Google en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
++
++  <h2>4. Con quién compartimos la información</h2>
++  <p>Compartimos información únicamente con los proveedores que nos ayudan a hacer funcionar el curso, y solo cuando es necesario: Cloudflare (alojamiento, base de datos y almacenamiento de archivos), Google (inicio de sesión), Stripe y PayPal (pagos). Estos proveedores tratan los datos por cuenta nuestra conforme a sus propios compromisos de privacidad y seguridad. También podemos divulgar información si la ley lo exige o para proteger los derechos y la seguridad de nuestros usuarios y del servicio.</p>
++
++  <h2>5. Conservación de los datos</h2>
++  <p>Conservamos tu cuenta y tus datos de aprendizaje mientras tu cuenta esté activa. Si pides la eliminación de tu cuenta, eliminamos o anonimizamos tus datos personales en un plazo de 30 días, salvo los registros que debamos conservar por razones legales, fiscales o de prevención del fraude.</p>
++
++  <h2>6. Seguridad</h2>
++  <p>Los datos se transmiten por HTTPS y se almacenan con proveedores de infraestructura reconocidos. El acceso al contenido de pago se comprueba en nuestro servidor. Ningún servicio en línea es totalmente seguro, pero nos esforzamos por proteger tu información.</p>
++
++  <h2>7. Tus derechos y opciones</h2>
++  <p>Puedes descargar una copia de tus datos y eliminar tu cuenta tú mismo desde la página de la cuenta en la aplicación (una suscripción a la Academia debe cancelarse antes, para que nunca se te cobre después de la eliminación). También puedes pedirnos que te demos acceso a tus datos personales, que los corrijamos, que los exportemos o que los eliminemos, y retirar tu consentimiento en cualquier momento. Si vives en el Espacio Económico Europeo, el Reino Unido, Marruecos u otra región con leyes de protección de datos, puedes tener derechos adicionales, entre ellos el de presentar una reclamación ante tu autoridad local de protección de datos. Para ejercer un derecho, escríbenos a la dirección que figura abajo.</p>
++
++  <h2>8. Menores</h2>
++  <p>Tachelhit 30 no está dirigido a menores de 13 años y no recogemos a sabiendas su información personal. Si crees que un menor nos ha facilitado datos personales, contáctanos y los eliminaremos.</p>
++
++  <h2>9. Transferencias internacionales</h2>
++  <p>Nuestros proveedores pueden tratar los datos en países distintos del tuyo. Cuando es necesario, nos apoyamos en garantías adecuadas para estas transferencias.</p>
++
++  <h2>10. Cambios en esta política</h2>
++  <p>Podemos actualizar esta política de vez en cuando. Publicaremos la nueva versión en esta página y cambiaremos la fecha de «Última actualización». Los cambios importantes se anunciarán en la aplicación o por correo electrónico.</p>
++
++  <h2>11. Contacto</h2>
++  <p>Preguntas o solicitudes sobre privacidad: <a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></p>
++
++  <p><a class="btn" href="/es/">Volver a Tachelhit 30</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/es/reembolsos.astro b/src/pages/es/reembolsos.astro
+new file mode 100644
+index 0000000..4b9052b
+--- /dev/null
++++ b/src/pages/es/reembolsos.astro
+@@ -0,0 +1,34 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++const updated = '26 de octubre de 2026';
++---
++<Base alts={altsFor('/refunds/')} title="Política de reembolsos | Tachelhit 30" description="Cómo funcionan los reembolsos de las ofertas de pago único y de las suscripciones a la Academia de Tachelhit 30.">
++  <div class="pagehead"><h1>Política de reembolsos</h1></div>
++  <div class="prose">
++  <p class="lead"><em>Última actualización: {updated}</em></p>
++  <p>Queremos que estés satisfecho con tu compra. Esta página explica cuándo y cómo puedes obtener un reembolso.</p>
++
++  <h2>Ofertas de pago único (Guía del viajero, Curso completo)</h2>
++  <p>Puedes solicitar un reembolso íntegro en los <strong>14 días</strong> siguientes a tu compra, por cualquier motivo. Una vez aceptado el reembolso, se cierra el acceso a las lecciones de pago.</p>
++
++  <h2>Suscripción a la Academia, anual</h2>
++  <p>Puedes solicitar un reembolso íntegro en los <strong>14 días</strong> siguientes a tu primer pago, y en los 14 días siguientes a cada renovación si no has usado el servicio después de la renovación. Cancelar en cualquier momento detiene las renovaciones futuras.</p>
++
++  <h2>Suscripción a la Academia, mensual</h2>
++  <p>Puedes cancelar en cualquier momento y no se te volverá a cobrar. Conservas el acceso hasta el final del mes ya pagado. No reembolsamos fracciones de mes, salvo en los casos que figuran a continuación.</p>
++
++  <h2>Casos en los que siempre reembolsamos</h2>
++  <ul>
++    <li>Se te ha cobrado dos veces por la misma oferta.</li>
++    <li>Has pagado, pero el acceso no se ha abierto y no hemos podido corregirlo en 7 días.</li>
++    <li>Cerramos tu cuenta sin que hayas incumplido las <a href="/es/condiciones/">condiciones de uso</a> (reembolsamos el período no utilizado).</li>
++    <li>La ley de tu país te concede un derecho de desistimiento o de reembolso más largo.</li>
++  </ul>
++
++  <h2>Cómo solicitarlo</h2>
++  <p>Escribe a <a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a> desde la dirección de correo de tu cuenta, indicando la oferta comprada y la fecha. Respondemos en un plazo de 3 días laborables. Los reembolsos aceptados se devuelven al medio de pago original a través de Stripe o PayPal, y suelen aparecer en un plazo de 5 a 10 días, según tu banco.</p>
++
++  <p><a class="btn" href="/es/">Volver a Tachelhit 30</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/es/traduccion.astro b/src/pages/es/traduccion.astro
+new file mode 100644
+index 0000000..80ad69c
+--- /dev/null
++++ b/src/pages/es/traduccion.astro
+@@ -0,0 +1,71 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++import { FEATURES } from '../../site.config.mjs';
++import { TURNSTILE_SITEKEY, LANGS, KINDS, MAX_CHARS, MAX_FILE_MB } from '../../translation.config.mjs';
++const LANG_ES = { tashelhit: 'Tashelhit', standard: 'Amazigh estándar', arabic: 'Árabe', french: 'Francés', english: 'Inglés', other: 'Otro (indícalo en las notas)' };
++const KIND_ES = { text: 'Un texto corto', document: 'Un documento (archivo)', other: 'Otra cosa' };
++---
++<Base alts={altsFor('/translation/')} title="Traducción humana: tashelhit, amazigh, árabe, español, francés, inglés | Tachelhit 30"
++  description="Pide una traducción humana entre el tashelhit, el amazigh estándar, el árabe, el español, el francés y el inglés. Cada traducción la hace una persona, nunca una máquina."
++  breadcrumbs={[{ name: 'Traducción', path: '/es/traduccion/' }]} noindex={!FEATURES.translation}>
++  <div class="pagehead"><h1>Traducción</h1>
++  <p class="lead">Traducciones entre el tashelhit, el amazigh estándar, el árabe, el español, el francés y el inglés. Cada traducción la escribe una persona. Nunca usamos la traducción automática.</p></div>
++  <div class="grid" style="margin-top:22px">
++    <div class="card"><h3>Envía tu texto</h3><p>Pega un texto corto o adjunta un documento. Indica los idiomas y el uso previsto.</p></div>
++    <div class="card"><h3>Recibe un presupuesto</h3><p>Lo leemos y te respondemos por correo electrónico en un plazo de 3 días laborables con un precio y una fecha de entrega. Tú decides; pedirlo no cuesta nada.</p></div>
++    <div class="card"><h3>Recibe la traducción</h3><p>Te enviamos la traducción terminada por correo electrónico. Tus archivos se conservan en privado y se eliminan después del trabajo.</p></div>
++  </div>
++  <h2 id="request">Pedir una traducción</h2>
++  <form id="tr" class="tr-form" novalidate>
++    <label>Tu nombre<input name="name" autocomplete="name" maxlength="80" /></label>
++    <label>Correo electrónico<input name="email" type="email" required autocomplete="email" /></label>
++    <label>De<select name="from">{LANGS.map(l => <option value={l[0]}>{LANG_ES[l[0]] || l[1]}</option>)}</select></label>
++    <label>A<select name="to">{LANGS.map((l, i) => <option value={l[0]} selected={l[0] === 'english'}>{LANG_ES[l[0]] || l[1]}</option>)}</select></label>
++    <label>¿De qué se trata?<select name="kind">{KINDS.map(k => <option value={k[0]}>{KIND_ES[k[0]] || k[1]}</option>)}</select></label>
++    <label>¿Para cuándo? (opcional)<input name="deadline" maxlength="60" placeholder="p. ej., antes del 15 de diciembre" /></label>
++    <label class="wide">¿Para qué es? (opcional)<input name="purpose" maxlength="600" placeholder="p. ej., un trabajo escolar, un cartel, una carta familiar" /></label>
++    <label class="wide">Pega tu texto<textarea name="body" rows="6" maxlength={MAX_CHARS}></textarea><small class="muted">Hasta {MAX_CHARS} caracteres.</small></label>
++    <label class="wide" id="filebox" hidden>O adjunta un archivo<input name="file" type="file" accept=".pdf,.txt,.docx,.odt,.jpg,.jpeg,.png" /><small class="muted">PDF, Word, texto o imagen, hasta {MAX_FILE_MB} MB.</small></label>
++    <label class="hp" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label>
++    {TURNSTILE_SITEKEY && <div class="wide cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>}
++    <label class="wide check"><input type="checkbox" name="consent" required /><span>Acepto que mi texto o archivo y mi correo electrónico se usen únicamente para preparar el presupuesto y realizar esta traducción. Consulta la <a href="/es/privacidad/">política de privacidad</a>.</span></label>
++    <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Enviar la solicitud</button></div>
++    <p class="wide sub" id="trmsg" role="status" aria-live="polite"></p>
++  </form>
++  <div class="note">¿Tienes preguntas antes de enviar nada? <a href="/es/contacto/">Escríbenos</a>.</div>
++  {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
++  <style>
++    .tr-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:820px}
++    .tr-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
++    .tr-form small{font-weight:400}
++    .tr-form input,.tr-form select,.tr-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
++    .tr-form .wide{grid-column:1/-1}
++    .tr-form input,.tr-form select,.tr-form textarea{max-width:100%;min-width:0;width:100%}
++    .tr-form input[type=checkbox]{width:auto}
++    .tr-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
++    .tr-form .check input{margin-top:4px}
++    .hp{position:absolute;left:-9999px}
++  </style>
++  <script>
++    const f = document.getElementById('tr'), msg = document.getElementById('trmsg');
++    fetch('/api/translation-request').then(r => r.json()).then(j => { if (j.files) document.getElementById('filebox').hidden = false; }).catch(() => {});
++    f.addEventListener('submit', async (e) => {
++      e.preventDefault();
++      if (!f.email.value || !f.email.checkValidity()) { msg.textContent = 'Introduce una dirección de correo electrónico válida.'; return; }
++      if (f.from.value === f.to.value) { msg.textContent = 'Elige dos idiomas distintos.'; return; }
++      if (!f.body.value.trim() && !(f.file && f.file.files.length)) { msg.textContent = 'Pega un texto o adjunta un archivo.'; return; }
++      if (!f.consent.checked) { msg.textContent = 'Marca la casilla para aceptar.'; return; }
++      msg.textContent = 'Enviando…';
++      const fd = new FormData(f); fd.set('consent', '1');
++      try {
++        const r = await fetch('/api/translation-request', { method: 'POST', body: fd });
++        if (r.ok) { const j = await r.json(); f.reset(); msg.textContent = 'Gracias. Hemos recibido tu solicitud (referencia ' + j.ref + '). Te escribiremos en un plazo de 3 días laborables.'; if (window.turnstile) window.turnstile.reset(); }
++        else if (r.status === 429) msg.textContent = 'Demasiadas solicitudes desde tu conexión. Inténtalo de nuevo dentro de una hora.';
++        else if (r.status === 413) msg.textContent = 'Este archivo es demasiado grande.';
++        else if (r.status === 415) msg.textContent = "Este tipo de archivo no se acepta.";
++        else msg.textContent = "Lo sentimos, no hemos podido enviarlo. Revisa tus datos e inténtalo de nuevo.";
++      } catch (err) { msg.textContent = 'Sin conexión. Inténtalo de nuevo.'; }
++    });
++  </script>
++</Base>
+diff --git a/src/pages/fr/dictionnaire-entry-template.astro b/src/pages/fr/dictionnaire-entry-template.astro
+index ca70ba1..78fdcca 100644
+--- a/src/pages/fr/dictionnaire-entry-template.astro
++++ b/src/pages/fr/dictionnaire-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>

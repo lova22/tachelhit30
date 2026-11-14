@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_URL, SHOW_ACADEMY } from '../../site.config.mjs';
+import { altsFor, lp } from '../../i18n/index.mjs';
+const L = p => lp('es', p);
+const faq = [
+  ['¿El curso es gratuito?', 'Sí. Todas las lecciones son gratuitas por ahora, sin tarjeta bancaria.'],
+  ['¿Es el tashelhit que se habla en Marruecos?', 'Sí. Las lecciones enseñan el tashelhit hablado a diario, la lengua amazigh del Sus, el Alto Atlas y el Antiatlas, tal como la dice la gente de verdad.'],
+  ['¿Hace falta saber árabe?', 'No. No se necesita ningún conocimiento de árabe. Por ahora las lecciones se explican en inglés; la versión en español está en preparación.'],
+  ['¿En qué se basan las lecciones?', 'Las lecciones siguen el manual Tashlheet Textbook del Cuerpo de Paz de Marruecos (2011).'],
+];
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tashelhit hablado para viajar y para la vida diaria.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'es'] };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const tools = [
+  ['/tools/alphabet/', 'Alfabeto tifinagh', 'Las 33 letras con sus sonidos latinos.', 'letters'],
+  ['/tools/keyboard/', 'Teclado tifinagh', 'Escribe en tifinagh en cualquier dispositivo.', 'keyboard'],
+  ['/tools/converter/', 'Del latín al tifinagh', 'Convierte una palabra o una frase con un gesto.', 'swap'],
+  ['/dictionary/', 'Diccionario amazigh', 'Más de 17 000 palabras en tifinagh, con español, inglés, francés y árabe.', 'search'],
+];
+---
+<Base alts={altsFor('/')} title="Aprender tashelhit en línea | Tachelhit 30"
+  description="Curso de tashelhit hablado: lecciones cortas con audio, repaso espaciado, diccionario y herramientas gratuitas. Gratis." jsonld={[course, faqLd]}>
+  <div class="pagehead">
+    <h1>Habla tashelhit. Lee tifinagh.</h1>
+    <p class="lead">Lecciones cortas con audio, ejercicios y repaso espaciado para mantener las frases en la memoria. Para viajar por Marruecos y hablar con la gente.</p>
+  </div>
+  <div class="hero">
+    <a class="btn btn-primary btn-lg" href="/?signup=1&lang=es">Empezar gratis</a>
+    <a class="btn btn-lg" href={L('/learn/')}>Ver los cursos</a>
+  </div>
+  <div class="note"><b>Un ejemplo de lección:</b> <i>labas, l-ḥamdullah</i>: «Bien, gracias a Dios». <i>imik s imik</i>: «Poco a poco». Cada frase se escucha, se entiende y después se reutiliza en un diálogo.</div>
+
+  <h2>Elige tu itinerario</h2>
+  <ol class="steps">
+    <li><b>Viajo a Marruecos</b><span>Guía del viajero: 10 lecciones de frases de supervivencia, 5 minutos cada una.</span></li>
+    <li><b>Quiero hablar con la gente</b><span>Tashelhit hablado, de Principiante (A1) a Avanzado (B1), en letras latinas.</span></li>
+    {SHOW_ACADEMY && <li><b>Quiero leer y escribir amazigh</b><span>La Academia: amazigh estándar en tifinagh, según la gramática del IRCAM.</span></li>}
+    {SHOW_ACADEMY && <li><b>Hablo árabe marroquí</b><span>El curso puente, explicado en árabe.</span></li>}
+  </ol>
+
+  <h2>Cómo es una lección</h2>
+  <ol class="steps">
+    <li><b>Escena</b><span>Un diálogo corto sacado del manual.</span></li>
+    <li><b>Frases clave</b><span>Cada palabra con su significado.</span></li>
+    <li><b>Modelo</b><span>El punto de gramática en una línea.</span></li>
+    <li><b>Práctica</b><span>Ocho ejercicios variados.</span></li>
+    <li><b>Dilo</b><span>Repite en voz alta y evalúate.</span></li>
+    <li><b>Cultura y misión</b><span>La nota cultural del manual y una tarea real para hoy.</span></li>
+  </ol>
+
+  <h2>Gratis</h2>
+  <div class="grid">
+    <div class="card"><h3>Todo es gratis</h3><p>Todas las lecciones son gratuitas por ahora. Sin tarjeta bancaria.</p></div>
+  </div>
+
+  <h2>Herramientas gratuitas</h2>
+  <div class="grid">{tools.map(t => <a class="card" href={L(t[0])}><span class="ico"><svg class="ic ic-lg" aria-hidden="true"><use href={`/icons/ui.svg#i-${t[3]}`}></use></svg></span><h3>{t[1]}</h3><p class="muted">{t[2]}</p></a>)}</div>
+
+  <h2>Preguntas frecuentes</h2>
+  {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+
+  <div class="hero" style="margin-top:28px"><a class="btn btn-primary btn-lg" href="/?signup=1&lang=es">Empezar gratis</a></div>
+</Base>

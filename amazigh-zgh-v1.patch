@@ -1,0 +1,591 @@
+diff --git a/astro.config.mjs b/astro.config.mjs
+index 461ff0c..8d4075a 100644
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -1,10 +1,10 @@
+ import { defineConfig } from 'astro/config';
+ import sitemap from '@astrojs/sitemap';
+-import { SITE_URL, FEATURES } from './src/site.config.mjs';
++import { SITE_URL, FEATURES, ZGH_PUBLIC } from './src/site.config.mjs';
+ // The domain lives in src/site.config.mjs.
+ // Left out of the sitemap: the internal entry template, the manager screen, and the dictionary search page until it is switched on.
+ const hidden = ['-entry-template', '/phrases-template', '/manage/'];
+ export default defineConfig({
+   site: SITE_URL, trailingSlash: 'ignore',
+-  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (FEATURES.dictionary || !page.includes('/dictionary')) && (FEATURES.phrases || !page.includes('/phrases')) && (FEATURES.tutoring || !page.includes('/tutoring')) && (FEATURES.translation || !page.includes('/translation')) })],
++  integrations: [sitemap({ filter: (page) => !hidden.some(h => page.includes(h)) && (ZGH_PUBLIC || !page.includes('/zgh/')) && (FEATURES.dictionary || !page.includes('/dictionary')) && (FEATURES.phrases || !page.includes('/phrases')) && (FEATURES.tutoring || !page.includes('/tutoring')) && (FEATURES.translation || !page.includes('/translation')) })],
+ });
+diff --git a/functions/_lib/dict-handlers.js b/functions/_lib/dict-handlers.js
+index 27549ea..155a33e 100644
+--- a/functions/_lib/dict-handlers.js
++++ b/functions/_lib/dict-handlers.js
+@@ -2,11 +2,11 @@
+ // The route files under functions/dictionary, functions/fr/dictionnaire and functions/ar/qamus only call these.
+ import { esc, publicRow, fold, arNorm } from './dict.js';
+ import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
+-import { LANGS, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
++import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
+ 
+ const COLS = 'slug, latin, tif, fr, ar, en, es';
+-const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español' };
+-const EX = { en: 'EN', fr: 'FR', ar: 'AR', es: 'ES' };
++const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' };
++const EX = { en: 'EN', fr: 'FR', ar: 'AR', es: 'ES', zgh: 'ZGH' };
+ 
+ function chips(list, lang) {
+   const o = meaningOrder(lang);
+@@ -100,8 +100,8 @@ ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
+ <div id="report" class="fbbox" data-slug="${esc(slug)}" data-word="${esc(e.latin)}"></div>
+ <p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
+ </article>`;
+-    const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1 || (lang === 'es' && !row.es);
+-    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug), LANGS.filter(l => l !== 'es' || row.es)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
++    const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1 || (lang === 'es' && !row.es) || (lang === 'zgh' && env.ZGH_PUBLIC !== '1');
++    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug), indexed(env).filter(l => l !== 'es' || row.es)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
+   });
+ }
+ 
+@@ -130,7 +130,7 @@ ${alphabetNav(key, lang)}
+ ${pager(base, page, pages, lang)}
+ <section class="rel"><h2>${esc(T.byTheme)}</h2>${themeLinks(lang)}</section>`;
+     const path = page > 1 ? `${base}${page}/` : base;
+-    return frame(env, request, { title: T.lTitle(L, page), desc: T.lDesc(L, total, page, pages), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key))), path, alt: l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), lang });
++    return frame(env, request, { title: T.lTitle(L, page), desc: T.lDesc(L, total, page, pages), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), indexed(env)), path, alt: l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), noindex: lang === 'zgh' && env.ZGH_PUBLIC !== '1', lang });
+   });
+ }
+ const letterLabelOf = k => letterLabel(k);
+@@ -161,6 +161,6 @@ ${pager(base, page, pages, lang)}
+ <section class="rel"><h2>${esc(T.otherThemes)}</h2>${themeLinks(lang)}</section>
+ <section class="rel"><h2>${esc(T.byLetter)}</h2>${alphabetNav('', lang)}</section>`;
+     const path = page > 1 ? `${base}${page}/` : base;
+-    return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key))), path, alt: l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), lang });
++    return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), indexed(env)), path, alt: l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), noindex: lang === 'zgh' && env.ZGH_PUBLIC !== '1', lang });
+   });
+ }
+diff --git a/functions/_lib/dict-i18n.js b/functions/_lib/dict-i18n.js
+index 2b338bb..11fd9c7 100644
+--- a/functions/_lib/dict-i18n.js
++++ b/functions/_lib/dict-i18n.js
+@@ -1,19 +1,24 @@
+ // Languages of the server-rendered dictionary pages (word, letter and theme pages): addresses and every piece of text.
+ // English keeps its old addresses (/dictionary/...). French lives under /fr/dictionnaire/..., Arabic under /ar/qamus/...
+-export const LANGS = ['en', 'fr', 'ar', 'es'];
++import { ZGH, zghThemeName } from './dict-zgh.js';
++export const LANGS = ['en', 'fr', 'ar', 'es', 'zgh'];
++// Languages whose pages are public (in hreflang and sitemaps). Amazigh stays out until ZGH_PUBLIC=1 after the native review.
++export const indexed = env => LANGS.filter(l => l !== 'zgh' || (env && env.ZGH_PUBLIC === '1'));
+ export const DL = {
+   en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/', revSeg: 'translate' },
+   fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/', revSeg: 'traduction' },
+   es: { html: 'es', dir: 'ltr', dict: '/es/diccionario/', letterSeg: 'letra', themeSeg: 'tema', home: '/es/', learn: '/es/cursos/', phrases: '', tpl: '/es/diccionario-entry-template/', revSeg: 'traduccion' },
++  zgh: { html: 'zgh', dir: 'ltr', dict: '/zgh/amawal/', letterSeg: 'asekkil', themeSeg: 'asentel', home: '/zgh/', learn: '/zgh/aselmed/', phrases: '', tpl: '/zgh/amawal-entry-template/', revSeg: 'asuqqel' },
+   ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/', revSeg: 'tarjama' },
+ };
+ export const wordPath = (lang, slug) => `${DL[lang].dict}${slug}/`;
+ export const letterPath = (lang, k) => `${DL[lang].dict}${DL[lang].letterSeg}/${k}/`;
+ export const themePath = (lang, k) => `${DL[lang].dict}${DL[lang].themeSeg}/${k}/`;
+ export const termPath = (lang, slug) => `${DL[lang].dict}${DL[lang].revSeg}/${slug}/`;
+-export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : lang === 'es' ? (th.es || th.en) : th.en);
++export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : lang === 'es' ? (th.es || th.en) : lang === 'zgh' ? (zghThemeName(th.key) || th.en) : th.en);
+ 
+ export const S = {
++  zgh: ZGH,
+   en: {
+     home: 'Home', dict: 'Dictionary', letter: L => `Letter ${L}`, page: n => `Page ${n}`, browseLetters: 'Browse the dictionary by letter', pages: 'Pages', prev: '‹ Previous', next: 'Next ›',
+     pos: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', pron: 'pronoun', num: 'number', other: '' },
+diff --git a/functions/_lib/dict-page.js b/functions/_lib/dict-page.js
+index 0ba908f..fe20c7e 100644
+--- a/functions/_lib/dict-page.js
++++ b/functions/_lib/dict-page.js
+@@ -34,7 +34,7 @@ export function themeLinks(lang = 'en', limit = 60) {
+   return '<ul class="taglist">' + THEMES.slice(0, limit).map(t => `<li><a href="${themePath(lang, t.key)}">${esc(themeName(lang, t))}</a></li>`).join('') + '</ul>';
+ }
+ // Meanings shown with the reader's own language first.
+-const ORDER = { en: ['en', 'fr', 'ar', 'es'], fr: ['fr', 'en', 'ar', 'es'], ar: ['ar', 'fr', 'en', 'es'], es: ['es', 'en', 'fr', 'ar'] };
++const ORDER = { en: ['en', 'fr', 'ar', 'es'], fr: ['fr', 'en', 'ar', 'es'], ar: ['ar', 'fr', 'en', 'es'], es: ['es', 'en', 'fr', 'ar'], zgh: ['en', 'fr', 'es', 'ar'] };
+ export const meaningOrder = lang => ORDER[lang] || ORDER.en;
+ export function hitRow(r, lang = 'en') {
+   const part = k => (k === 'ar' ? `<span dir="rtl" lang="ar">${esc(first(r.ar, 60))}</span>` : k === lang ? `<b>${esc(first(r[k], 60))}</b>` : `<span>${esc(first(r[k], 60))}</span>`);
+@@ -60,7 +60,7 @@ export async function frame(env, request, { title, desc, body, head = '', path,
+     .replaceAll('%%TITLE%%', () => esc(title)).replaceAll('%%DESC%%', () => esc(desc))
+     .replaceAll(tplPath, path);
+   // The language switcher in the header points to the same page in each language (or to that language's dictionary home).
+-  for (const l of ['en', 'fr', 'ar', 'es']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
++  for (const l of ['en', 'fr', 'ar', 'es', 'zgh']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
+   if (head) html = html.replace('</head>', () => head + '</head>');
+   const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}, s-maxage=${maxAge}` };
+   if (noindex) h['X-Robots-Tag'] = 'noindex, follow';
+diff --git a/functions/_lib/dict-zgh.js b/functions/_lib/dict-zgh.js
+new file mode 100644
+index 0000000..c18c79b
+--- /dev/null
++++ b/functions/_lib/dict-zgh.js
+@@ -0,0 +1,49 @@
++// Interface text of the Amazigh (zgh) dictionary pages. The words are written in Latin (IRCAM transcription) and turned into
++// Tifinagh by the same converter the site's alphabet tool uses; only the literal text is converted, never the dictionary data.
++// DRAFT: every string here needs a native-speaker review before the Amazigh pages are switched on (ZGH_PUBLIC=1).
++import { convert } from '../../src/lib/tifconvert.js';
++// Schwa (the Latin "e") is not written in IRCAM Tifinagh, so it is dropped.
++const tif = s => convert(s.replace(/e/gi, '')).out;
++const z = (parts, ...vals) => parts.reduce((a, p, i) => a + tif(p) + (i < vals.length ? vals[i] : ''), '');
++const list = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' ' + tif('d') + ' ' : '') + a[a.length - 1];
++
++export const ZGH = {
++  home: z`Asebter amezwaru`, dict: z`Amawal`, letter: L => z`Asekkil ${L}`, page: n => z`Asebter ${n}`,
++  browseLetters: z`Snirem amawal s yisekkilen`, pages: z`Isebtar`, prev: '‹ ' + z`Amezwaru`, next: z`Aḍfar` + ' ›',
++  pos: { noun: z`isem`, verb: z`amyag`, adj: z`asifeḍ`, adv: z`awgelhu`, prep: z`tasuddast`, pron: z`ammas`, num: z`amḍan`, other: '' },
++  siteName: z`Amawal n tmaziɣt` + ' Tachelhit 30',
++  wTitle: (e, parts) => `${e.latin} (${e.tif}) · ${parts} | ` + z`Amawal n tmaziɣt`,
++  wDesc: e => {
++    const m = [e.en && `«${e.en}» ${z`s tanglizit`}`, e.fr && `«${e.fr}» ${z`s tafransist`}`, e.es && `«${e.es}» ${z`s tasbnyulit`}`, e.ar && `«${e.ar}» ${z`s taɛrabt`}`].filter(Boolean);
++    return `${z`Anamek n`} ${e.latin} (${e.tif})${m.length ? ': ' + list(m) : ''}. ` + z`Awalen yurmen d tira g umawal` + ' Tachelhit 30.';
++  },
++  std: z`Tamaziɣt tamagit`, origin: z`Aɣbalu`, forms: z`Talɣiwin d usuddem`, examples: z`Imedyaten`,
++  noExample: z`Ar tura ur illi umedya.`, suggestExample: z`Rnu amedya`, sugAn: z`yat tfyirt n umedya`,
++  originAsk: z`aɣbalu n wawal agi`, formsAsk: z`talɣiwin n wawal agi`, notYet: z`Ar tura ur d-rnin.`, suggest: w => z`Rnu ${w}`,
++  near: z`Ɣer tama-s g umawal`, same: z`Yat n wanamek`, moreTheme: n => z`Awalen nniḍen: ${n}`, begin: p => z`Awalen yibddan s` + ` «${p}»`, browse: z`Snirem amawal`,
++  allLetter: L => z`Akk awalen yibddan s ${L}`, allTheme: n => z`Akk awalen: ${n}`, search: z`Rzu g umawal`, phrases: '', learn: z`Mmun tachelhit`,
++  spelling: z`Tira tftu ɣer tifinaɣ ircam.`, reportLink: z`Ssiweḍ yat tmsalt`, withWord: z`ɣef wawal agi.`, correction: z`yat tiwtilt`,
++  lTitle: (L, page) => z`Awalen yibddan s ${L} g tmaziɣt` + (page > 1 ? ` (${page})` : '') + ' | ' + z`Amawal` + ' Tachelhit 30',
++  lDesc: (L, total, page, pages) => `${total} ` + z`n wawalen yibddan s ${L}, s tifinaɣ d yisekkilen inaṭinen, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.` + (page > 1 ? ` ${page}/${pages}.` : ''),
++  lH1: L => z`Awalen yibddan s ${L}`,
++  lLead: (total, page, pages) => `${total} ` + z`n wawalen, s tseddast n isekkilen` + (pages > 1 ? ` · ${page}/${pages}` : '') + '. ' + z`Ssit ɣef yat n wawal i ad twaliḍ anamek-ines d wawalen yurmen.`,
++  byTheme: z`Snirem s usentel`, byLetter: z`S usekkil`, otherThemes: z`Isentilen nniḍen`,
++  tTitle: (n, total, page) => `${n} ` + z`g tmaziɣt:` + ` ${total} ` + z`n wawalen s tifinaɣ` + (page > 1 ? ` (${page})` : '') + ' | Tachelhit 30',
++  tDesc: (th, total) => `${total} ` + z`n wawalen g usentel` + ` «${th.zgh || th.en}», ` + z`s tifinaɣ d yisekkilen inaṭinen, d wanamek-nsen.`,
++  tH1: n => `${n}`,
++  tLead: (total, page, pages) => `${total} ` + z`n wawalen g usentel agi` + (pages > 1 ? ` · ${page}/${pages}` : '') + '.',
++  rLabel: z`Asuqqel`, rTitle: t => t, rDesc: t => t, rH1: t => t, rLead: t => t,
++};
++
++// Theme names (draft, to be checked by a native reviewer). Latin spelling, converted to Tifinagh. Themes not listed fall back to English.
++const THEME_LATIN = {
++  'medias-et-information': 'Imaln d tamuɣli', 'la-pedagogie': 'Asegmi d tamusni', 'politique': 'Tasertit', 'geographie': 'Tagaraft', 'droit': 'Izerfan',
++  'medecine-corps-humain-maladies-sens': 'Tazzla d tmaziɣt', 'histoire': 'Amzruy', 'religion': 'Addin', 'philosophie': 'Tamsnaɣt', 'economie': 'Tadamsa',
++  'musique-et-art': 'Imusiqa d tmuzzunt', 'agriculture-et-production-agricole': 'Tadamt d tfelaḥt', 'culture-et-litterature': 'Tamagit d tarrayt', 'la-maison-et-son-contenu': 'Tigmmi d tmuɣli',
++  'commerce': 'Tghrit', 'informatique': 'Tilinfurmatikt', 'industrie-et-mines': 'Tasnaɛt d wanẓur', 'la-famille-et-les-proches': 'Tawacult d imawlan', 'le-temps-l-heure-la-duree': 'Asekkil n wass',
++  'sport': 'Aɣẓaẓ', 'les-nombres': 'Imḍanen', 'les-nombres-ordinaux': 'Imḍanen n usmsi', 'les-animaux': 'Iɣsan', 'les-couleurs': 'Ilɣan', 'les-aliments-et-denrees': 'Ammas n tlaḥ',
++  'metiers-et-professions': 'Tinaɛtin', 'cinema-et-theatre': 'Asinima d usari', 'sciences-et-mathematiques': 'Tusnakt d ugmuḍ', 'administration-et-services-administratifs': 'Tadbilt',
++  'formules-de-politesse-et-salutations': 'Tinniwin d usuɣu', 'les-noms-amazighs': 'Ismawen imaziɣen', 'education-et-enseignement-pedagogie': 'Asegmi d usileg',
++  'les-reptiles-les-oiseaux-et-les-insectes': 'Iɣsan n tmurt', 'defauts-qualites-negatives': 'Tuyuyt n tmaziɣt', 'qualites-et-caractere-de-l-etre-humain': 'Tamagit n wemdan', 'la-grammaire-terminologie': 'Tanawt n tutlayt',
++};
++export const zghThemeName = key => (THEME_LATIN[key] ? tif(THEME_LATIN[key]) : '');
+diff --git a/functions/sitemaps/dictionary/[part].js b/functions/sitemaps/dictionary/[part].js
+index 5b8a446..815f911 100644
+--- a/functions/sitemaps/dictionary/[part].js
++++ b/functions/sitemaps/dictionary/[part].js
+@@ -1,5 +1,5 @@
+ // GET /sitemaps/dictionary/<letter>-<n>.xml (words) and /sitemaps/dictionary/hubs.xml (letter, theme and phrase pages).
+-import { LANGS, DL, wordPath, letterPath, themePath, termPath } from '../../_lib/dict-i18n.js';
++import { LANGS, indexed, DL, wordPath, letterPath, themePath, termPath } from '../../_lib/dict-i18n.js';
+ import { INDEXABLE_SQL, SITEMAP_CHUNK, LETTERS, PER_PAGE, letterDb, THEME } from '../../_lib/dict-page.js';
+ const xml = u => `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`;
+ const H = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400, s-maxage=86400' };
+@@ -17,8 +17,9 @@ export async function onRequestGet({ params, request, env }) {
+       T = (await env.DB.prepare("SELECT theme, COUNT(*) n, MAX(updated_at) u FROM dictionary_entries WHERE status = 'published' AND kind = 'word' AND theme != '' GROUP BY theme").all()).results;
+       P = (await env.DB.prepare("SELECT cat, MAX(updated_at) u FROM dictionary_entries WHERE status = 'published' AND kind = 'phrase' AND cat != '' GROUP BY cat").all()).results;
+     } catch {}
+-    const out = [urls(origin, l => DL[l].dict, '', '')];
+-    const pagesOf = (make, n, u) => { for (let p = 1; p <= Math.max(1, Math.ceil(n / PER_PAGE)); p++) out.push(urls(origin, make, p === 1 ? '' : p + '/', day(u))); };
++    const PL = indexed(env);
++    const out = [urls(origin, l => DL[l].dict, '', '', PL)];
++    const pagesOf = (make, n, u) => { for (let p = 1; p <= Math.max(1, Math.ceil(n / PER_PAGE)); p++) out.push(urls(origin, make, p === 1 ? '' : p + '/', day(u), PL)); };
+     for (const k of LETTERS) { const r = L.find(x => x.letter === letterDb(k)); if (r) pagesOf(l => letterPath(l, k), r.n, r.u); }
+     for (const r of T) if (THEME[r.theme]) pagesOf(l => themePath(l, r.theme), r.n, r.u);
+     for (const r of P) out.push(`<url><loc>${origin}/phrases/${r.cat}/</loc><lastmod>${day(r.u)}</lastmod></url>`);
+@@ -45,5 +46,5 @@ export async function onRequestGet({ params, request, env }) {
+     rows = (key === 'other' ? await st.all() : await st.bind(letterDb(key)).all()).results;
+   } catch {}
+   if (!rows.length) return new Response('not found', { status: 404 });
+-  return new Response(xml(rows.map(r => urls(origin, l => wordPath(l, r.slug), '', day(r.updated_at), LANGS.filter(l => l !== 'es' || r.es))).join('')), { headers: H });
++  return new Response(xml(rows.map(r => urls(origin, l => wordPath(l, r.slug), '', day(r.updated_at), indexed(env).filter(l => l !== 'es' || r.es))).join('')), { headers: H });
+ }
+diff --git a/functions/zgh/amawal/[slug].js b/functions/zgh/amawal/[slug].js
+new file mode 100644
+index 0000000..e92dc11
+--- /dev/null
++++ b/functions/zgh/amawal/[slug].js
+@@ -0,0 +1,2 @@
++import { wordPage } from '../../_lib/dict-handlers.js';
++export const onRequestGet = ctx => wordPage(ctx, 'zgh');
+diff --git a/functions/zgh/amawal/asekkil/[[path]].js b/functions/zgh/amawal/asekkil/[[path]].js
+new file mode 100644
+index 0000000..135f204
+--- /dev/null
++++ b/functions/zgh/amawal/asekkil/[[path]].js
+@@ -0,0 +1,2 @@
++import { letterPage } from '../../../_lib/dict-handlers.js';
++export const onRequestGet = ctx => letterPage(ctx, 'zgh');
+diff --git a/functions/zgh/amawal/asentel/[[path]].js b/functions/zgh/amawal/asentel/[[path]].js
+new file mode 100644
+index 0000000..2184979
+--- /dev/null
++++ b/functions/zgh/amawal/asentel/[[path]].js
+@@ -0,0 +1,2 @@
++import { themePage } from '../../../_lib/dict-handlers.js';
++export const onRequestGet = ctx => themePage(ctx, 'zgh');
+diff --git a/scripts/check-links.mjs b/scripts/check-links.mjs
+index b36bf4d..9c7beb0 100644
+--- a/scripts/check-links.mjs
++++ b/scripts/check-links.mjs
+@@ -10,7 +10,10 @@ const exists = u => {
+   const p = path.join(dist, u);
+   return fs.existsSync(p) && fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')) || fs.existsSync(p + '.html');
+ };
+-const dynamic = [/^\/api\//, /^\/phrases\/[a-z]+\/?$/, /^\/dictionary\/[a-z0-9-]+\/?$/]; // served by Pages Functions (but /dictionary/ itself is a real page)
++const dynamic = [/^\/api\//, /^\/phrases\/[a-z]+\/?$/, /^\/dictionary\/[a-z0-9-]+\/?$/,
++  // Server-rendered dictionary pages in every language (word, letter, theme, reverse); the dictionary home of each language is a real page.
++  /^\/dictionary\/(letter|theme|translate)\/[a-z0-9-]+\/(\d+\/)?$/, /^\/(fr\/dictionnaire|ar\/qamus|es\/diccionario|zgh\/amawal)\/[a-z0-9-]+\/?$/,
++  /^\/(fr\/dictionnaire\/(lettre|theme|traduction)|ar\/qamus\/(harf|mawdu|tarjama)|es\/diccionario\/(letra|tema|traduccion)|zgh\/amawal\/(asekkil|asentel|asuqqel))\/[a-z0-9-]+\/(\d+\/)?$/]; // served by Pages Functions (but /dictionary/ itself is a real page)
+ const rewrites = ['/']; // see public/_redirects
+ let bad = 0, n = 0;
+ for (const f of htmls) {
+diff --git a/scripts/txt2batch.mjs b/scripts/txt2batch.mjs
+new file mode 100644
+index 0000000..fa13444
+--- /dev/null
++++ b/scripts/txt2batch.mjs
+@@ -0,0 +1,13 @@
++// db/dict-es/batch-NNN.txt ("id|spanish" per line) -> batch-NNN.json
++import fs from 'node:fs'; import path from 'node:path';
++const dir = 'db/dict-es';
++for (const f of fs.readdirSync(dir).filter(f => /^batch-\d+\.txt$/.test(f))) {
++  const o = {};
++  for (const line of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) {
++    const i = line.indexOf('|'); if (i < 1) continue;
++    const id = line.slice(0, i).trim(), t = line.slice(i + 1).trim();
++    if (/^\d+$/.test(id) && t) o[id] = t;
++  }
++  fs.writeFileSync(path.join(dir, f.replace('.txt', '.json')), JSON.stringify(o));
++  console.log(f, Object.keys(o).length);
++}
+diff --git a/src/i18n/index.mjs b/src/i18n/index.mjs
+index 6eed276..650bd5a 100644
+--- a/src/i18n/index.mjs
++++ b/src/i18n/index.mjs
+@@ -12,13 +12,14 @@ export const TRANSLATED = {
+   fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
+   ar: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
+   es: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/terms/', '/privacy/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/dictionary/'],
+-  zgh: [],
++  zgh: ['/', '/learn/', '/about/', '/contact/', '/dictionary/'],
+ };
+ // Localised URL words. Keys are the English path segments; a language without an entry keeps the English word.
+ export const SLUGS = {
+   es: { learn: 'cursos', about: 'acerca-de', contact: 'contacto', refunds: 'reembolsos', terms: 'condiciones', privacy: 'privacidad', tools: 'herramientas', alphabet: 'alfabeto', keyboard: 'teclado', converter: 'convertidor', name: 'nombre', tutoring: 'clases-particulares', translation: 'traduccion', dictionary: 'diccionario' },
+   fr: { learn: 'cours', about: 'a-propos', contact: 'contact', refunds: 'remboursements', terms: 'conditions', privacy: 'confidentialite', tools: 'outils', alphabet: 'alphabet', keyboard: 'clavier', converter: 'convertisseur', name: 'prenom', tutoring: 'cours-particuliers', translation: 'traduction', dictionary: 'dictionnaire' },
+   ar: { learn: 'duroos', about: 'man-nahnu', contact: 'ittisal', refunds: 'istirjaa', terms: 'shurut', privacy: 'khususiyya', tools: 'adawat', alphabet: 'abjadiyya', keyboard: 'lawhat-al-mafatih', converter: 'muhawwil', name: 'ismuk', tutoring: 'duroos-khususiyya', translation: 'tarjama', dictionary: 'qamus' },
++  zgh: { learn: 'aselmed', about: 'ghef-nnagh', contact: 'anermis', dictionary: 'amawal' },
+ };
+ const seg = (lang, enPath) => enPath.replace(/[^/]+/g, w => (SLUGS[lang] && SLUGS[lang][w]) || w);
+ const unseg = (lang, path) => { const r = Object.fromEntries(Object.entries(SLUGS[lang] || {}).map(([k, v]) => [v, k])); return path.replace(/[^/]+/g, w => r[w] || w); };
+diff --git a/src/i18n/ui.mjs b/src/i18n/ui.mjs
+index ea8dc75..c68cd0a 100644
+--- a/src/i18n/ui.mjs
++++ b/src/i18n/ui.mjs
+@@ -1,4 +1,7 @@
+-// Interface strings shared by every page (header, footer, breadcrumbs). Tifinagh (zgh) will be added after native review.
++// Interface strings shared by every page (header, footer, breadcrumbs).
++// The Amazigh (zgh) strings are written in Latin and converted to Tifinagh-IRCAM at build time (schwa not written). DRAFT: native review needed.
++import { convert } from '../lib/tifconvert.js';
++export const tif = s => convert(String(s).replace(/e/gi, '')).out;
+ export const UI = {
+   en: {
+     skip: 'Skip to content', home: 'Home', homeLabel: 'home', theme: 'Switch between light and dark theme', menu: 'Menu', main: 'Main', language: 'Language',
+@@ -24,5 +27,11 @@ export const UI = {
+     signin: 'تسجيل الدخول', start: 'ابدأ مجانًا', myspace: 'فضائي', manage: 'الإدارة',
+     f: { tagline: 'تعلّم تشلحيت بدروس صوتية قصيرة وقاموس بحرف تيفيناغ وأدوات مجانية.', learn: 'تعلّم', openCourse: 'افتح الدورة', courses: 'الدورات', alphabet: 'أبجدية تيفيناغ', tools: 'أدوات مجانية', dictionary: 'القاموس الأمازيغي', keyboard: 'لوحة مفاتيح تيفيناغ', converter: 'من اللاتينية إلى تيفيناغ', services: 'الخدمات', lessons: 'دروس عبر الإنترنت', translation: 'الترجمة', about: 'من نحن', aboutLink: 'من نحن', contact: 'اتصل بنا', terms: 'شروط الاستخدام', refunds: 'سياسة الاسترجاع', privacy: 'سياسة الخصوصية', fine: 'مشروع مستقل.' },
+   },
++  zgh: {
++    skip: tif('Ddu ɣer wanawal'), home: tif('Asebter amezwaru'), homeLabel: tif('asebter amezwaru'), theme: tif('Beddel gar uskar amaynut d umadal'), menu: tif('Tabdart'), main: tif('Tamasayt'), language: tif('Tutlayt'),
++    nav: { courses: tif('Iselmaden'), dictionary: tif('Amawal'), tools: tif('Ifassen ur tarmin'), tutoring: tif('Tinfiyin'), translation: tif('Asuqqel'), about: tif('Ɣef nnaɣ') },
++    signin: tif('Kcem'), start: tif('Bdu war asfru'), myspace: tif('Tallunt inu'), manage: tif('Sɣiwes'),
++    f: { tagline: tif('Mmun tachelhit s yiselmaden imezwura, amawal s tifinaɣ d yifassen ur tarmin.'), learn: tif('Mmun'), openCourse: tif('Ldi aselmad'), courses: tif('Iselmaden'), alphabet: tif('Asekkil n tifinaɣ'), tools: tif('Ifassen ur tarmin'), dictionary: tif('Amawal n tmaziɣt'), keyboard: tif('Tamedyazt n tifinaɣ'), converter: tif('Seg inaṭin ɣer tifinaɣ'), services: tif('Tiwuriwin'), lessons: tif('Iselmaden s unternat'), translation: tif('Asuqqel'), about: tif('Ɣef nnaɣ'), aboutLink: tif('Ɣef nnaɣ'), contact: tif('Anermis'), terms: tif('Tiwtilin n useqdec'), refunds: tif('Tasertit n usuɣal'), privacy: tif('Tasertit n tbaḍnit'), fine: 'Tachelhit 30 ' + tif('d yat n usenfar yagan.') },
++  },
+ };
+ export const ui = lang => UI[lang] || UI.en;
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+index 21f2af9..197d616 100644
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -2,7 +2,7 @@
+ import '../styles/ds.css';
+ import Header from '../components/Header.astro';
+ import Footer from '../components/Footer.astro';
+-import { SITE_URL, SITE_NAME } from '../site.config.mjs';
++import { SITE_URL, SITE_NAME, ZGH_PUBLIC } from '../site.config.mjs';
+ import { LANGS, langOf, lp, altsFor, enPathOf } from '../i18n/index.mjs';
+ import { ui } from '../i18n/ui.mjs';
+ const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false, alts: altsProp = {}, swAlts } = Astro.props;
+@@ -13,7 +13,9 @@ const t = ui(lang), L = LANGS[lang];
+ const homeHref = '/';
+ const path = Astro.url.pathname;
+ const canonical = new URL(path, SITE_URL).href;
+-const og = new URL(`/icons/og-${lang}.png`, SITE_URL).href;
++const og = new URL(`/icons/og-${lang === 'zgh' ? 'en' : lang}.png`, SITE_URL).href;
++const hide = noindex || (lang === 'zgh' && !ZGH_PUBLIC);
++const hl = Object.keys(alts).filter(l => l !== 'zgh' || ZGH_PUBLIC);
+ const crumbList = breadcrumbs.length ? {
+   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+   itemListElement: [{ name: t.home, path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, SITE_URL).href })),
+@@ -29,9 +31,9 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
+   <title>{title}</title>
+   <meta name="description" content={description} />
+   <link rel="canonical" href={canonical} />
+-  {Object.keys(alts).length > 1 && Object.keys(alts).map(l => <link rel="alternate" hreflang={LANGS[l].html} href={new URL(alts[l], SITE_URL).href} />)}
++  {hl.length > 1 && hl.map(l => <link rel="alternate" hreflang={LANGS[l].html} href={new URL(alts[l], SITE_URL).href} />)}
+   {Object.keys(alts).length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(alts.en, SITE_URL).href} />}
+-  {noindex && <meta name="robots" content="noindex" />}
++  {hide && <meta name="robots" content="noindex" />}
+   <script is:inline>try{var t=localStorage.getItem('t30_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+   <link rel="preload" href="/fonts/Figtree-latin-dab710.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="preload" href="/fonts/BricolageGrotesque-latin-ca98c3.woff2" as="font" type="font/woff2" crossorigin />
+diff --git a/src/pages/ar/qamus-entry-template.astro b/src/pages/ar/qamus-entry-template.astro
+index 78fdcca..8c94d71 100644
+--- a/src/pages/ar/qamus-entry-template.astro
++++ b/src/pages/ar/qamus-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%', zgh: '%%ALT_ZGH%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>
+diff --git a/src/pages/dictionary-entry-template.astro b/src/pages/dictionary-entry-template.astro
+index 4a7feee..d7e7258 100644
+--- a/src/pages/dictionary-entry-template.astro
++++ b/src/pages/dictionary-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%', zgh: '%%ALT_ZGH%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>
+diff --git a/src/pages/es/diccionario-entry-template.astro b/src/pages/es/diccionario-entry-template.astro
+index 78fdcca..8c94d71 100644
+--- a/src/pages/es/diccionario-entry-template.astro
++++ b/src/pages/es/diccionario-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%', zgh: '%%ALT_ZGH%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>
+diff --git a/src/pages/fr/dictionnaire-entry-template.astro b/src/pages/fr/dictionnaire-entry-template.astro
+index 78fdcca..8c94d71 100644
+--- a/src/pages/fr/dictionnaire-entry-template.astro
++++ b/src/pages/fr/dictionnaire-entry-template.astro
+@@ -4,7 +4,7 @@
+ // not in the sitemap and sends noindex.
+ import Base from '../../layouts/Base.astro';
+ ---
+-<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%' }} title="%%TITLE%%" description="%%DESC%%">
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%', zgh: '%%ALT_ZGH%%' }} title="%%TITLE%%" description="%%DESC%%">
+   %%ENTRY%%
+   <script is:inline src="/js/dict-community.js" defer></script>
+ </Base>
+diff --git a/src/pages/zgh/amawal-entry-template.astro b/src/pages/zgh/amawal-entry-template.astro
+new file mode 100644
+index 0000000..8c94d71
+--- /dev/null
++++ b/src/pages/zgh/amawal-entry-template.astro
+@@ -0,0 +1,10 @@
++---
++// Frame for the server-rendered dictionary pages (/dictionary/<word>/, letters, themes). The server fills the placeholders
++// below and adds the breadcrumbs and structured data itself (functions/_lib/dict-page.js). This page is not linked,
++// not in the sitemap and sends noindex.
++import Base from '../../layouts/Base.astro';
++---
++<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%', es: '%%ALT_ES%%', zgh: '%%ALT_ZGH%%' }} title="%%TITLE%%" description="%%DESC%%">
++  %%ENTRY%%
++  <script is:inline src="/js/dict-community.js" defer></script>
++</Base>
+diff --git a/src/pages/zgh/amawal/index.astro b/src/pages/zgh/amawal/index.astro
+new file mode 100644
+index 0000000..da9235b
+--- /dev/null
++++ b/src/pages/zgh/amawal/index.astro
+@@ -0,0 +1,73 @@
++---
++import { altsFor } from '../../../i18n/index.mjs';
++import { tif } from '../../../i18n/ui.mjs';
++import Base from '../../../layouts/Base.astro';
++import { FEATURES } from '../../../site.config.mjs';
++import { zghThemeName } from '../../../../functions/_lib/dict-zgh.js';
++import THEMES from '../../../lib/dict-themes.json';
++const LETTERS = ['a','b','c','d','e','f','g','gh','h','i','j','k','l','m','n','q','r','s','t','u','w','x','y','z','3'];
++const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
++---
++<Base alts={altsFor('/dictionary/')} title={tif('Amawal n tmaziɣt') + ' | Tachelhit 30'}
++  description={tif('Amawal n tmaziɣt s tifinaɣ, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.')}
++  breadcrumbs={[{ name: tif('Amawal'), path: '/zgh/amawal/' }]} noindex={!FEATURES.dictionary}>
++  <div class="pagehead"><h1>{tif('Amawal n tmaziɣt')}</h1>
++  <p class="lead">{tif('Rzu s tifinaɣ, s yisekkilen inaṭinen (gh, sh, kh, 3 d 7 ttwarun daɣen), neɣ s tanglizit, tafransist, tasbnyulit neɣ taɛrabt.')}</p></div>
++  <form class="search" id="f" role="search" style="margin-top:18px">
++    <input type="text" id="q" name="q" placeholder={tif('Rzu awal…')} aria-label={tif('Rzu g umawal')} autocomplete="off" />
++    <button class="btn btn-primary" type="submit">{tif('Rzu')}</button>
++  </form>
++  <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
++  <div class="res" id="res"></div>
++  <p><button class="btn" id="more" type="button" hidden>+</button></p>
++
++  <section class="rel" id="browse">
++    <h2>{tif('Snirem s usekkil')}</h2>
++    <nav class="alpha-nav" aria-label={tif('Snirem amawal s yisekkilen')}>{LETTERS.map(k => <a href={`/zgh/amawal/asekkil/${k}/`}>{label(k)}</a>)}</nav>
++    <h2>{tif('Snirem s usentel')}</h2>
++    <ul class="taglist">{THEMES.map(t => <li><a href={`/zgh/amawal/asentel/${t.key}/`}>{zghThemeName(t.key) || t.en}</a></li>)}</ul>
++  </section>
++  <section class="rel">
++    <h2>{tif('Yella wawal ur illi?')}</h2>
++    <div id="suggest-word"></div>
++  </section>
++  <div class="note"><a href="/zgh/anermis/">{tif('Anermis')}</a></div>
++  <script is:inline src="/js/dict-community.js" defer></script>
++  <script>
++    const q = document.getElementById('q'), res = document.getElementById('res'), count = document.getElementById('count'), more = document.getElementById('more');
++    let offset = 0, term = '', t, total = 0;
++    // A page that shows search results is not for Google: it points back to the dictionary home and asks not to be indexed.
++    function markResults() { if (!document.querySelector('meta[name=robots]')) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex,follow'; document.head.append(m); } }
++    function row(r) {
++      const a = document.createElement('a'); a.className = 'hit'; a.href = '/zgh/amawal/' + r.slug + '/';
++      const w = document.createElement('div'); w.className = 'w';
++      const tf = document.createElement('span'); tf.lang = 'zgh'; tf.textContent = r.tif; w.append(tf);
++      const sm = document.createElement('small'); sm.textContent = r.latin + (r.pos ? ' · ' + r.pos : ''); w.append(sm);
++      const m = document.createElement('div'); m.className = 'm';
++      m.innerHTML = '<b></b> · <span></span> · <span></span> · <span dir="rtl" lang="ar"></span>';
++      m.children[0].textContent = r.en; m.children[1].textContent = r.fr; m.children[2].textContent = r.es; m.children[3].textContent = r.ar;
++      a.append(w, m); return a;
++    }
++    async function load(reset, submitted) {
++      if (reset) { offset = 0; res.textContent = ''; }
++      if (term) markResults();
++      try {
++        const r = await fetch('/api/dictionary?limit=24&offset=' + offset + '&q=' + encodeURIComponent(term));
++        const j = await r.json(); total = j.total || 0;
++        // Pressing Search on a word we have exactly goes straight to its own page (a temporary redirect, not a permanent one).
++        if (submitted && j.rows.length) {
++          const x = j.rows[0], n = s => String(s || '').trim().toLowerCase();
++          if (n(x.latin) === n(term) || n(x.tif) === n(term) || n(x.slug) === n(term)) { location.replace('/zgh/amawal/' + x.slug + '/'); return; }
++        }
++        j.rows.forEach(x => res.append(row(x))); offset += j.rows.length;
++        count.textContent = total === 0 ? (term ? '«' + term + '» ∅' : '') : total + '';
++        more.hidden = offset >= total;
++      } catch (e) { count.textContent = '…'; }
++    }
++    document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); term = q.value.trim(); load(true, true); });
++    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { term = q.value.trim(); if (term) load(true, false); else { res.textContent = ''; count.textContent = ''; more.hidden = true; } }, 250); });
++    more.addEventListener('click', () => load(false));
++    const initial = new URLSearchParams(location.search).get('q');
++    if (initial) { q.value = initial; term = initial.trim(); load(true, false); }
++  </script>
++</Base>
+diff --git a/src/pages/zgh/anermis.astro b/src/pages/zgh/anermis.astro
+new file mode 100644
+index 0000000..7cea8e3
+--- /dev/null
++++ b/src/pages/zgh/anermis.astro
+@@ -0,0 +1,12 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor } from '../../i18n/index.mjs';
++import { tif } from '../../i18n/ui.mjs';
++---
++<Base alts={altsFor('/contact/')} title={tif('Anermis') + ' | Tachelhit 30'} description={tif('Anermis ɣer Tachelhit 30.')}>
++  <div class="pagehead"><h1>{tif('Anermis')}</h1></div>
++  <div class="prose">
++  <p class="lead"><a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></p>
++  <p><a class="btn" href="/zgh/">{tif('Asebter amezwaru')}</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/zgh/aselmed.astro b/src/pages/zgh/aselmed.astro
+new file mode 100644
+index 0000000..b183c69
+--- /dev/null
++++ b/src/pages/zgh/aselmed.astro
+@@ -0,0 +1,14 @@
++---
++import Base from '../../layouts/Base.astro';
++import { loadContent } from '../../lib/content.mjs';
++import { SHOW_ACADEMY } from '../../site.config.mjs';
++import { altsFor } from '../../i18n/index.mjs';
++import { tif } from '../../i18n/ui.mjs';
++const { TRACKS, LESSONS } = loadContent();
++// Track names stay as in the course (English); lesson texts are not translated into Amazigh yet.
++const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => ({ id: t.id, name: t.name, level: t.level, n: LESSONS.filter(l => l.track === t.id).length }));
++---
++<Base alts={altsFor('/learn/')} title={tif('Iselmaden') + ' | Tachelhit 30'} description={tif('Iselmaden n tachelhit.')} breadcrumbs={[{ name: tif('Iselmaden'), path: '/zgh/aselmed/' }]}>
++  <div class="pagehead"><h1>{tif('Iselmaden')}</h1></div>
++  <div class="grid">{rows.map(r => <a class="card" href={`/app/?lang=zgh&track=${r.id}`}><h3>{r.name}</h3><p class="muted">{r.level} · {r.n}</p></a>)}</div>
++</Base>
+diff --git a/src/pages/zgh/ghef-nnagh.astro b/src/pages/zgh/ghef-nnagh.astro
+new file mode 100644
+index 0000000..fb3f0e9
+--- /dev/null
++++ b/src/pages/zgh/ghef-nnagh.astro
+@@ -0,0 +1,13 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor, lp } from '../../i18n/index.mjs';
++import { tif } from '../../i18n/ui.mjs';
++---
++<Base alts={altsFor('/about/')} title={tif('Ɣef nnaɣ') + ' | Tachelhit 30'} description={tif('Ɣef Tachelhit 30.')}>
++  <div class="pagehead"><h1>{tif('Ɣef nnaɣ')}</h1></div>
++  <div class="prose">
++  <p class="lead">Tachelhit 30 {tif('d yat n usenfar yagan n usileg n tutlayt tachelhit.')}</p>
++  <p><a href="/about/">English</a></p>
++  <p><a href={lp('zgh', '/contact/')}>{tif('Anermis')}</a></p>
++  </div>
++</Base>
+diff --git a/src/pages/zgh/index.astro b/src/pages/zgh/index.astro
+new file mode 100644
+index 0000000..f004fbb
+--- /dev/null
++++ b/src/pages/zgh/index.astro
+@@ -0,0 +1,27 @@
++---
++import Base from '../../layouts/Base.astro';
++import { altsFor, lp } from '../../i18n/index.mjs';
++import { tif } from '../../i18n/ui.mjs';
++// DRAFT Amazigh (Tifinagh) text, to be reviewed by a native speaker before the pages are made public (ZGH_PUBLIC).
++const L = p => lp('zgh', p);
++const tools = [
++  ['/tools/alphabet/', tif('Asekkil n tifinaɣ'), tif('33 n isekkilen d tuɣac-nsen inaṭinen.')],
++  ['/tools/keyboard/', tif('Tamedyazt n tifinaɣ'), tif('Aru s tifinaɣ ɣef yal tamnaḍt.')],
++  ['/tools/converter/', tif('Seg inaṭin ɣer tifinaɣ'), tif('Beddel awal neɣ tafyirt s yat n tugdut.')],
++  ['/dictionary/', tif('Amawal n tmaziɣt'), tif('Ugar n 17 000 n wawalen s tifinaɣ, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.')],
++];
++---
++<Base alts={altsFor('/')} title="ⵜⴰⵎⴰⵣⵉⵖⵜ · Tachelhit 30" description={tif('Amawal n tmaziɣt s tifinaɣ, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.')}>
++  <div class="pagehead">
++    <h1>{tif('Mmun tachelhit. Ɣr tifinaɣ.')}</h1>
++    <p class="lead">{tif('Iselmaden imezwura s yimeslayen, d tifinaɣ, d wamawal.')}</p>
++  </div>
++  <div class="hero">
++    <a class="btn btn-primary btn-lg" href="/?signup=1&lang=zgh">{tif('Bdu war asfru')}</a>
++    <a class="btn btn-lg" href={L('/learn/')}>{tif('Wali iselmaden')}</a>
++  </div>
++  <section class="rel">
++    <h2>{tif('Ifassen ur tarmin')}</h2>
++    <div class="grid">{tools.map(([h, t, d]) => <a class="card" href={L(h)}><h3>{t}</h3><p class="muted">{d}</p></a>)}</div>
++  </section>
++</Base>
+diff --git a/src/site.config.mjs b/src/site.config.mjs
+index 468f6eb..b050116 100644
+--- a/src/site.config.mjs
++++ b/src/site.config.mjs
+@@ -17,3 +17,7 @@ export const NAV = [
+   { key: 'translation', label: 'Translation', href: '/translation/', icon: 'translate', feature: 'translation', match: ['/translation'] },
+   { key: 'about', label: 'About', href: '/about/', icon: 'info', match: ['/about', '/contact'] },
+ ];
++
++// The Amazigh (zgh) pages are built but kept out of Google (noindex, no hreflang, no sitemap) until a native reviewer has approved the text.
++// Switch on with ZGH_PUBLIC=1 in the Pages build variables AND the runtime variables (functions read env.ZGH_PUBLIC).
++export const ZGH_PUBLIC = (typeof process !== 'undefined' && process.env && process.env.ZGH_PUBLIC === '1');

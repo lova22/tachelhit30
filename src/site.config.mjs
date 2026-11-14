@@ -17,3 +17,7 @@ export const NAV = [
   { key: 'translation', label: 'Translation', href: '/translation/', icon: 'translate', feature: 'translation', match: ['/translation'] },
   { key: 'about', label: 'About', href: '/about/', icon: 'info', match: ['/about', '/contact'] },
 ];
+
+// The Amazigh (zgh) pages are built but kept out of Google (noindex, no hreflang, no sitemap) until a native reviewer has approved the text.
+// Switch on with ZGH_PUBLIC=1 in the Pages build variables AND the runtime variables (functions read env.ZGH_PUBLIC).
+export const ZGH_PUBLIC = (typeof process !== 'undefined' && process.env && process.env.ZGH_PUBLIC === '1');

@@ -34,6 +34,23 @@ export const NAME = {
     ],
     msg: { none: 'Rien à copier pour l’instant', ok: 'Copié', ctrl: 'Appuyez sur Ctrl+C pour copier', unknown: 'Absent de l’alphabet tifinagh-IRCAM, laissé tel quel : ' },
   },
+  es: {
+    title: 'Tu nombre en tifinagh: escribe cualquier nombre en tifinagh-IRCAM | Tachelhit 30',
+    desc: 'Escribe tu nombre de pila y míralo en tifinagh. Cópialo o descárgalo como imagen. Gratis, sin registro. Solo conversión de escritura: haz que lo revisen antes de un tatuaje o una impresión.',
+    crumb: 'Tu nombre en tifinagh', ld: 'Tu nombre en tifinagh', item: ['Tu nombre en tifinagh', 'Escribe un nombre de pila, míralo en tifinagh-IRCAM y luego cópialo o guárdalo como imagen.'],
+    h1: 'Tu nombre en tifinagh', lead: 'Escribe un nombre de pila y míralo escrito en tifinagh. Cópialo o guárdalo como imagen.',
+    warn: ['Haz que lo revisen antes de imprimir o tatuarte.', ' Esta herramienta cambia las letras una a una. No sabe cómo se escribe tu nombre en amazigh. Pregunta a un hablante nativo antes de usarlo para algo permanente.'],
+    inLabel: 'Tu nombre (letras latinas)', inPh: 'Amina, Youssef, Sarah…', outLabel: 'Tifinagh', copy: 'Copiar', png: 'Descargar la imagen', clear: 'Borrar', ex: 'Prueba:',
+    howH: 'Cómo se convierte tu nombre',
+    how: ['Cada sonido se convierte en una letra tifinagh-IRCAM. En los nombres también leemos las grafías habituales: ch como sh, ou como u, é y è como e, ç como s, v como f y p como b. Consulta el ', 'alfabeto', ' para ver todas las letras, o el ', 'conversor', ' para textos más largos.'],
+    faqH: 'Preguntas',
+    faq: [
+      ['¿Es este mi nombre «en amazigh»?', 'Es tu nombre escrito con letras tifinagh, los mismos sonidos en otra escritura. Muchos nombres existen también en una forma amazigh tradicional; esta herramienta no traduce ni elige ninguna.'],
+      ['¿Por qué el resultado difiere de lo que esperaba?', 'Un mismo nombre puede escribirse de varias formas en tifinagh, según su pronunciación. Las vocales breves y la vocal neutra suelen ser cuestión de elección; pregunta a un hablante nativo si la ortografía importa.'],
+      ['¿Puedo usarlo para un tatuaje?', 'Solo después de que un hablante nativo haya revisado la ortografía. El tifinagh es una escritura viva, con reglas de ortografía que un conversor letra por letra no puede aplicar.'],
+    ],
+    msg: { none: 'Todavía no hay nada que copiar', ok: 'Copiado', ctrl: 'Pulsa Ctrl+C para copiar', unknown: 'No figura en el alfabeto tifinagh-IRCAM, se deja tal cual: ' },
+  },
   ar: {
     title: 'اسمك بتيفيناغ: اكتب أي اسم بتيفيناغ-إركام | Tachelhit 30',
     desc: 'اكتب اسمك الأول وشاهده بحروف تيفيناغ. انسخه أو نزّله صورة. مجاني وبلا تسجيل. تحويل كتابة فقط: اعرضه على ناطق أصلي قبل الوشم أو الطباعة.',

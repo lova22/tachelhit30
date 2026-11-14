@@ -1,18 +1,24 @@
 // Languages of the server-rendered dictionary pages (word, letter and theme pages): addresses and every piece of text.
 // English keeps its old addresses (/dictionary/...). French lives under /fr/dictionnaire/..., Arabic under /ar/qamus/...
-export const LANGS = ['en', 'fr', 'ar'];
+import { ZGH, zghThemeName } from './dict-zgh.js';
+export const LANGS = ['en', 'fr', 'ar', 'es', 'zgh'];
+// Languages whose pages are public (in hreflang and sitemaps). Amazigh stays out until ZGH_PUBLIC=1 after the native review.
+export const indexed = env => LANGS.filter(l => l !== 'zgh' || (env && env.ZGH_PUBLIC === '1'));
 export const DL = {
   en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/', revSeg: 'translate' },
   fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/', revSeg: 'traduction' },
+  es: { html: 'es', dir: 'ltr', dict: '/es/diccionario/', letterSeg: 'letra', themeSeg: 'tema', home: '/es/', learn: '/es/cursos/', phrases: '', tpl: '/es/diccionario-entry-template/', revSeg: 'traduccion' },
+  zgh: { html: 'zgh', dir: 'ltr', dict: '/zgh/amawal/', letterSeg: 'asekkil', themeSeg: 'asentel', home: '/zgh/', learn: '/zgh/aselmed/', phrases: '', tpl: '/zgh/amawal-entry-template/', revSeg: 'asuqqel' },
   ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/', revSeg: 'tarjama' },
 };
 export const wordPath = (lang, slug) => `${DL[lang].dict}${slug}/`;
 export const letterPath = (lang, k) => `${DL[lang].dict}${DL[lang].letterSeg}/${k}/`;
 export const themePath = (lang, k) => `${DL[lang].dict}${DL[lang].themeSeg}/${k}/`;
 export const termPath = (lang, slug) => `${DL[lang].dict}${DL[lang].revSeg}/${slug}/`;
-export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : th.en);
+export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : lang === 'es' ? (th.es || th.en) : lang === 'zgh' ? (zghThemeName(th.key) || th.en) : th.en);
 
 export const S = {
+  zgh: ZGH,
   en: {
     home: 'Home', dict: 'Dictionary', letter: L => `Letter ${L}`, page: n => `Page ${n}`, browseLetters: 'Browse the dictionary by letter', pages: 'Pages', prev: '‹ Previous', next: 'Next ›',
     pos: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', pron: 'pronoun', num: 'number', other: '' },
@@ -67,6 +73,31 @@ export const S = {
     rLabel: 'Traduction',
     tLead: (total, page, pages) => `${total} mots sur ce thème${pages > 1 ? ` · page ${page} sur ${pages}` : ''}.`,
   },
+  es: {
+    home: 'Inicio', dict: 'Diccionario', letter: L => `Letra ${L}`, page: n => `Página ${n}`, browseLetters: 'Explorar el diccionario por letra', pages: 'Páginas', prev: '‹ Anterior', next: 'Siguiente ›',
+    pos: { noun: 'sustantivo', verb: 'verbo', adj: 'adjetivo', adv: 'adverbio', prep: 'preposición', pron: 'pronombre', num: 'numeral', other: '' },
+    siteName: 'Diccionario amazigh Tachelhit 30',
+    wTitle: (e, parts) => `${e.latin} (${e.tif}) significado: ${parts} | Diccionario amazigh`,
+    wDesc: e => { const m = [e.es && `«${e.es}» en español`, e.en && `«${e.en}» en inglés`, e.fr && `«${e.fr}» en francés`, e.ar && `«${e.ar}» en árabe`].filter(Boolean); return `Definición y significado de ${e.latin} (${e.tif}) en amazigh${m.length ? ': ' + (m.length > 1 ? m.slice(0, -1).join(', ') + ' y ' : '') + m[m.length - 1] : ''}. Palabras relacionadas y ortografía en el diccionario Tachelhit 30.`; },
+    std: 'Amazigh estándar', origin: 'Origen', forms: 'Formas y conjugación', examples: 'Ejemplos', noExample: 'Todavía no hay frase de ejemplo.', suggestExample: 'Proponer un ejemplo', sugAn: 'una frase de ejemplo',
+    originAsk: 'el origen de esta palabra', formsAsk: 'las formas de esta palabra', notYet: 'Todavía no se ha añadido.', suggest: w => `Proponer ${w}`,
+    near: 'Junto a ella en el diccionario', same: 'Mismo significado', moreTheme: n => `Más palabras: ${n}`, begin: p => `Palabras que empiezan como «${p}»`, browse: 'Explorar el diccionario',
+    allLetter: L => `Todas las palabras que empiezan por ${L}`, allTheme: n => `Todas las palabras: ${n}`, search: 'Buscar en el diccionario', phrases: '', learn: 'Aprender tashelhit',
+    spelling: 'La ortografía sigue el tifinagh-IRCAM.', reportLink: 'Informar de un problema', withWord: 'con esta palabra.', correction: 'una corrección',
+    lTitle: (L, page) => `Palabras amazigs que empiezan por ${L}${page > 1 ? ` (página ${page})` : ''} | Diccionario Tachelhit 30`,
+    lDesc: (L, total, page, pages) => `${total} palabras amazigs que empiezan por ${L}, en tifinagh y en letras latinas, con su significado en español, inglés, francés y árabe.${page > 1 ? ` Página ${page} de ${pages}.` : ''}`,
+    lH1: L => `Palabras amazigs que empiezan por ${L}`,
+    lLead: (total, page, pages) => `${total} palabras, en orden alfabético${pages > 1 ? ` · página ${page} de ${pages}` : ''}. Haz clic en una palabra para ver sus significados y las palabras relacionadas.`,
+    byTheme: 'Explorar por tema', byLetter: 'Por letra', otherThemes: 'Otros temas',
+    tTitle: (n, total, page) => `${n} en amazigh: ${total} palabras con tifinagh y significado${page > 1 ? ` (página ${page})` : ''} | Tachelhit 30`,
+    tDesc: (th, total) => `Vocabulario amazigh sobre «${th.es || th.en}»: ${total} palabras en tifinagh y en letras latinas, con su significado en español, inglés, francés y árabe.`,
+    tH1: n => `${n} en amazigh`,
+    rTitle: (t, latins) => `${t} en amazigh (tashelhit): ${latins} | Diccionario Tachelhit 30`,
+    rDesc: (t, total, latins) => `Cómo se dice «${t}» en amazigh (tashelhit): ${latins}. ${total} ${total === 1 ? 'palabra' : 'palabras'} con tifinagh, ortografía latina y palabras relacionadas.`,
+    rH1: t => `«${t}» en amazigh`, rLead: (t, total, w) => (total === 1 && w ? `${w.tif} (${w.latin}) significa «${t}». Haz clic en la palabra para ver todos sus significados.` : `${total} palabras amazigs significan «${t}». Haz clic en una palabra para ver todos sus significados.`),
+    rLabel: 'Traducción',
+    tLead: (total, page, pages) => `${total} palabras de este tema${pages > 1 ? ` · página ${page} de ${pages}` : ''}.`,
+  },
   ar: {
     home: 'الرئيسية', dict: 'القاموس', letter: L => `الحرف ${L}`, page: n => `صفحة ${n}`, browseLetters: 'تصفّح القاموس بحسب الحرف', pages: 'الصفحات', prev: 'السابق ›', next: '‹ التالي',
     pos: { noun: 'اسم', verb: 'فعل', adj: 'صفة', adv: 'ظرف', prep: 'حرف جر', pron: 'ضمير', num: 'عدد', other: '' },
@@ -94,8 +125,8 @@ export const S = {
   },
 };
 // <link rel="alternate" hreflang> for the three versions of a page. `make(lang)` returns that version's path.
-export function altLinks(origin, make) {
-  const l = LANGS.map(x => `<link rel="alternate" hreflang="${DL[x].html}" href="${origin}${make(x)}">`);
+export function altLinks(origin, make, langs = LANGS) {
+  const l = langs.map(x => `<link rel="alternate" hreflang="${DL[x].html}" href="${origin}${make(x)}">`);
   l.push(`<link rel="alternate" hreflang="x-default" href="${origin}${make('en')}">`);
   return l.join('');
 }

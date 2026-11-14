@@ -20,7 +20,7 @@ const siteNav = 'var SITE_NAV=' + JSON.stringify(NAV.filter(n => !n.feature || F
 // UI dictionaries (app/i18n/<lang>.json): one small fingerprinted file per language, loaded only when that language is chosen.
 const dictFiles = {};
 for (const f of readdirSync('public/app')) if (/^i18n\.[a-z]+\.[0-9a-f]+\.js$/.test(f)) unlinkSync('public/app/' + f);
-for (const lang of ['fr', 'ar']) {
+for (const lang of ['fr', 'ar', 'es']) {
   let d; try { d = JSON.parse(read(`app/i18n/${lang}.json`)); } catch (e) { continue; }
   // Lesson content (titles, dialogues, meanings, notes) lives in its own file so it can be reviewed lesson by lesson.
   try { Object.assign(d.s, JSON.parse(read(`app/i18n/lessons-${lang}.json`)).s); } catch (e) {}
@@ -33,7 +33,7 @@ for (const lang of ['fr', 'ar']) {
 }
 // Internal links of the app (menu, footer, legal notes) point to the page in the chosen language: /learn/ -> /fr/cours/.
 const linkMap = {};
-for (const l of ['fr', 'ar']) { linkMap[l] = {}; for (const p of TRANSLATED[l]) if (p !== '/') linkMap[l][p] = lp(l, p); }
+for (const l of ['fr', 'ar', 'es']) { linkMap[l] = {}; for (const p of TRANSLATED[l]) if (p !== '/') linkMap[l][p] = lp(l, p); }
 const i18nFiles = 'var I18N_LINKS=' + JSON.stringify(linkMap) + ';\nvar I18N_FILES=' + JSON.stringify(dictFiles) + ';\n';
 const code = split.publicJs + '\n;(function(){\n\'use strict\';\n' + siteNav + i18nFiles + app.map(f => read('app/src/' + f)).join('\n') + '\n})();\n';
 const hash = createHash('sha256').update(code).digest('hex').slice(0, 10);

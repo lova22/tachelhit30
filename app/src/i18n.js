@@ -1,8 +1,8 @@
 /* ---------- UI language: English by default, French / Arabic from ?lang= or the saved choice.
    Audio, lesson keys and saved progress are language-independent: only visible text is swapped. ---------- */
-var UIL=(function(){var m=/[?&]lang=(fr|ar|en)\b/.exec(location.search),v=m&&m[1];
+var UIL=(function(){var m=/[?&]lang=(fr|ar|es|en)\b/.exec(location.search),v=m&&m[1];
   try{if(v)localStorage.setItem('t30c_lang',v);else v=localStorage.getItem('t30c_lang');}catch(e){}
-  return /^(fr|ar)$/.test(v)?v:'en';})();
+  return /^(fr|ar|es)$/.test(v)?v:'en';})();
 var I18N=null,I18N_DONE=typeof WeakSet==='function'?new WeakSet():null;
 function i18nLookup(k){
   if(!I18N)return null;

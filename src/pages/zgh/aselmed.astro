@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../lib/content.mjs';
+import { SHOW_ACADEMY } from '../../site.config.mjs';
+import { altsFor } from '../../i18n/index.mjs';
+import { tif } from '../../i18n/ui.mjs';
+const { TRACKS, LESSONS } = loadContent();
+// Track names stay as in the course (English); lesson texts are not translated into Amazigh yet.
+const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => ({ id: t.id, name: t.name, level: t.level, n: LESSONS.filter(l => l.track === t.id).length }));
+---
+<Base alts={altsFor('/learn/')} title={tif('Iselmaden') + ' | Tachelhit 30'} description={tif('Iselmaden n tachelhit.')} breadcrumbs={[{ name: tif('Iselmaden'), path: '/zgh/aselmed/' }]}>
+  <div class="pagehead"><h1>{tif('Iselmaden')}</h1></div>
+  <div class="grid">{rows.map(r => <a class="card" href={`/app/?lang=zgh&track=${r.id}`}><h3>{r.name}</h3><p class="muted">{r.level} · {r.n}</p></a>)}</div>
+</Base>

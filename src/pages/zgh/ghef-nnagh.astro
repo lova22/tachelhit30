@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor, lp } from '../../i18n/index.mjs';
+import { tif } from '../../i18n/ui.mjs';
+---
+<Base alts={altsFor('/about/')} title={tif('Ɣef nnaɣ') + ' | Tachelhit 30'} description={tif('Ɣef Tachelhit 30.')}>
+  <div class="pagehead"><h1>{tif('Ɣef nnaɣ')}</h1></div>
+  <div class="prose">
+  <p class="lead">Tachelhit 30 {tif('d yat n usenfar yagan n usileg n tutlayt tachelhit.')}</p>
+  <p><a href="/about/">English</a></p>
+  <p><a href={lp('zgh', '/contact/')}>{tif('Anermis')}</a></p>
+  </div>
+</Base>

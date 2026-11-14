@@ -10,7 +10,10 @@ const exists = u => {
   const p = path.join(dist, u);
   return fs.existsSync(p) && fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')) || fs.existsSync(p + '.html');
 };
-const dynamic = [/^\/api\//, /^\/phrases\/[a-z]+\/?$/, /^\/dictionary\/[a-z0-9-]+\/?$/]; // served by Pages Functions (but /dictionary/ itself is a real page)
+const dynamic = [/^\/api\//, /^\/phrases\/[a-z]+\/?$/, /^\/dictionary\/[a-z0-9-]+\/?$/,
+  // Server-rendered dictionary pages in every language (word, letter, theme, reverse); the dictionary home of each language is a real page.
+  /^\/dictionary\/(letter|theme|translate)\/[a-z0-9-]+\/(\d+\/)?$/, /^\/(fr\/dictionnaire|ar\/qamus|es\/diccionario|zgh\/amawal)\/[a-z0-9-]+\/?$/,
+  /^\/(fr\/dictionnaire\/(lettre|theme|traduction)|ar\/qamus\/(harf|mawdu|tarjama)|es\/diccionario\/(letra|tema|traduccion)|zgh\/amawal\/(asekkil|asentel|asuqqel))\/[a-z0-9-]+\/(\d+\/)?$/]; // served by Pages Functions (but /dictionary/ itself is a real page)
 const rewrites = ['/']; // see public/_redirects
 let bad = 0, n = 0;
 for (const f of htmls) {

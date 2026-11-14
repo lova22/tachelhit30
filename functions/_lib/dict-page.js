@@ -34,7 +34,7 @@ export function themeLinks(lang = 'en', limit = 60) {
   return '<ul class="taglist">' + THEMES.slice(0, limit).map(t => `<li><a href="${themePath(lang, t.key)}">${esc(themeName(lang, t))}</a></li>`).join('') + '</ul>';
 }
 // Meanings shown with the reader's own language first.
-const ORDER = { en: ['en', 'fr', 'ar'], fr: ['fr', 'en', 'ar'], ar: ['ar', 'fr', 'en'] };
+const ORDER = { en: ['en', 'fr', 'ar', 'es'], fr: ['fr', 'en', 'ar', 'es'], ar: ['ar', 'fr', 'en', 'es'], es: ['es', 'en', 'fr', 'ar'], zgh: ['en', 'fr', 'es', 'ar'] };
 export const meaningOrder = lang => ORDER[lang] || ORDER.en;
 export function hitRow(r, lang = 'en') {
   const part = k => (k === 'ar' ? `<span dir="rtl" lang="ar">${esc(first(r.ar, 60))}</span>` : k === lang ? `<b>${esc(first(r[k], 60))}</b>` : `<span>${esc(first(r[k], 60))}</span>`);
@@ -60,7 +60,7 @@ export async function frame(env, request, { title, desc, body, head = '', path, 
     .replaceAll('%%TITLE%%', () => esc(title)).replaceAll('%%DESC%%', () => esc(desc))
     .replaceAll(tplPath, path);
   // The language switcher in the header points to the same page in each language (or to that language's dictionary home).
-  for (const l of ['en', 'fr', 'ar']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
+  for (const l of ['en', 'fr', 'ar', 'es', 'zgh']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
   if (head) html = html.replace('</head>', () => head + '</head>');
   const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}, s-maxage=${maxAge}` };
   if (noindex) h['X-Robots-Tag'] = 'noindex, follow';

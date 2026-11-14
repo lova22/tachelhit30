@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor } from '../../i18n/index.mjs';
+import { FEATURES } from '../../site.config.mjs';
+import { CAL_URL, LESSON_TYPES, GOALS, LEVELS } from '../../tutoring.config.mjs';
+const open = !!CAL_URL;
+const TYPE_ES = { 'Short meeting': 'Breve encuentro', 'Lesson': 'Clase' };
+const GOAL_ES = { travel: 'Viajar a Marruecos', family: 'Hablar con la familia o los amigos', school: 'Escuela, universidad o investigación', tifinagh: 'Leer y escribir tifinagh', other: 'Otra cosa' };
+const LEVEL_ES = { none: 'Principiante total', some: 'Conozco algunas frases', mid: 'Puedo mantener una conversación corta', adv: 'Avanzado' };
+---
+<Base alts={altsFor('/tutoring/')} title="Clases particulares de amazigh en línea | Tachelhit 30"
+  description="Clases particulares en línea de tashelhit hablado o de amazigh estándar, por videollamada, a la hora que te convenga."
+  breadcrumbs={[{ name: 'Clases particulares', path: '/es/clases-particulares/' }]} noindex={!FEATURES.tutoring}>
+  <div class="pagehead"><h1>Clases particulares</h1>
+  <p class="lead">Clases individuales en línea de tashelhit hablado o de amazigh estándar, por videollamada, a la hora que te convenga. Úsalas como complemento del curso: haz tus preguntas, practica la expresión oral y que te corrijan.</p></div>
+  <div class="grid" style="margin-top:22px">
+    {LESSON_TYPES.map(t => <div class="card"><h3>{TYPE_ES[t.name] || t.name}</h3><p class="meta">{t.minutes} minutos{t.price ? ' · ' + t.price : ''}</p><p>{t.price ? 'Se paga al reservar.' : 'El precio figura en la página de reservas.'}</p>{open && <div class="cta"><a class="btn btn-primary btn-block" href={t.href || CAL_URL} target="_blank" rel="noopener">Reservar</a></div>}</div>)}
+  </div>
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li><b>{open ? 'Elige un horario' : 'Únete a la lista de espera'}.</b> {open ? 'Elige un hueco libre en la página de reservas.' : 'Cuéntanos qué quieres aprender. Te escribimos una sola vez, cuando se abran las reservas.'}</li>
+    <li><b>Nos vemos en línea.</b> Recibes un enlace de videollamada por correo electrónico.</li>
+    <li><b>Practica.</b> Hablas desde el primer minuto. Cuéntanos tu objetivo y partimos de ahí.</li>
+  </ol>
+  {open
+    ? <p style="margin-top:20px" class="muted">Eliges un horario libre y pagas en la página de reservas. Te llega un enlace de videollamada por correo electrónico.</p>
+    : <>
+      <h2 id="join">Unirse a la lista de espera</h2>
+      <p class="muted" style="margin-top:8px">Las reservas todavía no están abiertas. No se cobra nada al apuntarte.</p>
+      <form id="lead" class="lead-form" novalidate>
+        <label>Tu nombre<input name="name" autocomplete="name" maxlength="80" /></label>
+        <label>Correo electrónico<input name="email" type="email" required autocomplete="email" /></label>
+        <label>¿Qué quieres aprender?<select name="goal">{GOALS.map(g => <option value={g[0]}>{GOAL_ES[g[0]] || g[1]}</option>)}</select></label>
+        <label>Tu nivel<select name="level">{LEVELS.map(l => <option value={l[0]}>{LEVEL_ES[l[0]] || l[1]}</option>)}</select></label>
+        <label class="wide">¿Algo que quieras decirnos? (opcional)<textarea name="message" maxlength="600" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="wide check"><input type="checkbox" name="consent" required /><span>Acepto que me contacten por correo electrónico sobre las clases. Consulta la <a href="/es/privacidad/">política de privacidad</a>.</span></label>
+        <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Unirme a la lista de espera</button></div>
+        <p class="wide sub" id="leadmsg" role="status" aria-live="polite"></p>
+      </form>
+    </>}
+  <h2>Cancelación</h2>
+  <p>Puedes cancelar o cambiar una clase hasta 24 horas antes de su comienzo y se te reembolsa. Con menos de 24 horas de antelación, la clase no se reembolsa.</p>
+  <style>
+    .steps{padding-left:1.3em;display:grid;gap:8px;margin-top:12px;color:var(--muted)}
+    .steps b{color:var(--ink)}
+    .lead-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:760px}
+    .lead-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .lead-form input,.lead-form select,.lead-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .lead-form .wide{grid-column:1/-1}
+    .lead-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .lead-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('lead'), msg = document.getElementById('leadmsg');
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)); d.consent = f.consent.checked;
+      if (!d.email || !f.email.checkValidity()) { msg.textContent = 'Introduce una dirección de correo electrónico válida.'; return; }
+      if (!d.consent) { msg.textContent = 'Marca la casilla para aceptar.'; return; }
+      msg.textContent = 'Enviando…';
+      try {
+        const r = await fetch('/api/tutoring-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (r.ok) { f.reset(); msg.textContent = "Gracias. Estás en la lista. Te escribiremos cuando se abran las reservas."; }
+        else msg.textContent = "Lo sentimos, no hemos podido guardarlo. Revisa tus datos e inténtalo de nuevo.";
+      } catch (err) { msg.textContent = 'Sin conexión. Inténtalo de nuevo.'; }
+    });
+  </script>
+</Base>

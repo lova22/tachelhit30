@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor, lp } from '../../i18n/index.mjs';
+import { tif } from '../../i18n/ui.mjs';
+// DRAFT Amazigh (Tifinagh) text, to be reviewed by a native speaker before the pages are made public (ZGH_PUBLIC).
+const L = p => lp('zgh', p);
+const tools = [
+  ['/tools/alphabet/', tif('Asekkil n tifinaɣ'), tif('33 n isekkilen d tuɣac-nsen inaṭinen.')],
+  ['/tools/keyboard/', tif('Tamedyazt n tifinaɣ'), tif('Aru s tifinaɣ ɣef yal tamnaḍt.')],
+  ['/tools/converter/', tif('Seg inaṭin ɣer tifinaɣ'), tif('Beddel awal neɣ tafyirt s yat n tugdut.')],
+  ['/dictionary/', tif('Amawal n tmaziɣt'), tif('Ugar n 17 000 n wawalen s tifinaɣ, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.')],
+];
+---
+<Base alts={altsFor('/')} title="ⵜⴰⵎⴰⵣⵉⵖⵜ · Tachelhit 30" description={tif('Amawal n tmaziɣt s tifinaɣ, d wanamek-nsen s tanglizit, tafransist, tasbnyulit d taɛrabt.')}>
+  <div class="pagehead">
+    <h1>{tif('Mmun tachelhit. Ɣr tifinaɣ.')}</h1>
+    <p class="lead">{tif('Iselmaden imezwura s yimeslayen, d tifinaɣ, d wamawal.')}</p>
+  </div>
+  <div class="hero">
+    <a class="btn btn-primary btn-lg" href="/?signup=1&lang=zgh">{tif('Bdu war asfru')}</a>
+    <a class="btn btn-lg" href={L('/learn/')}>{tif('Wali iselmaden')}</a>
+  </div>
+  <section class="rel">
+    <h2>{tif('Ifassen ur tarmin')}</h2>
+    <div class="grid">{tools.map(([h, t, d]) => <a class="card" href={L(h)}><h3>{t}</h3><p class="muted">{d}</p></a>)}</div>
+  </section>
+</Base>

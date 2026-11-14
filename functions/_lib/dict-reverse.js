@@ -17,7 +17,7 @@ export async function reversePage(ctx, lang) {
   return cached(ctx, async () => {
     let rows = [];
     try {
-      rows = (await env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en FROM dictionary_terms t JOIN dictionary_entries e ON e.slug = t.slug WHERE t.lang = ?1 AND t.term = ?2 AND e.status = 'published' AND e.kind = 'word' AND ${INDEXABLE_SQL.replace(/\b(fr|ar|en|needs_review)\b/g, 'e.$1')} ORDER BY e.skel_latin LIMIT 40`).bind(lang, term).all()).results;
+      rows = (await env.DB.prepare(`SELECT e.slug, e.latin, e.tif, e.fr, e.ar, e.en, e.es FROM dictionary_terms t JOIN dictionary_entries e ON e.slug = t.slug WHERE t.lang = ?1 AND t.term = ?2 AND e.status = 'published' AND e.kind = 'word' AND ${INDEXABLE_SQL.replace(/\b(fr|ar|en|needs_review)\b/g, 'e.$1')} ORDER BY e.skel_latin LIMIT 40`).bind(lang, term).all()).results;
     } catch { return new Response('unavailable', { status: 503 }); }
     if (!rows.length) return notFound(env, request, lang);
     const origin = new URL(request.url).origin, path = termPath(lang, slug);

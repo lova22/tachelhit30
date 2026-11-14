@@ -33,7 +33,7 @@ async function run(u, env) {
       order = `CASE WHEN skel_latin = ?${k} THEN 0 WHEN skel_latin LIKE ?${k} || '%' THEN 1 ELSE 2 END, skel_latin`;
     }
     const cnt = await env.DB.prepare('SELECT COUNT(*) n FROM dictionary_entries WHERE ' + where).bind(...args.slice(0, bindCount)).first();
-    const { results } = await env.DB.prepare(`SELECT slug, kind, cat, latin, tif, pos, fr, ar, en FROM dictionary_entries WHERE ${where} ORDER BY ${order} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
+    const { results } = await env.DB.prepare(`SELECT slug, kind, cat, latin, tif, pos, fr, ar, en, es FROM dictionary_entries WHERE ${where} ORDER BY ${order} LIMIT ${limit} OFFSET ${offset}`).bind(...args).all();
     return Response.json({ total: cnt ? cnt.n : 0, rows: results }, { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=86400' } });
   } catch (e) { return Response.json({ total: 0, rows: [], error: 'unavailable' }, { status: 503 }); }
 }

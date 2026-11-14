@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { altsFor } from '../../i18n/index.mjs';
+import { FEATURES } from '../../site.config.mjs';
+import { TURNSTILE_SITEKEY, LANGS, KINDS, MAX_CHARS, MAX_FILE_MB } from '../../translation.config.mjs';
+const LANG_ES = { tashelhit: 'Tashelhit', standard: 'Amazigh estándar', arabic: 'Árabe', french: 'Francés', english: 'Inglés', other: 'Otro (indícalo en las notas)' };
+const KIND_ES = { text: 'Un texto corto', document: 'Un documento (archivo)', other: 'Otra cosa' };
+---
+<Base alts={altsFor('/translation/')} title="Traducción humana: tashelhit, amazigh, árabe, español, francés, inglés | Tachelhit 30"
+  description="Pide una traducción humana entre el tashelhit, el amazigh estándar, el árabe, el español, el francés y el inglés. Cada traducción la hace una persona, nunca una máquina."
+  breadcrumbs={[{ name: 'Traducción', path: '/es/traduccion/' }]} noindex={!FEATURES.translation}>
+  <div class="pagehead"><h1>Traducción</h1>
+  <p class="lead">Traducciones entre el tashelhit, el amazigh estándar, el árabe, el español, el francés y el inglés. Cada traducción la escribe una persona. Nunca usamos la traducción automática.</p></div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><h3>Envía tu texto</h3><p>Pega un texto corto o adjunta un documento. Indica los idiomas y el uso previsto.</p></div>
+    <div class="card"><h3>Recibe un presupuesto</h3><p>Lo leemos y te respondemos por correo electrónico en un plazo de 3 días laborables con un precio y una fecha de entrega. Tú decides; pedirlo no cuesta nada.</p></div>
+    <div class="card"><h3>Recibe la traducción</h3><p>Te enviamos la traducción terminada por correo electrónico. Tus archivos se conservan en privado y se eliminan después del trabajo.</p></div>
+  </div>
+  <h2 id="request">Pedir una traducción</h2>
+  <form id="tr" class="tr-form" novalidate>
+    <label>Tu nombre<input name="name" autocomplete="name" maxlength="80" /></label>
+    <label>Correo electrónico<input name="email" type="email" required autocomplete="email" /></label>
+    <label>De<select name="from">{LANGS.map(l => <option value={l[0]}>{LANG_ES[l[0]] || l[1]}</option>)}</select></label>
+    <label>A<select name="to">{LANGS.map((l, i) => <option value={l[0]} selected={l[0] === 'english'}>{LANG_ES[l[0]] || l[1]}</option>)}</select></label>
+    <label>¿De qué se trata?<select name="kind">{KINDS.map(k => <option value={k[0]}>{KIND_ES[k[0]] || k[1]}</option>)}</select></label>
+    <label>¿Para cuándo? (opcional)<input name="deadline" maxlength="60" placeholder="p. ej., antes del 15 de diciembre" /></label>
+    <label class="wide">¿Para qué es? (opcional)<input name="purpose" maxlength="600" placeholder="p. ej., un trabajo escolar, un cartel, una carta familiar" /></label>
+    <label class="wide">Pega tu texto<textarea name="body" rows="6" maxlength={MAX_CHARS}></textarea><small class="muted">Hasta {MAX_CHARS} caracteres.</small></label>
+    <label class="wide" id="filebox" hidden>O adjunta un archivo<input name="file" type="file" accept=".pdf,.txt,.docx,.odt,.jpg,.jpeg,.png" /><small class="muted">PDF, Word, texto o imagen, hasta {MAX_FILE_MB} MB.</small></label>
+    <label class="hp" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label>
+    {TURNSTILE_SITEKEY && <div class="wide cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>}
+    <label class="wide check"><input type="checkbox" name="consent" required /><span>Acepto que mi texto o archivo y mi correo electrónico se usen únicamente para preparar el presupuesto y realizar esta traducción. Consulta la <a href="/es/privacidad/">política de privacidad</a>.</span></label>
+    <div class="wide"><button class="btn btn-primary btn-lg" type="submit">Enviar la solicitud</button></div>
+    <p class="wide sub" id="trmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="note">¿Tienes preguntas antes de enviar nada? <a href="/es/contacto/">Escríbenos</a>.</div>
+  {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <style>
+    .tr-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px;max-width:820px}
+    .tr-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+    .tr-form small{font-weight:400}
+    .tr-form input,.tr-form select,.tr-form textarea{font-size:1rem;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+    .tr-form .wide{grid-column:1/-1}
+    .tr-form input,.tr-form select,.tr-form textarea{max-width:100%;min-width:0;width:100%}
+    .tr-form input[type=checkbox]{width:auto}
+    .tr-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .tr-form .check input{margin-top:4px}
+    .hp{position:absolute;left:-9999px}
+  </style>
+  <script>
+    const f = document.getElementById('tr'), msg = document.getElementById('trmsg');
+    fetch('/api/translation-request').then(r => r.json()).then(j => { if (j.files) document.getElementById('filebox').hidden = false; }).catch(() => {});
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.email.value || !f.email.checkValidity()) { msg.textContent = 'Introduce una dirección de correo electrónico válida.'; return; }
+      if (f.from.value === f.to.value) { msg.textContent = 'Elige dos idiomas distintos.'; return; }
+      if (!f.body.value.trim() && !(f.file && f.file.files.length)) { msg.textContent = 'Pega un texto o adjunta un archivo.'; return; }
+      if (!f.consent.checked) { msg.textContent = 'Marca la casilla para aceptar.'; return; }
+      msg.textContent = 'Enviando…';
+      const fd = new FormData(f); fd.set('consent', '1');
+      try {
+        const r = await fetch('/api/translation-request', { method: 'POST', body: fd });
+        if (r.ok) { const j = await r.json(); f.reset(); msg.textContent = 'Gracias. Hemos recibido tu solicitud (referencia ' + j.ref + '). Te escribiremos en un plazo de 3 días laborables.'; if (window.turnstile) window.turnstile.reset(); }
+        else if (r.status === 429) msg.textContent = 'Demasiadas solicitudes desde tu conexión. Inténtalo de nuevo dentro de una hora.';
+        else if (r.status === 413) msg.textContent = 'Este archivo es demasiado grande.';
+        else if (r.status === 415) msg.textContent = "Este tipo de archivo no se acepta.";
+        else msg.textContent = "Lo sentimos, no hemos podido enviarlo. Revisa tus datos e inténtalo de nuevo.";
+      } catch (err) { msg.textContent = 'Sin conexión. Inténtalo de nuevo.'; }
+    });
+  </script>
+</Base>

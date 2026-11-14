@@ -30,13 +30,13 @@ const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u00
 export function cleanExamples(list) {
   if (!Array.isArray(list)) return [];
   return list.slice(0, 8).map(x => ({
-    tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400),
+    tif: clean(x && x.tif, 300), latin: clean(x && x.latin, 300), fr: clean(x && x.fr, 400), ar: clean(x && x.ar, 400), en: clean(x && x.en, 400), es: clean(x && x.es, 400),
     audio: x && x.audio ? 1 : 0, // 1 once a recording of this sentence is stored in R2 (key d<entry id>_e<n>)
   })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
 }
 export function cleanEntry(b) {
   return {
-    latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400),
+    latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400), es: clean(b.es, 400),
     note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples),
     kind: b.kind === 'phrase' ? 'phrase' : 'word', cat: b.kind === 'phrase' && PHRASE_CATS[b.cat] ? b.cat : '',
   };
@@ -55,7 +55,7 @@ export function missingMin(e) {
   return m;
 }
 export function searchText(e) {
-  return [skel(e.latin), e.tif, fold(e.fr), arNorm(e.ar), fold(e.en)].filter(Boolean).join(' ');
+  return [skel(e.latin), e.tif, fold(e.fr), arNorm(e.ar), fold(e.en), fold(e.es)].filter(Boolean).join(' ');
 }
 export function slugOf(latin) {
   return skel(latin).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'entry';
@@ -64,6 +64,6 @@ export function parseExamples(s) { try { const a = JSON.parse(s); return Array.i
 // Examples are public only when they are complete, like the entry itself.
 export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
 export function publicRow(r) {
-  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
+  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, es: r.es || '', note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
 }
 export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
