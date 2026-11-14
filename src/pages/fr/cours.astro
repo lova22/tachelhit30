@@ -19,11 +19,11 @@ const FR = {
 const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => { const ls = LESSONS.filter(l => l.track === t.id), f = FR[t.id] || [t.name, t.level, t.blurb];
   return { id: t.id, name: f[0], level: f[1], blurb: f[2], n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad }; });
 const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne.',
-  provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Cours de tachelhit parlé', description: 'Tachelhit parlé pour le voyage et la vie quotidienne.',
+  provider: { '@type': 'Organization', name: 'Azul Amazigh', url: SITE_URL }, inLanguage: ['en', 'ar'],
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
-<Base alts={altsFor('/learn/')} title="Apprendre le tachelhit : cours | Tachelhit 30"
+<Base alts={altsFor('/learn/')} title="Apprendre le tachelhit : cours | Azul Amazigh"
   description="Tachelhit parlé, du Guide du Voyageur à Avancé. Leçons courtes avec audio et cartes de révision. Le tout gratuit."
   breadcrumbs={[{ name: 'Cours', path: '/fr/cours/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Cours</h1>

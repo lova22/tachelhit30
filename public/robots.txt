@@ -1,4 +1,4 @@
-﻿# Search engines and AI assistants that cite their sources may read everything public.
+# Search engines and AI assistants that cite their sources may read everything public.
 User-agent: *
 Allow: /
 Disallow: /api/

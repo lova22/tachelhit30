@@ -9,7 +9,7 @@ function topbar(){
     (S.user?'<button class="nav-auth" data-act="logout">'+icn('logout')+'<span>Sign out</span></button>':'<button class="nav-auth" data-act="signin">'+icn('user')+'<span>Sign in</span></button>');
   var end='<details class="langsw"><summary class="iconbtn" aria-label="Language">'+icn('globe')+'<span class="lc">'+UIL.toUpperCase()+'</span></summary><ul><li><a href="/?lang=en" hreflang="en" lang="en"'+(UIL==='en'?' aria-current="true"':'')+'>English</a></li><li><a href="/?lang=fr" hreflang="fr" lang="fr"'+(UIL==='fr'?' aria-current="true"':'')+'>Français</a></li><li><a href="/?lang=ar" hreflang="ar" lang="ar"'+(UIL==='ar'?' aria-current="true"':'')+'>العربية</a></li><li><a href="/?lang=es" hreflang="es" lang="es'+(UIL==='es'?'" aria-current="true"':'"')+'>Español</a></li></ul></details><button class="iconbtn" data-act="theme" aria-label="Switch between light and dark theme">'+icn(dark?'moon':'sun')+'</button>'+
     (S.user?'<button class="btn btn-sm btn-quiet" data-act="logout">Sign out</button>':'<button class="btn btn-sm btn-quiet" data-act="signin">Sign in</button><button class="btn btn-sm btn-primary" data-act="start">Start free</button>');
-  return '<a class="skip" href="#main">Skip to content</a><header class="hdr'+(MENU?' open':'')+'" id="topbar"><div class="wrap hdr-in"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo" aria-hidden="true">ⵣ</span>Tachelhit 30</button>'+
+  return '<a class="skip" href="#main">Skip to content</a><header class="hdr'+(MENU?' open':'')+'" id="topbar"><div class="wrap hdr-in"><button class="brand" data-act="home" aria-label="Azul Amazigh home"><span class="logo" aria-hidden="true">ⵣ</span>Azul Amazigh</button>'+
     '<nav class="hnav" id="barlinks" aria-label="Main">'+nav+'</nav><div class="hdr-end">'+end+'<button class="iconbtn menu-btn" data-act="menu" aria-expanded="'+MENU+'" aria-controls="barlinks" aria-label="Menu">'+icn(MENU?'close':'menu')+'</button></div></div></header>';
 }
 function subbar(){
@@ -17,13 +17,13 @@ function subbar(){
   return '<div class="subbar"><div class="wrap subbar-in">'+scriptSeg()+role+'</div></div>';
 }
 function footCols(){
-  return '<div class="cols"><div class="about"><a class="brand" href="/"><span class="logo" aria-hidden="true">ⵣ</span>Tachelhit 30</a><p>'+(SHOW_ACADEMY?'Learn Tashelhit and Standard Amazigh with short spoken lessons, a Tifinagh dictionary and free tools.':'Learn Tashelhit with short spoken lessons, a Tifinagh dictionary and free tools.')+'</p></div>'+
+  return '<div class="cols"><div class="about"><a class="brand" href="/"><span class="logo" aria-hidden="true">ⵣ</span>Azul Amazigh</a><p>'+(SHOW_ACADEMY?'Learn Tashelhit and Standard Amazigh with short spoken lessons, a Tifinagh dictionary and free tools.':'Learn Tashelhit with short spoken lessons, a Tifinagh dictionary and free tools.')+'</p></div>'+
     '<div><h4>Learn</h4><a href="/">Open the course</a><a href="/learn/">Courses</a><a href="/tools/alphabet/">Tifinagh alphabet</a></div>'+
     '<div><h4>Free tools</h4><a href="/dictionary/">Amazigh dictionary</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>'+
     '<div><h4>Services</h4><a href="/tutoring/">Online lessons</a><a href="/translation/">Translation</a></div>'+
     '<div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div></div>';
 }
-function siteFooter(fine){return '<footer class="ftr"><div class="wrap ftr-in">'+footCols()+'<div class="fine"><span>'+(fine||'Tachelhit 30 is an independent project.')+'</span><a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></div></div></footer>';}
+function siteFooter(fine){return '<footer class="ftr"><div class="wrap ftr-in">'+footCols()+'<div class="fine"><span>'+(fine||'Azul Amazigh is an independent project.')+'</span><a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></div></div></footer>';}
 function proto(){if(!API.cfgLoaded||API.cfg.auth)return '';return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011)'+(SHOW_ACADEMY?'; Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008)':'')+'. Checkout is simulated; audio plays only for phrases the content manager has recorded.</div>';}
 var MOTIF='<svg class="motif" aria-hidden="true"><defs><pattern id="mt" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M16 2L28 12L16 22L4 12Z" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><path d="M16 8L22 12L16 16L10 12Z" style="fill:var(--gold)"/></pattern></defs><rect width="100%" height="24" style="fill:url(#mt)"/></svg>';
 function sidebar(items,cur,actName,sub,foot){
@@ -188,7 +188,7 @@ function lWords(){
 }
 function certCard(t,earned){var T=trackOf(t),c=S.certs[t];
   return '<div class="cert'+(earned?'':' locked')+'">'+(earned?'':'<span class="wm">PREVIEW</span>')+'<div class="z" aria-hidden="true">ⵣ</div><span class="eyebrow">Certificate of completion</span><h3>'+esc(T.name)+' · '+esc(T.level)+'</h3>'+
-   '<div class="muted">awarded to</div><div class="name">'+esc(S.user.name)+'</div><div class="muted">for completing all '+trackLessons(t).length+' lessons and the final test of '+(T.acad?'the Standard Amazigh Academy':'Tachelhit 30')+'</div>'+
+   '<div class="muted">awarded to</div><div class="name">'+esc(S.user.name)+'</div><div class="muted">for completing all '+trackLessons(t).length+' lessons and the final test of '+(T.acad?'the Standard Amazigh Academy':'Azul Amazigh')+'</div>'+
    '<div class="row" style="justify-content:center;margin-top:14px;gap:24px"><span><b>'+(c?c.score+'%':'—')+'</b><br><span class="src">final test</span></span><span><b>'+(c?fmtDate(c.at):'—')+'</b><br><span class="src">date</span></span></div>'+
    '<p class="src" style="margin-top:12px">'+(T.acad?'Programme following IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Course content based on the Peace Corps Morocco Tashlheet Textbook (2011)')+'</p></div>';}
 function lCerts(){
@@ -256,7 +256,7 @@ function lVerbs(){
 }
 function lKeyboard(){
   return '<div class="ph"><div class="t"><h1>Tifinagh keyboard</h1></div></div>'+
-   '<div class="card stack"><label for="kbout">Write in Tifinagh</label><textarea class="field tifout" id="kbout" placeholder="ⵜⴰⵎⴰⵣⵉⵖⵜ" spellcheck="false"></textarea>'+kbHTML('kbout')+'<div class="row"><button class="btn btn-primary" data-act="kbcopy">Copy text</button><button class="btn" data-act="kbclear">Clear</button></div></div>'+
+   '<div class="card stack"><label for="kbout">Write in Tifinagh</label><textarea class="field tifout" id="kbout" placeholder="ⵜⴰⵎⴰⵣⵉⵖⵜ" spellcheck="false" inputmode="none" autocomplete="off" autocapitalize="off"></textarea>'+kbHTML('kbout')+'<div class="row"><button class="btn btn-primary" data-act="kbcopy">Copy text</button><button class="btn" data-act="kbclear">Clear</button><button class="btn" data-act="kbsys">Phone keyboard</button></div></div>'+
    '<div class="card stack"><label for="kblat">Or type IRCAM Latin and read it in Tifinagh</label><input class="field" id="kblat" placeholder="tamaziɣt" autocomplete="off" spellcheck="false"><div class="tifout" id="kbconv" aria-live="polite"></div><p class="src">Use ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ and ʷ from the keyboard above if your device lacks them; c gives ⵛ and x gives ⵅ.</p></div>';
 }
 

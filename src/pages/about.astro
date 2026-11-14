@@ -2,10 +2,10 @@
 import { SHOW_ACADEMY } from '../site.config.mjs';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="About | Tachelhit 30" description="What Tachelhit 30 teaches, which variety of the language each track covers, and the sources behind the lessons.">
-  <div class="pagehead"><h1>About Tachelhit 30</h1></div>
+<Base title="About | Azul Amazigh" description="What Azul Amazigh teaches, which variety of the language each track covers, and the sources behind the lessons.">
+  <div class="pagehead"><h1>About Azul Amazigh</h1></div>
   <div class="prose">
-  <p class="lead">Tachelhit 30 is an online course for people who want to speak Tashelhit. Lessons are short, with audio, exercises and a spaced-repetition review so that new phrases stay in memory.</p>
+  <p class="lead">Azul Amazigh is an online course for people who want to speak Tashelhit. Lessons are short, with audio, exercises and a spaced-repetition review so that new phrases stay in memory.</p>
 
   <h2>What the course teaches</h2>
   <p><strong>The spoken course</strong> (Tourist Express, Beginner, Intermediate, Advanced) teaches the Tashelhit spoken in Morocco, written in Latin letters, for travel and daily life. It is based on the Peace Corps Morocco <em>Tashlheet Textbook</em> (2011), with explanations and exercises written for this course.</p>
@@ -17,7 +17,17 @@ import Base from '../layouts/Base.astro';
     <li>Peace Corps Morocco, <em>Tashlheet Textbook</em> (2011): the spoken lessons draw on this book.</li>
     {SHOW_ACADEMY && <li>IRCAM (Institut Royal de la Culture Amazighe), <em>La nouvelle grammaire de l'amazighe</em> (2008): the Academy chapters refer to this grammar by page number.</li>}
   </ul>
-  <p>Tachelhit 30 is an independent project and is not affiliated with, or endorsed by, the Peace Corps or IRCAM. Their books remain the property of their authors and publishers.</p>
+  <p>Azul Amazigh is an independent project and is not affiliated with, or endorsed by, the Peace Corps or IRCAM. Their books remain the property of their authors and publishers.</p>
+
+  <h2 id="editorial">How the dictionary is made and checked</h2>
+  <p>The dictionary lists more than 17,000 Amazigh words in Tifinagh-IRCAM and Latin letters, each with meanings in English, French, Arabic and Spanish. Entries are compiled from published Amazigh word lists and dictionaries and normalised to one spelling system. The English and Spanish meanings were produced with AI assistance from the French and Arabic glosses and are checked in stages, so a meaning can still be approximate.</p>
+  <ul>
+    <li><strong>Review flag.</strong> An entry that is missing a language, or that is waiting for a native-speaker check, is kept out of search engines until it is complete.</li>
+    <li><strong>Corrections.</strong> Every word page has a “Report a problem” box. Reports are read by a person, and a corrected entry shows its new date in the page data.</li>
+    <li><strong>Variety.</strong> The course teaches Tashelhit as spoken in southern Morocco; the dictionary writes words in the standard Tifinagh-IRCAM spelling, so a form you hear locally may differ.</li>
+    <li><strong>No invented content.</strong> We do not add example sentences, origins or conjugations that we cannot source. When a section is empty, the page says so.</li>
+  </ul>
+  <p>To cite a word, use its page address and the name “Azul Amazigh dictionary”, with the date you read it.</p>
 
   <h2>Contact</h2>
   <p>Questions, corrections and feedback: <a href="/contact">Contact</a>.</p>

@@ -1,7 +1,7 @@
 {
 "s": {
 "Skip to content": "Ir al contenido",
-"Tachelhit 30 home": "Inicio de Tachelhit 30",
+"Azul Amazigh home": "Inicio de Azul Amazigh",
 "Main": "Principal",
 "Courses": "Cursos",
 "Dictionary": "Diccionario",
@@ -165,7 +165,7 @@
 "Email": "Correo electrónico",
 "Continue": "Continuar",
 "Continue as demo learner": "Continuar como alumno de demostración",
-"Tachelhit 30 is an independent project.": "Tachelhit 30 es un proyecto independiente.",
+"Azul Amazigh is an independent project.": "Azul Amazigh es un proyecto independiente.",
 "Sign out": "Cerrar sesión",
 "Sections": "Secciones",
 "Home": "Inicio",
@@ -481,7 +481,8 @@
 "Learn spoken Tashelhit for travel and daily life.": "Aprende tashelhit hablado para viajar y para la vida diaria.",
 "Learn Tashelhit for your trip to Morocco. Short spoken lessons with audio, starting with 10 survival lessons, then Beginner to Advanced.": "Aprende tashelhit para tu viaje a Marruecos. Lecciones cortas y habladas con audio, empezando por 10 lecciones de supervivencia, y después de Principiante a Avanzado.",
 "Ten situations, ten phrases for your trip": "Diez situaciones, diez frases para tu viaje",
-"One phrase from each Tourist Express lesson, as people say it in Souss.": "Una frase de cada lección de la Guía del viajero, como se dice en el Sus."
+"One phrase from each Tourist Express lesson, as people say it in Souss.": "Una frase de cada lección de la Guía del viajero, como se dice en el Sus.",
+"Phone keyboard": "Teclado del teléfono"
 },
 "p": [
 [
@@ -533,8 +534,8 @@
 "Capítulo $1 · gramática p. $2"
 ],
 [
-"^for completing all (\\d+) lessons and the final test of Tachelhit 30$",
-"por haber completado las $1 lecciones y el examen final de Tachelhit 30"
+"^for completing all (\\d+) lessons and the final test of Azul Amazigh$",
+"por haber completado las $1 lecciones y el examen final de Azul Amazigh"
 ],
 [
 "^for completing all (\\d+) lessons and the final test of the Standard Amazigh Academy$",

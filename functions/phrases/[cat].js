@@ -18,7 +18,7 @@ export async function onRequestGet({ params, request, env, next }) {
 ${rows.length ? `<div class="grid">${list}</div>` : '<div class="note">The phrases for this topic are being checked. They appear here once they have been reviewed.</div>'}
 <div class="hero"><a class="btn btn-primary" href="/phrases/">All phrase topics</a><a class="btn" href="/">Learn with the course</a></div>
 <p class="sub" style="margin-top:22px">Every phrase is checked by a person before it is published. No automatic translation is used.</p>`;
-  const title = `${name}: Amazigh phrases with English, French and Arabic | Tachelhit 30`;
+  const title = `${name}: Amazigh phrases with English, French and Arabic | Azul Amazigh`;
   const desc = `${blurb} Amazigh phrases with English, French and Arabic meanings. Every phrase is reviewed before it is published.`;
   html = html.replace('%%BODY%%', () => body).replaceAll('%%TITLE%%', esc(title)).replaceAll('%%DESC%%', esc(desc)).replaceAll('/phrases-template/', `/phrases/${cat}/`);
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' };

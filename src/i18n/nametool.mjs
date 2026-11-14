@@ -1,7 +1,7 @@
 // Text of the "your name in Tifinagh" page, by language.
 export const NAME = {
   en: {
-    title: 'Your name in Tifinagh: write any name in Tifinagh-IRCAM | Tachelhit 30',
+    title: 'Your name in Tifinagh-IRCAM | Azul Amazigh',
     desc: 'Type your first name and see it in Tifinagh. Copy it or download it as an image. Free, no sign-up. Script conversion only: have it checked before a tattoo or print.',
     crumb: 'Your name in Tifinagh', ld: 'Your name in Tifinagh', item: ['Your name in Tifinagh', 'Type a first name, see it in Tifinagh-IRCAM, then copy it or save it as an image.'],
     h1: 'Your name in Tifinagh', lead: 'Type a first name and see it written in Tifinagh. Copy it or save it as a picture.',
@@ -18,8 +18,8 @@ export const NAME = {
     msg: { none: 'Nothing to copy yet', ok: 'Copied', ctrl: 'Press Ctrl+C to copy', unknown: 'Not in the Tifinagh-IRCAM alphabet, left unchanged: ' },
   },
   fr: {
-    title: 'Votre prénom en tifinagh : écrire un prénom en tifinagh-IRCAM | Tachelhit 30',
-    desc: 'Tapez votre prénom et voyez-le en tifinagh. Copiez-le ou téléchargez-le en image. Gratuit, sans inscription. Conversion d’écriture seulement : faites vérifier avant un tatouage ou une impression.',
+    title: 'Votre prénom en tifinagh-IRCAM | Azul Amazigh',
+    desc: 'Tapez votre prénom et voyez-le en tifinagh. Copiez-le ou téléchargez-le en image. Gratuit. Conversion d’écriture seulement : faites vérifier avant un tatouage.',
     crumb: 'Votre prénom en tifinagh', ld: 'Votre prénom en tifinagh', item: ['Votre prénom en tifinagh', 'Tapez un prénom, voyez-le en tifinagh-IRCAM, puis copiez-le ou enregistrez-le en image.'],
     h1: 'Votre prénom en tifinagh', lead: 'Tapez un prénom et voyez-le écrit en tifinagh. Copiez-le ou enregistrez-le en image.',
     warn: ['Faites vérifier avant d’imprimer ou de vous faire tatouer.', ' Cet outil change les lettres une à une. Il ne sait pas comment votre prénom s’écrit en amazighe. Demandez à un locuteur natif avant de l’utiliser pour quelque chose de permanent.'],
@@ -35,8 +35,8 @@ export const NAME = {
     msg: { none: 'Rien à copier pour l’instant', ok: 'Copié', ctrl: 'Appuyez sur Ctrl+C pour copier', unknown: 'Absent de l’alphabet tifinagh-IRCAM, laissé tel quel : ' },
   },
   es: {
-    title: 'Tu nombre en tifinagh: escribe cualquier nombre en tifinagh-IRCAM | Tachelhit 30',
-    desc: 'Escribe tu nombre de pila y míralo en tifinagh. Cópialo o descárgalo como imagen. Gratis, sin registro. Solo conversión de escritura: haz que lo revisen antes de un tatuaje o una impresión.',
+    title: 'Tu nombre en tifinagh-IRCAM | Azul Amazigh',
+    desc: 'Escribe tu nombre y míralo en tifinagh. Cópialo o descárgalo como imagen. Gratis. Solo convierte la escritura: pide una revisión antes de un tatuaje.',
     crumb: 'Tu nombre en tifinagh', ld: 'Tu nombre en tifinagh', item: ['Tu nombre en tifinagh', 'Escribe un nombre de pila, míralo en tifinagh-IRCAM y luego cópialo o guárdalo como imagen.'],
     h1: 'Tu nombre en tifinagh', lead: 'Escribe un nombre de pila y míralo escrito en tifinagh. Cópialo o guárdalo como imagen.',
     warn: ['Haz que lo revisen antes de imprimir o tatuarte.', ' Esta herramienta cambia las letras una a una. No sabe cómo se escribe tu nombre en amazigh. Pregunta a un hablante nativo antes de usarlo para algo permanente.'],
@@ -52,7 +52,7 @@ export const NAME = {
     msg: { none: 'Todavía no hay nada que copiar', ok: 'Copiado', ctrl: 'Pulsa Ctrl+C para copiar', unknown: 'No figura en el alfabeto tifinagh-IRCAM, se deja tal cual: ' },
   },
   ar: {
-    title: 'اسمك بتيفيناغ: اكتب أي اسم بتيفيناغ-إركام | Tachelhit 30',
+    title: 'اسمك بتيفيناغ: اكتب أي اسم بتيفيناغ-إركام | Azul Amazigh',
     desc: 'اكتب اسمك الأول وشاهده بحروف تيفيناغ. انسخه أو نزّله صورة. مجاني وبلا تسجيل. تحويل كتابة فقط: اعرضه على ناطق أصلي قبل الوشم أو الطباعة.',
     crumb: 'اسمك بتيفيناغ', ld: 'اسمك بتيفيناغ', item: ['اسمك بتيفيناغ', 'اكتب اسمًا أولًا وشاهده بتيفيناغ-إركام، ثم انسخه أو احفظه صورة.'],
     h1: 'اسمك بتيفيناغ', lead: 'اكتب اسمًا أولًا وشاهده مكتوبًا بحروف تيفيناغ. انسخه أو احفظه صورة.',

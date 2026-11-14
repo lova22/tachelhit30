@@ -33,3 +33,15 @@
 
 /phrases-template/*
   X-Robots-Tag: noindex
+
+/fr/dictionnaire-entry-template/*
+  X-Robots-Tag: noindex
+
+/es/diccionario-entry-template/*
+  X-Robots-Tag: noindex
+
+/ar/qamus-entry-template/*
+  X-Robots-Tag: noindex
+
+/zgh/amawal-entry-template/*
+  X-Robots-Tag: noindex

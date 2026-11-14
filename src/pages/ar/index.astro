@@ -9,7 +9,7 @@ const faq = [
   ['هل أحتاج إلى معرفة لغة أجنبية؟', 'لا. الشروح بالعربية الفصحى، ولا تحتاج إلى أي لغة أخرى.'],
   ['على ماذا تعتمد الدروس؟', 'تتبع الدروس كتاب «Tashlheet Textbook» لهيئة السلام الأمريكية في المغرب (2011).'],
 ];
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'تشلحيت المنطوقة للسفر والحياة اليومية.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'] };
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'دورة تشلحيت المنطوقة', description: 'تشلحيت المنطوقة للسفر والحياة اليومية.', provider: { '@type': 'Organization', name: 'Azul Amazigh', url: SITE_URL }, inLanguage: ['en', 'ar'] };
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const tools = [
   ['/tools/alphabet/', 'أبجدية تيفيناغ', 'الحروف الـ33 مع أصواتها اللاتينية.', 'letters'],
@@ -18,7 +18,7 @@ const tools = [
   ['/dictionary/', 'القاموس الأمازيغي', 'أكثر من 17 ألف كلمة بحرف تيفيناغ مع الفرنسية والعربية والإنجليزية.', 'search'],
 ];
 ---
-<Base alts={altsFor('/')} title="تعلّم تشلحيت عبر الإنترنت | Tachelhit 30"
+<Base alts={altsFor('/')} title="تعلّم تشلحيت عبر الإنترنت | Azul Amazigh"
   description="دورة في تشلحيت المنطوقة: دروس قصيرة بالصوت، ومراجعة متباعدة، وقاموس وأدوات، وكل ذلك مجاني." jsonld={[course, faqLd]}>
   <div class="pagehead">
     <h1>تكلّم تشلحيت. واقرأ تيفيناغ.</h1>

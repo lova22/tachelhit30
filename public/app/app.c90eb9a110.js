@@ -9,7 +9,7 @@ var VERBS=[{"v":"ini","en":"say","aor":"ini","acc":["nni","nna"],"neg":"nni","in
 'use strict';
 var SITE_NAV=[{"label":"Courses","href":"/learn/","icon":"book"},{"label":"Dictionary","href":"/dictionary/","icon":"search"},{"label":"Free tools","href":"/tools/","icon":"tools"},{"label":"Tutoring","href":"/tutoring/","icon":"chat"},{"label":"Translation","href":"/translation/","icon":"translate"},{"label":"About","href":"/about/","icon":"info"}];
 var I18N_LINKS={"fr":{"/learn/":"/fr/cours/","/about/":"/fr/a-propos/","/contact/":"/fr/contact/","/refunds/":"/fr/remboursements/","/tools/":"/fr/outils/","/tools/alphabet/":"/fr/outils/alphabet/","/tools/keyboard/":"/fr/outils/clavier/","/tools/converter/":"/fr/outils/convertisseur/","/tools/name/":"/fr/outils/prenom/","/tutoring/":"/fr/cours-particuliers/","/translation/":"/fr/traduction/","/terms/":"/fr/conditions/","/privacy/":"/fr/confidentialite/","/dictionary/":"/fr/dictionnaire/"},"ar":{"/learn/":"/ar/duroos/","/about/":"/ar/man-nahnu/","/contact/":"/ar/ittisal/","/refunds/":"/ar/istirjaa/","/tools/":"/ar/adawat/","/tools/alphabet/":"/ar/adawat/abjadiyya/","/tools/keyboard/":"/ar/adawat/lawhat-al-mafatih/","/tools/converter/":"/ar/adawat/muhawwil/","/tools/name/":"/ar/adawat/ismuk/","/tutoring/":"/ar/duroos-khususiyya/","/translation/":"/ar/tarjama/","/terms/":"/ar/shurut/","/privacy/":"/ar/khususiyya/","/dictionary/":"/ar/qamus/"},"es":{"/learn/":"/es/cursos/","/about/":"/es/acerca-de/","/contact/":"/es/contacto/","/refunds/":"/es/reembolsos/","/terms/":"/es/condiciones/","/privacy/":"/es/privacidad/","/tools/":"/es/herramientas/","/tools/alphabet/":"/es/herramientas/alfabeto/","/tools/keyboard/":"/es/herramientas/teclado/","/tools/converter/":"/es/herramientas/convertidor/","/tools/name/":"/es/herramientas/nombre/","/tutoring/":"/es/clases-particulares/","/translation/":"/es/traduccion/","/dictionary/":"/es/diccionario/"}};
-var I18N_FILES={"fr":"/app/i18n.fr.2c7d6800f4.js","ar":"/app/i18n.ar.5c6f9e93be.js","es":"/app/i18n.es.ed83d799ec.js"};
+var I18N_FILES={"fr":"/app/i18n.fr.f4b5dc42da.js","ar":"/app/i18n.ar.4d5c5e596a.js","es":"/app/i18n.es.d7e40941d1.js"};
 /* ---------- UI language: English by default, French / Arabic from ?lang= or the saved choice.
    Audio, lesson keys and saved progress are language-independent: only visible text is swapped. ---------- */
 var UIL=(function(){var m=/[?&]lang=(fr|ar|es|en)\b/.exec(location.search),v=m&&m[1];
@@ -259,7 +259,7 @@ function exportBank(fmt){var rows=bankRows();if(!rows.length){toast('Nothing to 
   if(fmt==='csv'){saveText('tachelhit30-phrases.csv','\ufeff'+['Tashelhit,Tifinagh,Meaning,Course,Lesson,Box'].concat(rows.map(function(r){return [r.latin,r.tif,r.en,r.track,r.lesson,r.box].map(csvCell).join(',');})).join('\r\n'),'text/csv');}
   else if(fmt==='anki'){saveText('tachelhit30-anki.txt','#separator:tab\n#html:false\n#tags column:3\n'+rows.map(function(r){var t=function(x){return String(x).replace(/[\t\r\n]+/g,' ');};return [t(r.latin),t(r.en+(r.tif?'  ('+r.tif+')':'')),t(r.track).replace(/\s+/g,'_')].join('\t');}).join('\n')+'\n','text/plain');}
   else if(fmt==='print'){var d=document.getElementById('printarea');if(!d){d=document.createElement('div');d.id='printarea';document.body.appendChild(d);}
-    d.innerHTML='<h1>Tachelhit 30: my phrases</h1><table><thead><tr><th>Tashelhit</th><th>Tifinagh</th><th>Meaning</th><th>Course</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.latin)+'</td><td lang="zgh">'+esc(r.tif)+'</td><td>'+esc(r.en)+'</td><td>'+esc(r.track)+'</td></tr>';}).join('')+'</tbody></table>';
+    d.innerHTML='<h1>Azul Amazigh: my phrases</h1><table><thead><tr><th>Tashelhit</th><th>Tifinagh</th><th>Meaning</th><th>Course</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.latin)+'</td><td lang="zgh">'+esc(r.tif)+'</td><td>'+esc(r.en)+'</td><td>'+esc(r.track)+'</td></tr>';}).join('')+'</tbody></table>';
     window.print();}}
 function lc(s){return s.charAt(0).toLowerCase()+s.slice(1);}
 function initials(n){return esc((n||'?').slice(0,1).toUpperCase());}
@@ -280,7 +280,7 @@ function topbar(){
     (S.user?'<button class="nav-auth" data-act="logout">'+icn('logout')+'<span>Sign out</span></button>':'<button class="nav-auth" data-act="signin">'+icn('user')+'<span>Sign in</span></button>');
   var end='<details class="langsw"><summary class="iconbtn" aria-label="Language">'+icn('globe')+'<span class="lc">'+UIL.toUpperCase()+'</span></summary><ul><li><a href="/?lang=en" hreflang="en" lang="en"'+(UIL==='en'?' aria-current="true"':'')+'>English</a></li><li><a href="/?lang=fr" hreflang="fr" lang="fr"'+(UIL==='fr'?' aria-current="true"':'')+'>Français</a></li><li><a href="/?lang=ar" hreflang="ar" lang="ar"'+(UIL==='ar'?' aria-current="true"':'')+'>العربية</a></li><li><a href="/?lang=es" hreflang="es" lang="es'+(UIL==='es'?'" aria-current="true"':'"')+'>Español</a></li></ul></details><button class="iconbtn" data-act="theme" aria-label="Switch between light and dark theme">'+icn(dark?'moon':'sun')+'</button>'+
     (S.user?'<button class="btn btn-sm btn-quiet" data-act="logout">Sign out</button>':'<button class="btn btn-sm btn-quiet" data-act="signin">Sign in</button><button class="btn btn-sm btn-primary" data-act="start">Start free</button>');
-  return '<a class="skip" href="#main">Skip to content</a><header class="hdr'+(MENU?' open':'')+'" id="topbar"><div class="wrap hdr-in"><button class="brand" data-act="home" aria-label="Tachelhit 30 home"><span class="logo" aria-hidden="true">ⵣ</span>Tachelhit 30</button>'+
+  return '<a class="skip" href="#main">Skip to content</a><header class="hdr'+(MENU?' open':'')+'" id="topbar"><div class="wrap hdr-in"><button class="brand" data-act="home" aria-label="Azul Amazigh home"><span class="logo" aria-hidden="true">ⵣ</span>Azul Amazigh</button>'+
     '<nav class="hnav" id="barlinks" aria-label="Main">'+nav+'</nav><div class="hdr-end">'+end+'<button class="iconbtn menu-btn" data-act="menu" aria-expanded="'+MENU+'" aria-controls="barlinks" aria-label="Menu">'+icn(MENU?'close':'menu')+'</button></div></div></header>';
 }
 function subbar(){
@@ -288,13 +288,13 @@ function subbar(){
   return '<div class="subbar"><div class="wrap subbar-in">'+scriptSeg()+role+'</div></div>';
 }
 function footCols(){
-  return '<div class="cols"><div class="about"><a class="brand" href="/"><span class="logo" aria-hidden="true">ⵣ</span>Tachelhit 30</a><p>'+(SHOW_ACADEMY?'Learn Tashelhit and Standard Amazigh with short spoken lessons, a Tifinagh dictionary and free tools.':'Learn Tashelhit with short spoken lessons, a Tifinagh dictionary and free tools.')+'</p></div>'+
+  return '<div class="cols"><div class="about"><a class="brand" href="/"><span class="logo" aria-hidden="true">ⵣ</span>Azul Amazigh</a><p>'+(SHOW_ACADEMY?'Learn Tashelhit and Standard Amazigh with short spoken lessons, a Tifinagh dictionary and free tools.':'Learn Tashelhit with short spoken lessons, a Tifinagh dictionary and free tools.')+'</p></div>'+
     '<div><h4>Learn</h4><a href="/">Open the course</a><a href="/learn/">Courses</a><a href="/tools/alphabet/">Tifinagh alphabet</a></div>'+
     '<div><h4>Free tools</h4><a href="/dictionary/">Amazigh dictionary</a><a href="/tools/keyboard/">Tifinagh keyboard</a><a href="/tools/converter/">Latin to Tifinagh</a></div>'+
     '<div><h4>Services</h4><a href="/tutoring/">Online lessons</a><a href="/translation/">Translation</a></div>'+
     '<div><h4>About</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of use</a><a href="/refunds/">Refund policy</a><a href="/privacy/">Privacy policy</a></div></div>';
 }
-function siteFooter(fine){return '<footer class="ftr"><div class="wrap ftr-in">'+footCols()+'<div class="fine"><span>'+(fine||'Tachelhit 30 is an independent project.')+'</span><a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></div></div></footer>';}
+function siteFooter(fine){return '<footer class="ftr"><div class="wrap ftr-in">'+footCols()+'<div class="fine"><span>'+(fine||'Azul Amazigh is an independent project.')+'</span><a href="mailto:rachidelaouad@gmail.com">rachidelaouad@gmail.com</a></div></div></footer>';}
 function proto(){if(!API.cfgLoaded||API.cfg.auth)return '';return '<div class="proto"><b>Prototype</b> · Spoken lessons from the Peace Corps Morocco Tashlheet Textbook (2011)'+(SHOW_ACADEMY?'; Academy lessons follow IRCAM’s grammar of Standard Amazigh (2008)':'')+'. Checkout is simulated; audio plays only for phrases the content manager has recorded.</div>';}
 var MOTIF='<svg class="motif" aria-hidden="true"><defs><pattern id="mt" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M16 2L28 12L16 22L4 12Z" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><path d="M16 8L22 12L16 16L10 12Z" style="fill:var(--gold)"/></pattern></defs><rect width="100%" height="24" style="fill:url(#mt)"/></svg>';
 function sidebar(items,cur,actName,sub,foot){
@@ -459,7 +459,7 @@ function lWords(){
 }
 function certCard(t,earned){var T=trackOf(t),c=S.certs[t];
   return '<div class="cert'+(earned?'':' locked')+'">'+(earned?'':'<span class="wm">PREVIEW</span>')+'<div class="z" aria-hidden="true">ⵣ</div><span class="eyebrow">Certificate of completion</span><h3>'+esc(T.name)+' · '+esc(T.level)+'</h3>'+
-   '<div class="muted">awarded to</div><div class="name">'+esc(S.user.name)+'</div><div class="muted">for completing all '+trackLessons(t).length+' lessons and the final test of '+(T.acad?'the Standard Amazigh Academy':'Tachelhit 30')+'</div>'+
+   '<div class="muted">awarded to</div><div class="name">'+esc(S.user.name)+'</div><div class="muted">for completing all '+trackLessons(t).length+' lessons and the final test of '+(T.acad?'the Standard Amazigh Academy':'Azul Amazigh')+'</div>'+
    '<div class="row" style="justify-content:center;margin-top:14px;gap:24px"><span><b>'+(c?c.score+'%':'—')+'</b><br><span class="src">final test</span></span><span><b>'+(c?fmtDate(c.at):'—')+'</b><br><span class="src">date</span></span></div>'+
    '<p class="src" style="margin-top:12px">'+(T.acad?'Programme following IRCAM, La nouvelle grammaire de l’amazighe (2008)':'Course content based on the Peace Corps Morocco Tashlheet Textbook (2011)')+'</p></div>';}
 function lCerts(){
@@ -527,7 +527,7 @@ function lVerbs(){
 }
 function lKeyboard(){
   return '<div class="ph"><div class="t"><h1>Tifinagh keyboard</h1></div></div>'+
-   '<div class="card stack"><label for="kbout">Write in Tifinagh</label><textarea class="field tifout" id="kbout" placeholder="ⵜⴰⵎⴰⵣⵉⵖⵜ" spellcheck="false"></textarea>'+kbHTML('kbout')+'<div class="row"><button class="btn btn-primary" data-act="kbcopy">Copy text</button><button class="btn" data-act="kbclear">Clear</button></div></div>'+
+   '<div class="card stack"><label for="kbout">Write in Tifinagh</label><textarea class="field tifout" id="kbout" placeholder="ⵜⴰⵎⴰⵣⵉⵖⵜ" spellcheck="false" inputmode="none" autocomplete="off" autocapitalize="off"></textarea>'+kbHTML('kbout')+'<div class="row"><button class="btn btn-primary" data-act="kbcopy">Copy text</button><button class="btn" data-act="kbclear">Clear</button><button class="btn" data-act="kbsys">Phone keyboard</button></div></div>'+
    '<div class="card stack"><label for="kblat">Or type IRCAM Latin and read it in Tifinagh</label><input class="field" id="kblat" placeholder="tamaziɣt" autocomplete="off" spellcheck="false"><div class="tifout" id="kbconv" aria-live="polite"></div><p class="src">Use ɣ, ɛ, ḥ, ṛ, ṣ, ṭ, ḍ, ẓ and ʷ from the keyboard above if your device lacks them; c gives ⵛ and x gives ⵅ.</p></div>';
 }
 
@@ -876,9 +876,11 @@ function render(){
   var pf=$('#profform');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var n=$('#pname').value.trim();if(n){S.user.name=n;save();render();toast('Profile saved.');}});
   var tf=$('#typeform');if(tf){tf.addEventListener('submit',function(e){e.preventDefault();var v=$('#ans').value;P.state.val=v;var e0=P.ex[P.i],L=BY[P.id],w=L.vocab[e0.i];
     var ok=skel(v)!==''&&(skel(v)===skel(w[0])||(!L.letters&&skel(v)===skel(toTif(w[0]))));
-    if(ok)exOk();else exMiss(tx('The answer is “'+esc(w[0])+'”.','الجواب: «'+esc(w[0])+'».'));});var a=$('#ans');if(a&&!a.disabled)a.focus();}
+    if(ok)exOk();else exMiss(tx('The answer is “'+esc(w[0])+'”.','الجواب: «'+esc(w[0])+'».'));});var a=$('#ans');if(a&&!a.disabled&&!$('.kbwrap'))a.focus();}
   var ws=$('#wsearch');if(ws)ws.addEventListener('input',filterWords);
   ['ans','kbout'].forEach(function(id){var el=$('#'+id);if(!el)return;['click','keyup','select','input'].forEach(function(evn){el.addEventListener(evn,function(){el._caret=el.selectionStart;el._caretEnd=el.selectionEnd;});});});
+  /* The Tifinagh keys must not take focus, or the phone keyboard slides up and hides them. */
+  document.querySelectorAll('.kb button').forEach(function(bt){bt.addEventListener('pointerdown',function(ev){ev.preventDefault();});});
   var kl=$('#kblat');if(kl)kl.addEventListener('input',function(){var o=$('#kbconv');if(o)o.textContent=toTif(kl.value);});
   $$('input[data-up]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var k=inp.getAttribute('data-up');
     if(AUD[k]&&AUD[k].indexOf('blob:')===0)try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');
@@ -988,6 +990,7 @@ document.addEventListener('click',function(ev){
     else{var ch=a==='kbsp'?' ':t.getAttribute('data-ch');el.value=val.slice(0,st0)+ch+val.slice(en0);st0=en0=st0+ch.length;}
     el._caret=st0;el._caretEnd=en0;if(P&&el.id==='ans')P.state.val=el.value;}
   else if(a==='kbcopy'){var o2=$('#kbout');if(!o2)return;try{navigator.clipboard.writeText(o2.value).then(function(){toast('Copied.');},function(){o2.select();toast('Select and copy the text.');});}catch(e){o2.select();toast('Select and copy the text.');}}
+  else if(a==='kbsys'){var o4=$('#kbout');if(!o4)return;var sysOn=o4.getAttribute('inputmode')==='none';o4.setAttribute('inputmode',sysOn?'text':'none');t.classList.toggle('btn-primary',sysOn);o4.blur();if(sysOn)o4.focus();}
   else if(a==='kbclear'){var o3=$('#kbout');if(o3)o3.value='';}
   else if(a==='vpick'){var vb=VERBS.filter(function(x){return x.v===v;})[0];if(vb&&!vb.free&&!S.acad){openCheckout('acad_year');return;}S.vlab=v;render();}
   else if(a==='gopen'){S.gopen=v;render();var ge=document.getElementById('gr-'+v);if(ge)ge.scrollIntoView({behavior:'smooth',block:'start'});}

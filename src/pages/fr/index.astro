@@ -9,7 +9,7 @@ const faq = [
   ['Faut-il connaître l’arabe ?', 'Non. Les leçons sont expliquées en français : aucune connaissance de l’arabe n’est nécessaire.'],
   ['Sur quoi reposent les leçons ?', 'Les leçons suivent le manuel Tashlheet Textbook du Peace Corps Maroc (2011).'],
 ];
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Tachelhit parlé pour le voyage et la vie quotidienne.', provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'] };
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Cours de tachelhit parlé', description: 'Tachelhit parlé pour le voyage et la vie quotidienne.', provider: { '@type': 'Organization', name: 'Azul Amazigh', url: SITE_URL }, inLanguage: ['en', 'ar'] };
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const tools = [
   ['/tools/alphabet/', 'Alphabet tifinagh', 'Les 33 lettres avec leurs sons latins.', 'letters'],
@@ -18,7 +18,7 @@ const tools = [
   ['/dictionary/', 'Dictionnaire amazigh', 'Plus de 17 000 mots en tifinagh, avec le français, l’arabe et l’anglais.', 'search'],
 ];
 ---
-<Base alts={altsFor('/')} title="Apprendre le tachelhit en ligne | Tachelhit 30"
+<Base alts={altsFor('/')} title="Apprendre le tachelhit en ligne | Azul Amazigh"
   description="Cours de tachelhit parlé : leçons courtes avec audio, révision espacée, dictionnaire et outils gratuits. Gratuit." jsonld={[course, faqLd]}>
   <div class="pagehead">
     <h1>Parlez le tachelhit. Lisez le tifinagh.</h1>

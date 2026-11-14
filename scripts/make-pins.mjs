@@ -33,7 +33,7 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 for (const [id, latin, en] of cards) {
   const diamonds = Array.from({ length: 14 }, (_, i) => `<i style="background:${i % 2 ? '#E8B33A' : '#3338B0'}"></i>`).join('');
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style><body>
-  <div class="top"><span class="logo">ⵣ</span>Tachelhit 30</div>
+  <div class="top"><span class="logo">ⵣ</span>Azul Amazigh</div>
   <img class="img" src="data:image/svg+xml;base64,${readFileSync(process.cwd() + '/public/illus/' + id + '.svg').toString('base64')}">
   <div class="bd"><span class="eye">Say it in Tashelhit</span><div class="ph">${latin}</div><div class="mean">${en}</div></div>
   <div class="foot">Learn Tashelhit free<small>azulamazigh.com</small></div><div class="dm">${diamonds}</div></body>`;

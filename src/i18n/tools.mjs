@@ -3,7 +3,7 @@ export const TOOLS = {
   en: {
     crumbTools: 'Free tools',
     index: {
-      title: 'Free Amazigh and Tifinagh tools | Tachelhit 30',
+      title: 'Free Amazigh and Tifinagh tools | Azul Amazigh',
       desc: 'Free tools for Amazigh and Tifinagh: the alphabet with Latin and Arabic equivalents, an on-screen Tifinagh keyboard and a Latin to Tifinagh converter. No login.',
       h1: 'Free tools', lead: 'Free, with no sign-in. Made for learners of Amazigh and for anyone who needs to write Tifinagh.',
       free: 'Free', soon: 'Coming soon', open: 'Open',
@@ -18,7 +18,7 @@ export const TOOLS = {
       },
     },
     alphabet: {
-      title: 'Tifinagh alphabet (IRCAM): 33 letters with Latin and Arabic | Tachelhit 30',
+      title: 'Tifinagh alphabet (IRCAM): 33 letters | Azul Amazigh',
       desc: 'The full Tifinagh alphabet used for Standard Amazigh: 33 letters with Latin transcription, Arabic equivalents, sound hints and a printable chart. Free.',
       crumb: 'Tifinagh alphabet', ld: 'Tifinagh alphabet (IRCAM): 33 letters',
       h1: 'Tifinagh alphabet: the 33 letters of Tifinagh-IRCAM',
@@ -39,10 +39,10 @@ export const TOOLS = {
       ],
     },
     keyboard: {
-      title: 'Tifinagh keyboard online: type Tifinagh and copy | Tachelhit 30',
+      title: 'Tifinagh keyboard online | Azul Amazigh',
       desc: 'Free online Tifinagh keyboard. Click the letters of the Tifinagh-IRCAM alphabet to type, then copy the text. Works on phone and computer, no install.',
       crumb: 'Tifinagh keyboard', ld: 'Tifinagh keyboard', h1: 'Tifinagh keyboard', lead: 'Type Tifinagh by clicking the letters. Copy your text when you are done.',
-      label: 'Your text', aria: 'Tifinagh text', copy: 'Copy', space: 'Space', del: 'Delete', clear: 'Clear', kbAria: 'Tifinagh letters', letter: 'Letter ',
+      label: 'Your text', aria: 'Tifinagh text', copy: 'Copy', space: 'Space', del: 'Delete', sys: 'Phone keyboard', clear: 'Clear', kbAria: 'Tifinagh letters', letter: 'Letter ',
       note: ['The keyboard has the 33 letters of Tifinagh-IRCAM. ', 'See the alphabet with Latin and Arabic equivalents', ', or ', 'convert Latin text to Tifinagh', '.'],
       faqH: 'Questions', msg: { none: 'Nothing to copy yet', ok: 'Copied', ctrl: 'Press Ctrl+C to copy' },
       faq: [
@@ -52,7 +52,7 @@ export const TOOLS = {
       ],
     },
     converter: {
-      title: 'Latin to Tifinagh converter (IRCAM) | Tachelhit 30',
+      title: 'Latin to Tifinagh converter (IRCAM) | Azul Amazigh',
       desc: 'Free Latin to Tifinagh converter. Type Amazigh in Latin letters and copy it in Tifinagh-IRCAM. It converts the script only; it does not translate.',
       crumb: 'Latin to Tifinagh', ld: 'Latin to Tifinagh converter', h1: 'Latin to Tifinagh converter', lead: 'Type Amazigh in Latin letters, get it in Tifinagh. Script conversion only.',
       warn: ['This tool does not translate.', ' It changes letters into Tifinagh letters and nothing more. Check the result with a native speaker before you print it, publish it or tattoo it.'],
@@ -71,8 +71,8 @@ export const TOOLS = {
   fr: {
     crumbTools: 'Outils gratuits',
     index: {
-      title: 'Outils gratuits amazigh et tifinagh | Tachelhit 30',
-      desc: 'Outils gratuits pour l’amazigh et le tifinagh : l’alphabet avec équivalents latins et arabes, un clavier tifinagh à l’écran et un convertisseur latin vers tifinagh. Sans inscription.',
+      title: 'Outils gratuits amazigh et tifinagh | Azul Amazigh',
+      desc: 'Outils gratuits tifinagh : alphabet avec équivalents latins et arabes, clavier à l’écran et convertisseur latin vers tifinagh. Sans inscription.',
       h1: 'Outils gratuits', lead: 'Gratuits, sans inscription. Conçus pour ceux qui apprennent l’amazigh et pour toute personne qui doit écrire en tifinagh.',
       free: 'Gratuit', soon: 'Bientôt', open: 'Ouvrir',
       items: {
@@ -86,7 +86,7 @@ export const TOOLS = {
       },
     },
     alphabet: {
-      title: 'Alphabet tifinagh (IRCAM) : 33 lettres avec transcription latine et arabe | Tachelhit 30',
+      title: 'Alphabet tifinagh (IRCAM) : 33 lettres | Azul Amazigh',
       desc: 'L’alphabet tifinagh de l’amazighe standard : 33 lettres avec transcription latine, équivalents arabes, repères de prononciation et tableau imprimable. Gratuit.',
       crumb: 'Alphabet tifinagh', ld: 'Alphabet tifinagh (IRCAM) : 33 lettres',
       h1: 'Alphabet tifinagh : les 33 lettres du tifinagh-IRCAM',
@@ -107,10 +107,10 @@ export const TOOLS = {
       ],
     },
     keyboard: {
-      title: 'Clavier tifinagh en ligne : écrire en tifinagh et copier | Tachelhit 30',
-      desc: 'Clavier tifinagh en ligne gratuit. Cliquez sur les lettres de l’alphabet tifinagh-IRCAM pour écrire, puis copiez le texte. Fonctionne sur téléphone et ordinateur, sans installation.',
+      title: 'Clavier tifinagh en ligne | Azul Amazigh',
+      desc: 'Clavier tifinagh gratuit : touchez les lettres de l’alphabet tifinagh-IRCAM et copiez le texte. Fonctionne sur téléphone et ordinateur.',
       crumb: 'Clavier tifinagh', ld: 'Clavier tifinagh', h1: 'Clavier tifinagh', lead: 'Écrivez en tifinagh en cliquant sur les lettres. Copiez votre texte quand vous avez terminé.',
-      label: 'Votre texte', aria: 'Texte en tifinagh', copy: 'Copier', space: 'Espace', del: 'Effacer', clear: 'Tout effacer', kbAria: 'Lettres tifinagh', letter: 'Lettre ',
+      label: 'Votre texte', aria: 'Texte en tifinagh', copy: 'Copier', space: 'Espace', del: 'Effacer', sys: 'Clavier du téléphone', clear: 'Tout effacer', kbAria: 'Lettres tifinagh', letter: 'Lettre ',
       note: ['Le clavier contient les 33 lettres du tifinagh-IRCAM. ', 'Voir l’alphabet avec équivalents latins et arabes', ', ou ', 'convertir du texte latin en tifinagh', '.'],
       faqH: 'Questions', msg: { none: 'Rien à copier pour l’instant', ok: 'Copié', ctrl: 'Appuyez sur Ctrl+C pour copier' },
       faq: [
@@ -120,8 +120,8 @@ export const TOOLS = {
       ],
     },
     converter: {
-      title: 'Convertisseur latin vers tifinagh (IRCAM) | Tachelhit 30',
-      desc: 'Convertisseur gratuit latin vers tifinagh. Écrivez l’amazigh en lettres latines et copiez-le en tifinagh-IRCAM. Il convertit seulement l’écriture ; il ne traduit pas.',
+      title: 'Convertisseur latin vers tifinagh (IRCAM) | Azul Amazigh',
+      desc: 'Convertisseur gratuit latin vers tifinagh-IRCAM : écrivez l’amazigh en lettres latines et copiez-le en tifinagh. Il ne traduit pas.',
       crumb: 'Latin vers tifinagh', ld: 'Convertisseur latin vers tifinagh', h1: 'Convertisseur latin vers tifinagh', lead: 'Écrivez l’amazigh en lettres latines, obtenez-le en tifinagh. Conversion d’écriture uniquement.',
       warn: ['Cet outil ne traduit pas.', ' Il transforme des lettres en lettres tifinagh, rien de plus. Faites vérifier le résultat par un locuteur natif avant de l’imprimer, de le publier ou de vous le faire tatouer.'],
       inLabel: 'Texte latin (transcription IRCAM)', inPh: 'azul, tanmmirt, amazigh', outLabel: 'Tifinagh', copy: 'Copier le tifinagh', clear: 'Effacer', hy: 'Supprimer les traits d’union et apostrophes', ex: 'Exemples :',
@@ -139,8 +139,8 @@ export const TOOLS = {
   es: {
     crumbTools: 'Herramientas gratuitas',
     index: {
-      title: 'Herramientas gratuitas de amazigh y tifinagh | Tachelhit 30',
-      desc: 'Herramientas gratuitas de amazigh y tifinagh: el alfabeto con equivalentes latinos y árabes, un teclado tifinagh en pantalla y un conversor del latín al tifinagh. Sin registro.',
+      title: 'Herramientas gratuitas de amazigh y tifinagh | Azul Amazigh',
+      desc: 'Herramientas gratuitas de tifinagh: alfabeto con equivalentes latinos y árabes, teclado en pantalla y conversor del latín al tifinagh. Sin registro.',
       h1: 'Herramientas gratuitas', lead: 'Gratuitas y sin registro. Pensadas para quienes aprenden amazigh y para cualquiera que necesite escribir en tifinagh.',
       free: 'Gratis', soon: 'Próximamente', open: 'Abrir',
       items: {
@@ -154,7 +154,7 @@ export const TOOLS = {
       },
     },
     alphabet: {
-      title: 'Alfabeto tifinagh (IRCAM): 33 letras con transcripción latina y árabe | Tachelhit 30',
+      title: 'Alfabeto tifinagh (IRCAM): 33 letras | Azul Amazigh',
       desc: 'El alfabeto tifinagh del amazigh estándar: 33 letras con transcripción latina, equivalentes árabes, pistas de pronunciación y una tabla imprimible. Gratis.',
       crumb: 'Alfabeto tifinagh', ld: 'Alfabeto tifinagh (IRCAM): 33 letras',
       h1: 'Alfabeto tifinagh: las 33 letras del tifinagh-IRCAM',
@@ -175,10 +175,10 @@ export const TOOLS = {
       ],
     },
     keyboard: {
-      title: 'Teclado tifinagh en línea: escribe en tifinagh y copia | Tachelhit 30',
-      desc: 'Teclado tifinagh en línea gratuito. Haz clic en las letras del alfabeto tifinagh-IRCAM para escribir y luego copia el texto. Funciona en el móvil y en el ordenador, sin instalar nada.',
+      title: 'Teclado tifinagh en línea | Azul Amazigh',
+      desc: 'Teclado tifinagh gratuito: toca las letras del alfabeto tifinagh-IRCAM y copia el texto. Funciona en móvil y ordenador, sin instalar nada.',
       crumb: 'Teclado tifinagh', ld: 'Teclado tifinagh', h1: 'Teclado tifinagh', lead: 'Escribe en tifinagh haciendo clic en las letras. Copia tu texto cuando hayas terminado.',
-      label: 'Tu texto', aria: 'Texto en tifinagh', copy: 'Copiar', space: 'Espacio', del: 'Borrar', clear: 'Borrar todo', kbAria: 'Letras tifinagh', letter: 'Letra ',
+      label: 'Tu texto', aria: 'Texto en tifinagh', copy: 'Copiar', space: 'Espacio', del: 'Borrar', sys: 'Teclado del teléfono', clear: 'Borrar todo', kbAria: 'Letras tifinagh', letter: 'Letra ',
       note: ['El teclado contiene las 33 letras del tifinagh-IRCAM. ', 'Ver el alfabeto con equivalentes latinos y árabes', ', o ', 'convertir texto latino a tifinagh', '.'],
       faqH: 'Preguntas', msg: { none: 'Todavía no hay nada que copiar', ok: 'Copiado', ctrl: 'Pulsa Ctrl+C para copiar' },
       faq: [
@@ -188,7 +188,7 @@ export const TOOLS = {
       ],
     },
     converter: {
-      title: 'Conversor del latín al tifinagh (IRCAM) | Tachelhit 30',
+      title: 'Conversor del latín al tifinagh (IRCAM) | Azul Amazigh',
       desc: 'Conversor gratuito del latín al tifinagh. Escribe el amazigh en letras latinas y cópialo en tifinagh-IRCAM. Solo convierte la escritura; no traduce.',
       crumb: 'Del latín al tifinagh', ld: 'Conversor del latín al tifinagh', h1: 'Conversor del latín al tifinagh', lead: 'Escribe el amazigh en letras latinas y obtenlo en tifinagh. Solo conversión de escritura.',
       warn: ['Esta herramienta no traduce.', ' Transforma letras en letras tifinagh, nada más. Pide a un hablante nativo que revise el resultado antes de imprimirlo, publicarlo o tatuártelo.'],
@@ -207,7 +207,7 @@ export const TOOLS = {
   ar: {
     crumbTools: 'أدوات مجانية',
     index: {
-      title: 'أدوات مجانية للأمازيغية وتيفيناغ | Tachelhit 30',
+      title: 'أدوات مجانية للأمازيغية وتيفيناغ | Azul Amazigh',
       desc: 'أدوات مجانية للأمازيغية وتيفيناغ: الأبجدية بمقابلاتها اللاتينية والعربية، ولوحة مفاتيح تيفيناغ على الشاشة، ومحوّل من اللاتينية إلى تيفيناغ. دون تسجيل.',
       h1: 'أدوات مجانية', lead: 'مجانية ودون تسجيل. صُنعت لمن يتعلّم الأمازيغية ولكل من يحتاج إلى الكتابة بحرف تيفيناغ.',
       free: 'مجاني', soon: 'قريبًا', open: 'افتح',
@@ -222,7 +222,7 @@ export const TOOLS = {
       },
     },
     alphabet: {
-      title: 'أبجدية تيفيناغ (إركام): 33 حرفًا بالحروف اللاتينية والعربية | Tachelhit 30',
+      title: 'أبجدية تيفيناغ (إركام): 33 حرفًا | Azul Amazigh',
       desc: 'أبجدية تيفيناغ الكاملة المستعملة في الأمازيغية المعيارية: 33 حرفًا مع النقل اللاتيني والمقابلات العربية وتوجيهات النطق وجدول قابل للطباعة. مجانًا.',
       crumb: 'أبجدية تيفيناغ', ld: 'أبجدية تيفيناغ (إركام): 33 حرفًا',
       h1: 'أبجدية تيفيناغ: الحروف الـ33 في تيفيناغ-إركام',
@@ -243,10 +243,10 @@ export const TOOLS = {
       ],
     },
     keyboard: {
-      title: 'لوحة مفاتيح تيفيناغ على الإنترنت: اكتب وانسخ | Tachelhit 30',
+      title: 'لوحة مفاتيح تيفيناغ على الإنترنت: اكتب وانسخ | Azul Amazigh',
       desc: 'لوحة مفاتيح تيفيناغ مجانية على الإنترنت. انقر على حروف أبجدية تيفيناغ-إركام لتكتب ثم انسخ النص. تعمل على الهاتف والحاسوب دون تثبيت.',
       crumb: 'لوحة مفاتيح تيفيناغ', ld: 'لوحة مفاتيح تيفيناغ', h1: 'لوحة مفاتيح تيفيناغ', lead: 'اكتب بحرف تيفيناغ بالنقر على الحروف. وانسخ نصك عند الانتهاء.',
-      label: 'نصك', aria: 'نص بحرف تيفيناغ', copy: 'انسخ', space: 'مسافة', del: 'حذف', clear: 'مسح', kbAria: 'حروف تيفيناغ', letter: 'حرف ',
+      label: 'نصك', aria: 'نص بحرف تيفيناغ', copy: 'انسخ', space: 'مسافة', del: 'حذف', sys: 'كيبورد الهاتف', clear: 'مسح', kbAria: 'حروف تيفيناغ', letter: 'حرف ',
       note: ['تضم اللوحة الحروف الـ33 في تيفيناغ-إركام. ', 'اطّلع على الأبجدية بمقابلاتها اللاتينية والعربية', '، أو ', 'حوّل نصًا لاتينيًا إلى تيفيناغ', '.'],
       faqH: 'أسئلة', msg: { none: 'لا شيء لنسخه بعد', ok: 'تم النسخ', ctrl: 'اضغط Ctrl+C للنسخ' },
       faq: [
@@ -256,7 +256,7 @@ export const TOOLS = {
       ],
     },
     converter: {
-      title: 'محوّل من اللاتينية إلى تيفيناغ (إركام) | Tachelhit 30',
+      title: 'محوّل من اللاتينية إلى تيفيناغ (إركام) | Azul Amazigh',
       desc: 'محوّل مجاني من اللاتينية إلى تيفيناغ. اكتب الأمازيغية بالحروف اللاتينية وانسخها بتيفيناغ-إركام. يحوّل الخط فقط ولا يترجم.',
       crumb: 'من اللاتينية إلى تيفيناغ', ld: 'محوّل من اللاتينية إلى تيفيناغ', h1: 'محوّل من اللاتينية إلى تيفيناغ', lead: 'اكتب الأمازيغية بالحروف اللاتينية واحصل عليها بتيفيناغ. تحويل للخط فقط.',
       warn: ['هذه الأداة لا تترجم.', ' إنها تبدّل الحروف بحروف تيفيناغ ولا شيء غير ذلك. اعرض النتيجة على متحدث أصلي قبل أن تطبعها أو تنشرها أو تجعلها وشمًا.'],

@@ -39,6 +39,16 @@ const meaningBox = (lang, k, text) => {
   return `<div class="mbox"${ar}><small>${LABEL[k]}</small><b>${esc(list[0])}</b>${list.length > 1 ? `<span class="alts">${list.slice(1).map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</div>`;
 };
 
+// Meta descriptions stay under about 160 characters and end on a whole sentence, so search results and AI answers never quote half a clause.
+const brief = (d, max = 158) => {
+  d = String(d || '').replace(/\s+/g, ' ').trim();
+  if (d.length <= max) return d;
+  const sentences = d.match(/[^.!?؟]+[.!?؟]+(?:\s|$)/g) || [];
+  let out = '';
+  for (const x of sentences) { if ((out + x).trim().length > max) break; out += x; }
+  return (out.trim() || d.slice(0, max - 1).replace(/\s+\S*$/, '') + '…');
+};
+
 export async function wordPage(ctx, lang) {
   const { params, request, env, next } = ctx;
   const slug = String(params.slug || '').toLowerCase();
@@ -69,13 +79,13 @@ export async function wordPage(ctx, lang) {
     const pos = T.pos[e.pos] !== undefined ? T.pos[e.pos] : e.pos;
     const ord = meaningOrder(lang);
     const parts = ord.map(k => first(e[k])).filter(Boolean).join(' · ');
-    const title = T.wTitle(e, parts), desc = T.wDesc(e).slice(0, 300);
+    const title = T.wTitle(e, parts), desc = brief(T.wDesc(e));
     const trail = [];
     if (lk) trail.push({ name: T.letter(letterLabel(lk)), path: letterPath(lang, lk) });
     trail.push({ name: e.latin, path: wordPath(lang, slug) });
     const bc = crumbs(origin, trail, lang);
     const term = jsonLd({
-      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh',
+      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh', dateModified: row.updated_at ? new Date(row.updated_at).toISOString() : undefined, isPartOf: { '@type': 'WebSite', '@id': origin + '/#website' },
       description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar, e.es && 'Español: ' + e.es].filter(Boolean).join(' | '),
       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
     });
@@ -84,12 +94,13 @@ export async function wordPage(ctx, lang) {
 <p class="eyebrow muted">${esc(T.std)}${pos ? ' · ' + esc(pos) : ''}${th ? ` · <a href="${themePath(lang, th.key)}">${esc(tn)}</a>` : ''}</p>
 <h1 class="tif" lang="zgh" style="font-size:clamp(2.6rem,9vw,4.4rem)">${esc(e.tif)}</h1>
 <p class="lead" style="margin-top:6px">${esc(e.latin)}</p>
+<p class="sum">${esc(desc)}</p>
 <section class="card meanings"><div class="langs">${ord.map(k => meaningBox(lang, k, e[k])).join('')}</div></section>
 ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
-<div class="grid secs">
+${(e.etymology || e.forms) ? `<div class="grid secs">
 ${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : empty(T, T.origin, T.originAsk)}
 ${e.forms ? `<section class="card sec"><h3>${esc(T.forms)}</h3><p>${esc(e.forms)}</p></section>` : empty(T, T.forms, T.formsAsk)}
-</div>
+</div>` : `<p class="sub muted">${esc(T.origin)} · ${esc(T.forms)}: ${esc(T.notYet)} <a href="#report" data-open-report="${esc(T.originAsk)}">${esc(T.suggest(T.originAsk))}</a> · <a href="#report" data-open-report="${esc(T.formsAsk)}">${esc(T.suggest(T.formsAsk))}</a></p>`}
 <h2>${esc(T.examples)}</h2>
 ${exHtml ? `<div class="grid">${exHtml}</div>` : `<div class="card sec empty"><p class="muted">${esc(T.noExample)} <a href="#report" data-open-report="${esc(T.sugAn)}">${esc(T.suggestExample)}</a></p></div>`}
 ${block(T.near, [...prev, ...nextW], lang, 'near')}

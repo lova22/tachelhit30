@@ -8,11 +8,11 @@ const rows = TRACKS.filter(t => SHOW_ACADEMY || !t.acad).map(t => {
   return { id: t.id, name: t.acad ? t.short || t.name : t.name, level: t.level, blurb: t.blurb, n: ls.length, free: ls.filter(l => l.free).length, acad: !!t.acad };
 });
 const spoken = rows.filter(r => !r.acad), academy = rows.filter(r => r.acad && r.id !== 'sd'), bridge = rows.filter(r => r.id === 'sd');
-const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Tachelhit 30', description: 'Spoken Tashelhit for travel and daily life.',
-  provider: { '@type': 'Organization', name: 'Tachelhit 30', url: SITE_URL }, inLanguage: ['en', 'ar'],
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: 'Spoken Tashelhit course', description: 'Spoken Tashelhit for travel and daily life.',
+  provider: { '@type': 'Organization', name: 'Azul Amazigh', url: SITE_URL }, inLanguage: ['en', 'ar'],
   hasCourseInstance: rows.map(r => ({ '@type': 'CourseInstance', name: r.name, courseMode: 'online' })) };
 ---
-<Base title="Learn Tashelhit: courses | Tachelhit 30"
+<Base title="Learn Tashelhit: courses | Azul Amazigh"
   description="Spoken Tashelhit from Tourist Express to Advanced. Short lessons with audio and review cards. Free to learn."
   breadcrumbs={[{ name: 'Courses', path: '/learn/' }]} jsonld={[course]}>
   <div class="pagehead"><h1>Courses</h1>
