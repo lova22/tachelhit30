@@ -1,6 +1,6 @@
 // The three server-rendered dictionary page types (word, letter, theme), each in English, French or Arabic.
 // The route files under functions/dictionary, functions/fr/dictionnaire and functions/ar/qamus only call these.
-import { esc, publicRow } from './dict.js';
+import { esc, publicRow, fold, arNorm } from './dict.js';
 import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
 import { DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
 
@@ -15,18 +15,29 @@ function chips(list, lang) {
 const block = (title, list, lang, cls = '') => (list && list.length ? `<section class="rel ${cls}"><h2>${esc(title)}</h2><ul class="chips">${chips(list, lang)}</ul></section>` : '');
 const empty = (T, title, what) => `<section class="card sec empty"><h3>${esc(title)}</h3><p class="muted">${esc(T.notYet)} <a href="#report" data-open-report="${esc(what)}">${esc(T.suggest(what))}</a></p></section>`;
 
-// One numbered row per meaning, only when English, French and Arabic split into the same number of parts (a safe sign that
-// the parts line up). Otherwise the meaning stays as one row, exactly as written.
-const cut = v => String(v || '').split(/[;؛]/).map(x => x.trim()).filter(Boolean);
-export function senses(e) {
-  const a = cut(e.en), b = cut(e.fr), c = cut(e.ar);
-  const n = a.length;
-  if (n > 1 && n <= 8 && b.length === n && c.length === n) return a.map((_, i) => ({ en: a[i], fr: b[i], ar: c[i] }));
-  return [{ en: e.en, fr: e.fr, ar: e.ar }];
+// The meaning fields come from imported dictionaries and carry numbering, brackets, articles and plurals ("pupil / pupils; 1) student 2) apprentice").
+// tidy() turns one such text into a short list of clean, distinct meanings: no numbers, no brackets, no articles, no plural twins.
+const strip = (lang, t) => (lang === 'ar' ? t.replace(/^ال/, '') : lang === 'fr' ? t.replace(/^(l['’]|(?:les|le|la|un|une|des)\s+)/i, '') : t.replace(/^(the|a|an)\s+/i, ''));
+export function tidy(text, lang, max = 6) {
+  const raw = String(text || '').replace(/\([^)]*\)?/g, ' ').replace(/\[[^\]]*\]?/g, ' ').replace(/\d+\s*[).]\s*/g, ';').split(/[;؛,،\/|\n]/);
+  const seen = new Map();
+  for (let t of raw) {
+    t = t.replace(/\s+/g, ' ').trim();
+    t = strip(lang, t).trim();
+    if (!t) continue;
+    const key = lang === 'ar' ? arNorm(t).replace(/[ً-ٰٟ]/g, '') : fold(t);
+    if (key && !seen.has(key)) seen.set(key, t);
+  }
+  const keys = [...seen.keys()];
+  const plural = k => keys.some(o => o !== k && (k === o + 's' || k === o + 'x' || k === o + 'es'));
+  return keys.filter(k => !(lang !== 'ar' && plural(k))).map(k => seen.get(k)).slice(0, max);
 }
-const sensesHtml = (list, ord) => `<div class="means">${list.map((m, i) => `<div class="mean">${list.length > 1 ? `<span class="n">${i + 1}</span>` : ''}<div class="langs">${ord.map(k => m[k] ? (k === 'ar'
-  ? `<div><small>${LABEL.ar}</small><b dir="rtl" lang="ar" class="ar-v">${esc(m.ar)}</b></div>`
-  : `<div><small>${LABEL[k]}</small><b>${esc(m[k])}</b></div>`) : '').join('')}</div></div>`).join('')}</div>`;
+const meaningBox = (lang, k, text) => {
+  const list = tidy(text, k);
+  if (!list.length) return '';
+  const ar = k === 'ar' ? ' dir="rtl" lang="ar"' : '';
+  return `<div class="mbox"${ar}><small>${LABEL[k]}</small><b>${esc(list[0])}</b>${list.length > 1 ? `<span class="alts">${list.slice(1).map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</div>`;
+};
 
 export async function wordPage(ctx, lang) {
   const { params, request, env, next } = ctx;
@@ -73,7 +84,7 @@ export async function wordPage(ctx, lang) {
 <p class="eyebrow muted">${esc(T.std)}${pos ? ' · ' + esc(pos) : ''}${th ? ` · <a href="${themePath(lang, th.key)}">${esc(tn)}</a>` : ''}</p>
 <h1 class="tif" lang="zgh" style="font-size:clamp(2.6rem,9vw,4.4rem)">${esc(e.tif)}</h1>
 <p class="lead" style="margin-top:6px">${esc(e.latin)}</p>
-<section class="card meanings">${sensesHtml(senses(e), ord)}</section>
+<section class="card meanings"><div class="langs">${ord.map(k => meaningBox(lang, k, e[k])).join('')}</div></section>
 ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
 <div class="grid secs">
 ${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : empty(T, T.origin, T.originAsk)}
@@ -90,7 +101,7 @@ ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
 <p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
 </article>`;
     const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1;
-    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug)), path: wordPath(lang, slug), noindex, maxAge: 86400, lang });
+    return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
   });
 }
 
@@ -119,7 +130,7 @@ ${alphabetNav(key, lang)}
 ${pager(base, page, pages, lang)}
 <section class="rel"><h2>${esc(T.byTheme)}</h2>${themeLinks(lang)}</section>`;
     const path = page > 1 ? `${base}${page}/` : base;
-    return frame(env, request, { title: T.lTitle(L, page), desc: T.lDesc(L, total, page, pages), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key))), path, lang });
+    return frame(env, request, { title: T.lTitle(L, page), desc: T.lDesc(L, total, page, pages), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key))), path, alt: l => (page > 1 ? `${letterPath(l, key)}${page}/` : letterPath(l, key)), lang });
   });
 }
 const letterLabelOf = k => letterLabel(k);
@@ -150,6 +161,6 @@ ${pager(base, page, pages, lang)}
 <section class="rel"><h2>${esc(T.otherThemes)}</h2>${themeLinks(lang)}</section>
 <section class="rel"><h2>${esc(T.byLetter)}</h2>${alphabetNav('', lang)}</section>`;
     const path = page > 1 ? `${base}${page}/` : base;
-    return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key))), path, lang });
+    return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key))), path, alt: l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), lang });
   });
 }

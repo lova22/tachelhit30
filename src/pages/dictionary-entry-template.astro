@@ -4,7 +4,7 @@
 // not in the sitemap and sends noindex.
 import Base from '../layouts/Base.astro';
 ---
-<Base title="%%TITLE%%" description="%%DESC%%">
+<Base swAlts={{ en: '%%ALT_EN%%', fr: '%%ALT_FR%%', ar: '%%ALT_AR%%' }} title="%%TITLE%%" description="%%DESC%%">
   %%ENTRY%%
   <script is:inline src="/js/dict-community.js" defer></script>
 </Base>

@@ -3,10 +3,12 @@ import '../styles/ds.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_URL, SITE_NAME } from '../site.config.mjs';
-import { LANGS, langOf, lp } from '../i18n/index.mjs';
+import { LANGS, langOf, lp, altsFor, enPathOf } from '../i18n/index.mjs';
 import { ui } from '../i18n/ui.mjs';
-const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false, alts = {} } = Astro.props;
+const { title, description, breadcrumbs = [], jsonld = [], noindex = false, narrow = false, alts: altsProp = {}, swAlts } = Astro.props;
 const lang = Astro.props.lang || langOf(Astro.url.pathname);
+// Every page gets the language switcher: pages that do not list their translations get them from the shared page table.
+const alts = Object.keys(altsProp).length > 1 ? altsProp : altsFor(enPathOf(Astro.url.pathname));
 const t = ui(lang), L = LANGS[lang];
 const homeHref = '/';
 const path = Astro.url.pathname;
@@ -53,7 +55,7 @@ const blocks = [...jsonld, ...(crumbList ? [crumbList] : [])];
 </head>
 <body>
   <a class="skip" href="#main">{t.skip}</a>
-  <Header lang={lang} alts={alts} />
+  <Header lang={lang} alts={swAlts || alts} />
   <main id="main" class={narrow ? 'wrap narrow' : 'wrap'}>
     {breadcrumbs.length > 0 && <div class="crumbs"><a href={lp(lang, '/')}>{t.home}</a>{breadcrumbs.map((b, i) => <> / {i === breadcrumbs.length - 1 ? <span>{b.name}</span> : <a href={b.path}>{b.name}</a>}</>)}</div>}
     <slot />

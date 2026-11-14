@@ -16,7 +16,7 @@ export const SITEMAP_CHUNK = 5000;
 export const INDEXABLE_SQL = "fr != '' AND ar != '' AND en != '' AND needs_review = 0";
 
 // First meaning only, without bracketed remarks, so titles stay short and never end inside a bracket.
-export const first = (s, n = 26) => String(s || '').replace(/\([^)]*\)?/g, ' ').split(/[;؛,]/)[0].replace(/\s+/g, ' ').trim().slice(0, n);
+export const first = (s, n = 26) => (String(s || '').replace(/\([^)]*\)?/g, ' ').replace(/\d+\s*[).]\s*/g, ';').split(/[;؛,،\/]/).map(x => x.replace(/\s+/g, ' ').trim()).find(Boolean) || '').slice(0, n);
 export const jsonLd = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 
 export function crumbs(origin, trail, lang = 'en') {
@@ -52,13 +52,15 @@ export function pager(base, page, pages, lang = 'en') {
 }
 
 // Page frame: the static template page of the language supplies header, footer and styles.
-export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 86400, lang = 'en' }) {
+export async function frame(env, request, { title, desc, body, head = '', path, noindex = false, status = 200, maxAge = 86400, lang = 'en', alt = null }) {
   const origin = new URL(request.url).origin, tplPath = DL[lang].tpl;
   const tpl = await env.ASSETS.fetch(new URL(tplPath, origin));
   let html = await tpl.text();
   html = html.replace('%%ENTRY%%', () => body)
     .replaceAll('%%TITLE%%', () => esc(title)).replaceAll('%%DESC%%', () => esc(desc))
     .replaceAll(tplPath, path);
+  // The language switcher in the header points to the same page in each language (or to that language's dictionary home).
+  for (const l of ['en', 'fr', 'ar']) html = html.replaceAll(`%%ALT_${l.toUpperCase()}%%`, () => esc((alt && alt(l)) || DL[l].dict));
   if (head) html = html.replace('</head>', () => head + '</head>');
   const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}, s-maxage=${maxAge}` };
   if (noindex) h['X-Robots-Tag'] = 'noindex, follow';
