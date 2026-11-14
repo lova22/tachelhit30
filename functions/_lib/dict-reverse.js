@@ -25,7 +25,7 @@ export async function reversePage(ctx, lang) {
     const bc = crumbs(origin, [{ name: T.rLabel + ': ' + term, path }], lang);
     const list = jsonLd({ '@context': 'https://schema.org', '@type': 'ItemList', name: T.rH1(term), itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.latin, url: origin + DL[lang].dict + r.slug + '/' })) });
     const body = `${bc.html}<h1>${esc(T.rH1(term))}</h1>
-<p class="lead">${esc(T.rLead(term, rows.length))}</p>
+<p class="lead">${esc(T.rLead(term, rows.length, rows[0]))}</p>
 <div class="res">${rows.map(r => hitRow(r, lang)).join('')}</div>
 <section class="rel"><h2>${esc(T.search)}</h2><p><a class="btn btn-sm" href="${DL[lang].dict}">${esc(T.dict)}</a></p></section>`;
     return frame(env, request, { title: T.rTitle(term, latins), desc: T.rDesc(term, rows.length, latins).slice(0, 300), body, head: bc.ld + list, path, lang });
