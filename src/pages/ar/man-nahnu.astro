@@ -1,9 +1,10 @@
 ---
-import { SHOW_ACADEMY } from '../../site.config.mjs';
+import { SHOW_ACADEMY, SITE_URL } from '../../site.config.mjs';
 import Base from '../../layouts/Base.astro';
 import { altsFor } from '../../i18n/index.mjs';
+const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/ar/man-nahnu/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
 ---
-<Base alts={altsFor('/about/')} title="من نحن | Azul Amazigh" description="ما الذي تعلّمه Azul Amazigh، وأي صيغة من اللغة يغطيها كل مسار، ومصادر الدروس.">
+<Base jsonld={[editor]} alts={altsFor('/about/')} title="من نحن | Azul Amazigh" description="ما الذي تعلّمه Azul Amazigh، وأي صيغة من اللغة يغطيها كل مسار، ومصادر الدروس.">
   <div class="pagehead"><h1>عن Azul Amazigh</h1></div>
   <div class="prose">
   <p class="lead">Azul Amazigh دورة عبر الإنترنت لمن يريد أن يتكلم تشلحيت. دروسها قصيرة بالصوت والتمارين والمراجعة المتباعدة لتبقى العبارات الجديدة في الذاكرة.</p>
@@ -19,6 +20,20 @@ import { altsFor } from '../../i18n/index.mjs';
     {SHOW_ACADEMY && <li>المعهد الملكي للثقافة الأمازيغية (إركام)، <em>النحو الجديد للأمازيغية</em> (2008): تحيل فصول الأكاديمية إلى هذا النحو برقم الصفحة.</li>}
   </ul>
   <p>Azul Amazigh مشروع مستقل، لا يتبع هيئة السلام الأمريكية ولا إركام ولا ترعاه أي منهما. وتبقى مؤلفاتهما ملكًا لأصحابها وناشريها.</p>
+
+  <h2 id="editor">عن المحرّر</h2>
+  <p>يكتب موقع Azul Amazigh ويحرّره <strong>رشيد العوّاد</strong>، طالب دكتوراه في الإعلام والذكاء الاصطناعي والهجرة. يدير الموقع ويحرّر كل مدخل ويردّ على التصحيحات التي يرسلها القرّاء.</p>
+  <p>تتبع الأمازيغية مراجع المعهد الملكي للثقافة الأمازيغية (إركام) ومعاييره: خط تيفيناغ-إركام وقواعد إملائه. أما المعاني بالإنجليزية والفرنسية والعربية والإسبانية فيحرّرها المحرّر ويراجعها.</p>
+
+  <h2 id="editorial">كيف يُصنع القاموس ويُدقَّق</h2>
+  <p>يضم القاموس أكثر من 17000 كلمة أمازيغية بخط تيفيناغ-إركام والحروف اللاتينية، لكل كلمة معانيها بالإنجليزية والفرنسية والعربية والإسبانية. تُجمع المداخل من قوائم كلمات ومعاجم أمازيغية منشورة وتُوحَّد في نظام إملائي واحد.</p>
+  <ul>
+    <li><strong>علامة المراجعة.</strong> المدخل الناقص لغةً أو المنتظر للتدقيق يبقى خارج محركات البحث حتى يكتمل.</li>
+    <li><strong>التصحيحات.</strong> في كل صفحة كلمة خانة «أبلغ عن مشكلة». يقرأ البلاغات شخص، ويظهر في المدخل المصحَّح تاريخه الجديد.</li>
+    <li><strong>اللهجة.</strong> تعلّم الدورة تشلحيت كما يُنطق في جنوب المغرب؛ ويكتب القاموس الكلمات بالإملاء المعياري تيفيناغ-إركام، فقد تختلف صيغة تسمعها محليًا.</li>
+    <li><strong>لا محتوى مختلَقًا.</strong> لا نضيف جمل أمثلة ولا أصولًا ولا صيغًا لا نستطيع توثيقها. وحين يكون قسم فارغًا تقول الصفحة ذلك.</li>
+  </ul>
+  <p>للاستشهاد بكلمة، استعمل عنوان صفحتها واسم «قاموس Azul Amazigh» مع تاريخ الاطلاع.</p>
 
   <h2>اتصل بنا</h2>
   <p>للأسئلة والتصحيحات والملاحظات: <a href="/ar/ittisal/">اتصل بنا</a>.</p>

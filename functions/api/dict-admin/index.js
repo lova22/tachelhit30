@@ -7,9 +7,9 @@
 //   GET  ...&review=1 -> only entries flagged for review (imported entries with a problem)
 //   POST { action:'reviewed', ids:[...] } -> clears the review flag
 import { requireAdminWrite, viewer } from '../../_lib/content-access.js';
-import { cleanEntry, missing, missingMin, searchText, patterns, slugOf, skel, parseExamples } from '../../_lib/dict.js';
+import { cleanEntry, missing, missingMin, searchText, patterns, slugOf, skel, parseExamples, parseDialects } from '../../_lib/dict.js';
 const like = s => s.replace(/[\\%_]/g, c => '\\' + c);
-const full = r => ({ ...r, examples: parseExamples(r.examples), missing: missing(r) });
+const full = r => ({ ...r, examples: parseExamples(r.examples), dialects: parseDialects(r.dialects), missing: missing(r) });
 
 async function uniqueSlug(env, base, selfId) {
   let slug = base, n = 1;
@@ -60,13 +60,13 @@ export async function onRequestPost({ request, env }) {
       let status = old.status;
       if (status === 'published' && missingMin(e).length) status = 'review';
       const slug = sk === old.skel_latin ? old.slug : await uniqueSlug(env, slugOf(e.latin), id);
-      await env.DB.prepare('UPDATE dictionary_entries SET slug=?1, latin=?2, tif=?3, pos=?4, fr=?5, ar=?6, en=?7, note=?8, examples=?9, skel_latin=?10, search=?11, status=?12, updated_at=?13, kind=?15, cat=?16, etymology=?17, forms=?18, needs_review=0 WHERE id=?14')
-        .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, sk, st, status, now, id, e.kind, e.cat, e.etymology, e.forms).run();
+      await env.DB.prepare('UPDATE dictionary_entries SET slug=?1, latin=?2, tif=?3, pos=?4, fr=?5, ar=?6, en=?7, note=?8, examples=?9, skel_latin=?10, search=?11, status=?12, updated_at=?13, kind=?15, cat=?16, etymology=?17, forms=?18, dialects=?19, has_audio=?20, needs_review=0 WHERE id=?14')
+        .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, sk, st, status, now, id, e.kind, e.cat, e.etymology, e.forms, JSON.stringify(e.dialects), e.has_audio).run();
       return Response.json({ entry: full(await env.DB.prepare('SELECT * FROM dictionary_entries WHERE id = ?1').bind(id).first()) });
     }
     const slug = await uniqueSlug(env, slugOf(e.latin), 0);
-    const r = await env.DB.prepare('INSERT INTO dictionary_entries (slug, latin, tif, pos, fr, ar, en, note, examples, source, skel_latin, search, status, created_at, updated_at, kind, cat, etymology, forms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,\'draft\',?13,?13,?14,?15,?16,?17)')
-      .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, e.source || 'manual', sk, st, now, e.kind, e.cat, e.etymology, e.forms).run();
+    const r = await env.DB.prepare('INSERT INTO dictionary_entries (slug, latin, tif, pos, fr, ar, en, note, examples, source, skel_latin, search, status, created_at, updated_at, kind, cat, etymology, forms, dialects, has_audio) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,\'draft\',?13,?13,?14,?15,?16,?17,?18,?19)')
+      .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, e.source || 'manual', sk, st, now, e.kind, e.cat, e.etymology, e.forms, JSON.stringify(e.dialects), e.has_audio).run();
     return Response.json({ entry: full(await env.DB.prepare('SELECT * FROM dictionary_entries WHERE id = ?1').bind(r.meta.last_row_id).first()) });
   }
 

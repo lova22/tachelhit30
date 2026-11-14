@@ -36,6 +36,9 @@ import Base from '../../layouts/Base.astro';
     .form input,.form textarea{font-size:1rem;padding:9px 12px;font-weight:400}
     .form textarea{min-height:70px}
     .wide{grid-column:1/-1}
+    .audbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .audbox small{color:var(--muted)}
+    .dialrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px}
     .exrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px}
   </style>
   <script>
@@ -94,9 +97,38 @@ import Base from '../../layouts/Base.astro';
       opts.forEach(([k, t]) => { const o = document.createElement('option'); o.value = k; o.textContent = t; if (k === v) o.selected = true; s.append(o); });
       l.append(s); return l;
     }
+    // Record / Stop / Play / Upload for one recording. getKey() returns the R2 key (d<entry id>_w, _e1, _tzm...) or '' while the entry is still unsaved.
+    function audioBox(getKey, has, onSet) {
+      const box = document.createElement('div'); box.className = 'audbox';
+      const st = document.createElement('small'); st.textContent = has ? 'Recorded' : 'No recording';
+      const mk = (t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = t; b.addEventListener('click', fn); box.append(b); return b; };
+      let mr = null, chunks = [], player = null;
+      const send = async (blob, type) => {
+        const key = getKey(); if (!key) { st.textContent = 'Save the entry first, then record.'; return; }
+        const r = await fetch('/api/audio/' + key, { method: 'PUT', headers: { 'Content-Type': type }, body: blob });
+        if (!r.ok) { st.textContent = 'Upload failed (' + r.status + '). Max 2 MB.'; return; }
+        onSet(); st.textContent = 'Recorded. Save the entry to show the speaker on the page.';
+      };
+      const rec = mk('Record', async () => {
+        if (!getKey()) { st.textContent = 'Save the entry first, then record.'; return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); chunks = []; mr = new MediaRecorder(stream);
+          mr.ondataavailable = ev => chunks.push(ev.data);
+          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); const type = (mr.mimeType || 'audio/webm').split(';')[0]; await send(new Blob(chunks, { type }), type); rec.disabled = false; stop.disabled = true; };
+          mr.start(); rec.disabled = true; stop.disabled = false; st.textContent = 'Recording…';
+        } catch (x) { st.textContent = 'Microphone not available: ' + x.message; }
+      });
+      const stop = mk('Stop', () => { if (mr && mr.state === 'recording') mr.stop(); }); stop.disabled = true;
+      mk('Play', () => { const k = getKey(); if (!k) return; if (player) player.pause(); player = new Audio('/api/audio/' + k + '?t=' + Date.now()); player.play().catch(() => { st.textContent = 'No recording yet.'; }); });
+      const file = document.createElement('input'); file.type = 'file'; file.accept = 'audio/*'; file.style.maxWidth = '210px';
+      file.addEventListener('change', async () => { const f = file.files[0]; if (f) await send(f, f.type || 'audio/mpeg'); });
+      box.append(file, st); return box;
+    }
     function exEl(x) {
       const d = document.createElement('div'); d.className = 'exrow';
       [['tif', 'Tifinagh'], ['latin', 'Latin'], ['en', 'English'], ['fr', 'French'], ['ar', 'Arabic']].forEach(([k, lab]) => { const f = field(lab, 'ex_' + k, x[k]); if (k === 'ar') f.firstElementChild.dir = 'rtl'; d.append(f); });
+      d.dataset.audio = x.audio ? '1' : '0';
+      d.append(audioBox(() => (state.editing ? 'd' + state.editing + '_e' + ([...d.parentNode.children].indexOf(d) + 1) : ''), x.audio, () => { d.dataset.audio = '1'; }));
       const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-sm'; rm.textContent = 'Remove example'; rm.addEventListener('click', () => d.remove()); d.append(rm); return d;
     }
     function edit(r) {
@@ -107,8 +139,21 @@ import Base from '../../layouts/Base.astro';
       const h = document.createElement('h3'); h.textContent = r ? 'Edit entry' : 'New entry'; card.append(h);
       const form = document.createElement('form'); form.className = 'form';
       form.append(sel('Type', 'kind', [['word', 'Word'], ['phrase', 'Phrase']], e.kind || 'word'), sel('Phrase category (phrases only)', 'cat', [['', '—']].concat(Object.entries(PHRASE_CATS).map(([k, v]) => [k, v[0]])), e.cat || ''), field('Latin (IRCAM for words; as taught for phrases)', 'latin', e.latin), field('Tifinagh-IRCAM', 'tif', e.tif, { lang: 'zgh' }), field('Part of speech (noun, verb, adjective…)', 'pos', e.pos),
-        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }), field('Origin of the word (etymology), optional', 'etymology', e.etymology, { area: true, wide: true }), field('Forms and conjugation, optional', 'forms', e.forms, { area: true, wide: true }));
-      const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples (shown publicly only when all four languages are filled)'; exWrap.append(exH);
+        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }), field('Origin of the word (etymology), optional', 'etymology', e.etymology, { area: true, wide: true }), field('Forms (one per line: label | Latin | Tifinagh. Example: Plural | ixlmad | ⵉⵅⵍⵎⴰⴷ)', 'forms', e.forms, { area: true, wide: true }));
+      let hasAudio = e.has_audio ? 1 : 0;
+      const wa = document.createElement('div'); wa.className = 'wide'; const waH = document.createElement('b'); waH.textContent = 'Pronunciation of the word (shown as a player on the page)'; wa.append(waH, audioBox(() => (state.editing ? 'd' + state.editing + '_w' : ''), hasAudio, () => { hasAudio = 1; })); form.append(wa);
+      const dmap = Object.fromEntries((e.dialects || []).map(x => [x.d, x]));
+      const dialWrap = document.createElement('div'); dialWrap.className = 'wide'; const dH = document.createElement('b'); dH.textContent = 'Other dialects (Tashelhit is the entry itself). Leave empty to show a dash.'; dialWrap.append(dH);
+      const DNAMES = [['tzm', 'Central Atlas Tamazight'], ['rif', 'Tarifit (Rif)'], ['kab', 'Kabyle (Algeria)']];
+      DNAMES.forEach(([k, name]) => {
+        const row = document.createElement('div'); row.className = 'dialrow'; row.dataset.d = k; row.dataset.audio = dmap[k] && dmap[k].audio ? '1' : '0';
+        const t = document.createElement('b'); t.textContent = name; t.style.gridColumn = '1/-1'; row.append(t, field('Latin', 'dl_' + k, dmap[k] && dmap[k].latin), field('Tifinagh', 'dt_' + k, dmap[k] && dmap[k].tif, { lang: 'zgh' }));
+        const cv = document.createElement('button'); cv.type = 'button'; cv.className = 'btn btn-sm'; cv.textContent = 'Tifinagh from Latin'; cv.addEventListener('click', () => { form.elements['dt_' + k].value = convert(form.elements['dl_' + k].value).out; }); row.append(cv);
+        row.append(audioBox(() => (state.editing ? 'd' + state.editing + '_' + k : ''), dmap[k] && dmap[k].audio, () => { row.dataset.audio = '1'; }));
+        dialWrap.append(row);
+      });
+      form.append(dialWrap);
+      const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples, up to 3 per meaning (shown publicly only when Tifinagh, English, French and Arabic are filled). Record the audio after the order is final.'; exWrap.append(exH);
       const exList = document.createElement('div'); (e.examples || []).forEach(x => exList.append(exEl(x))); exWrap.append(exList);
       const add = document.createElement('button'); add.type = 'button'; add.className = 'btn btn-sm'; add.textContent = 'Add example'; add.style.marginTop = '8px'; add.addEventListener('click', () => exList.append(exEl({}))); exWrap.append(add);
       form.append(exWrap); card.append(form);
@@ -117,8 +162,8 @@ import Base from '../../layouts/Base.astro';
       const btn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = t; b.addEventListener('click', fn); bar.append(b); return b; };
       const collect = () => {
         const v = n => form.elements[n] ? form.elements[n].value : '';
-        const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); return o; });
-        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), etymology: v('etymology'), forms: v('forms'), examples: ex };
+        const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); o.audio = d.dataset.audio === '1' ? 1 : 0; return o; });
+        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), etymology: v('etymology'), forms: v('forms'), examples: ex, has_audio: hasAudio, dialects: [...dialWrap.querySelectorAll('.dialrow')].map(r => ({ d: r.dataset.d, latin: v('dl_' + r.dataset.d), tif: v('dt_' + r.dataset.d), audio: r.dataset.audio === '1' ? 1 : 0 })) };
       };
       const save = async () => (await api('/api/dict-admin', { action: 'save', entry: collect() })).entry;
       btn('Tifinagh from Latin', '', () => { const l = form.elements.latin.value; const c = convert(l); form.elements.tif.value = c.out; if (c.unknown.length) msg('Check these characters: ' + c.unknown.join(' '), true); });

@@ -2,16 +2,17 @@
 import { SITE_NAME, CONTACT_EMAIL, FEATURES } from '../site.config.mjs';
 import { lp } from '../i18n/index.mjs';
 import { ui } from '../i18n/ui.mjs';
+import { shareHtml, shareScript } from '../../functions/_lib/share.js';
 const { lang = 'en' } = Astro.props;
 const f = ui(lang).f, L = p => lp(lang, p);
 ---
 <footer class="ftr"><div class="wrap ftr-in">
   <div class="cols">
-    <div class="about"><a class="brand" href={L('/')}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a><p>{f.tagline}</p></div>
+    <div class="about"><a class="brand" href={L('/')}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a><p>{f.tagline}</p><Fragment set:html={shareHtml(lang)} /></div>
     <div><h4>{f.learn}</h4><a href={lang === 'en' ? '/' : `/?lang=${lang}`}>{f.openCourse}</a><a href={L('/learn/')}>{f.courses}</a><a href={L('/tools/alphabet/')}>{f.alphabet}</a></div>
     <div><h4>{f.tools}</h4>{FEATURES.dictionary && <a href={L('/dictionary/')}>{f.dictionary}</a>}<a href={L('/tools/keyboard/')}>{f.keyboard}</a><a href={L('/tools/converter/')}>{f.converter}</a></div>
     <div><h4>{f.services}</h4>{FEATURES.tutoring && <a href={L('/tutoring/')}>{f.lessons}</a>}{FEATURES.translation && <a href={L('/translation/')}>{f.translation}</a>}</div>
     <div><h4>{f.about}</h4><a href={L('/about/')}>{f.aboutLink}</a><a href={L('/contact/')}>{f.contact}</a><a href={L('/terms/')}>{f.terms}</a><a href={L('/refunds/')}>{f.refunds}</a><a href={L('/privacy/')}>{f.privacy}</a></div>
   </div>
   <div class="fine"><span>{SITE_NAME} {f.fine}</span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
-</div></footer>
+</div><Fragment set:html={shareScript} /></footer>

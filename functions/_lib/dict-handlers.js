@@ -3,6 +3,8 @@
 import { esc, publicRow, fold, arNorm } from './dict.js';
 import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
 import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
+import { WL, EDITOR } from './dict-word-i18n.js';
+import { shareHtml } from './share.js';
 
 const COLS = 'slug, latin, tif, fr, ar, en, es';
 const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' };
@@ -85,31 +87,51 @@ export async function wordPage(ctx, lang) {
     trail.push({ name: e.latin, path: wordPath(lang, slug) });
     const bc = crumbs(origin, trail, lang);
     const term = jsonLd({
-      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh', dateModified: row.updated_at ? new Date(row.updated_at).toISOString() : undefined, isPartOf: { '@type': 'WebSite', '@id': origin + '/#website' },
+      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh', dateModified: row.updated_at ? new Date(row.updated_at).toISOString() : undefined, isPartOf: { '@type': 'WebSite', '@id': origin + '/#website' }, author: { '@type': 'Person', '@id': origin + '/#editor', name: EDITOR },
       description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar, e.es && 'Español: ' + e.es].filter(Boolean).join(' | '),
       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
     });
-    const exHtml = e.examples.map((x, i) => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${x.audio ? `<audio controls preload="none" src="/api/audio/d${row.id}_e${i + 1}" aria-label="${esc(x.latin || x.tif)}"></audio>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
-    const body = `${bc.html}<article>
+    const W = WL[lang] || WL.en, id = row.id, D2 = DL[lang];
+    const ph = txt => `<div class="todo" data-nosnippet><span>${esc(txt)}</span></div>`;
+    const clip = (src, label) => `<audio class="mini" controls preload="none" src="${src}" aria-label="${esc(label)}"></audio>`;
+    const heroAudio = row.has_audio ? `<audio controls preload="none" src="/api/audio/d${id}_w" aria-label="${esc(W.playWord)}"></audio>` : `<p class="speaker" data-nosnippet>${esc(W.audioWord)}</p>`;
+    const tbox = (k, v) => `<div class="mbox"${k === 'ar' ? ' dir="rtl" lang="ar"' : ''}><small>${LABEL[k]}</small><span class="tv">${esc(v)}</span></div>`;
+    const exHtml = e.examples.map((x, i) => `<div class="ex"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="exl">${esc(x.latin)}</p>` : ''}${x.audio ? clip(`/api/audio/d${id}_e${i + 1}`, x.latin || x.tif) : `<p class="speaker" data-nosnippet>${esc(W.audioEx)}</p>`}<div class="langs">${ord.filter(k => x[k]).map(k => tbox(k, x[k])).join('')}</div></div>`).join('');
+    // Forms: lines written as "label | latin | tifinagh" become table rows; any other text stays as a note under the table.
+    const fl = String(e.forms || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+    const fRows = fl.filter(x => x.includes('|')).map(x => x.split('|').map(t => t.trim())), fFree = fl.filter(x => !x.includes('|')).join(' ');
+    const dash = '<td class="ph">—</td>';
+    const trs = [`<tr><td>${esc(W.singular)}</td><td>${esc(e.latin)}</td><td class="tif" lang="zgh">${esc(e.tif)}</td></tr>`]
+      .concat(fRows.length ? fRows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1] || '')}</td><td class="tif" lang="zgh">${esc(r[2] || '')}</td></tr>`) : [`<tr><td>${esc(W.plural)}</td>${dash}${dash}</tr>`, `<tr><td>${esc(W.construct)}</td>${dash}${dash}</tr>`]);
+    const dm = Object.fromEntries(e.dialects.map(d => [d.d, d]));
+    const dcard = (k, label, latin, tif, audio) => `<div class="dcard"><small>${esc(label)}</small>${latin || tif ? `<b>${esc(latin)}</b>${tif ? `<span class="tif" lang="zgh">${esc(tif)}</span>` : ''}${audio ? clip(`/api/audio/d${id}_${k}`, label) : ''}` : '<span class="ph" data-nosnippet>—</span>'}</div>`;
+    const dials = dcard('shi', W.d_shi, e.latin, e.tif, false) + ['tzm', 'rif', 'kab'].map(k => dcard(k, W['d_' + k], dm[k] && dm[k].latin, dm[k] && dm[k].tif, dm[k] && dm[k].audio)).join('');
+    const ABOUT = { en: '/about/', fr: '/fr/a-propos/', es: '/es/acerca-de/', ar: '/ar/man-nahnu/', zgh: '/zgh/ghef-nnagh/' };
+    const upd = row.updated_at ? new Date(row.updated_at).toISOString().slice(0, 10) : '';
+    const isRev = !!row.reviewed_at && row.needs_review !== 1;
+    const body = `${bc.html}<article class="wp">
+<header class="hero card">
 <p class="eyebrow muted">${esc(T.std)}${pos ? ' · ' + esc(pos) : ''}${th ? ` · <a href="${themePath(lang, th.key)}">${esc(tn)}</a>` : ''}</p>
-<h1 class="tif" lang="zgh" style="font-size:clamp(2.6rem,9vw,4.4rem)">${esc(e.tif)}</h1>
-<p class="lead" style="margin-top:6px">${esc(e.latin)}</p>
-<p class="sum">${esc(desc)}</p>
-<section class="card meanings"><div class="langs">${ord.map(k => meaningBox(lang, k, e[k])).join('')}</div></section>
+<h1 class="tif" lang="zgh">${esc(e.tif)}</h1>
+<p class="lead latin">${esc(e.latin)}</p>
+<div class="audiorow">${heroAudio}</div>
+${shareHtml(lang)}
+</header>
+<section class="card meanings"><h2>${esc(W.meaning)}</h2><div class="langs">${ord.map(k => meaningBox(lang, k, e[k])).join('')}</div></section>
 ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
-${(e.etymology || e.forms) ? `<div class="grid secs">
-${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : empty(T, T.origin, T.originAsk)}
-${e.forms ? `<section class="card sec"><h3>${esc(T.forms)}</h3><p>${esc(e.forms)}</p></section>` : empty(T, T.forms, T.formsAsk)}
-</div>` : `<p class="sub muted">${esc(T.origin)} · ${esc(T.forms)}: ${esc(T.notYet)} <a href="#report" data-open-report="${esc(T.originAsk)}">${esc(T.suggest(T.originAsk))}</a> · <a href="#report" data-open-report="${esc(T.formsAsk)}">${esc(T.suggest(T.formsAsk))}</a></p>`}
-<h2>${esc(T.examples)}</h2>
-${exHtml ? `<div class="grid">${exHtml}</div>` : `<div class="card sec empty"><p class="muted">${esc(T.noExample)} <a href="#report" data-open-report="${esc(T.sugAn)}">${esc(T.suggestExample)}</a></p></div>`}
+<section class="card"><h2>${esc(T.examples)}</h2>${exHtml ? `<div class="exs">${exHtml}</div>` : ph(W.exEmpty)}<p class="sub" data-nosnippet>${esc(W.exLimit)}</p></section>
+<section class="card"><h2>${esc(W.forms)}</h2><div class="tbl"><table><thead><tr><th>${esc(W.formCol)}</th><th>${esc(W.latinCol)}</th><th>${esc(W.tifCol)}</th></tr></thead><tbody>${trs.join('')}</tbody></table></div>${fFree ? `<p>${esc(fFree)}</p>` : ''}</section>
+${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : `<section class="card sec empty" data-nosnippet><h3>${esc(T.origin)}</h3><p class="muted">${esc(T.notYet)} <a href="#report" data-open-report="${esc(T.originAsk)}">${esc(T.suggest(T.originAsk))}</a></p></section>`}
+<section class="card"><h2>${esc(W.dialects)}</h2><div class="dial">${dials}</div><p class="sub" data-nosnippet>${esc(W.dialNote)}</p></section>
+<section class="card"><h2>${esc(W.lessons)}</h2>${ph(W.lessonsEmpty)}<p style="margin-top:12px"><a class="btn btn-sm btn-primary" href="${D2.learn}">${esc(W.openCourse)}</a>${D2.phrases ? ` <a class="btn btn-sm" href="${D2.phrases}">${esc(T.phrases)}</a>` : ''}</p></section>
 ${block(T.near, [...prev, ...nextW], lang, 'near')}
 ${block(T.same, syn, lang)}
 ${th ? block(T.moreTheme(tn), sameTheme, lang) : ''}
 ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
-<section class="rel"><h2>${esc(T.browse)}</h2><p>${lk ? `<a class="btn btn-sm" href="${letterPath(lang, lk)}">${esc(T.allLetter(letterLabel(lk)))}</a> ` : ''}${th ? `<a class="btn btn-sm" href="${themePath(lang, th.key)}">${esc(T.allTheme(tn))}</a> ` : ''}<a class="btn btn-sm" href="${D.dict}">${esc(T.search)}</a> ${D.phrases ? `<a class="btn btn-sm" href="${D.phrases}">${esc(T.phrases)}</a> ` : ''}<a class="btn btn-sm" href="${D.learn}">${esc(T.learn)}</a></p></section>
+<section class="card trust"><p><span class="${isRev ? 'ok' : 'muted'}">${esc(isRev ? W.reviewed : W.unreviewed)}</span> · ${esc(W.spelling)} · ${esc(W.editor)} <a href="${ABOUT[lang] || ABOUT.en}#editor">${EDITOR}</a>${upd ? ` · ${esc(W.updated)} <time datetime="${upd}">${upd}</time>` : ''}</p>
+<p class="cta"><a class="btn btn-sm btn-primary" href="#report" data-open-report="${esc(T.sugAn)}">${esc(T.suggestExample)}</a> <a class="btn btn-sm" href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a></p></section>
+<section class="rel"><h2>${esc(T.browse)}</h2><p>${lk ? `<a class="btn btn-sm" href="${letterPath(lang, lk)}">${esc(T.allLetter(letterLabel(lk)))}</a> ` : ''}${th ? `<a class="btn btn-sm" href="${themePath(lang, th.key)}">${esc(T.allTheme(tn))}</a> ` : ''}<a class="btn btn-sm" href="${D.dict}">${esc(T.search)}</a></p></section>
 <div id="report" class="fbbox" data-slug="${esc(slug)}" data-word="${esc(e.latin)}"></div>
-<p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
 </article>`;
     const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1 || (lang === 'es' && !row.es) || (lang === 'zgh' && env.ZGH_PUBLIC !== '1');
     return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug), indexed(env).filter(l => l !== 'es' || row.es)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });

@@ -34,10 +34,19 @@ export function cleanExamples(list) {
     audio: x && x.audio ? 1 : 0, // 1 once a recording of this sentence is stored in R2 (key d<entry id>_e<n>)
   })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
 }
+// Dialect forms of the word, entered by the content manager. Tashelhit is the entry itself; the others are listed here.
+export const DIALECTS = ['tzm', 'rif', 'kab'];
+export function cleanDialects(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  return list.map(x => ({ d: clean(x && x.d, 4), latin: clean(x && x.latin, 120), tif: clean(x && x.tif, 120), audio: x && x.audio ? 1 : 0 }))
+    .filter(x => DIALECTS.includes(x.d) && (x.latin || x.tif) && !seen.has(x.d) && seen.add(x.d)).slice(0, 6);
+}
+export function parseDialects(s) { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; } }
 export function cleanEntry(b) {
   return {
     latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400), es: clean(b.es, 400),
-    note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples),
+    note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples), dialects: cleanDialects(b.dialects), has_audio: b.has_audio ? 1 : 0,
     kind: b.kind === 'phrase' ? 'phrase' : 'word', cat: b.kind === 'phrase' && PHRASE_CATS[b.cat] ? b.cat : '',
   };
 }
@@ -64,6 +73,6 @@ export function parseExamples(s) { try { const a = JSON.parse(s); return Array.i
 // Examples are public only when they are complete, like the entry itself.
 export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
 export function publicRow(r) {
-  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, es: r.es || '', note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
+  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, es: r.es || '', note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples), dialects: parseDialects(r.dialects), has_audio: r.has_audio ? 1 : 0 };
 }
 export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

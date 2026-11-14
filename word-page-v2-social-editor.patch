@@ -1,0 +1,592 @@
+diff --git a/db/013-dictionary-dialects.sql b/db/013-dictionary-dialects.sql
+new file mode 100644
+index 0000000..038c216
+--- /dev/null
++++ b/db/013-dictionary-dialects.sql
+@@ -0,0 +1,5 @@
++-- Word page v2: dialect forms (JSON list) and a flag for the recorded pronunciation of the word (R2 key d<id>_w).
++-- Run once on the remote database BEFORE deploying the code that reads them:
++--   npx wrangler d1 execute tachelhit30-db --remote --file=db/013-dictionary-dialects.sql
++ALTER TABLE dictionary_entries ADD COLUMN dialects TEXT NOT NULL DEFAULT '';
++ALTER TABLE dictionary_entries ADD COLUMN has_audio INTEGER NOT NULL DEFAULT 0;
+diff --git a/functions/_lib/dict-handlers.js b/functions/_lib/dict-handlers.js
+index c2adeec..fbfdbaa 100644
+--- a/functions/_lib/dict-handlers.js
++++ b/functions/_lib/dict-handlers.js
+@@ -3,6 +3,8 @@
+ import { esc, publicRow, fold, arNorm } from './dict.js';
+ import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
+ import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
++import { WL, EDITOR } from './dict-word-i18n.js';
++import { shareHtml } from './share.js';
+ 
+ const COLS = 'slug, latin, tif, fr, ar, en, es';
+ const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' };
+@@ -85,31 +87,51 @@ export async function wordPage(ctx, lang) {
+     trail.push({ name: e.latin, path: wordPath(lang, slug) });
+     const bc = crumbs(origin, trail, lang);
+     const term = jsonLd({
+-      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh', dateModified: row.updated_at ? new Date(row.updated_at).toISOString() : undefined, isPartOf: { '@type': 'WebSite', '@id': origin + '/#website' },
++      '@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': url + '#term', url, name: e.latin, alternateName: e.tif, termCode: slug, inLanguage: 'zgh', dateModified: row.updated_at ? new Date(row.updated_at).toISOString() : undefined, isPartOf: { '@type': 'WebSite', '@id': origin + '/#website' }, author: { '@type': 'Person', '@id': origin + '/#editor', name: EDITOR },
+       description: [e.en && 'English: ' + e.en, e.fr && 'Français: ' + e.fr, e.ar && 'العربية: ' + e.ar, e.es && 'Español: ' + e.es].filter(Boolean).join(' | '),
+       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
+     });
+-    const exHtml = e.examples.map((x, i) => `<div class="card"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="muted">${esc(x.latin)}</p>` : ''}${x.audio ? `<audio controls preload="none" src="/api/audio/d${row.id}_e${i + 1}" aria-label="${esc(x.latin || x.tif)}"></audio>` : ''}${ord.map(k => k === 'ar' ? `<p dir="rtl" lang="ar"><b>AR</b> ${esc(x.ar)}</p>` : `<p><b>${EX[k]}</b> ${esc(x[k])}</p>`).join('')}</div>`).join('');
+-    const body = `${bc.html}<article>
++    const W = WL[lang] || WL.en, id = row.id, D2 = DL[lang];
++    const ph = txt => `<div class="todo" data-nosnippet><span>${esc(txt)}</span></div>`;
++    const clip = (src, label) => `<audio class="mini" controls preload="none" src="${src}" aria-label="${esc(label)}"></audio>`;
++    const heroAudio = row.has_audio ? `<audio controls preload="none" src="/api/audio/d${id}_w" aria-label="${esc(W.playWord)}"></audio>` : `<p class="speaker" data-nosnippet>${esc(W.audioWord)}</p>`;
++    const tbox = (k, v) => `<div class="mbox"${k === 'ar' ? ' dir="rtl" lang="ar"' : ''}><small>${LABEL[k]}</small><span class="tv">${esc(v)}</span></div>`;
++    const exHtml = e.examples.map((x, i) => `<div class="ex"><p class="tif big2" lang="zgh">${esc(x.tif)}</p>${x.latin ? `<p class="exl">${esc(x.latin)}</p>` : ''}${x.audio ? clip(`/api/audio/d${id}_e${i + 1}`, x.latin || x.tif) : `<p class="speaker" data-nosnippet>${esc(W.audioEx)}</p>`}<div class="langs">${ord.filter(k => x[k]).map(k => tbox(k, x[k])).join('')}</div></div>`).join('');
++    // Forms: lines written as "label | latin | tifinagh" become table rows; any other text stays as a note under the table.
++    const fl = String(e.forms || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
++    const fRows = fl.filter(x => x.includes('|')).map(x => x.split('|').map(t => t.trim())), fFree = fl.filter(x => !x.includes('|')).join(' ');
++    const dash = '<td class="ph">—</td>';
++    const trs = [`<tr><td>${esc(W.singular)}</td><td>${esc(e.latin)}</td><td class="tif" lang="zgh">${esc(e.tif)}</td></tr>`]
++      .concat(fRows.length ? fRows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1] || '')}</td><td class="tif" lang="zgh">${esc(r[2] || '')}</td></tr>`) : [`<tr><td>${esc(W.plural)}</td>${dash}${dash}</tr>`, `<tr><td>${esc(W.construct)}</td>${dash}${dash}</tr>`]);
++    const dm = Object.fromEntries(e.dialects.map(d => [d.d, d]));
++    const dcard = (k, label, latin, tif, audio) => `<div class="dcard"><small>${esc(label)}</small>${latin || tif ? `<b>${esc(latin)}</b>${tif ? `<span class="tif" lang="zgh">${esc(tif)}</span>` : ''}${audio ? clip(`/api/audio/d${id}_${k}`, label) : ''}` : '<span class="ph" data-nosnippet>—</span>'}</div>`;
++    const dials = dcard('shi', W.d_shi, e.latin, e.tif, false) + ['tzm', 'rif', 'kab'].map(k => dcard(k, W['d_' + k], dm[k] && dm[k].latin, dm[k] && dm[k].tif, dm[k] && dm[k].audio)).join('');
++    const ABOUT = { en: '/about/', fr: '/fr/a-propos/', es: '/es/acerca-de/', ar: '/ar/man-nahnu/', zgh: '/zgh/ghef-nnagh/' };
++    const upd = row.updated_at ? new Date(row.updated_at).toISOString().slice(0, 10) : '';
++    const isRev = !!row.reviewed_at && row.needs_review !== 1;
++    const body = `${bc.html}<article class="wp">
++<header class="hero card">
+ <p class="eyebrow muted">${esc(T.std)}${pos ? ' · ' + esc(pos) : ''}${th ? ` · <a href="${themePath(lang, th.key)}">${esc(tn)}</a>` : ''}</p>
+-<h1 class="tif" lang="zgh" style="font-size:clamp(2.6rem,9vw,4.4rem)">${esc(e.tif)}</h1>
+-<p class="lead" style="margin-top:6px">${esc(e.latin)}</p>
+-<p class="sum">${esc(desc)}</p>
+-<section class="card meanings"><div class="langs">${ord.map(k => meaningBox(lang, k, e[k])).join('')}</div></section>
++<h1 class="tif" lang="zgh">${esc(e.tif)}</h1>
++<p class="lead latin">${esc(e.latin)}</p>
++<div class="audiorow">${heroAudio}</div>
++${shareHtml(lang)}
++</header>
++<section class="card meanings"><h2>${esc(W.meaning)}</h2><div class="langs">${ord.map(k => meaningBox(lang, k, e[k])).join('')}</div></section>
+ ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
+-${(e.etymology || e.forms) ? `<div class="grid secs">
+-${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : empty(T, T.origin, T.originAsk)}
+-${e.forms ? `<section class="card sec"><h3>${esc(T.forms)}</h3><p>${esc(e.forms)}</p></section>` : empty(T, T.forms, T.formsAsk)}
+-</div>` : `<p class="sub muted">${esc(T.origin)} · ${esc(T.forms)}: ${esc(T.notYet)} <a href="#report" data-open-report="${esc(T.originAsk)}">${esc(T.suggest(T.originAsk))}</a> · <a href="#report" data-open-report="${esc(T.formsAsk)}">${esc(T.suggest(T.formsAsk))}</a></p>`}
+-<h2>${esc(T.examples)}</h2>
+-${exHtml ? `<div class="grid">${exHtml}</div>` : `<div class="card sec empty"><p class="muted">${esc(T.noExample)} <a href="#report" data-open-report="${esc(T.sugAn)}">${esc(T.suggestExample)}</a></p></div>`}
++<section class="card"><h2>${esc(T.examples)}</h2>${exHtml ? `<div class="exs">${exHtml}</div>` : ph(W.exEmpty)}<p class="sub" data-nosnippet>${esc(W.exLimit)}</p></section>
++<section class="card"><h2>${esc(W.forms)}</h2><div class="tbl"><table><thead><tr><th>${esc(W.formCol)}</th><th>${esc(W.latinCol)}</th><th>${esc(W.tifCol)}</th></tr></thead><tbody>${trs.join('')}</tbody></table></div>${fFree ? `<p>${esc(fFree)}</p>` : ''}</section>
++${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : `<section class="card sec empty" data-nosnippet><h3>${esc(T.origin)}</h3><p class="muted">${esc(T.notYet)} <a href="#report" data-open-report="${esc(T.originAsk)}">${esc(T.suggest(T.originAsk))}</a></p></section>`}
++<section class="card"><h2>${esc(W.dialects)}</h2><div class="dial">${dials}</div><p class="sub" data-nosnippet>${esc(W.dialNote)}</p></section>
++<section class="card"><h2>${esc(W.lessons)}</h2>${ph(W.lessonsEmpty)}<p style="margin-top:12px"><a class="btn btn-sm btn-primary" href="${D2.learn}">${esc(W.openCourse)}</a>${D2.phrases ? ` <a class="btn btn-sm" href="${D2.phrases}">${esc(T.phrases)}</a>` : ''}</p></section>
+ ${block(T.near, [...prev, ...nextW], lang, 'near')}
+ ${block(T.same, syn, lang)}
+ ${th ? block(T.moreTheme(tn), sameTheme, lang) : ''}
+ ${block(T.begin(e.latin.slice(0, 3)), prefix, lang)}
+-<section class="rel"><h2>${esc(T.browse)}</h2><p>${lk ? `<a class="btn btn-sm" href="${letterPath(lang, lk)}">${esc(T.allLetter(letterLabel(lk)))}</a> ` : ''}${th ? `<a class="btn btn-sm" href="${themePath(lang, th.key)}">${esc(T.allTheme(tn))}</a> ` : ''}<a class="btn btn-sm" href="${D.dict}">${esc(T.search)}</a> ${D.phrases ? `<a class="btn btn-sm" href="${D.phrases}">${esc(T.phrases)}</a> ` : ''}<a class="btn btn-sm" href="${D.learn}">${esc(T.learn)}</a></p></section>
++<section class="card trust"><p><span class="${isRev ? 'ok' : 'muted'}">${esc(isRev ? W.reviewed : W.unreviewed)}</span> · ${esc(W.spelling)} · ${esc(W.editor)} <a href="${ABOUT[lang] || ABOUT.en}#editor">${EDITOR}</a>${upd ? ` · ${esc(W.updated)} <time datetime="${upd}">${upd}</time>` : ''}</p>
++<p class="cta"><a class="btn btn-sm btn-primary" href="#report" data-open-report="${esc(T.sugAn)}">${esc(T.suggestExample)}</a> <a class="btn btn-sm" href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a></p></section>
++<section class="rel"><h2>${esc(T.browse)}</h2><p>${lk ? `<a class="btn btn-sm" href="${letterPath(lang, lk)}">${esc(T.allLetter(letterLabel(lk)))}</a> ` : ''}${th ? `<a class="btn btn-sm" href="${themePath(lang, th.key)}">${esc(T.allTheme(tn))}</a> ` : ''}<a class="btn btn-sm" href="${D.dict}">${esc(T.search)}</a></p></section>
+ <div id="report" class="fbbox" data-slug="${esc(slug)}" data-word="${esc(e.latin)}"></div>
+-<p class="sub" style="margin-top:22px">${esc(T.spelling)} <a href="#report" data-open-report="${esc(T.correction)}">${esc(T.reportLink)}</a> ${esc(T.withWord)}</p>
+ </article>`;
+     const noindex = !(row.fr && row.ar && row.en) || row.needs_review === 1 || (lang === 'es' && !row.es) || (lang === 'zgh' && env.ZGH_PUBLIC !== '1');
+     return frame(env, request, { title, desc, body, head: bc.ld + term + altLinks(origin, l => wordPath(l, slug), indexed(env).filter(l => l !== 'es' || row.es)), path: wordPath(lang, slug), alt: l => wordPath(l, slug), noindex, maxAge: 86400, lang });
+diff --git a/functions/_lib/dict-word-i18n.js b/functions/_lib/dict-word-i18n.js
+new file mode 100644
+index 0000000..193c9c4
+--- /dev/null
++++ b/functions/_lib/dict-word-i18n.js
+@@ -0,0 +1,43 @@
++// Labels for the word page sections (audio, forms, dialects, lessons, trust). The Amazigh (zgh) site uses the English labels until a native reviewer supplies them.
++const en = {
++  playWord: 'Play pronunciation', audioWord: 'Pronunciation: to be recorded', audioEx: 'Audio: to be recorded', meaning: 'Meaning',
++  exEmpty: 'An example sentence in Amazigh, with its audio and translations, will be added here.', exLimit: 'Up to 3 examples per meaning',
++  forms: 'Forms', formCol: 'Form', latinCol: 'Latin', tifCol: 'Tifinagh', singular: 'Singular', plural: 'Plural', construct: 'Construct state',
++  dialects: 'Across dialects', dialNote: 'Each dialect form is added by the editor. A speaker icon shows when a recording exists.',
++  d_shi: 'Tashelhit · Souss', d_tzm: 'Central Atlas Tamazight', d_rif: 'Tarifit · Rif', d_kab: 'Kabyle · Algeria',
++  lessons: 'Meet it in the lessons', lessonsEmpty: 'Lessons and phrases that use this word will be linked here.', openCourse: 'Open the course',
++  related: 'Related words', reviewed: '✓ Reviewed', unreviewed: 'Being checked by the editor', updated: 'Updated', editor: 'Edited by',
++  spelling: 'Spelling: Tifinagh-IRCAM', aboutEditor: 'About the editor',
++};
++const fr = {
++  playWord: 'Écouter la prononciation', audioWord: 'Prononciation : à enregistrer', audioEx: 'Audio : à enregistrer', meaning: 'Sens',
++  exEmpty: 'Une phrase d’exemple en amazigh, avec son audio et ses traductions, sera ajoutée ici.', exLimit: 'Jusqu’à 3 exemples par sens',
++  forms: 'Formes', formCol: 'Forme', latinCol: 'Latin', tifCol: 'Tifinagh', singular: 'Singulier', plural: 'Pluriel', construct: 'État d’annexion',
++  dialects: 'Selon les parlers', dialNote: 'Chaque forme de parler est ajoutée par l’éditeur. Une icône de haut-parleur apparaît quand un enregistrement existe.',
++  d_shi: 'Tachelhit · Souss', d_tzm: 'Tamazight du Moyen Atlas', d_rif: 'Tarifit · Rif', d_kab: 'Kabyle · Algérie',
++  lessons: 'À retrouver dans les leçons', lessonsEmpty: 'Les leçons et phrases qui emploient ce mot seront liées ici.', openCourse: 'Ouvrir le cours',
++  related: 'Mots liés', reviewed: '✓ Relu', unreviewed: 'En cours de vérification par l’éditeur', updated: 'Mis à jour', editor: 'Édité par',
++  spelling: 'Orthographe : tifinagh-IRCAM', aboutEditor: 'À propos de l’éditeur',
++};
++const es = {
++  playWord: 'Escuchar la pronunciación', audioWord: 'Pronunciación: pendiente de grabar', audioEx: 'Audio: pendiente de grabar', meaning: 'Significado',
++  exEmpty: 'Aquí se añadirá una frase de ejemplo en amazigh, con su audio y sus traducciones.', exLimit: 'Hasta 3 ejemplos por significado',
++  forms: 'Formas', formCol: 'Forma', latinCol: 'Latín', tifCol: 'Tifinagh', singular: 'Singular', plural: 'Plural', construct: 'Estado de anexión',
++  dialects: 'Entre variedades', dialNote: 'El editor añade cada forma de cada variedad. Aparece un icono de altavoz cuando hay una grabación.',
++  d_shi: 'Tashelhit · Sus', d_tzm: 'Tamazight del Atlas Central', d_rif: 'Tarifit · Rif', d_kab: 'Cabila · Argelia',
++  lessons: 'Encuéntrala en las lecciones', lessonsEmpty: 'Aquí se enlazarán las lecciones y frases que usan esta palabra.', openCourse: 'Abrir el curso',
++  related: 'Palabras relacionadas', reviewed: '✓ Revisada', unreviewed: 'En revisión por el editor', updated: 'Actualizada', editor: 'Editada por',
++  spelling: 'Ortografía: tifinagh-IRCAM', aboutEditor: 'Sobre el editor',
++};
++const ar = {
++  playWord: 'استمع إلى النطق', audioWord: 'النطق: يُسجَّل لاحقًا', audioEx: 'الصوت: يُسجَّل لاحقًا', meaning: 'المعنى',
++  exEmpty: 'ستُضاف هنا جملة مثال بالأمازيغية مع صوتها وترجماتها.', exLimit: 'حتى 3 أمثلة لكل معنى',
++  forms: 'الصيغ', formCol: 'الصيغة', latinCol: 'لاتيني', tifCol: 'تيفيناغ', singular: 'المفرد', plural: 'الجمع', construct: 'حالة الإضافة',
++  dialects: 'بين اللهجات', dialNote: 'يضيف المحرّر صيغة كل لهجة. تظهر أيقونة الصوت عند وجود تسجيل.',
++  d_shi: 'تشلحيت · سوس', d_tzm: 'تمازيغت الأطلس المتوسط', d_rif: 'تاريفيت · الريف', d_kab: 'القبائلية · الجزائر',
++  lessons: 'تجدها في الدروس', lessonsEmpty: 'ستُربط هنا الدروس والعبارات التي تستعمل هذه الكلمة.', openCourse: 'افتح الدورة',
++  related: 'كلمات مرتبطة', reviewed: '✓ مراجَعة', unreviewed: 'قيد التدقيق من المحرّر', updated: 'آخر تحديث', editor: 'تحرير',
++  spelling: 'الإملاء: تيفيناغ-إركام', aboutEditor: 'عن المحرّر',
++};
++export const WL = { en, fr, es, ar, zgh: en };
++export const EDITOR = 'Rachid El Aouad';
+diff --git a/functions/_lib/dict.js b/functions/_lib/dict.js
+index 65dfc5d..0e74d81 100644
+--- a/functions/_lib/dict.js
++++ b/functions/_lib/dict.js
+@@ -34,10 +34,19 @@ export function cleanExamples(list) {
+     audio: x && x.audio ? 1 : 0, // 1 once a recording of this sentence is stored in R2 (key d<entry id>_e<n>)
+   })).filter(x => x.tif || x.latin || x.fr || x.ar || x.en);
+ }
++// Dialect forms of the word, entered by the content manager. Tashelhit is the entry itself; the others are listed here.
++export const DIALECTS = ['tzm', 'rif', 'kab'];
++export function cleanDialects(list) {
++  if (!Array.isArray(list)) return [];
++  const seen = new Set();
++  return list.map(x => ({ d: clean(x && x.d, 4), latin: clean(x && x.latin, 120), tif: clean(x && x.tif, 120), audio: x && x.audio ? 1 : 0 }))
++    .filter(x => DIALECTS.includes(x.d) && (x.latin || x.tif) && !seen.has(x.d) && seen.add(x.d)).slice(0, 6);
++}
++export function parseDialects(s) { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; } }
+ export function cleanEntry(b) {
+   return {
+     latin: clean(b.latin, 120), tif: clean(b.tif, 120), pos: clean(b.pos, 40), fr: clean(b.fr, 400), ar: clean(b.ar, 400), en: clean(b.en, 400), es: clean(b.es, 400),
+-    note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples),
++    note: clean(b.note, 1000), etymology: clean(b.etymology, 1500), forms: clean(b.forms, 1500), source: clean(b.source, 120), examples: cleanExamples(b.examples), dialects: cleanDialects(b.dialects), has_audio: b.has_audio ? 1 : 0,
+     kind: b.kind === 'phrase' ? 'phrase' : 'word', cat: b.kind === 'phrase' && PHRASE_CATS[b.cat] ? b.cat : '',
+   };
+ }
+@@ -64,6 +73,6 @@ export function parseExamples(s) { try { const a = JSON.parse(s); return Array.i
+ // Examples are public only when they are complete, like the entry itself.
+ export function publicExamples(s) { return parseExamples(s).filter(x => x.tif && x.fr && x.ar && x.en); }
+ export function publicRow(r) {
+-  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, es: r.es || '', note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples) };
++  return { slug: r.slug, kind: r.kind, cat: r.cat, latin: r.latin, tif: r.tif, pos: r.pos, fr: r.fr, ar: r.ar, en: r.en, es: r.es || '', note: r.note, etymology: r.etymology || '', forms: r.forms || '', examples: publicExamples(r.examples), dialects: parseDialects(r.dialects), has_audio: r.has_audio ? 1 : 0 };
+ }
+ export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+diff --git a/functions/_lib/share.js b/functions/_lib/share.js
+new file mode 100644
+index 0000000..bce61bc
+--- /dev/null
++++ b/functions/_lib/share.js
+@@ -0,0 +1,27 @@
++// Small share row: WhatsApp, Pinterest, Facebook and Instagram. The links are filled in by a short script from the page's own canonical address,
++// so the same row works on static pages and on cached server-rendered dictionary pages. Instagram has no web share link: the button opens the phone's
++// share sheet where there is one, and otherwise copies the address. Icons: Simple Icons (CC0).
++const PATHS = {"whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "pinterest": "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"};
++const L = {"en": {"share": "Share this page", "whatsapp": "Share on WhatsApp", "pinterest": "Save on Pinterest", "facebook": "Share on Facebook", "instagram": "Share on Instagram", "copied": "Link copied. Paste it in Instagram."}, "fr": {"share": "Partager cette page", "whatsapp": "Partager sur WhatsApp", "pinterest": "Enregistrer sur Pinterest", "facebook": "Partager sur Facebook", "instagram": "Partager sur Instagram", "copied": "Lien copié. Collez-le dans Instagram."}, "es": {"share": "Compartir esta página", "whatsapp": "Compartir en WhatsApp", "pinterest": "Guardar en Pinterest", "facebook": "Compartir en Facebook", "instagram": "Compartir en Instagram", "copied": "Enlace copiado. Pégalo en Instagram."}, "ar": {"share": "شارك هذه الصفحة", "whatsapp": "شارك عبر واتساب", "pinterest": "احفظ في بنترست", "facebook": "شارك على فيسبوك", "instagram": "شارك على إنستغرام", "copied": "نُسخ الرابط. الصقه في إنستغرام."}};
++L.zgh = L.en;
++const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
++const icon = n => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="${PATHS[n]}"/></svg>`;
++export function shareHtml(lang = 'en') {
++  const t = L[lang] || L.en;
++  return `<div class="share" role="group" aria-label="${esc(t.share)}" data-copied="${esc(t.copied)}">`
++    + ['whatsapp', 'pinterest', 'facebook'].map(n => `<a class="sh sh-${n}" data-net="${n}" href="https://azulamazigh.com/" target="_blank" rel="noopener nofollow" aria-label="${esc(t[n])}" title="${esc(t[n])}">${icon(n)}</a>`).join('')
++    + `<button class="sh sh-instagram" type="button" data-net="instagram" aria-label="${esc(t.instagram)}" title="${esc(t.instagram)}">${icon('instagram')}</button></div>`;
++}
++// One script for the whole page (put it once, in the footer).
++export const shareScript = `<script>(function(){if(window.__share)return;window.__share=1;
++function meta(p){var m=document.querySelector('meta[property="'+p+'"]');return m?m.content:'';}
++function info(){var c=document.querySelector('link[rel=canonical]');return{u:c?c.href:location.origin+location.pathname,t:document.title,i:meta('og:image')};}
++function fill(){var f=info(),u=encodeURIComponent(f.u),t=encodeURIComponent(f.t);
++document.querySelectorAll('.share a[data-net]').forEach(function(a){var n=a.dataset.net;
++a.href=n==='whatsapp'?'https://wa.me/?text='+t+'%20'+u:n==='facebook'?'https://www.facebook.com/sharer/sharer.php?u='+u:'https://www.pinterest.com/pin/create/button/?url='+u+'&media='+encodeURIComponent(f.i)+'&description='+t;});}
++fill();
++document.addEventListener('click',function(e){var b=e.target.closest('.share button[data-net=instagram]');if(!b)return;var f=info();
++if(navigator.share){navigator.share({title:f.t,url:f.u}).catch(function(){});return;}
++function done(){var s=b.parentNode,m=s.querySelector('.share-msg');if(!m){m=document.createElement('span');m.className='share-msg';m.setAttribute('role','status');s.appendChild(m);}m.textContent=s.dataset.copied;setTimeout(function(){if(m.parentNode)m.parentNode.removeChild(m);},2400);}
++if(navigator.clipboard)navigator.clipboard.writeText(f.u).then(done,done);else done();});
++})();</script>`;
+diff --git a/functions/api/dict-admin/index.js b/functions/api/dict-admin/index.js
+index d31d76b..b7fc627 100644
+--- a/functions/api/dict-admin/index.js
++++ b/functions/api/dict-admin/index.js
+@@ -7,9 +7,9 @@
+ //   GET  ...&review=1 -> only entries flagged for review (imported entries with a problem)
+ //   POST { action:'reviewed', ids:[...] } -> clears the review flag
+ import { requireAdminWrite, viewer } from '../../_lib/content-access.js';
+-import { cleanEntry, missing, missingMin, searchText, patterns, slugOf, skel, parseExamples } from '../../_lib/dict.js';
++import { cleanEntry, missing, missingMin, searchText, patterns, slugOf, skel, parseExamples, parseDialects } from '../../_lib/dict.js';
+ const like = s => s.replace(/[\\%_]/g, c => '\\' + c);
+-const full = r => ({ ...r, examples: parseExamples(r.examples), missing: missing(r) });
++const full = r => ({ ...r, examples: parseExamples(r.examples), dialects: parseDialects(r.dialects), missing: missing(r) });
+ 
+ async function uniqueSlug(env, base, selfId) {
+   let slug = base, n = 1;
+@@ -60,13 +60,13 @@ export async function onRequestPost({ request, env }) {
+       let status = old.status;
+       if (status === 'published' && missingMin(e).length) status = 'review';
+       const slug = sk === old.skel_latin ? old.slug : await uniqueSlug(env, slugOf(e.latin), id);
+-      await env.DB.prepare('UPDATE dictionary_entries SET slug=?1, latin=?2, tif=?3, pos=?4, fr=?5, ar=?6, en=?7, note=?8, examples=?9, skel_latin=?10, search=?11, status=?12, updated_at=?13, kind=?15, cat=?16, etymology=?17, forms=?18, needs_review=0 WHERE id=?14')
+-        .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, sk, st, status, now, id, e.kind, e.cat, e.etymology, e.forms).run();
++      await env.DB.prepare('UPDATE dictionary_entries SET slug=?1, latin=?2, tif=?3, pos=?4, fr=?5, ar=?6, en=?7, note=?8, examples=?9, skel_latin=?10, search=?11, status=?12, updated_at=?13, kind=?15, cat=?16, etymology=?17, forms=?18, dialects=?19, has_audio=?20, needs_review=0 WHERE id=?14')
++        .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, sk, st, status, now, id, e.kind, e.cat, e.etymology, e.forms, JSON.stringify(e.dialects), e.has_audio).run();
+       return Response.json({ entry: full(await env.DB.prepare('SELECT * FROM dictionary_entries WHERE id = ?1').bind(id).first()) });
+     }
+     const slug = await uniqueSlug(env, slugOf(e.latin), 0);
+-    const r = await env.DB.prepare('INSERT INTO dictionary_entries (slug, latin, tif, pos, fr, ar, en, note, examples, source, skel_latin, search, status, created_at, updated_at, kind, cat, etymology, forms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,\'draft\',?13,?13,?14,?15,?16,?17)')
+-      .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, e.source || 'manual', sk, st, now, e.kind, e.cat, e.etymology, e.forms).run();
++    const r = await env.DB.prepare('INSERT INTO dictionary_entries (slug, latin, tif, pos, fr, ar, en, note, examples, source, skel_latin, search, status, created_at, updated_at, kind, cat, etymology, forms, dialects, has_audio) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,\'draft\',?13,?13,?14,?15,?16,?17,?18,?19)')
++      .bind(slug, e.latin, e.tif, e.pos, e.fr, e.ar, e.en, e.note, ex, e.source || 'manual', sk, st, now, e.kind, e.cat, e.etymology, e.forms, JSON.stringify(e.dialects), e.has_audio).run();
+     return Response.json({ entry: full(await env.DB.prepare('SELECT * FROM dictionary_entries WHERE id = ?1').bind(r.meta.last_row_id).first()) });
+   }
+ 
+diff --git a/public/js/dict-community.js b/public/js/dict-community.js
+index 5b1b5eb..1288811 100644
+--- a/public/js/dict-community.js
++++ b/public/js/dict-community.js
+@@ -2,7 +2,7 @@
+ (function () {
+   var LG = (document.documentElement.lang || 'en').slice(0, 2);
+   var TX = {
+-    en: { add: 'Suggest a word', report: 'Report a problem with this word', word: 'The word (Latin letters or Tifinagh)', meaning: 'Its meaning, in any language (and where it is used, if you know)', wrong: 'What is wrong or missing? A correction, a better meaning, a spelling…', email: 'Your email (optional, only if you want an answer)', site: 'Website', send: 'Send', req: T.req, sending: T.sending, thanks: T.thanks, rate: T.rate, bad: T.bad, fail: T.fail, suggest: T.suggest, edit: T.edit },
++    en: { add: 'Suggest a word', report: 'Report a problem with this word', word: 'The word (Latin letters or Tifinagh)', meaning: 'Its meaning, in any language (and where it is used, if you know)', wrong: 'What is wrong or missing? A correction, a better meaning, a spelling…', email: 'Your email (optional, only if you want an answer)', site: 'Website', send: 'Send', req: 'Please fill in the required fields.', sending: 'Sending…', thanks: 'Thank you! We will check it. Nothing is published before it is reviewed.', rate: 'You have already sent several messages. Please try again later.', bad: 'That email address looks incorrect.', fail: 'Sorry, sending failed. Please try again.', suggest: 'I can suggest ', edit: 'Edit this word (manager)' },
+     fr: { add: 'Proposer un mot', report: 'Signaler un problème avec ce mot', word: 'Le mot (lettres latines ou tifinagh)', meaning: 'Son sens, dans la langue de votre choix (et où il est utilisé, si vous le savez)', wrong: 'Qu’est-ce qui est faux ou manquant ? Une correction, un meilleur sens, une orthographe…', email: 'Votre e-mail (facultatif, seulement si vous voulez une réponse)', site: 'Site web', send: 'Envoyer', req: 'Veuillez remplir les champs obligatoires.', sending: 'Envoi…', thanks: 'Merci ! Nous allons le vérifier. Rien n’est publié avant relecture.', rate: 'Vous avez déjà envoyé plusieurs messages. Veuillez réessayer plus tard.', bad: 'Cette adresse e-mail semble incorrecte.', fail: 'Désolé, l’envoi a échoué. Veuillez réessayer.', suggest: 'Je peux proposer ', edit: 'Modifier ce mot (gestionnaire)' },
+     es: { add: 'Proponer una palabra', report: 'Informar de un problema con esta palabra', word: 'La palabra (letras latinas o tifinagh)', meaning: 'Su significado, en el idioma que prefieras (y dónde se usa, si lo sabes)', wrong: '¿Qué es incorrecto o falta? Una corrección, un significado mejor, una ortografía…', email: 'Tu correo electrónico (opcional, solo si quieres una respuesta)', site: 'Sitio web', send: 'Enviar', req: 'Rellena los campos obligatorios.', sending: 'Enviando…', thanks: '¡Gracias! Lo revisaremos. No se publica nada antes de su revisión.', rate: 'Ya has enviado varios mensajes. Inténtalo de nuevo más tarde.', bad: 'Esa dirección de correo electrónico no parece correcta.', fail: 'Lo sentimos, el envío ha fallado. Inténtalo de nuevo.', suggest: 'Puedo proponer ', edit: 'Editar esta palabra (gestor)' },
+     ar: { add: 'اقترح كلمة', report: 'أبلغ عن مشكلة في هذه الكلمة', word: 'الكلمة (بالحروف اللاتينية أو تيفيناغ)', meaning: 'معناها بأي لغة (ومكان استعمالها إن كنت تعرفه)', wrong: 'ما الخطأ أو النقص؟ تصحيح أو معنى أفضل أو إملاء…', email: 'بريدك الإلكتروني (اختياري، فقط إن أردت ردًا)', site: 'موقع إلكتروني', send: 'أرسل', req: 'يرجى ملء الحقول المطلوبة.', sending: 'جارٍ الإرسال…', thanks: 'شكرًا! سنتحقق منها. لا يُنشر شيء قبل مراجعته.', rate: 'أرسلت عدة رسائل بالفعل. حاول مرة أخرى لاحقًا.', bad: 'عنوان البريد الإلكتروني لا يبدو صحيحًا.', fail: 'عذرًا، لم تُرسَل الرسالة. حاول مرة أخرى.', suggest: 'يمكنني أن أقترح ', edit: 'تعديل هذه الكلمة (المدير)' }
+diff --git a/public/llms.txt b/public/llms.txt
+index f75d264..d0d1671 100644
+--- a/public/llms.txt
++++ b/public/llms.txt
+@@ -2,7 +2,7 @@
+ 
+ > Azul Amazigh (https://azulamazigh.com) is an online course for learning spoken Tashelhit (southern Morocco) with a free Tifinagh dictionary of more than 17,000 Amazigh words, plus free Tifinagh tools. Site languages: English, French, Spanish and Arabic.
+ 
+-Content is original or compiled from published Amazigh word lists; Tifinagh follows the IRCAM standard. The English and Spanish meanings are AI-assisted from French and Arabic glosses and checked in stages. See the editorial policy for how entries are made, flagged and corrected.
++Content is original or compiled from published Amazigh word lists; Tifinagh follows the IRCAM standard. Edited by Rachid El Aouad (PhD student in media, artificial intelligence and migration); Amazigh follows IRCAM references and standards. See the editorial policy for how entries are made, flagged and corrected.
+ 
+ ## Dictionary (free, one page per word)
+ - [Amazigh dictionary, English](https://azulamazigh.com/dictionary/): search by Tifinagh, Latin letters or a meaning in English, French, Arabic or Spanish. Word pages: https://azulamazigh.com/dictionary/<slug>/ (Tifinagh, Latin spelling, four meanings, related words).
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index a3dd2cd..c8980b3 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -2,16 +2,17 @@
+ import { SITE_NAME, CONTACT_EMAIL, FEATURES } from '../site.config.mjs';
+ import { lp } from '../i18n/index.mjs';
+ import { ui } from '../i18n/ui.mjs';
++import { shareHtml, shareScript } from '../../functions/_lib/share.js';
+ const { lang = 'en' } = Astro.props;
+ const f = ui(lang).f, L = p => lp(lang, p);
+ ---
+ <footer class="ftr"><div class="wrap ftr-in">
+   <div class="cols">
+-    <div class="about"><a class="brand" href={L('/')}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a><p>{f.tagline}</p></div>
++    <div class="about"><a class="brand" href={L('/')}><span class="logo" aria-hidden="true">ⵣ</span>{SITE_NAME}</a><p>{f.tagline}</p><Fragment set:html={shareHtml(lang)} /></div>
+     <div><h4>{f.learn}</h4><a href={lang === 'en' ? '/' : `/?lang=${lang}`}>{f.openCourse}</a><a href={L('/learn/')}>{f.courses}</a><a href={L('/tools/alphabet/')}>{f.alphabet}</a></div>
+     <div><h4>{f.tools}</h4>{FEATURES.dictionary && <a href={L('/dictionary/')}>{f.dictionary}</a>}<a href={L('/tools/keyboard/')}>{f.keyboard}</a><a href={L('/tools/converter/')}>{f.converter}</a></div>
+     <div><h4>{f.services}</h4>{FEATURES.tutoring && <a href={L('/tutoring/')}>{f.lessons}</a>}{FEATURES.translation && <a href={L('/translation/')}>{f.translation}</a>}</div>
+     <div><h4>{f.about}</h4><a href={L('/about/')}>{f.aboutLink}</a><a href={L('/contact/')}>{f.contact}</a><a href={L('/terms/')}>{f.terms}</a><a href={L('/refunds/')}>{f.refunds}</a><a href={L('/privacy/')}>{f.privacy}</a></div>
+   </div>
+   <div class="fine"><span>{SITE_NAME} {f.fine}</span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+-</div></footer>
++</div><Fragment set:html={shareScript} /></footer>
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+index bb5fb8f..61abc1d 100644
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -26,7 +26,7 @@ const isHome = path === (lang === 'en' ? '/' : `/${lang}/`);
+ const site = isHome ? [
+   { '@context': 'https://schema.org', '@type': 'Organization', '@id': new URL('/#org', SITE_URL).href, name: SITE_NAME, url: SITE_URL, logo: new URL('/icons/icon-512.png', SITE_URL).href,
+     description: 'Online Tashelhit and Amazigh course with a Tifinagh dictionary of more than 17,000 words and free tools.', knowsLanguage: ['zgh', 'shi', 'en', 'fr', 'ar', 'es'],
+-    publishingPrinciples: new URL('/about/#editorial', SITE_URL).href,
++    founder: { '@id': new URL('/#editor', SITE_URL).href }, publishingPrinciples: new URL('/about/#editorial', SITE_URL).href,
+     contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: new URL('/contact/', SITE_URL).href } },
+   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', SITE_URL).href, name: SITE_NAME, url: SITE_URL, inLanguage: L.html, publisher: { '@id': new URL('/#org', SITE_URL).href },
+     potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: new URL(DICT[lang] || DICT.en, SITE_URL).href + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
+diff --git a/src/pages/about.astro b/src/pages/about.astro
+index 9d5e44a..020d0eb 100644
+--- a/src/pages/about.astro
++++ b/src/pages/about.astro
+@@ -1,8 +1,9 @@
+ ---
+-import { SHOW_ACADEMY } from '../site.config.mjs';
++import { SHOW_ACADEMY, SITE_URL } from '../site.config.mjs';
+ import Base from '../layouts/Base.astro';
++const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/about/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
+ ---
+-<Base title="About | Azul Amazigh" description="What Azul Amazigh teaches, which variety of the language each track covers, and the sources behind the lessons.">
++<Base jsonld={[editor]} title="About | Azul Amazigh" description="What Azul Amazigh teaches, which variety of the language each track covers, and the sources behind the lessons.">
+   <div class="pagehead"><h1>About Azul Amazigh</h1></div>
+   <div class="prose">
+   <p class="lead">Azul Amazigh is an online course for people who want to speak Tashelhit. Lessons are short, with audio, exercises and a spaced-repetition review so that new phrases stay in memory.</p>
+@@ -19,13 +20,17 @@ import Base from '../layouts/Base.astro';
+   </ul>
+   <p>Azul Amazigh is an independent project and is not affiliated with, or endorsed by, the Peace Corps or IRCAM. Their books remain the property of their authors and publishers.</p>
+ 
++  <h2 id="editor">About the editor</h2>
++  <p>Azul Amazigh is written and edited by <strong>Rachid El Aouad</strong>, a PhD student in media, artificial intelligence and migration. He runs the site, edits every entry and answers the corrections that readers send.</p>
++  <p>The Amazigh follows the references and standards of IRCAM (the Royal Institute of Amazigh Culture): the Tifinagh-IRCAM script and its spelling rules. The meanings in English, French, Arabic and Spanish are edited and checked by the editor.</p>
++
+   <h2 id="editorial">How the dictionary is made and checked</h2>
+-  <p>The dictionary lists more than 17,000 Amazigh words in Tifinagh-IRCAM and Latin letters, each with meanings in English, French, Arabic and Spanish. Entries are compiled from published Amazigh word lists and dictionaries and normalised to one spelling system. The English and Spanish meanings were produced with AI assistance from the French and Arabic glosses and are checked in stages, so a meaning can still be approximate.</p>
++  <p>The dictionary lists more than 17,000 Amazigh words in Tifinagh-IRCAM and Latin letters, each with meanings in English, French, Arabic and Spanish. Entries are compiled from published Amazigh word lists and dictionaries and normalised to one spelling system.</p>
+   <ul>
+-    <li><strong>Review flag.</strong> An entry that is missing a language, or that is waiting for a native-speaker check, is kept out of search engines until it is complete.</li>
+-    <li><strong>Corrections.</strong> Every word page has a “Report a problem” box. Reports are read by a person, and a corrected entry shows its new date in the page data.</li>
++    <li><strong>Review flag.</strong> An entry that is missing a language, or that is waiting for a check, is kept out of search engines until it is complete.</li>
++    <li><strong>Corrections.</strong> Every word page has a “Report a problem” box. Reports are read by a person, and a corrected entry shows its new date.</li>
+     <li><strong>Variety.</strong> The course teaches Tashelhit as spoken in southern Morocco; the dictionary writes words in the standard Tifinagh-IRCAM spelling, so a form you hear locally may differ.</li>
+-    <li><strong>No invented content.</strong> We do not add example sentences, origins or conjugations that we cannot source. When a section is empty, the page says so.</li>
++    <li><strong>No invented content.</strong> We do not add example sentences, origins or forms that we cannot source. When a section is empty, the page says so.</li>
+   </ul>
+   <p>To cite a word, use its page address and the name “Azul Amazigh dictionary”, with the date you read it.</p>
+ 
+diff --git a/src/pages/ar/man-nahnu.astro b/src/pages/ar/man-nahnu.astro
+index 8c16b21..b10d4d4 100644
+--- a/src/pages/ar/man-nahnu.astro
++++ b/src/pages/ar/man-nahnu.astro
+@@ -1,9 +1,10 @@
+ ---
+-import { SHOW_ACADEMY } from '../../site.config.mjs';
++import { SHOW_ACADEMY, SITE_URL } from '../../site.config.mjs';
+ import Base from '../../layouts/Base.astro';
+ import { altsFor } from '../../i18n/index.mjs';
++const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/ar/man-nahnu/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
+ ---
+-<Base alts={altsFor('/about/')} title="من نحن | Azul Amazigh" description="ما الذي تعلّمه Azul Amazigh، وأي صيغة من اللغة يغطيها كل مسار، ومصادر الدروس.">
++<Base jsonld={[editor]} alts={altsFor('/about/')} title="من نحن | Azul Amazigh" description="ما الذي تعلّمه Azul Amazigh، وأي صيغة من اللغة يغطيها كل مسار، ومصادر الدروس.">
+   <div class="pagehead"><h1>عن Azul Amazigh</h1></div>
+   <div class="prose">
+   <p class="lead">Azul Amazigh دورة عبر الإنترنت لمن يريد أن يتكلم تشلحيت. دروسها قصيرة بالصوت والتمارين والمراجعة المتباعدة لتبقى العبارات الجديدة في الذاكرة.</p>
+@@ -20,6 +21,20 @@ import { altsFor } from '../../i18n/index.mjs';
+   </ul>
+   <p>Azul Amazigh مشروع مستقل، لا يتبع هيئة السلام الأمريكية ولا إركام ولا ترعاه أي منهما. وتبقى مؤلفاتهما ملكًا لأصحابها وناشريها.</p>
+ 
++  <h2 id="editor">عن المحرّر</h2>
++  <p>يكتب موقع Azul Amazigh ويحرّره <strong>رشيد العوّاد</strong>، طالب دكتوراه في الإعلام والذكاء الاصطناعي والهجرة. يدير الموقع ويحرّر كل مدخل ويردّ على التصحيحات التي يرسلها القرّاء.</p>
++  <p>تتبع الأمازيغية مراجع المعهد الملكي للثقافة الأمازيغية (إركام) ومعاييره: خط تيفيناغ-إركام وقواعد إملائه. أما المعاني بالإنجليزية والفرنسية والعربية والإسبانية فيحرّرها المحرّر ويراجعها.</p>
++
++  <h2 id="editorial">كيف يُصنع القاموس ويُدقَّق</h2>
++  <p>يضم القاموس أكثر من 17000 كلمة أمازيغية بخط تيفيناغ-إركام والحروف اللاتينية، لكل كلمة معانيها بالإنجليزية والفرنسية والعربية والإسبانية. تُجمع المداخل من قوائم كلمات ومعاجم أمازيغية منشورة وتُوحَّد في نظام إملائي واحد.</p>
++  <ul>
++    <li><strong>علامة المراجعة.</strong> المدخل الناقص لغةً أو المنتظر للتدقيق يبقى خارج محركات البحث حتى يكتمل.</li>
++    <li><strong>التصحيحات.</strong> في كل صفحة كلمة خانة «أبلغ عن مشكلة». يقرأ البلاغات شخص، ويظهر في المدخل المصحَّح تاريخه الجديد.</li>
++    <li><strong>اللهجة.</strong> تعلّم الدورة تشلحيت كما يُنطق في جنوب المغرب؛ ويكتب القاموس الكلمات بالإملاء المعياري تيفيناغ-إركام، فقد تختلف صيغة تسمعها محليًا.</li>
++    <li><strong>لا محتوى مختلَقًا.</strong> لا نضيف جمل أمثلة ولا أصولًا ولا صيغًا لا نستطيع توثيقها. وحين يكون قسم فارغًا تقول الصفحة ذلك.</li>
++  </ul>
++  <p>للاستشهاد بكلمة، استعمل عنوان صفحتها واسم «قاموس Azul Amazigh» مع تاريخ الاطلاع.</p>
++
+   <h2>اتصل بنا</h2>
+   <p>للأسئلة والتصحيحات والملاحظات: <a href="/ar/ittisal/">اتصل بنا</a>.</p>
+   <p><a class="btn" href="/app/?lang=ar">افتح الدورة</a></p>
+diff --git a/src/pages/es/acerca-de.astro b/src/pages/es/acerca-de.astro
+index 626f541..69ac460 100644
+--- a/src/pages/es/acerca-de.astro
++++ b/src/pages/es/acerca-de.astro
+@@ -1,9 +1,10 @@
+ ---
+-import { SHOW_ACADEMY } from '../../site.config.mjs';
++import { SHOW_ACADEMY, SITE_URL } from '../../site.config.mjs';
+ import Base from '../../layouts/Base.astro';
+ import { altsFor } from '../../i18n/index.mjs';
++const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/es/acerca-de/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
+ ---
+-<Base alts={altsFor('/about/')} title="Acerca de | Azul Amazigh" description="Qué enseña Azul Amazigh, qué variedad de la lengua cubre cada itinerario y las fuentes de las lecciones.">
++<Base jsonld={[editor]} alts={altsFor('/about/')} title="Acerca de | Azul Amazigh" description="Qué enseña Azul Amazigh, qué variedad de la lengua cubre cada itinerario y las fuentes de las lecciones.">
+   <div class="pagehead"><h1>Acerca de Azul Amazigh</h1></div>
+   <div class="prose">
+   <p class="lead">Azul Amazigh es un curso en línea para quienes quieren hablar tashelhit. Las lecciones son cortas, con audio, ejercicios y repaso espaciado para que las frases nuevas se queden en la memoria.</p>
+@@ -20,6 +21,20 @@ import { altsFor } from '../../i18n/index.mjs';
+   </ul>
+   <p>Azul Amazigh es un proyecto independiente, no afiliado al Cuerpo de Paz ni al IRCAM, y no cuenta con su respaldo. Sus obras siguen siendo propiedad de sus autores y editores.</p>
+ 
++  <h2 id="editor">Sobre el editor</h2>
++  <p>Azul Amazigh está escrito y editado por <strong>Rachid El Aouad</strong>, doctorando en medios, inteligencia artificial y migración. Dirige el sitio, edita cada entrada y atiende las correcciones que envían los lectores.</p>
++  <p>El amazigh sigue las referencias y las normas del IRCAM (Real Instituto de la Cultura Amazigh): la escritura tifinagh-IRCAM y sus reglas ortográficas. Los significados en inglés, francés, árabe y español los edita y comprueba el editor.</p>
++
++  <h2 id="editorial">Cómo se hace y se comprueba el diccionario</h2>
++  <p>El diccionario recoge más de 17 000 palabras amazigh en tifinagh-IRCAM y en letras latinas, cada una con su significado en inglés, francés, árabe y español. Las entradas se compilan a partir de listas de palabras y diccionarios amazigh publicados y se unifican en un solo sistema ortográfico.</p>
++  <ul>
++    <li><strong>Marca de revisión.</strong> Una entrada a la que le falta un idioma, o que espera una comprobación, queda fuera de los buscadores hasta que esté completa.</li>
++    <li><strong>Correcciones.</strong> Cada página de palabra tiene un cuadro «Informar de un problema». Las notificaciones las lee una persona, y una entrada corregida muestra su nueva fecha.</li>
++    <li><strong>Variedad.</strong> El curso enseña el tashelhit hablado en el sur de Marruecos; el diccionario escribe las palabras con la ortografía estándar tifinagh-IRCAM, así que una forma que oigas en la calle puede diferir.</li>
++    <li><strong>Nada inventado.</strong> No añadimos frases de ejemplo, orígenes ni formas que no podamos documentar. Cuando una sección está vacía, la página lo dice.</li>
++  </ul>
++  <p>Para citar una palabra, usa la dirección de su página y el nombre «Diccionario Azul Amazigh», con la fecha de consulta.</p>
++
+   <h2>Contacto</h2>
+   <p>Preguntas, correcciones y comentarios: <a href="/es/contacto/">Contacto</a>.</p>
+   <p><a class="btn" href="/app/?lang=es">Abrir el curso</a></p>
+diff --git a/src/pages/fr/a-propos.astro b/src/pages/fr/a-propos.astro
+index 1887ce7..009a758 100644
+--- a/src/pages/fr/a-propos.astro
++++ b/src/pages/fr/a-propos.astro
+@@ -1,9 +1,10 @@
+ ---
+-import { SHOW_ACADEMY } from '../../site.config.mjs';
++import { SHOW_ACADEMY, SITE_URL } from '../../site.config.mjs';
+ import Base from '../../layouts/Base.astro';
+ import { altsFor } from '../../i18n/index.mjs';
++const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/fr/a-propos/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
+ ---
+-<Base alts={altsFor('/about/')} title="À propos | Azul Amazigh" description="Ce qu’enseigne Azul Amazigh, quelle variété de la langue couvre chaque parcours, et les sources des leçons.">
++<Base jsonld={[editor]} alts={altsFor('/about/')} title="À propos | Azul Amazigh" description="Ce qu’enseigne Azul Amazigh, quelle variété de la langue couvre chaque parcours, et les sources des leçons.">
+   <div class="pagehead"><h1>À propos de Azul Amazigh</h1></div>
+   <div class="prose">
+   <p class="lead">Azul Amazigh est un cours en ligne pour ceux qui veulent parler le tachelhit. Les leçons sont courtes, avec audio, exercices et révision espacée pour que les nouvelles phrases restent en mémoire.</p>
+@@ -20,6 +21,20 @@ import { altsFor } from '../../i18n/index.mjs';
+   </ul>
+   <p>Azul Amazigh est un projet indépendant, non affilié au Peace Corps ni à l’IRCAM et non soutenu par eux. Leurs ouvrages restent la propriété de leurs auteurs et éditeurs.</p>
+ 
++  <h2 id="editor">À propos de l’éditeur</h2>
++  <p>Azul Amazigh est écrit et édité par <strong>Rachid El Aouad</strong>, doctorant en médias, intelligence artificielle et migration. Il dirige le site, relit chaque entrée et répond aux corrections envoyées par les lecteurs.</p>
++  <p>L’amazigh suit les références et les normes de l’IRCAM (Institut royal de la culture amazighe) : l’écriture tifinagh-IRCAM et ses règles d’orthographe. Les sens en anglais, en français, en arabe et en espagnol sont édités et vérifiés par l’éditeur.</p>
++
++  <h2 id="editorial">Comment le dictionnaire est fait et vérifié</h2>
++  <p>Le dictionnaire compte plus de 17 000 mots amazighs en tifinagh-IRCAM et en lettres latines, chacun avec ses sens en anglais, français, arabe et espagnol. Les entrées sont compilées à partir de listes de mots et de dictionnaires amazighs publiés, puis ramenées à un seul système d’orthographe.</p>
++  <ul>
++    <li><strong>Drapeau de relecture.</strong> Une entrée à laquelle il manque une langue, ou qui attend une vérification, reste hors des moteurs de recherche tant qu’elle n’est pas complète.</li>
++    <li><strong>Corrections.</strong> Chaque page de mot a un formulaire « Signaler un problème ». Les signalements sont lus par une personne, et une entrée corrigée affiche sa nouvelle date.</li>
++    <li><strong>Variété.</strong> Le cours enseigne le tachelhit parlé dans le sud du Maroc ; le dictionnaire écrit les mots dans l’orthographe standard tifinagh-IRCAM, une forme entendue localement peut donc différer.</li>
++    <li><strong>Aucun contenu inventé.</strong> Nous n’ajoutons ni phrases d’exemple, ni origines, ni formes que nous ne pouvons pas sourcer. Quand une section est vide, la page le dit.</li>
++  </ul>
++  <p>Pour citer un mot, utilisez l’adresse de sa page et le nom « Dictionnaire Azul Amazigh », avec la date de consultation.</p>
++
+   <h2>Contact</h2>
+   <p>Questions, corrections et commentaires : <a href="/fr/contact/">Contact</a>.</p>
+   <p><a class="btn" href="/app/?lang=fr">Ouvrir le cours</a></p>
+diff --git a/src/pages/manage/dictionary.astro b/src/pages/manage/dictionary.astro
+index 51edfbd..b48a5f2 100644
+--- a/src/pages/manage/dictionary.astro
++++ b/src/pages/manage/dictionary.astro
+@@ -36,6 +36,9 @@ import Base from '../../layouts/Base.astro';
+     .form input,.form textarea{font-size:1rem;padding:9px 12px;font-weight:400}
+     .form textarea{min-height:70px}
+     .wide{grid-column:1/-1}
++    .audbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
++    .audbox small{color:var(--muted)}
++    .dialrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px}
+     .exrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px}
+   </style>
+   <script>
+@@ -94,9 +97,38 @@ import Base from '../../layouts/Base.astro';
+       opts.forEach(([k, t]) => { const o = document.createElement('option'); o.value = k; o.textContent = t; if (k === v) o.selected = true; s.append(o); });
+       l.append(s); return l;
+     }
++    // Record / Stop / Play / Upload for one recording. getKey() returns the R2 key (d<entry id>_w, _e1, _tzm...) or '' while the entry is still unsaved.
++    function audioBox(getKey, has, onSet) {
++      const box = document.createElement('div'); box.className = 'audbox';
++      const st = document.createElement('small'); st.textContent = has ? 'Recorded' : 'No recording';
++      const mk = (t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = t; b.addEventListener('click', fn); box.append(b); return b; };
++      let mr = null, chunks = [], player = null;
++      const send = async (blob, type) => {
++        const key = getKey(); if (!key) { st.textContent = 'Save the entry first, then record.'; return; }
++        const r = await fetch('/api/audio/' + key, { method: 'PUT', headers: { 'Content-Type': type }, body: blob });
++        if (!r.ok) { st.textContent = 'Upload failed (' + r.status + '). Max 2 MB.'; return; }
++        onSet(); st.textContent = 'Recorded. Save the entry to show the speaker on the page.';
++      };
++      const rec = mk('Record', async () => {
++        if (!getKey()) { st.textContent = 'Save the entry first, then record.'; return; }
++        try {
++          const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); chunks = []; mr = new MediaRecorder(stream);
++          mr.ondataavailable = ev => chunks.push(ev.data);
++          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); const type = (mr.mimeType || 'audio/webm').split(';')[0]; await send(new Blob(chunks, { type }), type); rec.disabled = false; stop.disabled = true; };
++          mr.start(); rec.disabled = true; stop.disabled = false; st.textContent = 'Recording…';
++        } catch (x) { st.textContent = 'Microphone not available: ' + x.message; }
++      });
++      const stop = mk('Stop', () => { if (mr && mr.state === 'recording') mr.stop(); }); stop.disabled = true;
++      mk('Play', () => { const k = getKey(); if (!k) return; if (player) player.pause(); player = new Audio('/api/audio/' + k + '?t=' + Date.now()); player.play().catch(() => { st.textContent = 'No recording yet.'; }); });
++      const file = document.createElement('input'); file.type = 'file'; file.accept = 'audio/*'; file.style.maxWidth = '210px';
++      file.addEventListener('change', async () => { const f = file.files[0]; if (f) await send(f, f.type || 'audio/mpeg'); });
++      box.append(file, st); return box;
++    }
+     function exEl(x) {
+       const d = document.createElement('div'); d.className = 'exrow';
+       [['tif', 'Tifinagh'], ['latin', 'Latin'], ['en', 'English'], ['fr', 'French'], ['ar', 'Arabic']].forEach(([k, lab]) => { const f = field(lab, 'ex_' + k, x[k]); if (k === 'ar') f.firstElementChild.dir = 'rtl'; d.append(f); });
++      d.dataset.audio = x.audio ? '1' : '0';
++      d.append(audioBox(() => (state.editing ? 'd' + state.editing + '_e' + ([...d.parentNode.children].indexOf(d) + 1) : ''), x.audio, () => { d.dataset.audio = '1'; }));
+       const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-sm'; rm.textContent = 'Remove example'; rm.addEventListener('click', () => d.remove()); d.append(rm); return d;
+     }
+     function edit(r) {
+@@ -107,8 +139,21 @@ import Base from '../../layouts/Base.astro';
+       const h = document.createElement('h3'); h.textContent = r ? 'Edit entry' : 'New entry'; card.append(h);
+       const form = document.createElement('form'); form.className = 'form';
+       form.append(sel('Type', 'kind', [['word', 'Word'], ['phrase', 'Phrase']], e.kind || 'word'), sel('Phrase category (phrases only)', 'cat', [['', '—']].concat(Object.entries(PHRASE_CATS).map(([k, v]) => [k, v[0]])), e.cat || ''), field('Latin (IRCAM for words; as taught for phrases)', 'latin', e.latin), field('Tifinagh-IRCAM', 'tif', e.tif, { lang: 'zgh' }), field('Part of speech (noun, verb, adjective…)', 'pos', e.pos),
+-        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }), field('Origin of the word (etymology), optional', 'etymology', e.etymology, { area: true, wide: true }), field('Forms and conjugation, optional', 'forms', e.forms, { area: true, wide: true }));
+-      const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples (shown publicly only when all four languages are filled)'; exWrap.append(exH);
++        field('English', 'en', e.en), field('French', 'fr', e.fr), field('Arabic', 'ar', e.ar, { dir: 'rtl', lang: 'ar' }), field('Note (optional)', 'note', e.note, { area: true, wide: true }), field('Origin of the word (etymology), optional', 'etymology', e.etymology, { area: true, wide: true }), field('Forms (one per line: label | Latin | Tifinagh. Example: Plural | ixlmad | ⵉⵅⵍⵎⴰⴷ)', 'forms', e.forms, { area: true, wide: true }));
++      let hasAudio = e.has_audio ? 1 : 0;
++      const wa = document.createElement('div'); wa.className = 'wide'; const waH = document.createElement('b'); waH.textContent = 'Pronunciation of the word (shown as a player on the page)'; wa.append(waH, audioBox(() => (state.editing ? 'd' + state.editing + '_w' : ''), hasAudio, () => { hasAudio = 1; })); form.append(wa);
++      const dmap = Object.fromEntries((e.dialects || []).map(x => [x.d, x]));
++      const dialWrap = document.createElement('div'); dialWrap.className = 'wide'; const dH = document.createElement('b'); dH.textContent = 'Other dialects (Tashelhit is the entry itself). Leave empty to show a dash.'; dialWrap.append(dH);
++      const DNAMES = [['tzm', 'Central Atlas Tamazight'], ['rif', 'Tarifit (Rif)'], ['kab', 'Kabyle (Algeria)']];
++      DNAMES.forEach(([k, name]) => {
++        const row = document.createElement('div'); row.className = 'dialrow'; row.dataset.d = k; row.dataset.audio = dmap[k] && dmap[k].audio ? '1' : '0';
++        const t = document.createElement('b'); t.textContent = name; t.style.gridColumn = '1/-1'; row.append(t, field('Latin', 'dl_' + k, dmap[k] && dmap[k].latin), field('Tifinagh', 'dt_' + k, dmap[k] && dmap[k].tif, { lang: 'zgh' }));
++        const cv = document.createElement('button'); cv.type = 'button'; cv.className = 'btn btn-sm'; cv.textContent = 'Tifinagh from Latin'; cv.addEventListener('click', () => { form.elements['dt_' + k].value = convert(form.elements['dl_' + k].value).out; }); row.append(cv);
++        row.append(audioBox(() => (state.editing ? 'd' + state.editing + '_' + k : ''), dmap[k] && dmap[k].audio, () => { row.dataset.audio = '1'; }));
++        dialWrap.append(row);
++      });
++      form.append(dialWrap);
++      const exWrap = document.createElement('div'); exWrap.className = 'wide'; const exH = document.createElement('b'); exH.textContent = 'Examples, up to 3 per meaning (shown publicly only when Tifinagh, English, French and Arabic are filled). Record the audio after the order is final.'; exWrap.append(exH);
+       const exList = document.createElement('div'); (e.examples || []).forEach(x => exList.append(exEl(x))); exWrap.append(exList);
+       const add = document.createElement('button'); add.type = 'button'; add.className = 'btn btn-sm'; add.textContent = 'Add example'; add.style.marginTop = '8px'; add.addEventListener('click', () => exList.append(exEl({}))); exWrap.append(add);
+       form.append(exWrap); card.append(form);
+@@ -117,8 +162,8 @@ import Base from '../../layouts/Base.astro';
+       const btn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = t; b.addEventListener('click', fn); bar.append(b); return b; };
+       const collect = () => {
+         const v = n => form.elements[n] ? form.elements[n].value : '';
+-        const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); return o; });
+-        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), etymology: v('etymology'), forms: v('forms'), examples: ex };
++        const ex = [...exList.children].map(d => { const o = {}; ['tif', 'latin', 'en', 'fr', 'ar'].forEach(k => { o[k] = d.querySelector('[name=ex_' + k + ']').value; }); o.audio = d.dataset.audio === '1' ? 1 : 0; return o; });
++        return { id: state.editing || undefined, kind: v('kind'), cat: v('cat'), latin: v('latin'), tif: v('tif'), pos: v('pos'), en: v('en'), fr: v('fr'), ar: v('ar'), note: v('note'), etymology: v('etymology'), forms: v('forms'), examples: ex, has_audio: hasAudio, dialects: [...dialWrap.querySelectorAll('.dialrow')].map(r => ({ d: r.dataset.d, latin: v('dl_' + r.dataset.d), tif: v('dt_' + r.dataset.d), audio: r.dataset.audio === '1' ? 1 : 0 })) };
+       };
+       const save = async () => (await api('/api/dict-admin', { action: 'save', entry: collect() })).entry;
+       btn('Tifinagh from Latin', '', () => { const l = form.elements.latin.value; const c = convert(l); form.elements.tif.value = c.out; if (c.unknown.length) msg('Check these characters: ' + c.unknown.join(' '), true); });
+diff --git a/src/styles/ds.css b/src/styles/ds.css
+index b2b16e7..4b76d84 100644
+--- a/src/styles/ds.css
++++ b/src/styles/ds.css
+@@ -288,3 +288,44 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
+ .alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+ .alts span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.9rem;color:var(--muted)}
+ .card audio{width:100%;max-width:340px;margin-top:6px}
++
++/* ---- Word page v2 and share row ---- */
++.wp{display:grid;gap:18px}
++.wp h2{font-size:1.15rem;margin:0 0 12px;text-wrap:balance}
++.wp .hero{display:grid;gap:10px;padding:26px 24px}
++.wp .hero h1.tif{font-size:clamp(2.8rem,10vw,4.6rem);line-height:1.1;margin:0;direction:ltr}
++.wp .latin{font-size:1.4rem;font-weight:600;color:var(--accent);margin:0;direction:ltr}
++.wp .audiorow audio{width:100%;max-width:340px;height:40px}
++.wp .speaker{color:var(--muted);font-size:.88rem;margin:0}
++.wp .langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
++.mbox .tv{font-size:1.02rem;line-height:1.4}
++.wp .exs{display:grid;gap:18px}
++.wp .ex{display:grid;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line)}
++.wp .ex:last-child{border-bottom:0;padding-bottom:0}
++.wp .ex .tif{font-family:var(--tif);font-size:1.7rem;line-height:1.3;margin:0;direction:ltr}
++.wp .exl{color:var(--accent);font-weight:600;margin:0}
++audio.mini{height:34px;max-width:260px}
++.todo{border:1.5px dashed var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:.95rem}
++.wp .tbl{overflow-x:auto}
++.wp table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:360px}
++.wp th,.wp td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--line)}
++.wp th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
++.wp td.tif{font-family:var(--tif);font-size:1.15rem}
++.wp .ph{color:var(--muted)}
++.dial{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
++.dcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px;align-content:start;min-width:0}
++.dcard small{color:var(--muted);font-size:.75rem;font-weight:700}
++.dcard b{font-size:1.1rem}
++.dcard .tif{font-family:var(--tif);font-size:1.3rem}
++.wp .trust p{margin:6px 0;color:var(--muted);font-size:.93rem}
++.wp .trust .ok{color:var(--good);font-weight:700}
++.wp .trust .cta{margin-top:12px}
++.share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
++.sh{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;padding:0;text-decoration:none;transition:color .15s,background-color .15s,border-color .15s,transform .15s}
++.sh:hover,.sh:focus-visible{color:#fff;border-color:transparent;transform:translateY(-1px)}
++.sh-whatsapp:hover,.sh-whatsapp:focus-visible{background:#25D366}
++.sh-pinterest:hover,.sh-pinterest:focus-visible{background:#E60023}
++.sh-facebook:hover,.sh-facebook:focus-visible{background:#1877F2}
++.sh-instagram:hover,.sh-instagram:focus-visible{background:linear-gradient(45deg,#F9A433,#E1306C 55%,#7A3CC2)}
++.share-msg{font-size:.82rem;color:var(--muted)}
++.ftr .share{margin-top:12px}

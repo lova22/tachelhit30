@@ -2,7 +2,7 @@
 
 > Azul Amazigh (https://azulamazigh.com) is an online course for learning spoken Tashelhit (southern Morocco) with a free Tifinagh dictionary of more than 17,000 Amazigh words, plus free Tifinagh tools. Site languages: English, French, Spanish and Arabic.
 
-Content is original or compiled from published Amazigh word lists; Tifinagh follows the IRCAM standard. The English and Spanish meanings are AI-assisted from French and Arabic glosses and checked in stages. See the editorial policy for how entries are made, flagged and corrected.
+Content is original or compiled from published Amazigh word lists; Tifinagh follows the IRCAM standard. Edited by Rachid El Aouad (PhD student in media, artificial intelligence and migration); Amazigh follows IRCAM references and standards. See the editorial policy for how entries are made, flagged and corrected.
 
 ## Dictionary (free, one page per word)
 - [Amazigh dictionary, English](https://azulamazigh.com/dictionary/): search by Tifinagh, Latin letters or a meaning in English, French, Arabic or Spanish. Word pages: https://azulamazigh.com/dictionary/<slug>/ (Tifinagh, Latin spelling, four meanings, related words).

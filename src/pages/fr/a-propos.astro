@@ -1,9 +1,10 @@
 ---
-import { SHOW_ACADEMY } from '../../site.config.mjs';
+import { SHOW_ACADEMY, SITE_URL } from '../../site.config.mjs';
 import Base from '../../layouts/Base.astro';
 import { altsFor } from '../../i18n/index.mjs';
+const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/fr/a-propos/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
 ---
-<Base alts={altsFor('/about/')} title="À propos | Azul Amazigh" description="Ce qu’enseigne Azul Amazigh, quelle variété de la langue couvre chaque parcours, et les sources des leçons.">
+<Base jsonld={[editor]} alts={altsFor('/about/')} title="À propos | Azul Amazigh" description="Ce qu’enseigne Azul Amazigh, quelle variété de la langue couvre chaque parcours, et les sources des leçons.">
   <div class="pagehead"><h1>À propos de Azul Amazigh</h1></div>
   <div class="prose">
   <p class="lead">Azul Amazigh est un cours en ligne pour ceux qui veulent parler le tachelhit. Les leçons sont courtes, avec audio, exercices et révision espacée pour que les nouvelles phrases restent en mémoire.</p>
@@ -19,6 +20,20 @@ import { altsFor } from '../../i18n/index.mjs';
     {SHOW_ACADEMY && <li>IRCAM (Institut royal de la culture amazighe), <em>La nouvelle grammaire de l’amazighe</em> (2008) : les chapitres de l’Académie renvoient à cette grammaire par numéro de page.</li>}
   </ul>
   <p>Azul Amazigh est un projet indépendant, non affilié au Peace Corps ni à l’IRCAM et non soutenu par eux. Leurs ouvrages restent la propriété de leurs auteurs et éditeurs.</p>
+
+  <h2 id="editor">À propos de l’éditeur</h2>
+  <p>Azul Amazigh est écrit et édité par <strong>Rachid El Aouad</strong>, doctorant en médias, intelligence artificielle et migration. Il dirige le site, relit chaque entrée et répond aux corrections envoyées par les lecteurs.</p>
+  <p>L’amazigh suit les références et les normes de l’IRCAM (Institut royal de la culture amazighe) : l’écriture tifinagh-IRCAM et ses règles d’orthographe. Les sens en anglais, en français, en arabe et en espagnol sont édités et vérifiés par l’éditeur.</p>
+
+  <h2 id="editorial">Comment le dictionnaire est fait et vérifié</h2>
+  <p>Le dictionnaire compte plus de 17 000 mots amazighs en tifinagh-IRCAM et en lettres latines, chacun avec ses sens en anglais, français, arabe et espagnol. Les entrées sont compilées à partir de listes de mots et de dictionnaires amazighs publiés, puis ramenées à un seul système d’orthographe.</p>
+  <ul>
+    <li><strong>Drapeau de relecture.</strong> Une entrée à laquelle il manque une langue, ou qui attend une vérification, reste hors des moteurs de recherche tant qu’elle n’est pas complète.</li>
+    <li><strong>Corrections.</strong> Chaque page de mot a un formulaire « Signaler un problème ». Les signalements sont lus par une personne, et une entrée corrigée affiche sa nouvelle date.</li>
+    <li><strong>Variété.</strong> Le cours enseigne le tachelhit parlé dans le sud du Maroc ; le dictionnaire écrit les mots dans l’orthographe standard tifinagh-IRCAM, une forme entendue localement peut donc différer.</li>
+    <li><strong>Aucun contenu inventé.</strong> Nous n’ajoutons ni phrases d’exemple, ni origines, ni formes que nous ne pouvons pas sourcer. Quand une section est vide, la page le dit.</li>
+  </ul>
+  <p>Pour citer un mot, utilisez l’adresse de sa page et le nom « Dictionnaire Azul Amazigh », avec la date de consultation.</p>
 
   <h2>Contact</h2>
   <p>Questions, corrections et commentaires : <a href="/fr/contact/">Contact</a>.</p>

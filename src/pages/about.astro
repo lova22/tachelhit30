@@ -1,8 +1,9 @@
 ---
-import { SHOW_ACADEMY } from '../site.config.mjs';
+import { SHOW_ACADEMY, SITE_URL } from '../site.config.mjs';
 import Base from '../layouts/Base.astro';
+const editor = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/#editor', SITE_URL).href, name: 'Rachid El Aouad', jobTitle: 'PhD student in media, artificial intelligence and migration', url: new URL('/about/#editor', SITE_URL).href, knowsAbout: ['Amazigh language', 'Tashelhit', 'Tifinagh-IRCAM', 'Media', 'Artificial intelligence', 'Migration'] };
 ---
-<Base title="About | Azul Amazigh" description="What Azul Amazigh teaches, which variety of the language each track covers, and the sources behind the lessons.">
+<Base jsonld={[editor]} title="About | Azul Amazigh" description="What Azul Amazigh teaches, which variety of the language each track covers, and the sources behind the lessons.">
   <div class="pagehead"><h1>About Azul Amazigh</h1></div>
   <div class="prose">
   <p class="lead">Azul Amazigh is an online course for people who want to speak Tashelhit. Lessons are short, with audio, exercises and a spaced-repetition review so that new phrases stay in memory.</p>
@@ -19,13 +20,17 @@ import Base from '../layouts/Base.astro';
   </ul>
   <p>Azul Amazigh is an independent project and is not affiliated with, or endorsed by, the Peace Corps or IRCAM. Their books remain the property of their authors and publishers.</p>
 
+  <h2 id="editor">About the editor</h2>
+  <p>Azul Amazigh is written and edited by <strong>Rachid El Aouad</strong>, a PhD student in media, artificial intelligence and migration. He runs the site, edits every entry and answers the corrections that readers send.</p>
+  <p>The Amazigh follows the references and standards of IRCAM (the Royal Institute of Amazigh Culture): the Tifinagh-IRCAM script and its spelling rules. The meanings in English, French, Arabic and Spanish are edited and checked by the editor.</p>
+
   <h2 id="editorial">How the dictionary is made and checked</h2>
-  <p>The dictionary lists more than 17,000 Amazigh words in Tifinagh-IRCAM and Latin letters, each with meanings in English, French, Arabic and Spanish. Entries are compiled from published Amazigh word lists and dictionaries and normalised to one spelling system. The English and Spanish meanings were produced with AI assistance from the French and Arabic glosses and are checked in stages, so a meaning can still be approximate.</p>
+  <p>The dictionary lists more than 17,000 Amazigh words in Tifinagh-IRCAM and Latin letters, each with meanings in English, French, Arabic and Spanish. Entries are compiled from published Amazigh word lists and dictionaries and normalised to one spelling system.</p>
   <ul>
-    <li><strong>Review flag.</strong> An entry that is missing a language, or that is waiting for a native-speaker check, is kept out of search engines until it is complete.</li>
-    <li><strong>Corrections.</strong> Every word page has a “Report a problem” box. Reports are read by a person, and a corrected entry shows its new date in the page data.</li>
+    <li><strong>Review flag.</strong> An entry that is missing a language, or that is waiting for a check, is kept out of search engines until it is complete.</li>
+    <li><strong>Corrections.</strong> Every word page has a “Report a problem” box. Reports are read by a person, and a corrected entry shows its new date.</li>
     <li><strong>Variety.</strong> The course teaches Tashelhit as spoken in southern Morocco; the dictionary writes words in the standard Tifinagh-IRCAM spelling, so a form you hear locally may differ.</li>
-    <li><strong>No invented content.</strong> We do not add example sentences, origins or conjugations that we cannot source. When a section is empty, the page says so.</li>
+    <li><strong>No invented content.</strong> We do not add example sentences, origins or forms that we cannot source. When a section is empty, the page says so.</li>
   </ul>
   <p>To cite a word, use its page address and the name “Azul Amazigh dictionary”, with the date you read it.</p>
 
