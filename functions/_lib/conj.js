@@ -61,7 +61,7 @@ function formsTable(forms, L, u, lang, tense) {
     const lab = `<th class="rowh">${L.zgh[num] ? top : esc(help)}${L.zgh[num] ? `<small>${esc(help)}</small>` : ''}</th>`;
     return `<tr>${lab}<td>${cell(p, 'm')}</td><td>${cell(p, 'f')}</td></tr>`;
   }).join('');
-  return `<table class="cj"><caption>${label(L, tense)}</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  return `<div style="overflow-x:auto"><table class="cj"><caption>${label(L, tense)}</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 
 function typeTables(forms, L, u, lang) {
@@ -71,13 +71,13 @@ function typeTables(forms, L, u, lang) {
 
 const STYLE = `<style>
 .cj-wrap h1{margin:.2em 0}.cj-wrap .lead{color:var(--muted,#667)}
-.cjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin:18px 0}
+.cjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;margin:18px 0}.cjgrid>*{min-width:0}
 table.cj{border-collapse:collapse;width:100%;background:#fff;border:1px solid #9db7e0;border-radius:8px;overflow:hidden}
 table.cj caption{caption-side:top;text-align:start;font-weight:700;padding:8px 10px;background:#1f4fa0;color:#fff;border-radius:8px 8px 0 0}
 table.cj caption small{display:block;font-weight:400;color:#dbe7ff}
 table.cj th,table.cj td{border:1px solid #c9d8f0;padding:6px 9px;vertical-align:middle}
 table.cj thead th{background:#e6eefb;color:#1f3f7a;font-weight:600}
-table.cj th.rowh{background:#f1f6fd;white-space:nowrap}
+table.cj th.rowh{background:#f1f6fd;white-space:nowrap}@media(max-width:560px){table.cj th,table.cj td{padding:5px 6px;font-size:.92rem}}
 table.cj small,.chips small,.vlist small{display:block;color:#5b6b85;font-weight:400;font-size:.78em}
 .cj-wrap .tif{font-family:'Noto Sans Tifinagh','Tifinagh',system-ui,sans-serif}
 .taglist small{display:inline;margin-inline-start:.5em}.cjtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;list-style:none;padding:0}

@@ -78,7 +78,7 @@ button{cursor:pointer}
 .theme-ic-moon{display:none}
 :root[data-theme="dark"] .theme-ic-sun{display:none}:root[data-theme="dark"] .theme-ic-moon{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-ic-sun{display:none}:root:not([data-theme="light"]) .theme-ic-moon{display:block}}
-@media (max-width:1180px){
+@media (max-width:1380px){
   .menu-btn{display:grid}
   .hnav{position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 18px;flex-direction:column;align-items:stretch;gap:2px;display:none;box-shadow:var(--shadow-2)}
   .hdr.open .hnav{display:flex}
@@ -252,7 +252,8 @@ ul.chips{list-style:none;padding:0;margin:0}
 .phrase p{margin:6px 0}
 .brand{white-space:nowrap}
 .hnav .nav-auth{display:none}
-@media (max-width:1180px){.hnav .nav-auth{display:inline-flex}}
+@media (max-width:1380px){.hnav .nav-auth{display:inline-flex}}
+@media (max-width:400px){.iconbtn{width:38px;height:38px}.langsw summary{padding:0 8px}.hdr-end{gap:4px}}
 @media (max-width:560px){.brand{font-size:1.08rem}.logo{width:32px;height:32px}.hdr-end #startlink{display:none!important}.hdr-end{gap:6px}}
 /* language switcher */
 .hdr-end{margin-inline-start:auto}
