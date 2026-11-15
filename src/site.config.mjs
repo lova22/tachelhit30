@@ -12,6 +12,7 @@ export const FEATURES = { tutoring: true, translation: true, dictionary: true, p
 export const NAV = [
   { key: 'courses', label: 'Courses', href: '/learn/', icon: 'book', match: ['/learn'] },
   { key: 'dictionary', label: 'Dictionary', href: '/dictionary/', icon: 'search', feature: 'dictionary', match: ['/dictionary'] },
+  { key: 'conjugation', label: 'Conjugation', href: '/conjugation/', icon: 'book', match: ['/conjugation'] },
   { key: 'tools', label: 'Free tools', href: '/tools/', icon: 'tools', match: ['/tools', '/phrases'] },
   { key: 'tutoring', label: 'Tutoring', href: '/tutoring/', icon: 'chat', feature: 'tutoring', match: ['/tutoring'] },
   { key: 'translation', label: 'Translation', href: '/translation/', icon: 'translate', feature: 'translation', match: ['/translation'] },

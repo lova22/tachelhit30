@@ -87,7 +87,7 @@ table.cj small,.chips small,.vlist small{display:block;color:#5b6b85;font-weight
 .vlist a{display:flex;justify-content:space-between;gap:8px;border:1px solid #dfe6f3;border-radius:8px;padding:8px 10px;text-decoration:none}
 .vlist .tif{font-size:1.25em}
 .gl{margin:.4em 0}.gl b{margin-inline-end:.4em}.verb-h{font-size:2.4em}
-.lesson-text{white-space:pre-line;line-height:1.8;margin:1em 0}.lesson p{line-height:1.8;margin:.6em 0}.lesson .fn{font-size:.9em;color:#445}
+.lesson h3{margin:1.6em 0 .5em}.lesson-text{line-height:1.8;margin:1em 0}.lesson-text p{white-space:pre-line;margin:.6em 0}.lesson p{line-height:1.8;margin:.6em 0}.lesson .fn{font-size:.9em;color:#445}
 .cjsrc{margin-top:28px;padding-top:10px;border-top:1px solid #dfe6f3;font-size:.9em;color:#5b6b85}
 .cjsearch input{width:100%;max-width:520px;padding:10px 12px;border:1px solid #9db7e0;border-radius:10px;font-size:1em}
 #cjres{margin-top:10px}
@@ -212,9 +212,11 @@ ${sourceLine(u, 1).replace(/p\. 1\.|ص 1\./, m => m)}`, [homeCrumb, { name: u.ti
 // Prose of a lesson. In lessons that carry tables, the lines that belong to the tables are left to the tables (kept: long sentences and footnotes).
 // The text of a lesson exactly as extracted (nothing dropped), line breaks kept; page markers removed. Verified tables are shown before it.
 function lessonText(raw) {
+  const wrapTif = x => esc(x).replace(/([ⴰ-⵿ⵯ]+(?:[ \t]+[ⴰ-⵿ⵯ]+)*)/g, '<span class="tif" lang="zgh">$1</span>');
   const lines = String(raw || '').split('\n').map(x => x.trim()).filter(x => x && !/^-\s*\d+\s*-$/.test(x));
-  const html = esc(lines.join('\n')).replace(/([ⴰ-⵿ⵯ]+(?:[ \t]+[ⴰ-⵿ⵯ]+)*)/g, '<span class="tif" lang="zgh">$1</span>');
-  return `<div class="lesson-text">${html}</div>`;
+  // lessons 4-7 are stored as paragraphs separated by a blank line; the older ones as plain lines
+  const paras = String(raw || '').includes('\n\n') ? String(raw).split(/\n{2,}/).map(x => x.trim()).filter(Boolean) : [lines.join('\n')];
+  return `<div class="lesson-text">${paras.map(p => `<p${/^\d{1,2}\)\s/.test(p) ? ' class="fn"' : ''}>${wrapTif(p)}</p>`).join('')}</div>`;
 }
 
 function lessonTable(t, base, u) {

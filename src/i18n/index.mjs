@@ -9,16 +9,16 @@ export const LANGS = {
   zgh: { native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', dir: 'ltr', html: 'zgh', prefix: '/zgh' },
 };
 export const TRANSLATED = {
-  fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
-  ar: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/'],
-  es: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/terms/', '/privacy/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/dictionary/'],
-  zgh: ['/', '/learn/', '/about/', '/contact/', '/dictionary/'],
+  fr: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/', '/conjugation/'],
+  ar: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/terms/', '/privacy/', '/dictionary/', '/conjugation/'],
+  es: ['/', '/learn/', '/about/', '/contact/', '/refunds/', '/terms/', '/privacy/', '/tools/', '/tools/alphabet/', '/tools/keyboard/', '/tools/converter/', '/tools/name/', '/tutoring/', '/translation/', '/dictionary/', '/conjugation/'],
+  zgh: ['/', '/learn/', '/about/', '/contact/', '/dictionary/', '/conjugation/'],
 };
 // Localised URL words. Keys are the English path segments; a language without an entry keeps the English word.
 export const SLUGS = {
-  es: { learn: 'cursos', about: 'acerca-de', contact: 'contacto', refunds: 'reembolsos', terms: 'condiciones', privacy: 'privacidad', tools: 'herramientas', alphabet: 'alfabeto', keyboard: 'teclado', converter: 'convertidor', name: 'nombre', tutoring: 'clases-particulares', translation: 'traduccion', dictionary: 'diccionario' },
-  fr: { learn: 'cours', about: 'a-propos', contact: 'contact', refunds: 'remboursements', terms: 'conditions', privacy: 'confidentialite', tools: 'outils', alphabet: 'alphabet', keyboard: 'clavier', converter: 'convertisseur', name: 'prenom', tutoring: 'cours-particuliers', translation: 'traduction', dictionary: 'dictionnaire' },
-  ar: { learn: 'duroos', about: 'man-nahnu', contact: 'ittisal', refunds: 'istirjaa', terms: 'shurut', privacy: 'khususiyya', tools: 'adawat', alphabet: 'abjadiyya', keyboard: 'lawhat-al-mafatih', converter: 'muhawwil', name: 'ismuk', tutoring: 'duroos-khususiyya', translation: 'tarjama', dictionary: 'qamus' },
+  es: { learn: 'cursos', about: 'acerca-de', contact: 'contacto', refunds: 'reembolsos', terms: 'condiciones', privacy: 'privacidad', tools: 'herramientas', alphabet: 'alfabeto', keyboard: 'teclado', converter: 'convertidor', name: 'nombre', tutoring: 'clases-particulares', translation: 'traduccion', dictionary: 'diccionario', conjugation: 'conjugacion' },
+  fr: { learn: 'cours', about: 'a-propos', contact: 'contact', refunds: 'remboursements', terms: 'conditions', privacy: 'confidentialite', tools: 'outils', alphabet: 'alphabet', keyboard: 'clavier', converter: 'convertisseur', name: 'prenom', tutoring: 'cours-particuliers', translation: 'traduction', dictionary: 'dictionnaire', conjugation: 'conjugaison' },
+  ar: { learn: 'duroos', about: 'man-nahnu', contact: 'ittisal', refunds: 'istirjaa', terms: 'shurut', privacy: 'khususiyya', tools: 'adawat', alphabet: 'abjadiyya', keyboard: 'lawhat-al-mafatih', converter: 'muhawwil', name: 'ismuk', tutoring: 'duroos-khususiyya', translation: 'tarjama', dictionary: 'qamus', conjugation: 'tasrif' },
   zgh: { learn: 'aselmed', about: 'ghef-nnagh', contact: 'anermis', dictionary: 'amawal' },
 };
 const seg = (lang, enPath) => enPath.replace(/[^/]+/g, w => (SLUGS[lang] && SLUGS[lang][w]) || w);

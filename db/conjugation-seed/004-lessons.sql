@@ -184,373 +184,178 @@ d. Quadrilitères (quatre consonnes avec ou sans voyelles)
 ⵛⵜⵓⵜⵍ "faire ses premiers pas"
 ⵔⴼⵓⴼⵏ "se donner la peine"
 ⴷⴷⵓⴽⵙⵔ "être incliné"', '12');
-INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (4, 4, 'Les désinences verbales', '- 13 -
-Les désinences verbales 
-Trois types de désinences  verbales ou indices de personne marquent la flexion 
-verbale : 
-a. Désinences verbales pour les thèmes de l’aoriste, de l’accompli, de l’accompli 
-négatif et de l’inaccompli 
-Ces désinences peuvent être suffixées et / ou préfixées : 
-Désinences de la forme non impérative
- personne - ⵓⴷⵎ masculin - ⴰⵎⴰⵢ féminin - ⵓⵏⵜⵉ
- 
-singulier - ⵓⴷⵎ ⴰⵎⵣⵡⴰⵔⵓ ⵖⵔⵉⵖ6 ⵖⵔⵉⵖ
-ⴰⵎⵢⵉⵡⵏ - ⵓⴷⵎ ⵡⵉⵙ ⵙⵉⵏ ⵜⵖⵔⵉⴷ7 ⵜⵖⵔⵉⴷ 
- - ⵓⴷⵎ ⵡⵉⵙ ⴽⵕⴰⴹ ⵉⵖⵔⴰ8 ⵜⵖⵔⴰ 
-pluriel - ⵓⴷⵎ ⴰⵎⵣⵡⴰⵔⵓ ⵏⵖⵔⴰ ⵏ ⵖⵔⴰ
-ⴰⵎⴰⴳⵓⵜ - ⵓⴷⵎ ⵡⵉⵙ ⵙⵉⵏ ⵜⵖⵔⴰⵎ ⵜⵖⵔⴰⵎⵜ 
- - ⵓⴷⵎ ⵡⵉⵙ ⴽⵕⴰⴹ ⵖⵔⴰⵏ ⵖⵔⴰⵏⵜ
-b. Désinences de la forme impérative 
+INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (4, 4, 'Les désinences verbales', 'Les désinences verbales
+
+Trois types de désinences verbales ou indices de personne marquent la flexion verbale :
+
+a. Désinences verbales pour les thèmes de l’aoriste, de l’accompli, de l’accompli négatif et de l’inaccompli
+
+Ces désinences peuvent être suffixées et / ou préfixées :
+
+b. Désinences de la forme impérative
+
 Les désinences de la forme impérative sont toujours suffixées au radical du verbe
-Désinences de l’impératif 
- masculin - ⴰⵎⴰⵢ ⵓⵏⵜⵉ  - féminin
- 
-singulier ⵖⵔØ ⵖⵔØ
-ⴰⵎⵢⵉⵡⵏ
-  
-pluriel ⵖⵔⵎ9 ⵖⵔⵎⵜ
-ⴰⵎⴰⴳⵓⵜ ⵖⵔⴰⵜ10
-   
-6) La désinence  ⵖ se réalise phonétiquement  dans certaines régions ⵅ ou ⵃ.   
-7) La désinence discontinue ⵜ....ⴷ de la 2 e pers. du sing. a comme variante le morphème discontinu   
-ⵜ....ⵜ. 
-8) La marque ⵉ de la troisième personne du masculin singulier se réalise ⵢ quand le verbe commence par 
-une voyelle :  
-ⵉ   +   ⵓⵎⵥ   —›   ⵢⵓⵎⵥ     «Il a pris, il a tenu»
-9) Lorsque le locuteur est associé à l’action qu’il ordonne à son interlocuteur (ou à ses interlocuteurs), le 
-pronom ⴰⵖ (ⴰⵏⵖ) vient s’ajouter à la forme impérative (ⴼⴼⵖ ⴰⵖ! «Sortons»   (littéralement : sors toi et moi !)» 
-ⴼⴼⵖⴰⵜ ⴰⵖ ! «Sortons»  (littéralement : sortez vous (masc.)  et moi !)», ⴼⴼⵖⵎⵜ ⴰⵏⵖ ! «Sortons (vous (fém.) et 
-moi) !» (littéralement : sortez vous et moi ! ) 
+
+6) La désinence ⵖ se réalise phonétiquement dans certaines régions ⵅ ou ⵃ.
+
+7) La désinence discontinue ⵜ....ⴷ de la 2e pers. du sing. a comme variante le morphème discontinu ⵜ....ⵜ.
+
+8) La marque ⵉ de la troisième personne du masculin singulier se réalise ⵢ quand le verbe commence par une voyelle :
+
+ⵉ + ⵓⵎⵥ —› ⵢⵓⵎⵥ «Il a pris, il a tenu»
+
+9) Lorsque le locuteur est associé à l’action qu’il ordonne à son interlocuteur (ou à ses interlocuteurs), le pronom ⴰⵖ (ⴰⵏⵖ) vient s’ajouter à la forme impérative (ⴼⴼⵖ ⴰⵖ! «Sortons» (littéralement : sors toi et moi !)» ⴼⴼⵖⴰⵜ ⴰⵖ ! «Sortons» (littéralement : sortez vous (masc.) et moi !)», ⴼⴼⵖⵎⵜ ⴰⵏⵖ ! «Sortons (vous (fém.) et moi) !» (littéralement : sortez vous et moi ! )
+
 10) Cette désinence se réalise -ⵉⵜ dans les parlers des Ayt Warayn.', '13');
-INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (5, 5, 'Désinences participiales et thèmes verbaux', '- 14 -
-c. Les désinences de la forme participiale11 
-La désinence discontinue (ⵉ_____ ⵏ au singulier et _____ ⵏⵉⵏ au pluriel) du participe 
-diffère des autres formes discontinues des verbes conjugués. 
-Lorsque le verbe de base commence par une voyelle (ⴰⴷⴼ "entrer"), la désinence 
-discontinue prend la forme ⵢ…ⵏ. Lorsqu’il y a accord en nombre, la forme participiale 
-prend le suffixe …ⵏⵉⵏ au pluriel. 
-La désinence de la forme participiale peut se combiner avec des verbes à l’aoriste 
-(ⵢⵉⵏⵉⵏ), à l’accompli (ⵉⵏⵏⴰⵏ) ou à l’inaccompli (ⵉⵜⵜⵉⵏⵉⵏ)12.
+INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (5, 5, 'Désinences participiales et thèmes verbaux', 'c. Les désinences de la forme participiale11
+
+La désinence discontinue (ⵉ ⵏ au singulier et ⵏⵉⵏ au pluriel) du participe diffère des autres formes discontinues des verbes conjugués.
+
+Lorsque le verbe de base commence par une voyelle (ⴰⴷⴼ "entrer"), la désinence discontinue prend la forme ⵢ…ⵏ. Lorsqu’il y a accord en nombre, la forme participiale prend le suffixe …ⵏⵉⵏ au pluriel.
+
+La désinence de la forme participiale peut se combiner avec des verbes à l’aoriste (ⵢⵉⵏⵉⵏ), à l’accompli (ⵉⵏⵏⴰⵏ) ou à l’inaccompli (ⵉⵜⵜⵉⵏⵉⵏ)12.
+
 Désinences de la forme participiale
-  
- masculin - ⴰⵎⴰⵢ féminin - ⵓⵏⵜⵉ 
-singulier ⵉ….ⵏ ⵉ….ⵏ
-ⴰⵎⵢⵉⵡⵏ 
-pluriel ⵉ….ⵏ ⵉ….ⵏ
-ⴰⵎⴰⴳⵓⵜ ….ⵏⵉⵏ ….ⵏⵉⵏ
+
 Les thèmes verbaux
-Les principaux thèmes verbaux de l’amazighe sont l’aoriste, l’accompli, l’accompli 
-négatif et l’inaccompli : 
+
+Les principaux thèmes verbaux de l’amazighe sont l’aoriste, l’accompli, l’accompli négatif et l’inaccompli :
+
 a. L’aoriste (ⵓⵔⵎⵉⵔ)
-L’aoriste est le thème non marqué. Selon les contextes d’emploi, il peut exprimer des 
-valeurs aspectuelles ou modales diverses. 
-Il est généralement employé avec la particule ⴰⴷ qui exprime différentes valeurs, dont 
-celle du futur, ou avec ⵔⴰⴷ qui exprime le futur uniquement : 
- ⴰⴷ ⵏⵖⵔ   "nous étudierons / appellerons"
- ⴰⴷ ⴰⴷⴼⵏ   "ils entreront"
- ⴰⴷ13 ⵜⵉⵙⵉⵏⵎ/ ⵜⵙⵙⵏⵎ  "vous saurez/connaîtrez"
-11) Elle se réalise dans des contextes bien définis tels : la proposition relative, la proposition focalisée, la 
-phrase interrogative à condition que le sujet soit l’antécédent du relateur ou objet de la focalisation ou 
-de la question. 
-12) Les formes participiales des verbes primaires (de base) ou secondaires (dérivés) s’obtiennent par la 
-préfixation du morphème discontinu ⵉ....ⵏ soit à l’aoriste (forme participiale simple), soit à l’inaccompli 
-avec tous les procédés morphologiques qu’il offre (forme participiale intensive).
-13) Suite au phénomène de l’assimilation qui se produit entre les consonnes d et t, cet énoncé se réalise 
-phonétiquement [attisinm]', '14');
-INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (6, 6, 'Oppositions thématiques (types de verbes et thèmes)', '- 15 -
-Néanmoins, dans un contexte de narration ou d’énumération d’une série d’actions, 
-l’aoriste peut s’employer sans ⴰⴷ et exprimer d’autres valeurs que le futur :
-ⵉⴹⵕ ⵓⵏⵥⴰⵕ, ⵢⵉⵍⵉ ⵓⵊⴷⴷⵉⴳ, ⴰⵙⵉⵏⵜ ⵜ ⵜⵣⵉⵣⵡⴰ, ⵥⴹⵉⵏⵜ ⴳⵉⵙ ⵜⴰⵎⵎⴻⵎⵜ. 
-"La pluie est tombée, les fleurs ont fleuri et les abeilles y butinent et en extraient le 
-suc."
+
+L’aoriste est le thème non marqué. Selon les contextes d’emploi, il peut exprimer des valeurs aspectuelles ou modales diverses.
+
+Il est généralement employé avec la particule ⴰⴷ qui exprime différentes valeurs, dont celle du futur, ou avec ⵔⴰⴷ qui exprime le futur uniquement :
+
+ⴰⴷ ⵏⵖⵔ "nous étudierons / appellerons"
+
+ⴰⴷ ⴰⴷⴼⵏ "ils entreront" ⴰⴷ13 ⵜⵉⵙⵉⵏⵎ/ ⵜⵙⵙⵏⵎ "vous saurez/connaîtrez"
+
+11) Elle se réalise dans des contextes bien définis tels : la proposition relative, la proposition focalisée, la phrase interrogative à condition que le sujet soit l’antécédent du relateur ou objet de la focalisation ou de la question.
+
+12) Les formes participiales des verbes primaires (de base) ou secondaires (dérivés) s’obtiennent par la préfixation du morphème discontinu ⵉ....ⵏ soit à l’aoriste (forme participiale simple), soit à l’inaccompli avec tous les procédés morphologiques qu’il offre (forme participiale intensive).
+
+13) Suite au phénomène de l’assimilation qui se produit entre les consonnes d et t, cet énoncé se réalise phonétiquement [attisinm]', '14');
+INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (6, 6, 'Oppositions thématiques (types de verbes et thèmes)', 'Néanmoins, dans un contexte de narration ou d’énumération d’une série d’actions, l’aoriste peut s’employer sans ⴰⴷ et exprimer d’autres valeurs que le futur :
+
+ⵉⴹⵕ ⵓⵏⵥⴰⵕ, ⵢⵉⵍⵉ ⵓⵊⴷⴷⵉⴳ, ⴰⵙⵉⵏⵜ ⵜ ⵜⵣⵉⵣⵡⴰ, ⵥⴹⵉⵏⵜ ⴳⵉⵙ ⵜⴰⵎⵎⴻⵎⵜ.
+
+"La pluie est tombée, les fleurs ont fleuri et les abeilles y butinent et en extraient le suc."
+
 Conjugaison du verbe ⵉⵏⵉ « dire » à l’aoriste
- personne - ⵓⴷⵎ masculin - ⴰⵎⴰⵢ féminin - ⵓⵏⵜⵉ 
-singulier 1. ⴰⴷ ⵉⵏⵉⵖ    "je dirai" ⴰⴷ ⵉⵏⵉⵖ    "je dirai"
-ⴰⵎⵢⵉⵡⵏ 2. ⴰⴷ ⵜⵉⵏⵉⴷ  "tu diras" ⴰⴷ ⵜⵉⵏⵉⴷ  "tu diras" 
- 3. ⴰⴷ ⵢⵉⵏⵉ    "il dira" ⴰⴷ ⵜⵉⵏⵉ    "elle dira" 
-          
-pluriel 1. ⴰⴷ ⵏⵉⵏⵉ    "nous dirons" ⴰⴷ ⵏⵉⵏⵉ    "nous dirons"
-ⴰⵎⴰⴳⵓⵜ 2. ⴰⴷ ⵜⵉⵏⵉⵎ "vous  direz" ⴰⴷ ⵜⵉⵏⵉⵎⵜ"vous  direz" 
- 3 ⴰⴷ ⵉⵏⵉⵏ    "ils diront" ⴰⴷ ⵉⵏⵉⵏⵜ   "elles diront" 
-          
-b. L’accompli (ⵓⵙⵎⵉⴷ)
-Le thème de l’accompli (ou prétérit) renvoie à l’achèvement de l’action exprimée par 
-le verbe. En fonction de la structure de celui-ci, le thème de l’accompli peut s’obtenir 
-par l’un des procédés suivants : 
-(i) alternance vocalique  ⴰ- —› ⵓ-  à l’initiale14 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 11 ⴰⴷ ⴰⵣⵏⵖ "j’enverrai " ⵓⵣⵏⵖ   "j’ai envoyé"
-  ⴰⴷ ⴰⵍⵉⵏ "ils monteront" ⵓⵍⵉⵏ "Ils sont montés"
- 24 ⴰⴷ ⴰⴳⴳⵯⵖ "je regarderai" ⵓⴳⴳⵉⵖ "j’ai regardé"
- 26 ⴰⴷ ⴰⴹⵓⵖ"je reviendrai" ⵓⴹⵉⵖ "je suis revenu"
- 27 ⴰⴷ ⴰⵣⵣⵍⵏ "ils courront" ⵓⵣⵣⵍⵏ "ils ont couru" 
-   
-14) Les verbes dont la première consonne est la semi-voyelle ⵡ affichent l’alternance  ⴰ- —› ⵉ-
-Types de verbes Oppositions thématiques
-  Aoriste Accompli
-  ⴰⴷ ⵢⴰⵡⵙ «il aidera» ⵢⵉⵡⵙ «il a aidé»
- 11 ⴰⴷ ⵢⴰⵡⵍ «il se mariera» ⵢⵉⵡⵍ  «il s’est marié»
-  ⴰⴷ ⵢⴰⵡⴹ «il arrivera» ⵢⵉⵡⴹ «il est arrivé»
 
-- 16 -
-(ii) alternance vocalique finale ⵓ —› ⵉ/ⴰ15 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 
- 9 ⴰⴷ ⵉⴱⵓⵖⵍⵓ   «il s’épanouira» ⵉⴱⵓⵖⵍⴰ  «il s’est épanoui»
- 12 ⴰⴷ ⴱⴹⵓⵖ     «je partagerai» ⴱⴹⵉⵖ «j’ai partagé «
- 13 ⴰⴷ ⵉⵙⴳⵓⵏⴷⵓ «il rendra humide» ⵉⵙⴳⵓⵏⴷⴰ «il a rendu humide»
- 15 ⴰⴷ ⵙⵙⴼⵜⵓⵖ «je dicterai» ⵙⵙⴼⵜⵉⵖ «j’ai dicté»
-(iii) alternance vocalique ⴰ- —› ⵓ- à l’initiale  combinée à l’alternance finale zéro —› 
-voyelle post-radicale -ⵉ/-ⴰ
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 
- 24 ⴰⴷ ⴰⴼⵖ "je trouverai" ⵓⴼⵉⵖ "j’ai trouvé" 
-(iv) alternance vocalique  ⴰ- —› ⵓ -  à l’initiale combinée à l’alternance finale  
--ⵓ —› - ⵉ-/ⴰ
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 
- 26 ⴰⴷ ⴰⵣⵓⵏ "ils écorcheront" ⵓⵣⴰⵏ "ils ont écorché"
- 
-15) La voyelle -ⵉ marque les verbes de cette catégorie à la première et à la deuxième personnes du masculin 
-alors que la voyelle - ⴰ caractérise les autres personnes grammaticales.
+b. L’accompli (ⵓⵙⵎⵉⴷ) Le thème de l’accompli (ou prétérit) renvoie à l’achèvement de l’action exprimée par le verbe. En fonction de la structure de celui-ci, le thème de l’accompli peut s’obtenir par l’un des procédés suivants :
 
-- 17 -
+(i) alternance vocalique ⴰ- —› ⵓ- à l’initiale14
+
+14) Les verbes dont la première consonne est la semi-voyelle ⵡ affichent l’alternance ⴰ- —› ⵉ-
+
+ⴰⴷ ⵢⴰⵡⵙ «il aidera» ⵢⵉⵡⵙ «il a aidé»
+
+11 ⴰⴷ ⵢⴰⵡⵍ «il se mariera» ⵢⵉⵡⵍ «il s’est marié»
+
+ⴰⴷ ⵢⴰⵡⴹ «il arrivera» ⵢⵉⵡⴹ «il est arrivé»
+
+(ii) alternance vocalique finale ⵓ —› ⵉ/ⴰ15
+
+(iii) alternance vocalique ⴰ- —› ⵓ- à l’initiale combinée à l’alternance finale zéro —› voyelle post-radicale -ⵉ/-ⴰ
+
+(iv) alternance vocalique ⴰ- —› ⵓ- à l’initiale combinée à l’alternance finale -ⵓ —› - ⵉ-/ⴰ
+
+15) La voyelle -ⵉ marque les verbes de cette catégorie à la première et à la deuxième personnes du masculin alors que la voyelle - ⴰ caractérise les autres personnes grammaticales.
+
 (v) alternance finale Ø —› voyelle post-radicale ⵉ/ⴰ :
-Cette classe de verbes est caractérisée par l’apparition à la finale de l’accompli, d’une 
-voyelle absente à la forme de l’aoriste :
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 14 ⴰⴷ ⵖⵎⵖ «je peindrai» ⵖⵎⵉⵖ «j’ai peint»
-  ⴰⴷ ⵙⵡⵖ «je boirai» ⵙⵡⵉⵖ «j’ai bu»
-  ⴰⴷ ⵉⵙⵡ «il boira» ⵉⵙⵡⴰ «il a bu»
- 20 ⴰⴷ ⵎⵍⵖ «je  montrerai» ⵎⵍⵉⵖ «j’ai montré»
-  ⴰⴷ ⵉⵎⵍ «il montrera» ⵉⵎⵍⴰ «il a montré»
- 22 ⴰⴷ ⵙⵙⵖⵔⵏ «ils enseigneront» ⵙⵙⵖⵔⴰⵏ «ils ont enseigné»
- 21 ⴰⴷ ⴽⴽⵖ «je passerai par» ⴽⴽⵉⵖ «je suis passé par» 
-(vi) chute de la voyelle initiale, tension de la première radicale et alternance vocalique 
-à la finale -ⵉ —› -ⵉ/ⴰ 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 
- 29 ⴰⴷ ⵉⵏⵉⵖ «je dirai»  ⵏⵏⵉⵖ «j’ai dit»
-  ⴰⴷ ⵉⵍⵉⵖ «je serai» ⵍⵍⵉⵖ «j’ai été/ je suis» 
+
+Cette classe de verbes est caractérisée par l’apparition à la finale de l’accompli, d’une voyelle absente à la forme de l’aoriste :
+
+(vi) chute de la voyelle initiale, tension de la première radicale et alternance vocalique à la finale -ⵉ —› -ⵉ/ⴰ
+
 (vii) chute de la voyelle initiale (ⵉ —› Ø)
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 18 ⴰⴷ ⵉⵙⴷⵉⴷⵏⵜ16 "elles  ⵙⴷⵉⴷⵏⵜ "elles ont minci /  
-  minciront» elles sont minces»
-16) Le verbe ⵉⵙⴷⵉⴷ «être mince» se réalise également ⵙⴷⵉⴷ. 
 
-- 18 -
-(viii) tension de la deuxième radicale associée ou non à la chute de la voyelle initiale 
-ⵉ- 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 
- 16 ⴰⴷ ⵉⵎⵖⵓⵔⵏ "ils grandiront" ⵎⵇⵇⵓⵔⵏ "ils ont grandi" 
-(ix) Opposition morphologique neutralisée 
-Sur le plan morphologique, les thèmes de l’aoriste et de l’accompli sont identiques ; 
-aucun procédé formel ne marque l’opposition aspectuelle. 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Accompli
- 1 ⴼⵔⵙ "être aiguisé" ⴼⵔⵙ
- 2 ⵎⵓⵏ «accompagner» ⵎⵓⵏ
- 3 ⵙⵖⵍ "mesurer" ⵙⵖⵍ
- 4 ⴱⵣⴳ «être mouillé, enflé» ⴱⵣⴳ
- 5 ⵙⵓⵙⵎ "se taire" ⵙⵓⵙⵎ
- 6 ⵏⴽⴷ «ne pas grandir» ⵏⴽⴷ
- 7 ⵙⵔⵎ «tailler, raboter» ⵙⵔⵎ
- 8 ⵙⴷⵓⵙ  "fortifier" ⵙⴷⵓⵙ
- 10 ⵙⵙⵉⴷⴼ "faire entrer, introduire" ⵙⵙⵉⴷⴼ
- 17 ⵇⵇⵉⵎ «rester, demeurer» ⵇⵇⵉⵎ
- 19 ⵙⵙⵉⵡⴹ «faire parvenir» ⵙⵙⵉⵡⴹ
- 23 ⴹⵕ "descendre, tomber" ⴹⵕ
- 25 ⵣⵣⵍⵣ "secouer" ⵣⵣⵍⵣ
-c. L’accompli négatif  (ⵓⵙⵎⵉⴷ ⴰⵏⴰⴱⴰⵡ)
-L’accompli négatif (ou prétérit négatif) s''emploie précédé du morphème de négation 
-ⵓⵔ. L’opposition entre le thème positif et le thème négatif est marquée par l’insertion de 
-la voyelle ⵉ soit, devant soit, après la consonne finale du radical soit, par l’alternance 
-ⴰ/ⵉ à la finale. 
+16) Le verbe ⵉⵙⴷⵉⴷ «être mince» se réalise également ⵙⴷⵉⴷ.
 
-- 19 -
-Oppositions thématiques
- Accompli positif Accompli négatif
- 
- ⵜⴱⴹⴰⵎ "vous avez divisé" ⵓⵔ ⵜⴱⴹⵉⵎ
- ⵉⴷⴷⵔ "il a vécu" ⵓⵔ ⵉⴷⴷⵉⵔ
- ⴹⵓⵇⵇⵣⵏ "ils ont éclaté" ⵓⵔ ⴹⵓⵇⵇⵉⵣⵏ
-d. L’inaccompli  (ⴰⵔⵓⵙⵎⵉⴷ)  
-L’inaccompli renvoie à des valeurs aspectuelles qui expriment le caractère habituel 
-ou intensif ou itératif d’un procès situé soit dans le passé, soit le présent, soit le futur. 
-Lorsque l’action est située dans le futur, l’amazighe emploie la particule préverbale du 
-non-réel ⴰⴷ (ou sa variante ⵔⴰⴷ) ; dans les autres cas, le verbe peut être accompagné 
-de l’un des préverbes ⴰⵔ / ⴷⴰ / ⵍⴰ.
-L’inaccompli est formé sur la base de l’aoriste par l’un des procédés suivants : 
-(i) préfixation de ⵜⵜ- 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 2 ⵇⵇⵏ «fermer» ⵜⵜⵇⵇⵏ
- 9 ⵔⵡⵓ «être agréable, bon» ⵜⵜⵔⵡⵓ
- 11 ⴰⵍⵙ «répéter» ⵜⵜⴰⵍⵙ
- 16 ⵎⵖⵓⵔ «grandir, être grand» ⵜⵜⵎⵖⵓⵔ
- 18 ⵉⵙⴷⵉⴷ «être mince» ⵜⵜⵉⵙⴷⵉⴷ
- 26 ⴰⵎⵓ «contenir» ⵜⵜⴰⵎⵓ
- 29 ⵉⵍⵉ «être» ⵜⵜⵉⵍⵉ
- 30 ⵉⵔⵉ «vouloir» ⵜⵜⵉⵔⵉ 
-(ii) préfixation de ⵜⵜ- combinée à l’insertion vocalique avant la dernière radicale 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 1 ⵔⵎⵙ «comprendre» ⵜⵜⵔⵎⴰⵙ
- 5 ⴼⵓⵍⴽⵉ «être beau» ⵜⵜⴼⵓⵍⴽⵓⵢ
- 6 ⵏⴽⴷ «ne pas grandir ⵜⵜⵏⴽⵉⴷ
- 27 ⴰⵣⵣⵍ «courir» ⵜⵜⴰⵣⵣⴰⵍ
- 28 ⴽⴰⴽⵍ «pourchasser» ⵜⵜⴽⴰⴽⴰⵍ 
+(viii) tension de la deuxième radicale associée ou non à la chute de la voyelle initiale ⵉ-
 
-- 20 -
-(iii) préfixation de ⵜⵜ- et insertion vocalique finale 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 17 ⵅⵙⵙ «vouloir, aimer» ⵜⵜⵅⵙⵙⴰ
- 21 ⵙⵍⵍ «écouter, entendre» ⵜⵜⵙⵍⵍⴰ
-  ⴳⴳⵯ «pétrir» ⵜⵜⴳⴳⵯⴰ
- 24 ⴰⴼ "trouver" ⵜⵜⴰⴼⴰ 
-(iv) tension17 d’une consonne radicale, généralement la 2e 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 4 ⴳⵎⵔ «chasser, pêcher» ⴳⵎⵎⵔ 
- 12 ⴳⵔⵓ "ramasser, recueillir" ⴳⵔⵔⵓ
-  ⴼⵙⵓ "s’épanouir" ⴼⵙⵙⵓ
-(v) tension d’une consonne radicale combinée à une alternance vocalique zéro > 
-voyelle
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 14 ⵥⵕ “voir” ⵥⵕⵕⴰ
-  ⵙⵖ “acheter” ⵙⵙⴰⵖ
- 23 ⴹⵕ “descendre, tomber” ⵟⵟⴰⵕ
-  ⵖⵣ  “creuser” ⵇⵇⴰⵣ 
-17) La tension des consonnes radicales ⴹ, ⵡ  et ⵖ entraîne les réalisations phonétiques respectives ⵟⵟ, ⴳⴳ et 
-ⵇⵇ. 
-   ⵕⴹⵍ «prêter, emprunter»  ⵕⵟⵟⵍ
-   ⵔⵡⵍ «s’enfuir»   ⵔⴳⴳⵯⵍ 
-   ⵖⵔ «appeler»  ⵇⵇⴰⵔ
+(ix) Opposition morphologique neutralisée
 
-- 21 -
-(vi) insertion vocalique 
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 3 ⵙⴳⵏ "coucher" ⵙⴳⴰⵏ
-  ⵙⵎⴷ "achever" ⵙⵎⴰⴷ
- 7 ⵙⵔⵙ “poser” ⵙⵔⵓⵙ
- 10 ⵙⵉⴳⴳⵍ “chercher” ⵙⵉⴳⴳⵉⵍ
- 15 ⵙⵙⴼⵜⵓ "dicter" ⵙⵙⴼⵜⴰⵡ
- 22 ⵙⵙⵔⵖ "chauffer" ⵙⵙⵔⵖⴰ 
- 25 ⵙⵇⴰⴷ "envoyer" ⵙⵇⴰⴷⴰ 
-(vii) opposition morphologique neutralisée : le thème de l’inaccompli est identique à 
-l’aoriste
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 8 ⵙⴷⵓⵢ "réveiller" ⵙⴷⵓⵢ
- 13 ⵙⵖⵓⴷⵓ "embellir" ⵙⵖⵓⴷⵓ 
-   
-(viii) alternance vocalique -ⵉ- / -ⴰ- et insertion de la voyelle -ⴰ- avant la dernière 
-radicale
- 
-Types de verbes
- Oppositions thématiques
-  Aoriste Inaccompli
- 19 ⵙⵙⵉⵡⴹ «faire parvenir» ⵙⵙⴰⵡⴰⴹ', '15-21');
-INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (7, 7, 'L’impératif et les particules préverbales', '- 22 -
-e. L’impératif
+Sur le plan morphologique, les thèmes de l’aoriste et de l’accompli sont identiques ; aucun procédé formel ne marque l’opposition aspectuelle.
+
+c. L’accompli négatif (ⵓⵙⵎⵉⴷ ⴰⵏⴰⴱⴰⵡ)
+
+L’accompli négatif (ou prétérit négatif) s''emploie précédé du morphème de négation ⵓⵔ. L’opposition entre le thème positif et le thème négatif est marquée par l’insertion de la voyelle ⵉ soit, devant soit, après la consonne finale du radical soit, par l’alternance ⴰ/ⵉ à la finale.
+
+d. L’inaccompli (ⴰⵔⵓⵙⵎⵉⴷ)
+
+L’inaccompli renvoie à des valeurs aspectuelles qui expriment le caractère habituel ou intensif ou itératif d’un procès situé soit dans le passé, soit le présent, soit le futur. Lorsque l’action est située dans le futur, l’amazighe emploie la particule préverbale du non-réel ⴰⴷ (ou sa variante ⵔⴰⴷ) ; dans les autres cas, le verbe peut être accompagné de l’un des préverbes ⴰⵔ / ⴷⴰ / ⵍⴰ.
+
+L’inaccompli est formé sur la base de l’aoriste par l’un des procédés suivants :
+
+(i) préfixation de ⵜⵜ-
+
+(ii) préfixation de ⵜⵜ- combinée à l’insertion vocalique avant la dernière radicale
+
+(iii) préfixation de ⵜⵜ- et insertion vocalique finale
+
+(iv) tension17 d’une consonne radicale, généralement la 2e
+
+(v) tension d’une consonne radicale combinée à une alternance vocalique zéro > voyelle
+
+17) La tension des consonnes radicales ⴹ, ⵡ et ⵖ entraîne les réalisations phonétiques respectives ⵟⵟ, ⴳⴳ et ⵇⵇ.
+
+ⵕⴹⵍ «prêter, emprunter» ⵕⵟⵟⵍ ⵔⵡⵍ «s’enfuir» ⵔⴳⴳⵯⵍ ⵖⵔ «appeler» ⵇⵇⴰⵔ
+
+(vi) insertion vocalique
+
+(vii) opposition morphologique neutralisée : le thème de l’inaccompli est identique à l’aoriste
+
+(viii) alternance vocalique -ⵉ- / -ⴰ- et insertion de la voyelle -ⴰ- avant la dernière radicale', '15-21');
+INSERT OR REPLACE INTO conj_lessons (id, position, title_fr, body_fr, printed_pages) VALUES (7, 7, 'L’impératif et les particules préverbales', 'e. L’impératif
+
 On distingue deux types :
-(i) l’impératif simple construit sur la base de l’aoriste 
-ⴼⴼⵖ !  "Sors !"
-ⴼⴼⵖⵎ / ⴼⴼⵖⴰⵜ ! "Sortez (masc.) !"
-ⴼⴼⵖⵎⵜ !  "Sortez (vous fém.) !"
-(ii) l’impératif intensif obtenu à partir de la forme de l’inaccompli et pourvu des 
-désinences de l’impératif18. L’impératif intensif exprime la répétition ou l’intensité du 
-procès :
-ⵜⵜⴼⴼⵖ !        "Sors (souvent) !"
-ⵜⵜⴼⴼⵖ(ⴰ) ⵎⵜ ! "Sortez (vous fém.) souvent !"
-Les particules préverbales19 
-a- Les particules ⴰⴷ / ⵔⴰⴷ
-Elles accompagnent obligatoirement l’aoriste et l’inaccompli et elles expriment le non-
-réel, puisque l’action verbale n’est pas encore réalisée. 
-ⴰⴷ (qui a comme variante combinatoire au nord et dans une partie du centre la particule 
-ⵖⴰ), peut exprimer le futur ou certaines valeurs modales (le souhait, la crainte, etc.). 
-Quant aux particules ⵔⴰⴷ et  ⵙⴰⴷ, elles traduisent le futur. 
-Les particules ⴰⴷ et ⵔⴰⴷ se réalisent respectivement [ⴰ] et [ⵔⴰ] devant une dentale ou 
-une nasale :
-ⴰ ⵜⵥⵕ "elle verra" 
-ⵔⴰ ⵏⴼⴼⵖ "nous sortirons" 
-18) L’impératif négatif est formé sur la base de l’impératif intensif accompagné de la particule préverbale de 
-négation ⵓⵔ qui peut être précédée de ⴰⴷ : 
-ⵓⵔ ⵜⵜⴰⵙⵉ !    ou  ⴰⴷ ⵓⵔ ⵜⵜⴰⵙⵉ ! «Ne prends pas!»
-Il peut également être rendu par l’emploi de ⴰⴷ ⵓⵔ  suivi de l’aoriste conjugué ⴰⴷ ⵓⵔ ⵜⴰⵙⵉⴷ!  
-«ne prends pas!» 
-19) L’emploi de ces particules entraîne l’attraction des satellites du verbe (pronom régime direct et indirect, 
-particule d’orientation) : 
-ⵢⵓⵣⵏ ⴰⵙ ⵜⵏ «il les lui a envoyés» / (ⴰⵔ, ⴷⴰ, ⵍⴰ) ⴰⵙ ⵜⵏ ⵉⵜⵜⴰⵣⵏ «il les lui envoie»
 
-- 23 -
-- La particule ⵖⵔⴰ ou sa variante (ⵖⴰ) s’emploie avec l’aoriste ou l’inaccompli dans les 
-contextes suivants :
-- devant un interrogatif : 
+(i) l’impératif simple construit sur la base de l’aoriste
+
+ⴼⴼⵖ ! "Sors !" ⴼⴼⵖⵎ / ⴼⴼⵖⴰⵜ ! "Sortez (masc.) !" ⴼⴼⵖⵎⵜ ! "Sortez (vous fém.) !"
+
+(ii) l’impératif intensif obtenu à partir de la forme de l’inaccompli et pourvu des désinences de l’impératif18. L’impératif intensif exprime la répétition ou l’intensité du
+
+procès :
+
+ⵜⵜⴼⴼⵖ ! "Sors (souvent) !" ⵜⵜⴼⴼⵖ(ⴰ) ⵎⵜ ! "Sortez (vous fém.) souvent !"
+
+Les particules préverbales19
+
+a- Les particules ⴰⴷ / ⵔⴰⴷ
+
+Elles accompagnent obligatoirement l’aoriste et l’inaccompli et elles expriment le non- réel, puisque l’action verbale n’est pas encore réalisée.
+
+ⴰⴷ (qui a comme variante combinatoire au nord et dans une partie du centre la particule ⵖⴰ), peut exprimer le futur ou certaines valeurs modales (le souhait, la crainte, etc.). Quant aux particules ⵔⴰⴷ et ⵙⴰⴷ, elles traduisent le futur.
+
+Les particules ⴰⴷ et ⵔⴰⴷ se réalisent respectivement [ⴰ] et [ⵔⴰ] devant une dentale ou une nasale :
+
+ⴰ ⵜⵥⵕ "elle verra" ⵔⴰ ⵏⴼⴼⵖ "nous sortirons"
+
+18) L’impératif négatif est formé sur la base de l’impératif intensif accompagné de la particule préverbale de négation ⵓⵔ qui peut être précédée de ⴰⴷ : ⵓⵔ ⵜⵜⴰⵙⵉ ! ou ⴰⴷ ⵓⵔ ⵜⵜⴰⵙⵉ ! «Ne prends pas!» Il peut également être rendu par l’emploi de ⴰⴷ ⵓⵔ suivi de l’aoriste conjugué ⴰⴷ ⵓⵔ ⵜⴰⵙⵉⴷ! «ne prends pas!»
+
+19) L’emploi de ces particules entraîne l’attraction des satellites du verbe (pronom régime direct et indirect, particule d’orientation) : ⵢⵓⵣⵏ ⴰⵙ ⵜⵏ «il les lui a envoyés» / (ⴰⵔ, ⴷⴰ, ⵍⴰ) ⴰⵙ ⵜⵏ ⵉⵜⵜⴰⵣⵏ «il les lui envoie»
+
+- La particule ⵖⵔⴰ ou sa variante (ⵖⴰ) s’emploie avec l’aoriste ou l’inaccompli dans les contextes suivants :
+
+- devant un interrogatif :
+
 ⵎⵍⵎⵉ ⵖⵔⴰ ⵜⴼⴼⵖⵎ ? "quand sortirez-vous ?"
+
 - avec la forme participiale et après les focalisateurs ⴰⵢ et ⴰⴷ :
-(ⴷ) ⵎⴻⵎⵎⵉⵙ ⵉ ⵜ ⵖⴰ ⵉⵙⵖⵏ   "C’est son fils qui l’achètera"
-ⵛⵃⴰⵍ ⴰⵢ ⵖⵔⴰ ⵜⴰⵡⵉⵎ ?   "Combien emporterez-vous ?"
-b- Les particules ⴰⵔ, ⵍⴰ, ⴷⴰ. 
-Elles accompagnent le verbe à l’inaccompli pour exprimer l’itératif, l’habituel, le duratif 
-et la concomitance. Ces particules sont obligatoires en tamazighte et en tachelhite20. 
-ⴰⵔ ⵜⵜⴰⵣⵣⴰⵍⵏ   "ils courent / ils sont en train de courir "
-ⴷⴰ ⵜⵜⴳⴰⵏⴰⵢⵏ   "ils attendaient / ils sont en train d’attendre"
-ⵍⴰ ⵉⴽⴽⴰⵜ ⵓⵏⵥⴰⵕ  "il pleut / il pleuvait " 
-Tableau des particules préverbales
-  Aoriste Accompli Inaccompli
- ⴰⴷ ⴰⴷ ⵉⴼⴼⵖ «il sortira» - ⴰⴷ ⵉⵜⵜⴼⴼⵖ "il sortira" (régulièrement) 
- ⵖⴰ ⵖⴰ ⵉⴼⴼⵖ "il sortira" - ⵖⴰ ⵉⵜⵜⴼⴼⵖ "il sortira" (régulièrement) 
- ⵔⴰⴷ ⵔⴰⴷ ⵉⴼⴼⵖ "il sortira" - ⵔⴰⴷ  ⵉⵜⵜⴼⴼⵖ "il sortira" (régulièrement) 
- ⵍⴰ - - ⵍⴰ ⵉⵜⵜⴷⴷⵓ "il va" (régulièrement) 
- ⴷⴰ - - ⴷⴰ ⵉⵜⵜⴷⴷⵓ "il va" (régulièrement) 
- ⴰⵔ - - ⴰⵔ ⵉⵜⵜⴷⴷⵓ "Il va" (régulièrement) 
- 
-20) Le tarifite peut recourir à la particule ⴰⵇⵇⴰ, mais jamais à l’une de ces trois particules-ci (ⴰⵔ, ⵍⴰ, ⴷⴰ). ', '22-23');
+
+(ⴷ) ⵎⴻⵎⵎⵉⵙ ⵉ ⵜ ⵖⴰ ⵉⵙⵖⵏ "C’est son fils qui l’achètera" ⵛⵃⴰⵍ ⴰⵢ ⵖⵔⴰ ⵜⴰⵡⵉⵎ ? "Combien emporterez-vous ?"
+
+b- Les particules ⴰⵔ, ⵍⴰ, ⴷⴰ.
+
+Elles accompagnent le verbe à l’inaccompli pour exprimer l’itératif, l’habituel, le duratif et la concomitance. Ces particules sont obligatoires en tamazighte et en tachelhite20.
+
+ⴰⵔ ⵜⵜⴰⵣⵣⴰⵍⵏ "ils courent / ils sont en train de courir " ⴷⴰ ⵜⵜⴳⴰⵏⴰⵢⵏ "ils attendaient / ils sont en train d’attendre" ⵍⴰ ⵉⴽⴽⴰⵜ ⵓⵏⵥⴰⵕ "il pleut / il pleuvait "
+
+20) Le tarifite peut recourir à la particule ⴰⵇⵇⴰ, mais jamais à l’une de ces trois particules-ci (ⴰⵔ, ⵍⴰ, ⴷⴰ).', '22-23');
 INSERT OR REPLACE INTO conj_lesson_tables (id, printed_page, title, data) VALUES ('desinences_non_imperatif', 13, 'Désinences de la forme non impérative', '{"id": "desinences_non_imperatif", "printed_page": 13, "title_fr": "Désinences de la forme non impérative", "columns": ["personne", "masculin", "féminin"], "rows": [["1 (ⵓⴷⵎ ⴰⵎⵣⵡⴰⵔⵓ)", "ⵖⵔⵉⵖ⁶", "ⵖⵔⵉⵖ"], ["2 (ⵓⴷⵎ ⵡⵉⵙ ⵙⵉⵏ)", "ⵜⵖⵔⵉⴷ⁷", "ⵜⵖⵔⵉⴷ"], ["3 (ⵓⴷⵎ ⵡⵉⵙ ⴽⵕⴰⴹ)", "ⵉⵖⵔⴰ⁸", "ⵜⵖⵔⴰ"], ["1 pluriel", "ⵏⵖⵔⴰ", "ⵏⵖⵔⴰ"], ["2 pluriel", "ⵜⵖⵔⴰⵎ", "ⵜⵖⵔⴰⵎⵜ"], ["3 pluriel", "ⵖⵔⴰⵏ", "ⵖⵔⴰⵏⵜ"]], "note": "rows 1-3 = singulier (ⴰⵎⵢⵉⵡⵏ), rows 4-6 = pluriel (ⴰⵎⴰⴳⵓⵜ). Text layer inserts a stray space in 1pl (ⵏⵖⵔⴰ ⵏ ⵖⵔⴰ); the page image shows ⵏⵖⵔⴰ in both columns.", "source": "checked against page image"}');
 INSERT OR REPLACE INTO conj_lesson_tables (id, printed_page, title, data) VALUES ('desinences_imperatif', 13, 'Désinences de l’impératif', '{"id": "desinences_imperatif", "printed_page": 13, "title_fr": "Désinences de l’impératif", "columns": ["", "masculin", "féminin"], "rows": [["singulier", "ⵖⵔØ", "ⵖⵔØ"], ["pluriel", "ⵖⵔⵎ⁹ / ⵖⵔⴰⵜ¹⁰", "ⵖⵔⵎⵜ"]], "source": "checked against page image"}');
 INSERT OR REPLACE INTO conj_lesson_tables (id, printed_page, title, data) VALUES ('desinences_participiale', 14, 'Désinences de la forme participiale', '{"id": "desinences_participiale", "printed_page": 14, "title_fr": "Désinences de la forme participiale", "columns": ["", "masculin", "féminin"], "rows": [["singulier", "ⵉ….ⵏ", "ⵉ….ⵏ"], ["pluriel", "ⵉ….ⵏ / ….ⵏⵉⵏ", "ⵉ….ⵏ / ….ⵏⵉⵏ"]], "source": "checked against page image"}');
