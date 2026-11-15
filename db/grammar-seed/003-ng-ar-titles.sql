@@ -46,3 +46,5 @@ UPDATE grammar_sections SET title_ar='صلات الموصول' WHERE book='ng' A
 UPDATE grammar_sections SET title_ar='الجملة الفضلة / المتممة' WHERE book='ng' AND sid='9.2';
 UPDATE grammar_sections SET title_ar='الجملة المبأرة' WHERE book='ng' AND sid='9.3';
 UPDATE grammar_sections SET title_ar='الجملة الظرفية' WHERE book='ng' AND sid='9.4';
+UPDATE grammar_sections SET title_ar='تصدير ومقدمة' WHERE book='ng' AND sid='0';
+UPDATE grammar_sections SET title_ar='البيبليوغرافيا' WHERE book='ng' AND sid='bib';

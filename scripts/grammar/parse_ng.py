@@ -9,6 +9,17 @@ for p in P:
     for l in p['lines']:
         r=''.join(x for _,x in l['segs']).strip()
         if re.fullmatch(r'\d{1,3}',r) and l['y']>560: PRINTED[p['pdf']]=int(r)
+
+def emit_rt(t):
+    cells=[]
+    for c in t['cells']:
+        ls=[[x for x in l] for l in c['l'] if not all(set(x)<=set('_') for x in l)]
+        cells.append({'r':c['r'],'c':c['c'],'rs':c['rs'],'cs':c['cs'],'l':ls})
+    if cur is not None: cur['blocks'].append({'t':'rt','nr':t['nr'],'nc':t['nc'],'cells':cells,'pdf':PN[0],'y0':t['y'],'y1':t['y1'],'x0':t['x0'],'x1':t['x1']})
+PN=[0]
+def justified(l):
+    sg=l['segs']
+    return len(sg)>=5 and all(len(s.split())<=2 for x,s in sg) and (sg[-1][0]-sg[0][0])>300 and sum(1 for x,s in sg if s.strip().islower() or s.strip()[:1].islower())>=len(sg)-2
 def newsec(num,title,level,page):
     global cur,blocks
     cur={'id':num,'title':title.strip(),'level':level,'page':PRINTED.get(page,page-OFFSET),'blocks':[]};blocks=cur['blocks'];sections.append(cur)
@@ -17,9 +28,10 @@ for p in P[first-1:last]:
     pn=p['pdf'];L=[l for l in p['lines'] if l['segs'] and ''.join(s for x,s in l['segs']).strip()]
     L=[l for l in L if l['y']>45]                       # running head
     L=[l for l in L if not (re.fullmatch(r'\d{1,3}',''.join(s for x,s in l['segs']).strip()) and l['y']>560)]  # page number
-    i=0;para=None;tbl=None;lasty=None
+    i=0;para=None;tbl=None;lasty=None;PN[0]=pn;pend=sorted(p.get('rt',[]),key=lambda t:t['y'])
     while i<len(L):
         l=L[i];t=txt(l);raw=''.join(s for x,s in l['segs']).strip()
+        while pend and pend[0]['y']<=l['y'] and cur is not None: emit_rt(pend.pop(0));para=tbl=None
         # chapter heading
         m=re.fullmatch(r'Chapitre (\d+)',raw)
         if m and l['size']>=13.5:
@@ -32,7 +44,7 @@ for p in P[first-1:last]:
         if cur is None: i+=1;continue
         if l['size']<=10.2:                                   # footnote
             cur['blocks'].append({'t':'fn','x':re.sub(r'\s+',' ',raw)});para=tbl=None;i+=1;continue
-        prose=any(len(sg.split())>=5 and not sg.strip().startswith('"') for x,sg in l['segs'])
+        prose=any(len(sg.split())>=5 and not sg.strip().startswith('"') for x,sg in l['segs']) or justified(l)
         if prose and len(l['segs'])>=2:
             l=dict(l);l['segs']=[(l['segs'][0][0],' '.join(sg for x,sg in l['segs']))]
         if len(l['segs'])>=2 and not (l['segs'][0][1].strip().startswith('•')):
@@ -56,6 +68,7 @@ for p in P[first-1:last]:
                 para={'t':'p','x':s};cur['blocks'].append(para)
             else: para['x']+=' '+s
         lasty=l['y'];i+=1
+    for t in pend: emit_rt(t)
 json.dump(sections,open(OUT,'w'),ensure_ascii=False,indent=0)
 print(len(sections),'sections;',sum(len(s['blocks']) for s in sections),'blocks')
 for s in sections[:12]:print(s['id'],s['level'],s['page'],s['title'][:50],len(s['blocks']))
