@@ -9,10 +9,10 @@ import { TOPICS, START } from './gram-topics.js';
 
 // Interface texts of the redesigned pages (one language per page)
 const V = {
-  fr: { start: 'Par où commencer', startD: 'Un parcours en 6 étapes pour comprendre les bases.', topics: 'Les grands sujets', open: 'Ouvrir', here: 'Vous êtes dans', ch: 'Chapitre', of: 'sur', about: 'De quoi parle ce chapitre', terms: 'Termes clés', allTerms: 'Voir le glossaire', exact: 'Le texte et les tableaux ci-dessous sont reproduits tels qu’imprimés dans l’ouvrage.', bk2: 'Le nom en tachelhit (Iġerm)' },
-  ar: { start: 'من أين أبدأ', startD: 'مسار من 6 خطوات لفهم الأساسيات.', topics: 'المواضيع الرئيسية', open: 'افتح', here: 'أنت في', ch: 'الفصل', of: 'من', about: 'ما موضوع هذا الفصل', terms: 'مصطلحات أساسية', allTerms: 'عرض المسرد', exact: 'النص والجداول أدناه كما طُبعت في الكتاب.', bk2: 'الاسم في تاشلحيت (إيغرم)' },
-  en: { start: 'Where to start', startD: 'A 6-step path to understand the basics.', topics: 'Main topics', open: 'Open', here: 'You are in', ch: 'Chapter', of: 'of', about: 'What this chapter covers', terms: 'Key terms', allTerms: 'See the glossary', exact: 'The text and tables below are reproduced as printed in the book.', bk2: 'The noun in Tashelhit (Iġerm)' },
-  es: { start: 'Por dónde empezar', startD: 'Un recorrido de 6 pasos para entender lo básico.', topics: 'Temas principales', open: 'Abrir', here: 'Estás en', ch: 'Capítulo', of: 'de', about: 'De qué trata este capítulo', terms: 'Términos clave', allTerms: 'Ver el glosario', exact: 'El texto y las tablas de abajo se reproducen tal como se imprimieron en la obra.', bk2: 'El nombre en tashelhit (Iġerm)' },
+  fr: { read: 'Lire le chapitre', sub: '', start: 'Par où commencer', startD: 'Un parcours en 6 étapes pour comprendre les bases.', topics: 'Les grands sujets', open: 'Ouvrir', here: 'Vous êtes dans', ch: 'Chapitre', of: 'sur', about: 'De quoi parle ce chapitre', terms: 'Termes clés', allTerms: 'Voir le glossaire', exact: 'Le texte et les tableaux ci-dessous sont reproduits tels qu’imprimés dans l’ouvrage.', bk2: 'Le nom en tachelhit (Iġerm)' },
+  ar: { read: 'اقرأ الفصل', sub: '', start: 'من أين أبدأ', startD: 'مسار من 6 خطوات لفهم الأساسيات.', topics: 'المواضيع الرئيسية', open: 'افتح', here: 'أنت في', ch: 'الفصل', of: 'من', about: 'ما موضوع هذا الفصل', terms: 'مصطلحات أساسية', allTerms: 'عرض المسرد', exact: 'النص والجداول أدناه كما طُبعت في الكتاب.', bk2: 'الاسم في تاشلحيت (إيغرم)' },
+  en: { read: 'Read the chapter', sub: 'Section titles and the book text are in French, as printed.', start: 'Where to start', startD: 'A 6-step path to understand the basics.', topics: 'Main topics', open: 'Open', here: 'You are in', ch: 'Chapter', of: 'of', about: 'What this chapter covers', terms: 'Key terms', allTerms: 'See the glossary', exact: 'The text and tables below are reproduced as printed in the book.', bk2: 'The noun in Tashelhit (Iġerm)' },
+  es: { read: 'Leer el capítulo', sub: 'Los títulos de las secciones y el texto del libro están en francés, tal como se imprimieron.', start: 'Por dónde empezar', startD: 'Un recorrido de 6 pasos para entender lo básico.', topics: 'Temas principales', open: 'Abrir', here: 'Estás en', ch: 'Capítulo', of: 'de', about: 'De qué trata este capítulo', terms: 'Términos clave', allTerms: 'Ver el glosario', exact: 'El texto y las tablas de abajo se reproducen tal como se imprimieron en la obra.', bk2: 'El nombre en tashelhit (Iġerm)' },
 };
 V.zgh = V.fr;
 
@@ -111,6 +111,11 @@ table.gin{border-collapse:collapse;width:100%}table.gin td{border:0!important;pa
 .gpath{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.6em 0 1.4em;counter-reset:st}
 .gpath a{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid #9db7e0;border-radius:999px;text-decoration:none;color:inherit;background:#fff}
 .gpath a:before{counter-increment:st;content:counter(st);width:1.6em;height:1.6em;border-radius:50%;background:#1f4e9c;color:#fff;font-size:.8em;display:flex;align-items:center;justify-content:center}
+.gchs{list-style:none;padding:0;margin:.6em 0 1.2em;display:grid;gap:10px}
+.gch{border:1px solid #c9d8f0;border-radius:12px;background:#fff}.gch summary{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;list-style:none}
+.gch summary::-webkit-details-marker{display:none}.gch summary .n{flex:none;width:2.2em;height:2.2em;border-radius:50%;background:#e8effb;color:#1f4e9c;display:flex;align-items:center;justify-content:center;font-weight:600}
+.gch summary b{display:block}.gch summary small{display:block;color:#5b6b85;line-height:1.5;margin-top:2px}
+.gch[open]{border-color:#6f93d4}.gch>div{padding:0 14px 14px}.gch ul{margin:.8em 0 0;padding-inline-start:1.2em}.gch li{margin:.35em 0}.gch a:not(.btn){text-decoration:none}.gch a:not(.btn):hover{text-decoration:underline}
 .gprog{margin:.4em 0 1em}.gprog .lab{font-size:.85em;color:#5b6b85;margin-bottom:6px}
 .gprog .bar{display:flex;gap:4px}.gprog .bar a{flex:1;height:8px;border-radius:4px;background:#dbe5f6;display:block}.gprog .bar a.d{background:#9db7e0}.gprog .bar a.n{background:#1f4e9c}
 .gabout{background:#eef3fb;border:1px solid #b9cbea;border-radius:10px;padding:12px 14px;margin:0 0 1.2em;line-height:1.7}
@@ -249,13 +254,17 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
     // ---- book contents
     if (parts.length === 1) {
       const secs = (await env.DB.prepare('SELECT sid, level, title_fr, title_ar, printed_page FROM grammar_sections WHERE book = ? AND level <= 2 ORDER BY position').bind(book.id).all()).results;
+      const vv = V[lang];
+      const l2by = {};
+      for (const s of secs) if (s.level === 2) (l2by[s.sid.split('.')[0]] ||= []).push(s);
       let toc = '';
-      for (const s of secs) {
-        if (s.level === 1) toc += `${toc ? '</ul></li>' : ''}<li><a href="${bookPath}${s.sid}/">${/^[1-9]\d*$/.test(s.sid) ? `<b>${s.sid}.</b> ` : ''}${esc(titleOf(s))}</a><ul>`;
-        else toc += `<li><a href="${bookPath}${s.sid.split('.')[0]}/#${slug(s.sid)}">${s.sid} ${esc(titleOf(s))}</a></li>`;
+      for (const s of secs.filter(x => x.level === 1)) {
+        const tp = book.id === 'ng' ? TOPICS.find(t => t.ch === s.sid) : null;
+        const head = tp ? (tp[lang] || tp.fr)[0] : titleOf(s), desc = tp ? (tp[lang] || tp.fr)[1] : '';
+        const subs = (l2by[s.sid] || []).map(x => `<li><a href="${bookPath}${s.sid}/#${slug(x.sid)}">${x.sid} ${esc(titleOf(x))}</a></li>`).join('');
+        toc += `<li><details class="gch"><summary><span class="n">${/^[1-9]\d*$/.test(s.sid) ? s.sid : '·'}</span><span><b>${esc(head)}</b>${desc ? `<small>${esc(desc)}</small>` : ''}</span></summary><div><a class="btn btn-sm" href="${bookPath}${s.sid}/">${esc(vv.read)}</a>${subs ? `<ul>${subs}</ul>` : ''}</div></details></li>`;
       }
-      toc += '</ul></li>';
-      const body = wrap(`<h1>${esc(book.title)}</h1><p class="lead">${esc(book.authors)} · ${esc(book.publisher)} · ${book.year}</p><ol class="gtoc" style="list-style:none;padding:0">${toc}</ol>${srcLine(1, 1).replace(/<p class="gsrc">[^<]*<br>/, '<p class="gsrc">')}`, [homeCrumb, mainCrumb, { name: book.title }]);
+      const body = wrap(`<h1>${esc(book.title)}</h1><p class="lead">${esc(book.authors)} · ${esc(book.publisher)} · ${book.year}</p><ol class="gchs">${toc}</ol>${book.id === 'ng' && lang !== 'fr' && lang !== 'ar' ? `<p class="gnote">${esc(vv.sub)}</p>` : ''}${srcLine(1, 1).replace(/<p class="gsrc">[^<]*<br>/, '<p class="gsrc">')}`, [homeCrumb, mainCrumb, { name: book.title }]);
       return page({ title: `${book.title} | ${u.title}`, desc: u.desc, body }, book.id + '/');
     }
 
