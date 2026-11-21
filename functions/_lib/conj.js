@@ -18,6 +18,13 @@ const U = {
   es: { home: 'Inicio', title: 'Conjugación del amazige', desc: 'Conjugación de los verbos amazigues: 30 tipos de verbos, seis temas verbales y más de 3 600 verbos con su traducción.', tenses: 'Temas verbales', lessons: 'Lecciones', types: 'Tipos de verbos', type: n => `Tipo ${n}`, verbs: 'Verbos', model: 'Verbo modelo', search: 'Buscar un verbo (ⵜⵉⴼⵉⵏⴰⵖ, español, français, عربي)', noRes: 'No se encontró ningún verbo.', source: p => `Fuente: IRCAM, «Manuel de conjugaison de l’amazighe», p. ${p}.`, sources: 'Fuente', prev: '‹ Anterior', next: 'Siguiente ›', noTable: 'Verbos heterogéneos: sin tabla de conjugación.', rulesIn: 'Oposiciones temáticas', variants: 'Variantes', page: n => `página ${n}`, sg: 'Singular', pl: 'Plural', pers: 'Persona', m: 'Masculino', f: 'Femenino', verb: 'Verbo', rule: 'Regla' },
 };
 U.zgh = { ...U.fr, home: 'ⴰⵙⵏⵜⵍ' };
+// Lessons and lesson tables exist in English, Spanish and Arabic as our translation of the French text of the manual (draft, to be reviewed); other languages show the French.
+const TRNOTE = {
+  en: 'English translation of the French text of the manual (Azul Amazigh, draft to be reviewed). The Tifinagh forms and examples are as printed.',
+  es: 'Traducción al español del texto francés del manual (Azul Amazigh, borrador por revisar). Las formas y los ejemplos en tifinagh son los impresos.',
+  ar: 'ترجمة عربية للنص الفرنسي من الدليل (أزول أمازيغ، مسودة قيد المراجعة). صيغ تيفيناغ وأمثلتها كما وردت في الكتاب.',
+};
+const safeAll = (st, fallback = []) => st.all().then(r => r.results).catch(() => fallback);
 // English / Spanish labels of the tables (French, Arabic and Tifinagh ones are in the database).
 const TERMS = {
   en: { aoriste: 'Aorist', accompli: 'Perfective', accompli_negatif: 'Negative perfective', inaccompli: 'Imperfective', imperatif_simple: 'Simple imperative', imperatif_intensif: 'Intensive imperative', personne: 'Person', singulier: 'Singular', pluriel: 'Plural', masculin: 'Masculine', feminin: 'Feminine' },
@@ -132,7 +139,8 @@ export async function conjRoute(ctx, lang) {
       ]);
       const tenseList = tenses.results.map(t => `<li><a href="${base}lesson/${t.definition_lesson}/">${label(L, t.code)}</a></li>`).join('');
       const typeList = types.results.map(t => `<li><a href="${base}type/${t.type}/">${tif(t.model_lemma)}<small>${esc(u.type(t.type))}</small></a></li>`).join('');
-      const lessonList = lessons.results.map(l => `<li><a href="${base}lesson/${l.id}/">${esc(l.title_fr)}</a></li>`).join('');
+      const ltr = TRNOTE[lang] ? Object.fromEntries((await safeAll(env.DB.prepare('SELECT lesson_id, title FROM conj_lesson_i18n WHERE lang = ?').bind(lang))).map(x => [x.lesson_id, x.title])) : {};
+      const lessonList = lessons.results.map(l => `<li><a href="${base}lesson/${l.id}/">${esc(ltr[l.id] || l.title_fr)}</a></li>`).join('');
       const body = wrap(`<h1>${esc(u.title)}</h1>
 <section class="cjsearch"><input id="cjq" type="search" autocomplete="off" placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"><div id="cjres"></div></section>
 <h2>${esc(u.tenses)}</h2><ul class="taglist">${tenseList}</ul>
@@ -202,8 +210,17 @@ ${sourceLine(u, 1).replace(/p\. 1\.|ص 1\./, m => m)}`, [homeCrumb, { name: u.ti
       const m = /(\d+)(?:\s*[-–]\s*(\d+))?/.exec(les.printed_pages || '') || [];
       const lo = Number(m[1] || 0), hi = Number(m[2] || m[1] || 0);
       const tabs = await env.DB.prepare('SELECT id, printed_page, title, data FROM conj_lesson_tables WHERE printed_page BETWEEN ? AND ? ORDER BY printed_page, rowid').bind(lo, hi).all();
-      const body = wrap(`<article class="lesson"><h1>${esc(les.title_fr)}</h1>${tabs.results.map(t => lessonTable(t, base, u)).join('')}${lessonText(les.body_fr)}</article>${sourceLine(u, les.printed_pages.replace('-', '–'))}`, [homeCrumb, mainCrumb, { name: les.title_fr }]);
-      return page({ title: `${les.title_fr} | ${u.title}`, desc: u.desc, body }, `lesson/${id}/`);
+      let tTitle = les.title_fr, tBody = les.body_fr, tabRows = tabs.results, note = '';
+      if (TRNOTE[lang]) {
+        const li = (await safeAll(env.DB.prepare('SELECT title, body FROM conj_lesson_i18n WHERE lesson_id = ? AND lang = ?').bind(id, lang)))[0];
+        if (li) {
+          tTitle = li.title; tBody = li.body; note = `<p class="cjsrc">${esc(TRNOTE[lang])}</p>`;
+          const tt = Object.fromEntries((await safeAll(env.DB.prepare('SELECT id, data FROM conj_lesson_tables_i18n WHERE lang = ?').bind(lang))).map(x => [x.id, x.data]));
+          tabRows = tabs.results.map(t => tt[t.id] ? { ...t, data: tt[t.id], dataFr: t.data } : t);
+        }
+      }
+      const body = wrap(`<article class="lesson"><h1>${esc(tTitle)}</h1>${note}${tabRows.map(t => lessonTable(t, base, u)).join('')}${lessonText(tBody)}</article>${sourceLine(u, les.printed_pages.replace('-', '–'))}`, [homeCrumb, mainCrumb, { name: les.title_fr }]);
+      return page({ title: `${tTitle} | ${u.title}`, desc: u.desc, body }, `lesson/${id}/`);
     }
     return next();
   });
@@ -220,7 +237,7 @@ function lessonText(raw) {
 }
 
 function lessonTable(t, base, u) {
-  let d; try { d = JSON.parse(t.data); } catch { return ''; }
+  let d, d0; try { d = JSON.parse(t.data); d0 = t.dataFr ? JSON.parse(t.dataFr) : d; } catch { return ''; }
   const title = d.heading || d.title_fr || t.title;
   const cellHtml = s => esc(s).replace(/([ⴰ-⵿ⵯ]+(?:\s+[ⴰ-⵿ⵯ]+)*)/g, '<span class="tif" lang="zgh">$1</span>');
   const rows = (d.rows || []).map(r => {
@@ -230,7 +247,7 @@ function lessonTable(t, base, u) {
   }).join('');
   const typed = (d.rows || []).some(r => !Array.isArray(r) && r.type);
   const cols = (d.columns || []).map((c, i) => `<th>${cellHtml(c)}</th>`).join('');
-  const head = `<tr>${typed && d.columns && d.columns[0] !== 'Types de verbes' && !(d.columns[0] || '').toLowerCase().startsWith('type') ? '<th></th>' : ''}${cols}</tr>`;
+  const head = `<tr>${typed && d0.columns && d0.columns[0] !== 'Types de verbes' && !(d0.columns[0] || '').toLowerCase().startsWith('type') ? '<th></th>' : ''}${cols}</tr>`;
   const fn = d.footnote_table ? `<p class="fn">${esc(d.footnote_table.note)}) ${esc(d.footnote_table.text)}</p>` : '';
   return `<h3 id="${esc(t.id)}">${esc(title)}</h3><div style="overflow-x:auto"><table class="cj"><thead>${head}</thead><tbody>${rows}</tbody></table></div>${fn}`;
 }
