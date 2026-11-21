@@ -27,8 +27,14 @@ function render(){
   $$('input[data-up]').forEach(function(inp){inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];if(!f)return;var k=inp.getAttribute('data-up');
     if(AUD[k]&&AUD[k].indexOf('blob:')===0)try{URL.revokeObjectURL(AUD[k]);}catch(e){}AUD[k]=URL.createObjectURL(f);S.audioNames[k]=f.name;render();toast('Recording added. Press play to check it.');
     sendAudio(k,f).then(function(ok){toast(ok?'Saved to the server.':'File kept in this browser tab only (sign in as content manager and be online to save it).');});});});
-  save();
+  recBar();save();
 }
+/* Floating Stop bar: stays on screen while recording, so Stop is always reachable on a phone. */
+function recBar(){var b=document.getElementById('recbar');
+  if(!REC){if(b)b.remove();return;}
+  if(!b){b=document.createElement('div');b.id='recbar';b.setAttribute('role','status');document.body.appendChild(b);}
+  var L=BY[(REC.k||'').split(':')[0]];
+  b.innerHTML='<span class="recdot" aria-hidden="true"></span><span class="rectxt">Recording'+(L?' · '+esc(L.title):'')+'</span><button type="button" class="recstop" data-act="rec" data-k="'+esc(REC.k)+'" aria-label="Stop recording">■ Stop</button>';}
 var wTrack='all';
 function filterWords(){var q=($('#wsearch')||{}).value||'';q=q.toLowerCase().trim();var n=0;
   $$('#wtable tbody tr').forEach(function(tr){var ok=(wTrack==='all'||tr.getAttribute('data-track')===wTrack)&&(!q||tr.getAttribute('data-hay').indexOf(q)>-1||skel(tr.getAttribute('data-hay')).indexOf(skel(q))>-1);tr.hidden=!ok;if(ok)n++;});
