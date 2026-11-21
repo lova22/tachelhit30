@@ -10,9 +10,9 @@ import { TOPICS, START } from './gram-topics.js';
 // Interface texts of the redesigned pages (one language per page)
 const V = {
   fr: { read: 'Lire le chapitre', sub: '', start: 'Par où commencer', startD: 'Un parcours en 6 étapes pour comprendre les bases.', topics: 'Les grands sujets', open: 'Ouvrir', here: 'Vous êtes dans', ch: 'Chapitre', of: 'sur', about: 'De quoi parle ce chapitre', terms: 'Termes clés', allTerms: 'Voir le glossaire', exact: 'Le texte et les tableaux ci-dessous sont reproduits tels qu’imprimés dans l’ouvrage.', bk2: 'Le nom en tachelhit (Iġerm)' },
-  ar: { read: 'اقرأ الفصل', sub: '', start: 'من أين أبدأ', startD: 'مسار من 6 خطوات لفهم الأساسيات.', topics: 'المواضيع الرئيسية', open: 'افتح', here: 'أنت في', ch: 'الفصل', of: 'من', about: 'ما موضوع هذا الفصل', terms: 'مصطلحات أساسية', allTerms: 'عرض المسرد', exact: 'النص والجداول أدناه كما طُبعت في الكتاب.', bk2: 'الاسم في تاشلحيت (إيغرم)' },
-  en: { read: 'Read the chapter', sub: 'Section titles and the book text are in French, as printed.', start: 'Where to start', startD: 'A 6-step path to understand the basics.', topics: 'Main topics', open: 'Open', here: 'You are in', ch: 'Chapter', of: 'of', about: 'What this chapter covers', terms: 'Key terms', allTerms: 'See the glossary', exact: 'The text and tables below are reproduced as printed in the book.', bk2: 'The noun in Tashelhit (Iġerm)' },
-  es: { read: 'Leer el capítulo', sub: 'Los títulos de las secciones y el texto del libro están en francés, tal como se imprimieron.', start: 'Por dónde empezar', startD: 'Un recorrido de 6 pasos para entender lo básico.', topics: 'Temas principales', open: 'Abrir', here: 'Estás en', ch: 'Capítulo', of: 'de', about: 'De qué trata este capítulo', terms: 'Términos clave', allTerms: 'Ver el glosario', exact: 'El texto y las tablas de abajo se reproducen tal como se imprimieron en la obra.', bk2: 'El nombre en tashelhit (Iġerm)' },
+  ar: { trNote: 'ترجمة أزول أمازيغ عن النسخة الفرنسية. الكلمات والأمثلة الأمازيغية دون تغيير. لم تُراجَع بعد.', frNote: 'هذا الفصل متاح حاليًا بالفرنسية فقط، وترجمته قيد الإنجاز.', read: 'اقرأ الفصل', sub: '', start: 'من أين أبدأ', startD: 'مسار من 6 خطوات لفهم الأساسيات.', topics: 'المواضيع الرئيسية', open: 'افتح', here: 'أنت في', ch: 'الفصل', of: 'من', about: 'ما موضوع هذا الفصل', terms: 'مصطلحات أساسية', allTerms: 'عرض المسرد', exact: 'النص والجداول أدناه كما طُبعت في الكتاب.', bk2: 'الاسم في تاشلحيت (إيغرم)' },
+  en: { frNote: 'This chapter is available in French only for now; its translation is in progress.', trNote: 'Translation by Azul Amazigh of the IRCAM French edition. Amazigh words and examples are unchanged. Not yet proofread.', read: 'Read the chapter', sub: 'Section titles and the book text are in French, as printed.', start: 'Where to start', startD: 'A 6-step path to understand the basics.', topics: 'Main topics', open: 'Open', here: 'You are in', ch: 'Chapter', of: 'of', about: 'What this chapter covers', terms: 'Key terms', allTerms: 'See the glossary', exact: 'The text and tables below are reproduced as printed in the book.', bk2: 'The noun in Tashelhit (Iġerm)' },
+  es: { frNote: 'Este capítulo solo está disponible en francés por ahora; su traducción está en curso.', trNote: 'Traducción de Azul Amazigh de la edición francesa del IRCAM. Las palabras y los ejemplos amazighes no se han modificado. Pendiente de revisión.', read: 'Leer el capítulo', sub: 'Los títulos de las secciones y el texto del libro están en francés, tal como se imprimieron.', start: 'Por dónde empezar', startD: 'Un recorrido de 6 pasos para entender lo básico.', topics: 'Temas principales', open: 'Abrir', here: 'Estás en', ch: 'Capítulo', of: 'de', about: 'De qué trata este capítulo', terms: 'Términos clave', allTerms: 'Ver el glosario', exact: 'El texto y las tablas de abajo se reproducen tal como se imprimieron en la obra.', bk2: 'El nombre en tashelhit (Iġerm)' },
 };
 V.zgh = V.fr;
 
@@ -27,7 +27,7 @@ U.zgh = { ...U.fr, home: 'ⴰⵙⵏⵜⵍ' };
 // Edition switch, notes for the Arabic edition (IRCAM translation series no. 30, 2014) and figures
 const UE = {
   fr: { fr: 'Édition française', ar: 'Édition arabe', page: p => `p. ${p}`, orig: 'voir la page originale', altImg: 'Tableau ou exemples tels qu’imprimés dans l’ouvrage', arNote: 'Traduction arabe de l’ouvrage (IRCAM, série Traduction n° 30, 2014). Le texte courant est lu par reconnaissance de caractères puis relu ; les tableaux et les exemples en tifinaghe sont reproduits en images de la page originale.', srcAr: 'IRCAM, nouvelle grammaire de l’amazighe, édition arabe (série Traduction n° 30), 2014', figs: 'Figure tirée de l’ouvrage' },
-  ar: { fr: 'النسخة الفرنسية', ar: 'النسخة العربية', page: p => `ص ${p}`, orig: 'عرض صفحة الأصل', altImg: 'جدول أو أمثلة كما وردت في الكتاب', arNote: 'الترجمة العربية للمؤلَّف (المعهد الملكي للثقافة الأمازيغية، سلسلة الترجمة رقم 30، 2014). النص مقروء آلياً من صفحات الكتاب ثم مراجَع، أما الجداول والأمثلة بتيفيناغ فهي صور مقتطعة من الصفحة الأصلية.', srcAr: 'المعهد الملكي للثقافة الأمازيغية، نحو الأمازيغية، الطبعة العربية (سلسلة الترجمة رقم 30)، 2014', figs: 'شكل من الكتاب' },
+  ar: { fr: 'النسخة الفرنسية', ar: 'النسخة العربية', page: p => `ص ${p}`, orig: 'عرض صفحة الأصل', altImg: 'جدول أو أمثلة كما وردت في الكتاب', arNote: 'الترجمة العربية للمؤلَّف (المعهد الملكي للثقافة الأمازيغية، سلسلة الترجمة رقم 30، 2014). النص مقروء آليًّا من صفحات الكتاب وصُحّحت أخطاؤه الظاهرة، ولم يُدقَّق بعدُ تدقيقًا كاملًا، أما الجداول والأمثلة بتيفيناغ فهي صور مقتطعة من الصفحة الأصلية، وحيث تعذّرت قراءة كلمة بتيفيناغ وُضعت علامة […] فيُرجع إلى الصفحة الأصلية.', srcAr: 'المعهد الملكي للثقافة الأمازيغية، نحو الأمازيغية، الطبعة العربية (سلسلة الترجمة رقم 30)، 2014', figs: 'شكل من الكتاب' },
   en: { fr: 'French edition', ar: 'Arabic edition', page: p => `p. ${p}`, orig: 'view the original page', altImg: 'Table or examples as printed in the book', arNote: 'Arabic translation of the book (IRCAM, Translation series no. 30, 2014). Running text is read from the pages by character recognition and then proofread; tables and Tifinagh examples are images cut from the original page.', srcAr: 'IRCAM, The new grammar of Amazigh, Arabic edition (Translation series no. 30), 2014', figs: 'Figure from the book' },
   es: { fr: 'Edición francesa', ar: 'Edición árabe', page: p => `p. ${p}`, orig: 'ver la página original', altImg: 'Tabla o ejemplos tal como se imprimen en la obra', arNote: 'Traducción árabe de la obra (IRCAM, serie Traducción n.º 30, 2014). El texto corrido se lee por reconocimiento de caracteres y se revisa; las tablas y los ejemplos en tifinagh son imágenes de la página original.', srcAr: 'IRCAM, La nueva gramática del amazigh, edición árabe (serie Traducción n.º 30), 2014', figs: 'Figura de la obra' },
 };
@@ -94,7 +94,8 @@ table.gin{border-collapse:collapse;width:100%}table.gin td{border:0!important;pa
 .gar h3.gah{margin:1.6em 0 .4em;font-size:1.2em;color:#1f3a6b}.gar h2.gah{margin:1.8em 0 .5em;font-size:1.4em;color:#1f3a6b}
 .gpg{margin:1.4em 0 .6em;padding-top:6px;border-top:1px dashed #cdd8ee;font-size:.82em;color:#6b7a96;display:flex;gap:12px;align-items:center}.gpg a{color:inherit}
 .gnote{margin:.8em 0 1.2em;padding:10px 14px;border-inline-start:4px solid #9db7e0;background:#f5f8fd;font-size:.92em;color:#3d4b66}
-.gbooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0}
+.gbooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+@media(max-width:640px){.gbooks{grid-template-columns:1fr}}
 .gbooks a{display:block;padding:14px 16px;border:1px solid #c9d8f0;border-radius:12px;text-decoration:none;color:inherit;background:#fff}
 .gbooks a small{display:block;color:#5b6b85}
 .gtoc{columns:2 280px;column-gap:28px;margin:.6em 0 1.2em;padding-inline-start:1.2em}.gtoc li{break-inside:avoid;margin:.2em 0}
@@ -207,13 +208,13 @@ export async function gramRoute(ctx, lang) {
   const u = U[lang], ue = UE[lang], base = GBASE[lang];
   const noindex = lang === 'zgh' || env.GRAM_PUBLIC !== '1';
   const homeCrumb = { name: u.home, path: DL[lang].home }, mainCrumb = { name: u.title, path: base };
-  const titleOf = s => (lang === 'ar' && s.title_ar) || s.title_fr;
+  const titleOf = s => (lang === 'ar' && s.title_ar) || (lang === 'en' && s.title_en) || (lang === 'es' && s.title_es) || s.title_fr;
 
   return cached(ctx, async () => {
     const page = (opts, rest) => frame(env, request, { lang, noindex, path: base + rest, alt: l => GBASE[l] + rest, head: STYLE, maxAge: 3600, ...opts });
     const wrap = (inner, crumbs) => `<main class="gr-wrap container">${crumbHtml(crumbs)}${inner}</main>`;
     const bookRow = id => env.DB.prepare('SELECT * FROM grammar_books WHERE id = ?').bind(id).first();
-    const chapterList = async id => (await env.DB.prepare('SELECT sid, title_fr, title_ar, printed_page FROM grammar_sections WHERE book = ? AND level = 1 ORDER BY position').bind(id).all()).results;
+    const chapterList = async id => (await env.DB.prepare('SELECT sid, title_fr, title_ar, title_en, title_es, printed_page FROM grammar_sections WHERE book = ? AND level = 1 ORDER BY position').bind(id).all()).results;
 
     if (!parts.length) {
       const books = (await env.DB.prepare('SELECT * FROM grammar_books ORDER BY position').all()).results;
@@ -253,7 +254,7 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
 
     // ---- book contents
     if (parts.length === 1) {
-      const secs = (await env.DB.prepare('SELECT sid, level, title_fr, title_ar, printed_page FROM grammar_sections WHERE book = ? AND level <= 2 ORDER BY position').bind(book.id).all()).results;
+      const secs = (await env.DB.prepare('SELECT sid, level, title_fr, title_ar, title_en, title_es, printed_page FROM grammar_sections WHERE book = ? AND level <= 2 ORDER BY position').bind(book.id).all()).results;
       const vv = V[lang];
       const l2by = {};
       for (const s of secs) if (s.level === 2) (l2by[s.sid.split('.')[0]] ||= []).push(s);
@@ -269,33 +270,36 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
     }
 
     // ---- chapter (French edition, or the Arabic translation for book 'ng')
-    if ((parts.length === 2 || (parts.length === 3 && (parts[2] === 'fr' || parts[2] === 'ar'))) && /^[a-z0-9]{1,12}$/.test(parts[1])) {
+    if ((parts.length === 2 || (parts.length === 3 && ['fr', 'ar', 'en', 'es'].includes(parts[2]))) && /^[a-z0-9]{1,12}$/.test(parts[1])) {
       const ch = parts[1];
       const chaps = await chapterList(book.id);
       const idx = chaps.findIndex(c => c.sid === ch);
       if (idx < 0) return next();
-      const hasAr = !!(await env.DB.prepare("SELECT 1 AS x FROM grammar_blocks WHERE book = ? AND sid = ? AND lang = 'ar' LIMIT 1").bind(book.id, ch).first());
-      const defEd = lang === 'ar' && hasAr ? 'ar' : 'fr';
+      const avail = new Set((await env.DB.prepare("SELECT DISTINCT lang FROM grammar_blocks WHERE book = ? AND (sid = ? OR sid LIKE ?)").bind(book.id, ch, ch + '.%').all()).results.map(r => r.lang));
+      const hasAr = avail.has('ar');
+      const defEd = (lang === 'ar' || lang === 'en' || lang === 'es') && avail.has(lang) ? lang : 'fr';
       const ed = parts[2] || defEd;
       if (parts[2] && parts[2] === defEd) return Response.redirect(new URL(`${bookPath}${ch}/`, request.url).toString(), 301);
-      if (ed === 'ar' && !hasAr) return next();
+      if (ed !== 'fr' && !avail.has(ed)) return next();
       const chPath = `${bookPath}${ch}/`, edPath = ed === defEd ? chPath : `${chPath}${ed}/`;
       const rest = `${book.id}/${ch}/${ed === defEd ? '' : ed + '/'}`;
       const num = /^[1-9]\d*$/.test(ch) ? ch + '. ' : '';
       const prev = chaps[idx - 1], nxt = chaps[idx + 1];
       const pn = `<nav class="gpn">${prev ? `<a href="${bookPath}${prev.sid}/">‹ ${esc(u.prev)} : ${esc(titleOf(prev))}</a>` : '<span></span>'}${nxt ? `<a href="${bookPath}${nxt.sid}/">${esc(u.next)} : ${esc(titleOf(nxt))} ›</a>` : ''}</nav>`;
       const title = titleOf(chaps[idx]);
-      const switcher = hasAr ? `<nav class="ged" aria-label="${esc(ue.ar)} / ${esc(ue.fr)}">${['fr', 'ar'].map(k => `<a class="${ed === k ? 'on' : ''}" ${ed === k ? 'aria-current="page" ' : ''}href="${k === defEd ? chPath : chPath + k + '/'}" ${k === 'ar' ? 'lang="ar" dir="rtl"' : 'lang="fr"'}>${esc(ue[k])}</a>`).join('')}</nav>` : '';
+      const EDN = { fr: 'Français', ar: 'العربية', en: 'English', es: 'Español' };
+      const eds = ['fr', 'ar', 'en', 'es'].filter(k => k === 'fr' || avail.has(k));
+      const switcher = eds.length > 1 ? `<nav class="ged" aria-label="Edition">${eds.map(k => `<a class="${ed === k ? 'on' : ''}" ${ed === k ? 'aria-current="page" ' : ''}href="${k === defEd ? chPath : chPath + k + '/'}" lang="${k}">${EDN[k]}</a>`).join('')}</nav>` : '';
       const crumbs = [homeCrumb, mainCrumb, { name: book.title, path: bookPath }, { name: title }];
       const v = V[lang], tp = book.id === 'ng' ? TOPICS.find(t => t.ch === ch) : null;
       const prog = /^[1-9]\d*$/.test(ch) ? chaps.filter(c => /^[1-9]\d*$/.test(c.sid)) : [];
       const pi = prog.findIndex(c => c.sid === ch);
       const progHtml = pi >= 0 ? `<div class="gprog"><div class="lab">${esc(v.here)} : ${esc(v.ch)} ${pi + 1} ${esc(v.of)} ${prog.length}</div><div class="bar">${prog.map((c, i) => `<a class="${i < pi ? 'd' : i === pi ? 'n' : ''}" href="${bookPath}${c.sid}/" title="${esc(titleOf(c))}" aria-label="${esc(titleOf(c))}"></a>`).join('')}</div></div>` : '';
       const chTerms = TERMS.filter(t => t[0] === ch || t[0].startsWith(ch + '.')).slice(0, 8).map(t => `<span>${esc(t[1][TERMS_LANGS.includes(lang) ? lang : 'fr'])}</span>`).join('');
-      const aboutHtml = tp ? `<div class="gabout"><b>${esc(v.about)}</b>${esc((tp[lang] || tp.fr)[1])}${chTerms ? `<div class="terms"><small>${esc(v.terms)} :</small> ${chTerms} <a href="${base}glossary/">${esc(v.allTerms)}</a></div>` : ''}<div class="lab" style="font-size:.85em;color:#5b6b85;margin-top:6px">${esc(v.exact)}</div></div>` : '';
+      const aboutHtml = tp ? `<div class="gabout"><b>${esc(v.about)}</b>${esc((tp[lang] || tp.fr)[1])}${chTerms ? `<div class="terms"><small>${esc(v.terms)} :</small> ${chTerms} <a href="${base}glossary/">${esc(v.allTerms)}</a></div>` : ''}${(ed === 'en' || ed === 'es' || (ed === 'ar' && book.id === 'em')) ? '' : `<div class="lab" style="font-size:.85em;color:#5b6b85;margin-top:6px">${esc(v.exact)}</div>`}</div>` : '';
       const mk = (toc, html, src) => wrap(`<h1>${num}${esc(title)}</h1>${progHtml}${aboutHtml}${switcher}${toc ? `<h2>${esc(u.contents)}</h2><ul class="gtoc">${toc}</ul>` : ''}${html}${pn}${src}`, crumbs);
 
-      if (ed === 'ar') {
+      if (ed === 'ar' && book.id !== 'em') {
         const blocks = (await env.DB.prepare("SELECT kind, body FROM grammar_blocks WHERE book = ? AND sid = ? AND lang = 'ar' ORDER BY id").bind(book.id, ch).all()).results;
         const anchors = new Set(blocks.filter(b => b.kind === 'a').map(b => String(b.body)));
         const l2 = (await env.DB.prepare("SELECT sid, title_ar FROM grammar_sections WHERE book = ? AND level = 2 AND (sid LIKE ?) ORDER BY position").bind(book.id, ch + '.%').all()).results;
@@ -306,15 +310,15 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
         return page({ title: `${title} | ${book.title}`, desc: `${title}. ${u.desc}`.slice(0, 200), body: mk(toc, html, srcA), }, rest);
       }
 
-      const secs = (await env.DB.prepare("SELECT sid, level, title_fr, title_ar, printed_page FROM grammar_sections WHERE book = ? AND (sid = ? OR sid LIKE ?) ORDER BY position").bind(book.id, ch, ch + '.%').all()).results;
-      const blocks = (await env.DB.prepare("SELECT sid, kind, body FROM grammar_blocks WHERE book = ? AND (sid = ? OR sid LIKE ?) AND lang = 'fr' ORDER BY id").bind(book.id, ch, ch + '.%').all()).results;
+      const secs = (await env.DB.prepare("SELECT sid, level, title_fr, title_ar, title_en, title_es, printed_page FROM grammar_sections WHERE book = ? AND (sid = ? OR sid LIKE ?) ORDER BY position").bind(book.id, ch, ch + '.%').all()).results;
+      const blocks = (await env.DB.prepare("SELECT sid, kind, body FROM grammar_blocks WHERE book = ? AND (sid = ? OR sid LIKE ?) AND lang = ? ORDER BY id").bind(book.id, ch, ch + '.%', ed).all()).results;
       const bySid = {};
       for (const b of blocks) (bySid[b.sid] ||= []).push(b);
-      let html = '';
+      let html = (ed === 'en' || ed === 'es' || ed === 'ar') ? `<div class="gnote">${esc(V[ed].trNote)}</div>` : (lang !== 'fr' && !avail.has(lang) ? `<div class="gnote">${esc((V[lang] || V.en).frNote)}</div>` : '');
       const toc = secs.filter(s => s.level === 2).map(s => `<li><a href="#${slug(s.sid)}">${s.sid} ${esc(titleOf(s))}</a></li>`).join('');
       for (const s of secs) {
         if (s.level > 1) html += `<h${Math.min(s.level + 1, 4)} id="${slug(s.sid)}">${s.sid} ${esc(titleOf(s))}</h${Math.min(s.level + 1, 4)}>`;
-        html += `<div class="gbody" dir="ltr" lang="fr">${renderBlocks(bySid[s.sid] || [], ue)}</div>`;
+        html += `<div class="gbody" dir="${ed === 'ar' ? 'rtl' : 'ltr'}" lang="${ed}">${renderBlocks(bySid[s.sid] || [], ue)}</div>`;
       }
       const last = secs.length ? Math.max(...secs.map(s => s.printed_page || 0)) : 0;
       return page({ title: `${title} | ${book.title}`, desc: `${title}. ${u.desc}`.slice(0, 200), body: mk(toc, html, srcLine(chaps[idx].printed_page, last)) }, rest);

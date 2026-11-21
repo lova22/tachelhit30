@@ -46,3 +46,4 @@ Disallow: /
 
 Sitemap: https://azulamazigh.com/sitemap-index.xml
 Sitemap: https://azulamazigh.com/sitemap-dictionary.xml
+Sitemap: https://azulamazigh.com/sitemap-grammar.xml
