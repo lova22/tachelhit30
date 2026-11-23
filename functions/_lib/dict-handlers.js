@@ -43,6 +43,17 @@ const meaningBox = (lang, k, text) => {
 };
 
 // Meta descriptions stay under about 160 characters and end on a whole sentence, so search results and AI answers never quote half a clause.
+// Title length: search results show about 60 characters. The meanings come from the data; we only drop trailing meanings (then cut the first one at a word boundary) until the title fits.
+export const TITLE_MAX = 60;
+export function fitTitle(T, e, list, max = TITLE_MAX) {
+  const mk = (l, brand) => { const t = T.wTitle(e, l.join(' · ')); return brand ? t : t.replace(/ \| [^|]*$/, ''); };
+  for (const brand of [true, false]) for (let n = list.length; n >= 1; n--) { const t = mk(list.slice(0, n), brand); if (t.length <= max) return t; }
+  if (!list.length) return mk([], false);
+  const w = list[0].split(' ');
+  while (w.length > 1 && mk([w.join(' ') + '…'], false).length > max) w.pop();
+  return mk([w.join(' ') + (w.length < list[0].split(' ').length ? '…' : '')], false);
+}
+
 const brief = (d, max = 158) => {
   d = String(d || '').replace(/\s+/g, ' ').trim();
   if (d.length <= max) return d;
@@ -81,8 +92,9 @@ export async function wordPage(ctx, lang) {
     const lk = letterKey(row.letter || ''), th = THEME[row.theme || ''], tn = th ? themeName(lang, th) : '';
     const pos = T.pos[e.pos] !== undefined ? T.pos[e.pos] : e.pos;
     const ord = meaningOrder(lang);
-    const parts = ord.map(k => first(e[k])).filter(Boolean).join(' · ');
-    const title = T.wTitle(e, parts), desc = brief(T.wDesc(e));
+    const partList = ord.map(k => first(e[k])).filter(Boolean);
+    const parts = partList.join(' · ');
+    const title = fitTitle(T, e, partList), desc = brief(T.wDesc(e));
     const trail = [];
     if (lk) trail.push({ name: T.letter(letterLabel(lk)), path: letterPath(lang, lk) });
     trail.push({ name: e.latin, path: wordPath(lang, slug) });

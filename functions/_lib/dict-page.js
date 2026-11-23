@@ -69,7 +69,7 @@ export async function frame(env, request, { title, desc, body, head = '', path, 
 
 // Edge cache keyed by path only, so query strings never create new cache entries.
 // Bump CACHE_V after any change to the page layout so the edge serves the new HTML at once (a zone "Purge Everything" does not clear Cache API entries).
-const CACHE_V = 'v23';
+const CACHE_V = 'v24';
 export async function cached(ctx, build) {
   const u = new URL(ctx.request.url);
   const key = new Request(u.origin + '/__dc/' + CACHE_V + u.pathname, { method: 'GET' });
