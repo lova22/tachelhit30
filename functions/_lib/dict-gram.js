@@ -33,3 +33,26 @@ export function gramCard(lang, pos) {
   const conj = pos === 'verb' ? `<li><a href="${CBASE[lang] || CBASE.en}">${esc(t.conj)}</a></li>` : '';
   return `<section class="card"><h2>${esc(t.h)}</h2><p class="sub">${esc(t.sub)}</p><ul>${li}${conj}</ul></section>`;
 }
+
+// Conjugation card (dictionary -> IRCAM conjugation manual). Matching is by exact Tifinagh spelling only, so the wording states a fact about the spelling
+// ("a verb with this spelling is in the manual") and never claims that this entry is that verb.
+const CT = {
+  en: { h: 'Conjugation', p: 'A verb with this spelling is in the IRCAM conjugation manual. Conjugation type:', v: 'Full conjugation tables' },
+  fr: { h: 'Conjugaison', p: 'Un verbe de cette graphie figure dans le Manuel de conjugaison de l’IRCAM. Type de conjugaison :', v: 'Tableaux de conjugaison complets' },
+  ar: { h: 'التصريف', p: 'يوجد فعل بهذه الكتابة في دليل التصريف الصادر عن المعهد الملكي للثقافة الأمازيغية. نوع التصريف:', v: 'جداول التصريف الكاملة' },
+  es: { h: 'Conjugación', p: 'Un verbo con esta grafía figura en el Manual de conjugación del IRCAM. Tipo de conjugación:', v: 'Tablas de conjugación completas' },
+};
+CT.zgh = CT.fr;
+export async function conjCard(env, lang, tif) {
+  if (!env || env.CONJ_PUBLIC !== '1' || !tif) return '';
+  let rows = [];
+  try { rows = (await env.DB.prepare('SELECT id, types FROM conj_verbs WHERE lemma = ?1 LIMIT 3').bind(tif).all()).results; } catch { return ''; }
+  if (!rows.length) return '';
+  const t = CT[lang] || CT.en, b = CBASE[lang] || CBASE.en;
+  const li = rows.map(r => {
+    const types = String(r.types || '').split(/[,;\s]+/).filter(x => /^\d+$/.test(x));
+    const tl = types.map(n => `<a href="${b}type/${n}/">${n}</a>`).join(lang === 'ar' ? '، ' : ', ');
+    return `<li>${esc(t.p)} ${tl || '—'} · <a href="${b}v/${r.id}/">${esc(t.v)}</a></li>`;
+  }).join('');
+  return `<section class="card"><h2>${esc(t.h)}</h2><ul>${li}</ul></section>`;
+}

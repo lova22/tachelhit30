@@ -5,7 +5,7 @@ import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, lett
 import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
 import { WL, EDITOR } from './dict-word-i18n.js';
 import { shareHtml } from './share.js';
-import { gramCard } from './dict-gram.js';
+import { gramCard, conjCard } from './dict-gram.js';
 
 const COLS = 'slug, latin, tif, fr, ar, en, es';
 const LABEL = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ' };
@@ -105,6 +105,7 @@ export async function wordPage(ctx, lang) {
       inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': origin + D.dict, name: T.siteName, url: origin + D.dict },
     });
     const W = WL[lang] || WL.en, id = row.id, D2 = DL[lang];
+    const cjCard = await conjCard(env, lang, row.tif);
     const ph = txt => `<div class="todo" data-nosnippet><span>${esc(txt)}</span></div>`;
     const clip = (src, label) => `<audio class="mini" controls preload="none" src="${src}" aria-label="${esc(label)}"></audio>`;
     const heroAudio = row.has_audio ? `<audio controls preload="none" src="/api/audio/d${id}_w" aria-label="${esc(W.playWord)}"></audio>` : `<p class="speaker" data-nosnippet>${esc(W.audioWord)}</p>`;
@@ -134,7 +135,7 @@ ${shareHtml(lang)}
 ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
 <section class="card"><h2>${esc(T.examples)}</h2>${exHtml ? `<div class="exs">${exHtml}</div>` : ph(W.exEmpty)}<p class="sub" data-nosnippet>${esc(W.exLimit)}</p></section>
 <section class="card"><h2>${esc(W.forms)}</h2><div class="tbl"><table><thead><tr><th>${esc(W.formCol)}</th><th>${esc(W.latinCol)}</th><th>${esc(W.tifCol)}</th></tr></thead><tbody>${trs.join('')}</tbody></table></div>${fFree ? `<p>${esc(fFree)}</p>` : ''}</section>
-${gramCard(lang, row.pos)}
+${gramCard(lang, row.pos)}${cjCard}
 ${e.etymology ? `<section class="card sec"><h3>${esc(T.origin)}</h3><p>${esc(e.etymology)}</p></section>` : `<section class="card sec empty" data-nosnippet><h3>${esc(T.origin)}</h3><p class="muted">${esc(T.notYet)} <a href="#report" data-open-report="${esc(T.originAsk)}">${esc(T.suggest(T.originAsk))}</a></p></section>`}
 <section class="card"><h2>${esc(W.dialects)}</h2><div class="dial">${dials}</div><p class="sub" data-nosnippet>${esc(W.dialNote)}</p></section>
 <section class="card"><h2>${esc(W.lessons)}</h2>${ph(W.lessonsEmpty)}<p style="margin-top:12px"><a class="btn btn-sm btn-primary" href="${D2.learn}">${esc(W.openCourse)}</a>${D2.phrases ? ` <a class="btn btn-sm" href="${D2.phrases}">${esc(T.phrases)}</a>` : ''}</p></section>
