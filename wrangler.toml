@@ -21,3 +21,7 @@ bucket_name = "tachelhit30-files"
 ADMIN_EMAILS = "rachidelaouad@gmail.com"
 # Reverse dictionary pages (English/French/Arabic word -> Amazigh). Set to "1" only after db/012 and scripts/build-terms.mjs have run and the text is reviewed.
 REVERSE_PAGES = "1"
+# Open the French originals of the grammar and conjugation sections to search engines (2026-11-28).
+# Draft translations stay noindex until TR_PUBLIC="1"; unproofread Arabic OCR until AR_PUBLIC="1".
+GRAM_PUBLIC = "1"
+CONJ_PUBLIC = "1"
