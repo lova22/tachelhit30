@@ -1,5 +1,5 @@
 // GET /sitemaps/dictionary/<letter>-<n>.xml (words) and /sitemaps/dictionary/hubs.xml (letter, theme and phrase pages).
-import { LANGS, indexed, DL, wordPath, letterPath, themePath, termPath } from '../../_lib/dict-i18n.js';
+import { LANGS, indexed, DL, wordPath, letterPath, themePath, termPath, dailyPath } from '../../_lib/dict-i18n.js';
 import { INDEXABLE_SQL, SITEMAP_CHUNK, LETTERS, PER_PAGE, letterDb, THEME } from '../../_lib/dict-page.js';
 const xml = u => `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`;
 const H = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400, s-maxage=86400' };
@@ -19,6 +19,7 @@ export async function onRequestGet({ params, request, env }) {
     } catch {}
     const PL = indexed(env);
     const out = [urls(origin, l => DL[l].dict, '', '', PL)];
+    out.push(urls(origin, l => dailyPath(l), '', day(Date.now()), PL.filter(l => dailyPath(l))));
     const pagesOf = (make, n, u) => { for (let p = 1; p <= Math.max(1, Math.ceil(n / PER_PAGE)); p++) out.push(urls(origin, make, p === 1 ? '' : p + '/', day(u), PL)); };
     for (const k of LETTERS) { const r = L.find(x => x.letter === letterDb(k)); if (r) pagesOf(l => letterPath(l, k), r.n, r.u); }
     for (const r of T) if (THEME[r.theme]) pagesOf(l => themePath(l, r.theme), r.n, r.u);

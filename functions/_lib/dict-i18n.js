@@ -5,14 +5,15 @@ export const LANGS = ['en', 'fr', 'ar', 'es', 'zgh'];
 // Languages whose pages are public (in hreflang and sitemaps). Amazigh stays out until ZGH_PUBLIC=1 after the native review.
 export const indexed = env => LANGS.filter(l => l !== 'zgh' || (env && env.ZGH_PUBLIC === '1'));
 export const DL = {
-  en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/', revSeg: 'translate' },
-  fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/', revSeg: 'traduction' },
-  es: { html: 'es', dir: 'ltr', dict: '/es/diccionario/', letterSeg: 'letra', themeSeg: 'tema', home: '/es/', learn: '/es/cursos/', phrases: '', tpl: '/es/diccionario-entry-template/', revSeg: 'traduccion' },
+  en: { html: 'en', dir: 'ltr', dict: '/dictionary/', letterSeg: 'letter', dailySeg: 'word-of-the-day', themeSeg: 'theme', home: '/', learn: '/learn/', phrases: '/phrases/', tpl: '/dictionary-entry-template/', revSeg: 'translate' },
+  fr: { html: 'fr', dir: 'ltr', dict: '/fr/dictionnaire/', letterSeg: 'lettre', dailySeg: 'mot-du-jour', themeSeg: 'theme', home: '/fr/', learn: '/fr/cours/', phrases: '', tpl: '/fr/dictionnaire-entry-template/', revSeg: 'traduction' },
+  es: { html: 'es', dir: 'ltr', dict: '/es/diccionario/', letterSeg: 'letra', dailySeg: 'palabra-del-dia', themeSeg: 'tema', home: '/es/', learn: '/es/cursos/', phrases: '', tpl: '/es/diccionario-entry-template/', revSeg: 'traduccion' },
   zgh: { html: 'zgh', dir: 'ltr', dict: '/zgh/amawal/', letterSeg: 'asekkil', themeSeg: 'asentel', home: '/zgh/', learn: '/zgh/aselmed/', phrases: '', tpl: '/zgh/amawal-entry-template/', revSeg: 'asuqqel' },
-  ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/', revSeg: 'tarjama' },
+  ar: { html: 'ar', dir: 'rtl', dict: '/ar/qamus/', letterSeg: 'harf', dailySeg: 'kalima-al-yawm', themeSeg: 'mawdu', home: '/ar/', learn: '/ar/duroos/', phrases: '', tpl: '/ar/qamus-entry-template/', revSeg: 'tarjama' },
 };
 export const wordPath = (lang, slug) => `${DL[lang].dict}${slug}/`;
 export const letterPath = (lang, k) => `${DL[lang].dict}${DL[lang].letterSeg}/${k}/`;
+export const dailyPath = (lang) => (DL[lang] && DL[lang].dailySeg ? `${DL[lang].dict}${DL[lang].dailySeg}/` : '');
 export const themePath = (lang, k) => `${DL[lang].dict}${DL[lang].themeSeg}/${k}/`;
 export const termPath = (lang, slug) => `${DL[lang].dict}${DL[lang].revSeg}/${slug}/`;
 export const themeName = (lang, th) => (lang === 'fr' ? th.fr : lang === 'ar' ? (th.ar || th.fr) : lang === 'es' ? (th.es || th.en) : lang === 'zgh' ? (zghThemeName(th.key) || th.en) : th.en);

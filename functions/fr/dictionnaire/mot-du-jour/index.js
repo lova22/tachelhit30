@@ -1,0 +1,3 @@
+// GET /fr/dictionnaire/mot-du-jour/ (word of the day; see _lib/dict-handlers.js)
+import { dailyPage } from '../../../_lib/dict-handlers.js';
+export const onRequestGet = ctx => dailyPage(ctx, 'fr');

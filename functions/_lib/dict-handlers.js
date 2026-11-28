@@ -1,8 +1,8 @@
 // The three server-rendered dictionary page types (word, letter, theme), each in English, French or Arabic.
 // The route files under functions/dictionary, functions/fr/dictionnaire and functions/ar/qamus only call these.
 import { esc, publicRow, fold, arNorm } from './dict.js';
-import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE } from './dict-page.js';
-import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks } from './dict-i18n.js';
+import { frame, cached, notFound, crumbs, jsonLd, first, hitRow, letterKey, letterLabel, letterDb, THEME, LETTERS, alphabetNav, themeLinks, pager, meaningOrder, PER_PAGE, INDEXABLE_SQL } from './dict-page.js';
+import { LANGS, indexed, DL, S, wordPath, letterPath, themePath, themeName, altLinks, dailyPath } from './dict-i18n.js';
 import { WL, EDITOR } from './dict-word-i18n.js';
 import { shareHtml } from './share.js';
 import { gramCard, conjCard } from './dict-gram.js';
@@ -210,5 +210,47 @@ ${pager(base, page, pages, lang)}
 <section class="rel"><h2>${esc(T.byLetter)}</h2>${alphabetNav('', lang)}</section>`;
     const path = page > 1 ? `${base}${page}/` : base;
     return frame(env, request, { title: T.tTitle(tn, total, page), desc: T.tDesc(th, total), body, head: bc.ld + altLinks(origin, l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), indexed(env)), path, alt: l => (page > 1 ? `${themePath(l, key)}${page}/` : themePath(l, key)), noindex: lang === 'zgh' && env.ZGH_PUBLIC !== '1', lang });
+  });
+}
+
+// Word of the day: one reviewed, indexable word per UTC day, picked by a fixed formula on the date (no editing, same word for everyone).
+// The page keeps a stable title and URL; it shows today's word, the last six words (internal links to word pages) and the theme / letter indexes.
+const DAILY = {
+  en: { loc: 'en-GB', h1: 'Amazigh word of the day', title: 'Amazigh word of the day | Azul Amazigh', lead: 'A new Amazigh word every day, with its meaning in English, French, Spanish and Arabic.', today: 'Today', full: 'Full dictionary entry', prev: 'Previous words', desc: (e, m) => `Today: ${e.latin} (${e.tif})${m ? ' – ' + m : ''}. A new Amazigh word every day with its meaning in English, French, Spanish and Arabic.` },
+  fr: { loc: 'fr-FR', h1: 'Mot amazigh du jour', title: 'Mot amazigh du jour | Azul Amazigh', lead: 'Un nouveau mot amazigh chaque jour, avec son sens en français, anglais, espagnol et arabe.', today: 'Aujourd’hui', full: 'Fiche complète du dictionnaire', prev: 'Mots précédents', desc: (e, m) => `Aujourd’hui : ${e.latin} (${e.tif})${m ? ' – ' + m : ''}. Un nouveau mot amazigh chaque jour, avec son sens en français, anglais, espagnol et arabe.` },
+  es: { loc: 'es-ES', h1: 'Palabra amazigh del día', title: 'Palabra amazigh del día | Azul Amazigh', lead: 'Una palabra amazigh nueva cada día, con su significado en español, inglés, francés y árabe.', today: 'Hoy', full: 'Ficha completa del diccionario', prev: 'Palabras anteriores', desc: (e, m) => `Hoy: ${e.latin} (${e.tif})${m ? ' – ' + m : ''}. Una palabra amazigh nueva cada día, con su significado en español, inglés, francés y árabe.` },
+  ar: { loc: 'ar-MA-u-nu-latn', h1: 'كلمة اليوم بالأمازيغية', title: 'كلمة اليوم بالأمازيغية | Azul Amazigh', lead: 'كلمة أمازيغية جديدة كل يوم، مع معناها بالعربية والفرنسية والإنجليزية والإسبانية.', today: 'اليوم', full: 'المدخل الكامل في القاموس', prev: 'كلمات سابقة', desc: (e, m) => `كلمة اليوم: ${e.latin} (${e.tif})${m ? ' – ' + m : ''}. كلمة أمازيغية جديدة كل يوم، مع معناها بالعربية والفرنسية والإنجليزية والإسبانية.` },
+};
+const ELIGIBLE = `status = 'published' AND kind = 'word' AND ${INDEXABLE_SQL}`;
+export const dayWordTarget = (day, maxId) => (Math.imul(day ^ 0x9e3779b9, 2654435761) >>> 0) % (maxId + 1);
+export async function dailyPage(ctx, lang) {
+  const { request, env } = ctx, T = S[lang], D = DAILY[lang];
+  if (!D || new URL(request.url).pathname.replace(/\/$/, '') !== dailyPath(lang).replace(/\/$/, '')) return notFound(env, request, lang);
+  return cached(ctx, async () => {
+    const origin = new URL(request.url).origin, day = Math.floor(Date.now() / 86400000);
+    let rows = [];
+    try {
+      const maxId = (await env.DB.prepare('SELECT MAX(id) m FROM dictionary_entries').first()).m || 0;
+      const sel = `SELECT slug, latin, tif, fr, ar, en, es FROM dictionary_entries WHERE ${ELIGIBLE} AND id >= ?1 ORDER BY id LIMIT 1`;
+      const r = await env.DB.batch([0, 1, 2, 3, 4, 5, 6].map(i => env.DB.prepare(sel).bind(dayWordTarget(day - i, maxId))));
+      rows = r.map(x => x.results[0]);
+      if (rows.some(x => !x)) { const f = await env.DB.prepare(`SELECT slug, latin, tif, fr, ar, en, es FROM dictionary_entries WHERE ${ELIGIBLE} ORDER BY id LIMIT 1`).first(); rows = rows.map(x => x || f); }
+    } catch { return new Response('unavailable', { status: 503 }); }
+    const e = rows[0], seen = new Set([e.slug]), prev = rows.slice(1).filter(x => x && !seen.has(x.slug) && seen.add(x.slug));
+    const date = new Date(day * 86400000), iso = date.toISOString().slice(0, 10);
+    const label = date.toLocaleDateString(D.loc, { timeZone: 'UTC', dateStyle: 'long' });
+    const order = meaningOrder(lang), m0 = first(e[order[0]], 60);
+    const boxes = ['en', 'fr', 'es', 'ar'].map(k => meaningBox(lang, k, e[k])).join('');
+    const bc = crumbs(origin, [{ name: D.h1, path: dailyPath(lang) }], lang);
+    const body = `${bc.html}<h1>${esc(D.h1)}</h1><p class="lead">${esc(D.lead)}</p>
+<section class="card sec"><p class="muted">${esc(D.today)} · <time datetime="${iso}">${esc(label)}</time></p>
+<p class="tif big2" lang="zgh">${esc(e.tif)}</p><h2><a href="${wordPath(lang, e.slug)}">${esc(e.latin)}</a></h2>
+<div class="meanings">${boxes}</div>
+<p><a class="btn" href="${wordPath(lang, e.slug)}">${esc(D.full)}</a></p></section>
+${prev.length ? `<section class="rel"><h2>${esc(D.prev)}</h2><div class="res">${prev.map(r => hitRow(r, lang)).join('')}</div></section>` : ''}
+<section class="rel"><h2>${esc(T.otherThemes)}</h2>${themeLinks(lang)}</section>
+<section class="rel"><h2>${esc(T.byLetter)}</h2>${alphabetNav('', lang)}</section>`;
+    const alt = l => dailyPath(l) || DL[l].dict;
+    return frame(env, request, { title: D.title, desc: brief(D.desc(e, m0)), body, head: bc.ld + altLinks(origin, alt, indexed(env).filter(l => dailyPath(l))), path: dailyPath(lang), alt, lang, maxAge: 3600 });
   });
 }
