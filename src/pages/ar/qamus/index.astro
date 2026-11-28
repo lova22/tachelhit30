@@ -10,11 +10,11 @@ const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
   description="ابحث في أكثر من 17 ألف كلمة أمازيغية بحرف تيفيناغ وبالحروف اللاتينية، مع معانيها بالإنجليزية والفرنسية والعربية. تصفّح بحسب الحرف أو الموضوع."
   breadcrumbs={[{ name: 'القاموس', path: '/ar/qamus/' }]} noindex={!FEATURES.dictionary}>
   <div class="pagehead"><h1>القاموس الأمازيغي</h1>
-  <p class="lead">الأمازيغية المعيارية بتيفيناغ-إركام، مع المعنى بالإنجليزية والفرنسية والعربية. اكتب بحرف تيفيناغ أو بالحروف اللاتينية (وتصلح gh وsh وkh و3 و7 أيضًا) أو بالإنجليزية أو الفرنسية أو العربية.</p></div>
-  <form class="search" id="f" role="search" style="margin-top:18px">
+  <p class="lead">الأمازيغية المعيارية بتيفيناغ-إركام، مع المعنى بالإنجليزية والفرنسية والعربية. اكتب بحرف تيفيناغ أو بالحروف اللاتينية (وتصلح gh وsh وkh و3 و7 أيضًا) أو بالإنجليزية أو الفرنسية أو العربية.</p>
+  <form class="search" id="f" role="search">
     <input type="text" id="q" name="q" placeholder="ابحث عن كلمة…" aria-label="البحث في القاموس" autocomplete="off" />
     <button class="btn btn-primary" type="submit">بحث</button>
-  </form>
+  </form></div>
   <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
   <div class="res" id="res"></div>
   <p><button class="btn" id="more" type="button" hidden>عرض المزيد</button></p>

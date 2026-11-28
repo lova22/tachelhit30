@@ -348,3 +348,21 @@ main.narrow .pagehead{max-width:none}
 @media(prefers-reduced-motion:no-preference){.res a.hit:hover{transform:translateY(-2px)}}
 .alpha-nav a{min-width:42px}
 @media(max-width:560px){.pagehead{border-radius:18px}.alpha-nav a{min-width:40px;padding:8px}}
+
+/* 2026-11-28 dictionary polish: search inside the hero, letter tiles, theme chips */
+.pagehead .search{margin-top:20px;max-width:720px;background:var(--surface)}
+.pagehead .search input{font-size:1.15rem}
+.pagehead .lead{max-width:62ch}
+.rel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:22px clamp(16px,3vw,30px);box-shadow:var(--shadow-1)}
+.rel h2{display:flex;align-items:center;gap:10px;font-size:1.35rem}
+.rel h2::before{content:"";width:6px;height:1.1em;border-radius:3px;background:linear-gradient(var(--accent),var(--gold-fill))}
+.alpha-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px}
+.alpha-nav a{min-width:0;padding:12px 0;font-size:1.1rem;border-radius:14px;box-shadow:var(--shadow-1)}
+.alpha-nav a:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+.taglist a{padding:9px 18px;box-shadow:var(--shadow-1)}
+.taglist a:hover{transform:translateY(-1px)}
+.res{display:grid;gap:12px;margin-top:14px}
+.res a.hit{border-inline-start:5px solid var(--gold-fill)}
+.res a.hit .w span{font-size:1.5rem;color:var(--accent)}
+#count{font-weight:600;color:var(--accent)}
+@media(max-width:560px){.rel{padding:16px 14px;border-radius:18px}.alpha-nav{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}}

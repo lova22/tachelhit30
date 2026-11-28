@@ -9,11 +9,11 @@ const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
   description="Search more than 17,000 Amazigh words in Tifinagh and Latin letters, with meanings in English, French and Arabic. Browse by letter or by theme."
   breadcrumbs={[{ name: 'Dictionary', path: '/dictionary/' }]} noindex={!FEATURES.dictionary}>
   <div class="pagehead"><h1>Amazigh dictionary</h1>
-  <p class="lead">Standard Amazigh in Tifinagh-IRCAM, with meanings in English, French and Arabic. Type in Tifinagh, in Latin letters (gh, sh, kh, 3 and 7 work too) or in English, French or Arabic.</p></div>
-  <form class="search" id="f" role="search" style="margin-top:18px">
+  <p class="lead">Standard Amazigh in Tifinagh-IRCAM, with meanings in English, French and Arabic. Type in Tifinagh, in Latin letters (gh, sh, kh, 3 and 7 work too) or in English, French or Arabic.</p>
+  <form class="search" id="f" role="search">
     <input type="text" id="q" name="q" placeholder="Search a word…" aria-label="Search the dictionary" autocomplete="off" />
     <button class="btn btn-primary" type="submit">Search</button>
-  </form>
+  </form></div>
   <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
   <div class="res" id="res"></div>
   <p><button class="btn" id="more" type="button" hidden>Show more</button></p>

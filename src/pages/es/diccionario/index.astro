@@ -10,11 +10,11 @@ const label = k => (k === 'gh' ? 'ɣ' : k === '3' ? 'ɛ' : k.toUpperCase());
   description="Busca más de 17 000 palabras amazigs en tifinagh y en letras latinas, con su significado en español, inglés, francés y árabe. Explora por letra o por tema."
   breadcrumbs={[{ name: 'Diccionario', path: '/es/diccionario/' }]} noindex={!FEATURES.dictionary}>
   <div class="pagehead"><h1>Diccionario amazigh</h1>
-  <p class="lead">El amazigh estándar en tifinagh-IRCAM, con su significado en español, inglés, francés y árabe. Escribe en tifinagh, en letras latinas (gh, sh, kh, 3 y 7 también funcionan) o en español, inglés, francés o árabe.</p></div>
-  <form class="search" id="f" role="search" style="margin-top:18px">
+  <p class="lead">El amazigh estándar en tifinagh-IRCAM, con su significado en español, inglés, francés y árabe. Escribe en tifinagh, en letras latinas (gh, sh, kh, 3 y 7 también funcionan) o en español, inglés, francés o árabe.</p>
+  <form class="search" id="f" role="search">
     <input type="text" id="q" name="q" placeholder="Buscar una palabra…" aria-label="Buscar en el diccionario" autocomplete="off" />
     <button class="btn btn-primary" type="submit">Buscar</button>
-  </form>
+  </form></div>
   <p class="sub" id="count" aria-live="polite" style="margin-top:12px"></p>
   <div class="res" id="res"></div>
   <p><button class="btn" id="more" type="button" hidden>Mostrar más</button></p>
