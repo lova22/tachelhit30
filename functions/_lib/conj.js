@@ -325,11 +325,11 @@ ${stats}
         env.DB.prepare('SELECT id, printed_page, title, data FROM conj_lesson_tables WHERE printed_page BETWEEN ? AND ? ORDER BY printed_page, rowid').bind(lo, hi).all(),
         lessonTitles(env, lang),
       ]);
-      let tTitle = les.title_fr, tBody = les.body_fr, tabRows = tabs.results, note = '';
+      let tTitle = les.title_fr, tBody = les.body_fr, tabRows = tabs.results, note = '', draft = false;
       if (TRNOTE[lang]) {
         const li = (await safeAll(env.DB.prepare('SELECT title, body FROM conj_lesson_i18n WHERE lesson_id = ? AND lang = ?').bind(id, lang)))[0];
         if (li) {
-          tTitle = li.title; tBody = li.body; note = `<p class="cjsrc" style="margin-top:0">${esc(TRNOTE[lang])}</p>`;
+          draft = true; tTitle = li.title; tBody = li.body; note = `<p class="cjsrc" style="margin-top:0">${esc(TRNOTE[lang])}</p>`;
           const tt = Object.fromEntries((await safeAll(env.DB.prepare('SELECT id, data FROM conj_lesson_tables_i18n WHERE lang = ?').bind(lang))).map(x => [x.id, x.data]));
           tabRows = tabs.results.map(t => tt[t.id] ? { ...t, data: tt[t.id], dataFr: t.data } : t);
         }
@@ -355,7 +355,8 @@ ${stats}
       const desc = (doc.summary ? doc.summary : `${tTitle}. ${u.desc}`).slice(0, 160);
       const crumbs = [homeCrumb, mainCrumb, { name: tTitle }];
       const ld = crumbLd(origin, crumbs, base + `lesson/${id}/`) + jsonLd({ '@context': 'https://schema.org', '@type': 'Article', headline: tTitle.slice(0, 110), description: desc, inLanguage: lang, isAccessibleForFree: true, url: origin + base + `lesson/${id}/`, isPartOf: { '@type': 'CreativeWork', name: u.title, url: origin + base }, isBasedOn: { '@type': 'Book', name: 'Manuel de conjugaison de l’amazighe', publisher: { '@type': 'Organization', name: 'IRCAM' } }, publisher: { '@type': 'Organization', name: 'Azul Amazigh' } });
-      return page({ title: `${tTitle} | ${u.title}`, desc, body: wrap(inner, crumbs), ld }, `lesson/${id}/`);
+      // Our own translations of the lessons stay noindex until TR_PUBLIC=1 (after a native review).
+      return page({ title: `${tTitle} | ${u.title}`, desc, body: wrap(inner, crumbs), ld, noindex: noindex || (draft && env.TR_PUBLIC !== '1') }, `lesson/${id}/`);
     }
     return next();
   });

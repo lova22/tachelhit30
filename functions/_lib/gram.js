@@ -1,7 +1,7 @@
 // Grammar section. Books are shown as printed (IRCAM permission); the only added text is the source line.
 // Routes (one catch-all file per language): <base>/ , <base>/<book>/ , <base>/<book>/<chapter>/ , search: GET /api/grammar/search
 import { esc } from './dict.js';
-import { frame, cached } from './dict-page.js';
+import { frame, cached, jsonLd } from './dict-page.js';
 import { DL } from './dict-i18n.js';
 import { GLYPHS } from './gram-glyphs.js';
 import { TERMS, TERMS_LANGS } from './gram-terms.js';
@@ -75,55 +75,66 @@ const rich = s => esc(s).replace(TIFRUN, '<span class="tif" lang="zgh">$1</span>
 const slug = sid => 's' + sid.replace(/\./g, '-');
 
 const STYLE = `<style>
-.gr-wrap{max-width:900px;margin:0 auto;padding:18px 16px 40px;line-height:1.7}
+.gr-wrap{max-width:960px;margin:0 auto;padding:18px clamp(4px,2vw,24px) 48px;line-height:1.75}
 .gr-wrap h1{margin:.2em 0}.gr-wrap h2{margin:1.5em 0 .4em}.gr-wrap h3{margin:1.3em 0 .3em}.gr-wrap h4{margin:1.1em 0 .2em}
 .gr-wrap .tif{font-family:'Noto Sans Tifinagh','Tifinagh',system-ui,sans-serif}
 .gr-wrap .gl{height:1.05em;width:auto;vertical-align:-.15em;fill:currentColor}
-.gr-wrap .lead{color:var(--muted,#667)}.gbody{text-align:left}
-.gr-wrap p{margin:.6em 0}.gr-wrap .fn{font-size:.88em;color:#445;border-top:1px solid #e1e7f3;padding-top:4px}
+.gr-wrap .lead{color:var(--muted)}.gbody{text-align:left}
+.gr-wrap p{margin:.6em 0}.gr-wrap .fn{font-size:.88em;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
 .gr-wrap ul.gli{margin:.4em 0 .8em;padding-inline-start:1.4em}.gr-wrap ul.gli li{margin:.25em 0}
 .gr-wrap .gtw{overflow-x:auto;margin:.8em 0}.gr-wrap table.gt{border-collapse:collapse;min-width:60%}
-.gr-wrap table.gt td{border:1px solid #d4dff2;padding:5px 10px;vertical-align:top}.gr-wrap table.gt tr:nth-child(odd) td{background:#f6f9fe}
-.gt.rt{width:100%;border-collapse:collapse}.gt.rt>tbody>tr>td{border:1px solid #c9d5ea;padding:5px 9px;vertical-align:middle;background:#fff!important}
-.gt.rt>tbody>tr:first-child>td{background:#eef3fb!important;font-weight:600}.gt.rt td.gl{font-weight:600;background:#f3f6fc!important}
+.gr-wrap table.gt td{border:1px solid var(--line);padding:5px 10px;vertical-align:top}.gr-wrap table.gt tr:nth-child(odd) td{background:var(--surface2)}
+.gt.rt{width:100%;border-collapse:collapse}.gt.rt>tbody>tr>td{border:1px solid var(--line);padding:5px 9px;vertical-align:middle;background:var(--surface)!important}
+.gt.rt>tbody>tr:first-child>td{background:var(--accent-soft)!important;font-weight:600}.gt.rt td.gl{font-weight:600;background:var(--surface2)!important}
 table.gin{border-collapse:collapse;width:100%}table.gin td{border:0!important;padding:2px 10px 2px 0!important;background:transparent!important;white-space:nowrap}
 .tw{height:1.75em;width:auto;vertical-align:middle;margin:0 .2em;direction:ltr}
-.gimg{margin:.9em 0;text-align:center}.gimg img{max-width:100%;height:auto;border:1px solid #e1e7f3;border-radius:6px;background:#fff}
-.ged{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 1em}.ged a{padding:6px 14px;border:1px solid #9db7e0;border-radius:999px;text-decoration:none;color:inherit;font-size:.95em}.ged a.on{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
+.gimg{margin:.9em 0;text-align:center}.gimg img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.ged{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 1em}.ged a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;font-size:.95em}.ged a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .gar{direction:rtl;text-align:right;font-size:1.08em;line-height:2}.gar p{text-align:justify}.gar .gimg{direction:ltr}
-.gar h3.gah{margin:1.6em 0 .4em;font-size:1.2em;color:#1f3a6b}.gar h2.gah{margin:1.8em 0 .5em;font-size:1.4em;color:#1f3a6b}
-.gpg{margin:1.4em 0 .6em;padding-top:6px;border-top:1px dashed #cdd8ee;font-size:.82em;color:#6b7a96;display:flex;gap:12px;align-items:center}.gpg a{color:inherit}
-.gnote{margin:.8em 0 1.2em;padding:10px 14px;border-inline-start:4px solid #9db7e0;background:#f5f8fd;font-size:.92em;color:#3d4b66}
+.gar h3.gah{margin:1.6em 0 .4em;font-size:1.2em;color:var(--accent)}.gar h2.gah{margin:1.8em 0 .5em;font-size:1.4em;color:var(--accent)}
+.gpg{margin:1.4em 0 .6em;padding-top:6px;border-top:1px dashed var(--line);font-size:.82em;color:var(--muted);display:flex;gap:12px;align-items:center}.gpg a{color:inherit}
+.gnote{margin:.8em 0 1.2em;padding:10px 14px;border-inline-start:4px solid var(--line);background:var(--accent-soft);font-size:.92em;color:var(--muted)}
 .gbooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
 @media(max-width:640px){.gbooks{grid-template-columns:1fr}}
-.gbooks a{display:block;padding:14px 16px;border:1px solid #c9d8f0;border-radius:12px;text-decoration:none;color:inherit;background:#fff}
-.gbooks a small{display:block;color:#5b6b85}
+.gbooks a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:var(--surface)}
+.gbooks a small{display:block;color:var(--muted)}
 .gtoc{columns:2 280px;column-gap:28px;margin:.6em 0 1.2em;padding-inline-start:1.2em}.gtoc li{break-inside:avoid;margin:.2em 0}
 .gtoc ul{margin:.1em 0 .3em;padding-inline-start:1.1em;font-size:.95em}
-.gsrc{margin-top:28px;padding-top:10px;border-top:1px solid #dfe6f3;font-size:.9em;color:#5b6b85}
+.gsrc{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:.9em;color:var(--muted)}
 .gpn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 0}
-.gsearch input{width:100%;max-width:520px;padding:10px 12px;border:1px solid #9db7e0;border-radius:10px;font-size:1em}
-#grres{margin-top:10px}#grres li{margin:.4em 0}#grres small{display:block;color:#5b6b85}
+.gsearch input{width:100%;max-width:520px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:1em}
+#grres{margin-top:10px}#grres li{margin:.4em 0}#grres small{display:block;color:var(--muted)}
 .gtop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;list-style:none;padding:0;margin:.6em 0 1.4em}
-.gtop a{display:flex;gap:12px;height:100%;padding:14px;border:1px solid #c9d8f0;border-radius:12px;text-decoration:none;color:inherit;background:#fff;box-sizing:border-box}
-.gtop a:hover,.gbooks a:hover{border-color:#6f93d4}
-.gtop .n{flex:none;width:2.2em;height:2.2em;border-radius:50%;background:#e8effb;color:#1f4e9c;display:flex;align-items:center;justify-content:center;font-weight:600}
-.gtop b{display:block}.gtop small{display:block;color:#5b6b85;line-height:1.5;margin-top:2px}
+.gtop a{display:flex;gap:12px;height:100%;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:var(--surface);box-sizing:border-box}
+.gtop a:hover,.gbooks a:hover{border-color:var(--accent)}
+.gtop .n{flex:none;width:2.2em;height:2.2em;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600}
+.gtop b{display:block}.gtop small{display:block;color:var(--muted);line-height:1.5;margin-top:2px}
 .gpath{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.6em 0 1.4em;counter-reset:st}
-.gpath a{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid #9db7e0;border-radius:999px;text-decoration:none;color:inherit;background:#fff}
-.gpath a:before{counter-increment:st;content:counter(st);width:1.6em;height:1.6em;border-radius:50%;background:#1f4e9c;color:#fff;font-size:.8em;display:flex;align-items:center;justify-content:center}
+.gpath a{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;background:var(--surface)}
+.gpath a:before{counter-increment:st;content:counter(st);width:1.6em;height:1.6em;border-radius:50%;background:var(--accent);color:var(--surface);font-size:.8em;display:flex;align-items:center;justify-content:center}
 .gchs{list-style:none;padding:0;margin:.6em 0 1.2em;display:grid;gap:10px}
-.gch{border:1px solid #c9d8f0;border-radius:12px;background:#fff}.gch summary{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;list-style:none}
-.gch summary::-webkit-details-marker{display:none}.gch summary .n{flex:none;width:2.2em;height:2.2em;border-radius:50%;background:#e8effb;color:#1f4e9c;display:flex;align-items:center;justify-content:center;font-weight:600}
-.gch summary b{display:block}.gch summary small{display:block;color:#5b6b85;line-height:1.5;margin-top:2px}
-.gch[open]{border-color:#6f93d4}.gch>div{padding:0 14px 14px}.gch ul{margin:.8em 0 0;padding-inline-start:1.2em}.gch li{margin:.35em 0}.gch a:not(.btn){text-decoration:none}.gch a:not(.btn):hover{text-decoration:underline}
-.gprog{margin:.4em 0 1em}.gprog .lab{font-size:.85em;color:#5b6b85;margin-bottom:6px}
-.gprog .bar{display:flex;gap:4px}.gprog .bar a{flex:1;height:8px;border-radius:4px;background:#dbe5f6;display:block}.gprog .bar a.d{background:#9db7e0}.gprog .bar a.n{background:#1f4e9c}
-.gabout{background:#eef3fb;border:1px solid #b9cbea;border-radius:10px;padding:12px 14px;margin:0 0 1.2em;line-height:1.7}
-.gabout b{display:block;color:#1f4e9c;font-size:.88em;margin-bottom:3px}.gabout .terms{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.gabout .terms span{background:#fff;border:1px solid #c9d8f0;border-radius:999px;padding:2px 10px;font-size:.9em}
-.gpn a{flex:1 1 220px;padding:10px 14px;border:1px solid #9db7e0;border-radius:10px;text-decoration:none;color:inherit;background:#fff}.gpn a:last-child{text-align:end}
+.gch{border:1px solid var(--line);border-radius:12px;background:var(--surface)}.gch summary{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;list-style:none}
+.gch summary::-webkit-details-marker{display:none}.gch summary .n{flex:none;width:2.2em;height:2.2em;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600}
+.gch summary b{display:block}.gch summary small{display:block;color:var(--muted);line-height:1.5;margin-top:2px}
+.gch[open]{border-color:var(--accent)}.gch>div{padding:0 14px 14px}.gch ul{margin:.8em 0 0;padding-inline-start:1.2em}.gch li{margin:.35em 0}.gch a:not(.btn){text-decoration:none}.gch a:not(.btn):hover{text-decoration:underline}
+.gprog{margin:.4em 0 1em}.gprog .lab{font-size:.85em;color:var(--muted);margin-bottom:6px}
+.gprog .bar{display:flex;gap:4px}.gprog .bar a{flex:1;height:8px;border-radius:4px;background:var(--line);display:block}.gprog .bar a.d{background:var(--line)}.gprog .bar a.n{background:var(--accent)}
+.gabout{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 1.2em;line-height:1.7}
+.gabout b{display:block;color:var(--accent);font-size:.88em;margin-bottom:3px}.gabout .terms{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gabout .terms span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.9em}
+.gpn a{flex:1 1 220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;background:var(--surface)}.gpn a:last-child{text-align:end}
 @media(max-width:560px){.gr-wrap{padding:14px 12px 32px}.gtoc{columns:1}.gabout{font-size:.95em}}
+.gr-wrap .gabout .terms a{font-weight:600}
+.gtop a,.gbooks a,.gch,.gpath a,.gpn a{transition:border-color .15s,background .15s,transform .15s}
+.gtop a:hover,.gbooks a:hover,.gpn a:hover,.gpath a:hover{background:var(--accent-soft)}
+@media(prefers-reduced-motion:no-preference){.gtop a:hover,.gbooks a:hover{transform:translateY(-2px)}}
+.gr-wrap .pagehead .gprog{margin:.8em 0 0}
+.gr-wrap .gbody{overflow-wrap:anywhere}
+.gr-wrap .gbody p{max-width:75ch}.gr-wrap .gbody.gar p{max-width:none}
+.gr-wrap details.gtocd{margin:1em 0;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);padding:10px 16px}
+.gr-wrap details.gtocd summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:1.15rem}
+.gr-wrap details.gtocd .gtoc{margin:.6em 0 .2em}
+.gr-wrap .gbooks a{border-radius:16px}.gr-wrap .gtop a{border-radius:16px}
 </style>`;
 
 const crumbHtml = items => '<div class="crumbs">' + items.map((b, i) => (i === items.length - 1 || !b.path ? `<span dir="auto">${esc(b.name)}</span>` : `<a dir="auto" href="${b.path}">${esc(b.name)}</a>`)).join(' / ') + '</div>';
@@ -194,7 +205,7 @@ function renderAr(blocks, u) {
     } else if (b.kind === 'a') out += `<span id="${slug(String(b.body))}"></span>`;
     else if (b.kind === 'h') {
       let d; try { d = JSON.parse(b.body); } catch { d = { x: b.body }; }
-      const lvl = d.id ? Math.min(String(d.id).split('.').length + 1, 4) : 2;
+      const lvl = d.id ? Math.max(2, Math.min(String(d.id).split('.').length, 4)) : 2;
       out += `<h${lvl} class="gah"${d.id ? ` id="${slug(String(d.id))}"` : ''}>${d.id ? '' : ''}${rich(d.x)}</h${lvl}>`;
     } else if (b.kind === 'p') out += `<p>${rich(b.body).replace(/⟦i:([\w.-]+\.webp)⟧/g, '<img class="tw" loading="lazy" decoding="async" src="/grammar-img/$1" alt="">')}</p>`;
     else if (b.kind === 'img') out += imgHtml(b, u);
@@ -202,16 +213,26 @@ function renderAr(blocks, u) {
   return out;
 }
 
+// A page is offered to search engines only when it is in the language of its content and that content is final.
+// Our own translations (en, es, and the Arabic of Le Nom) and the unproofread Arabic OCR stay noindex until TR_PUBLIC / AR_PUBLIC = 1.
+export function gramIndexable(env, lang, ed, bookId) {
+  if (env.GRAM_PUBLIC !== '1' || lang === 'zgh' || ed !== lang) return false;
+  if (ed === 'en' || ed === 'es') return env.TR_PUBLIC === '1';
+  if (ed === 'ar') return bookId === 'em' ? env.TR_PUBLIC === '1' : env.AR_PUBLIC === '1';
+  return true;
+}
+const crumbLd = (origin, items, selfPath) => jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: origin + (b.path || selfPath) })) });
+
 export async function gramRoute(ctx, lang) {
   const { request, env, params, next } = ctx;
   const parts = [].concat(params.path || []).filter(Boolean);
-  const u = U[lang], ue = UE[lang], base = GBASE[lang];
+  const u = U[lang], ue = UE[lang], base = GBASE[lang], origin = new URL(request.url).origin;
   const noindex = lang === 'zgh' || env.GRAM_PUBLIC !== '1';
   const homeCrumb = { name: u.home, path: DL[lang].home }, mainCrumb = { name: u.title, path: base };
   const titleOf = s => (lang === 'ar' && s.title_ar) || (lang === 'en' && s.title_en) || (lang === 'es' && s.title_es) || s.title_fr;
 
   return cached(ctx, async () => {
-    const page = (opts, rest) => frame(env, request, { lang, noindex, path: base + rest, alt: l => GBASE[l] + rest, head: STYLE, maxAge: 3600, ...opts });
+    const page = (opts, rest) => frame(env, request, { lang, noindex, path: base + rest, alt: l => GBASE[l] + rest, maxAge: 3600, ...opts, head: STYLE + (opts.ld || '') });
     const wrap = (inner, crumbs) => `<main class="gr-wrap container">${crumbHtml(crumbs)}${inner}</main>`;
     const bookRow = id => env.DB.prepare('SELECT * FROM grammar_books WHERE id = ?').bind(id).first();
     const chapterList = async id => (await env.DB.prepare('SELECT sid, title_fr, title_ar, title_en, title_es, printed_page FROM grammar_sections WHERE book = ? AND level = 1 ORDER BY position').bind(id).all()).results;
@@ -222,11 +243,11 @@ export async function gramRoute(ctx, lang) {
       const cards = books.map(b => `<a href="${base}${b.id}/">${esc(b.title)}<small>${esc(b.authors)} · ${b.year}</small><small>${esc(u.variety)} : ${esc(b.variety === 'standard' ? u.standard : b.variety)}</small></a>`).join('');
       const v = V[lang], tk = TOPICS.map(t => ({ ch: t.ch, t: (t[lang] || t.fr)[0], d: (t[lang] || t.fr)[1] }));
       const homeTop = `<h2>${esc(v.start)}</h2><p class="lead">${esc(v.startD)}</p><ol class="gpath">${START.map(c => { const t = tk.find(x => x.ch === c); return `<li><a href="${base}ng/${c}/">${esc(t.t)}</a></li>`; }).join('')}</ol><h2>${esc(v.topics)}</h2><ul class="gtop">${tk.map(t => `<li><a href="${base}ng/${t.ch}/"><span class="n">${t.ch}</span><span><b>${esc(t.t)}</b><small>${esc(t.d)}</small></span></a></li>`).join('')}</ul>`;
-      const body = wrap(`<h1>${esc(u.title)}</h1><p class="lead">${esc(u.desc)}</p>
-<section class="gsearch"><input id="grq" type="search" autocomplete="off" placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"><div id="grres"></div></section>
+      const body = wrap(`<header class="pagehead"><h1>${esc(u.title)}</h1><p class="lead">${esc(u.desc)}</p>
+<section class="gsearch"><input id="grq" type="search" autocomplete="off" placeholder="${esc(u.search)}" aria-label="${esc(u.search)}"><div id="grres"></div></section></header>
 ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class="btn btn-sm" href="${base}guide/">${esc(GD[lang].guide)}</a> <a class="btn btn-sm" href="${base}glossary/">${esc(GD[lang].gl)}</a></p>
 <script>(function(){var q=document.getElementById('grq'),r=document.getElementById('grres'),t;if(!q)return;q.addEventListener('input',function(){clearTimeout(t);var v=q.value.trim();if(!v){r.innerHTML='';return}t=setTimeout(function(){fetch('/api/grammar/search?lang=${lang}&q='+encodeURIComponent(v)).then(function(x){return x.json()}).then(function(d){r.innerHTML=d.html||${JSON.stringify('<p class="muted">' + u.none + '</p>')}})},250)})})();</script>`, [homeCrumb, { name: u.title }]);
-      return page({ title: `${u.title} | Azul Amazigh`, desc: u.desc, body }, '');
+      return page({ title: `${u.title} | Azul Amazigh`, desc: u.desc, body, ld: crumbLd(origin, [homeCrumb, { name: u.title }], base) }, '');
     }
 
     // ---- study guide and glossary
@@ -234,7 +255,7 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
       const g = GD[lang];
       if (parts[0] === 'guide') {
         const secs = g.sects.map(sct => `<h2>${esc(sct.h)}</h2><ul>${sct.ul.map(([a, href, d]) => `<li>${href ? `<a href="${base}${href}">${esc(a)}</a>` : `<b>${esc(a)}</b>`}${d ? ' — ' + esc(d) : ''}</li>`).join('')}</ul>`).join('');
-        const body = wrap(`<h1>${esc(g.guide)}</h1><p class="lead">${esc(g.intro)}</p>${secs}<p><a class="btn btn-sm" href="${base}glossary/">${esc(g.toGl)}</a></p>`, [homeCrumb, mainCrumb, { name: g.guide }]);
+        const body = wrap(`<header class="pagehead"><h1>${esc(g.guide)}</h1><p class="lead">${esc(g.intro)}</p></header>${secs}<p><a class="btn btn-sm" href="${base}glossary/">${esc(g.toGl)}</a></p>`, [homeCrumb, mainCrumb, { name: g.guide }]);
         return page({ title: `${g.guide} | ${u.title}`, desc: g.gdDesc, body }, 'guide/');
       }
       // one language per page: the term in the reader's language only (add a language = add a key in gram-terms.js)
@@ -243,7 +264,7 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
         const ch = t[0].split('.')[0], anchor = t[0].includes('.') ? '#s' + t[0].replace(/\./g, '-') : '';
         return `<tr><td lang="${key}">${esc(t[1][key] || t[1].fr)}</td><td><a href="${base}ng/${ch}/${anchor}">${esc(t[0])}</a></td></tr>`;
       }).join('');
-      const body = wrap(`<h1>${esc(g.gl)}</h1><p class="lead">${esc(g.glDesc)}</p><div class="gtw"><table class="gt"><thead><tr><th>${esc(g.cols[0])}</th><th>${esc(g.cols[1])}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="gnote">${esc(g.glNote)}</p><p><a class="btn btn-sm" href="${base}guide/">${esc(g.toGuide)}</a></p>`, [homeCrumb, mainCrumb, { name: g.gl }]);
+      const body = wrap(`<header class="pagehead"><h1>${esc(g.gl)}</h1><p class="lead">${esc(g.glDesc)}</p></header><div class="gtw"><table class="gt"><thead><tr><th>${esc(g.cols[0])}</th><th>${esc(g.cols[1])}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="gnote">${esc(g.glNote)}</p><p><a class="btn btn-sm" href="${base}guide/">${esc(g.toGuide)}</a></p>`, [homeCrumb, mainCrumb, { name: g.gl }]);
       return page({ title: `${g.gl} | ${u.title}`, desc: g.glDesc, body }, 'glossary/');
     }
 
@@ -265,8 +286,8 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
         const subs = (l2by[s.sid] || []).map(x => `<li><a href="${bookPath}${s.sid}/#${slug(x.sid)}">${x.sid} ${esc(titleOf(x))}</a></li>`).join('');
         toc += `<li><details class="gch"><summary><span class="n">${/^[1-9]\d*$/.test(s.sid) ? s.sid : '·'}</span><span><b>${esc(head)}</b>${desc ? `<small>${esc(desc)}</small>` : ''}</span></summary><div><a class="btn btn-sm" href="${bookPath}${s.sid}/">${esc(vv.read)}</a>${subs ? `<ul>${subs}</ul>` : ''}</div></details></li>`;
       }
-      const body = wrap(`<h1>${esc(book.title)}</h1><p class="lead">${esc(book.authors)} · ${esc(book.publisher)} · ${book.year}</p><ol class="gchs">${toc}</ol>${book.id === 'ng' && lang !== 'fr' && lang !== 'ar' ? `<p class="gnote">${esc(vv.sub)}</p>` : ''}${srcLine(1, 1).replace(/<p class="gsrc">[^<]*<br>/, '<p class="gsrc">')}`, [homeCrumb, mainCrumb, { name: book.title }]);
-      return page({ title: `${book.title} | ${u.title}`, desc: u.desc, body }, book.id + '/');
+      const body = wrap(`<header class="pagehead"><h1>${esc(book.title)}</h1><p class="lead">${esc(book.authors)} · ${esc(book.publisher)} · ${book.year}</p></header><ol class="gchs">${toc}</ol>${book.id === 'ng' && lang !== 'fr' && lang !== 'ar' ? `<p class="gnote">${esc(vv.sub)}</p>` : ''}${srcLine(1, 1).replace(/<p class="gsrc">[^<]*<br>/, '<p class="gsrc">')}`, [homeCrumb, mainCrumb, { name: book.title }]);
+      return page({ title: `${book.title} | ${u.title}`, desc: `${book.title}. ${book.authors}, ${book.year}. ${u.desc}`.slice(0, 200), body, ld: crumbLd(origin, [homeCrumb, mainCrumb, { name: book.title }], bookPath) }, book.id + '/');
     }
 
     // ---- chapter (French edition, or the Arabic translation for book 'ng')
@@ -297,7 +318,9 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
       const progHtml = pi >= 0 ? `<div class="gprog"><div class="lab">${esc(v.here)} : ${esc(v.ch)} ${pi + 1} ${esc(v.of)} ${prog.length}</div><div class="bar">${prog.map((c, i) => `<a class="${i < pi ? 'd' : i === pi ? 'n' : ''}" href="${bookPath}${c.sid}/" title="${esc(titleOf(c))}" aria-label="${esc(titleOf(c))}"></a>`).join('')}</div></div>` : '';
       const chTerms = TERMS.filter(t => t[0] === ch || t[0].startsWith(ch + '.')).slice(0, 8).map(t => `<span>${esc(t[1][TERMS_LANGS.includes(lang) ? lang : 'fr'])}</span>`).join('');
       const aboutHtml = tp ? `<div class="gabout"><b>${esc(v.about)}</b>${esc((tp[lang] || tp.fr)[1])}${chTerms ? `<div class="terms"><small>${esc(v.terms)} :</small> ${chTerms} <a href="${base}glossary/">${esc(v.allTerms)}</a></div>` : ''}${(ed === 'en' || ed === 'es' || (ed === 'ar' && book.id === 'em')) ? '' : `<div class="lab" style="font-size:.85em;color:#5b6b85;margin-top:6px">${esc(v.exact)}</div>`}</div>` : '';
-      const mk = (toc, html, src) => wrap(`<h1>${num}${esc(title)}</h1>${progHtml}${aboutHtml}${switcher}${toc ? `<h2>${esc(u.contents)}</h2><ul class="gtoc">${toc}</ul>` : ''}${html}${pn}${src}`, crumbs);
+      const cdesc = `${title}${tp ? ': ' + (tp[lang] || tp.fr)[1] : '. ' + u.desc}`.slice(0, 200);
+      const chLd = crumbLd(origin, crumbs, base + rest) + jsonLd({ '@context': 'https://schema.org', '@type': 'Article', headline: title.slice(0, 110), description: cdesc, inLanguage: ed, isAccessibleForFree: true, url: origin + base + rest, isPartOf: { '@type': 'Book', name: book.title, author: book.authors, datePublished: String(book.year), publisher: { '@type': 'Organization', name: book.publisher } }, publisher: { '@type': 'Organization', name: 'Azul Amazigh' } });
+      const mk = (toc, html, src) => wrap(`<header class="pagehead"><h1>${num}${esc(title)}</h1>${progHtml}</header>${aboutHtml}${switcher}${toc ? `<details class="gtocd" open><summary>${esc(u.contents)}</summary><ul class="gtoc">${toc}</ul></details>` : ''}${html}${pn}${src}`, crumbs);
 
       if (ed === 'ar' && book.id !== 'em') {
         const blocks = (await env.DB.prepare("SELECT kind, body FROM grammar_blocks WHERE book = ? AND sid = ? AND lang = 'ar' ORDER BY id").bind(book.id, ch).all()).results;
@@ -307,7 +330,7 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
         const pgs = blocks.filter(b => b.kind === 'pg').map(b => parseInt(String(b.body), 10)).filter(Boolean);
         const srcA = `<p class="gsrc">${esc(u.source(ue.srcAr, u.pp(pgs[0] || 1, pgs[pgs.length - 1] || 1)))}</p>`;
         const html = `<div class="gnote">${esc(ue.arNote)}</div><div class="gbody gar" dir="rtl" lang="ar">${renderAr(blocks, ue)}</div>`;
-        return page({ title: `${title} | ${book.title}`, desc: `${title}. ${u.desc}`.slice(0, 200), body: mk(toc, html, srcA), }, rest);
+        return page({ title: `${title} | ${book.title}`, desc: cdesc, body: mk(toc, html, srcA), noindex: !gramIndexable(env, lang, ed, book.id), ld: chLd }, rest);
       }
 
       const secs = (await env.DB.prepare("SELECT sid, level, title_fr, title_ar, title_en, title_es, printed_page FROM grammar_sections WHERE book = ? AND (sid = ? OR sid LIKE ?) ORDER BY position").bind(book.id, ch, ch + '.%').all()).results;
@@ -317,11 +340,11 @@ ${homeTop}<h2>${esc(u.books)}</h2><div class="gbooks">${cards}</div><p><a class=
       let html = (ed === 'en' || ed === 'es' || ed === 'ar') ? `<div class="gnote">${esc(V[ed].trNote)}</div>` : (lang !== 'fr' && !avail.has(lang) ? `<div class="gnote">${esc((V[lang] || V.en).frNote)}</div>` : '');
       const toc = secs.filter(s => s.level === 2).map(s => `<li><a href="#${slug(s.sid)}">${s.sid} ${esc(titleOf(s))}</a></li>`).join('');
       for (const s of secs) {
-        if (s.level > 1) html += `<h${Math.min(s.level + 1, 4)} id="${slug(s.sid)}">${s.sid} ${esc(titleOf(s))}</h${Math.min(s.level + 1, 4)}>`;
+        if (s.level > 1) html += `<h${Math.min(s.level, 4)} id="${slug(s.sid)}">${s.sid} ${esc(titleOf(s))}</h${Math.min(s.level, 4)}>`;
         html += `<div class="gbody" dir="${ed === 'ar' ? 'rtl' : 'ltr'}" lang="${ed}">${renderBlocks(bySid[s.sid] || [], ue)}</div>`;
       }
       const last = secs.length ? Math.max(...secs.map(s => s.printed_page || 0)) : 0;
-      return page({ title: `${title} | ${book.title}`, desc: `${title}. ${u.desc}`.slice(0, 200), body: mk(toc, html, srcLine(chaps[idx].printed_page, last)) }, rest);
+      return page({ title: `${title} | ${book.title}`, desc: cdesc, body: mk(toc, html, srcLine(chaps[idx].printed_page, last)), noindex: !gramIndexable(env, lang, ed, book.id), ld: chLd }, rest);
     }
     return next();
   });
