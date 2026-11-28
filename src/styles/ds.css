@@ -366,3 +366,18 @@ main.narrow .pagehead{max-width:none}
 .res a.hit .w span{font-size:1.5rem;color:var(--accent)}
 #count{font-weight:600;color:var(--accent)}
 @media(max-width:560px){.rel{padding:16px 14px;border-radius:18px}.alpha-nav{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}}
+
+/* 2026-11-28 model B for the dictionary: deep indigo band, gold Tifinagh, printed-dictionary sections. */
+.pagehead.dark{background:linear-gradient(120deg,#1B2166,#2B2F9A);border-color:transparent;color:#F3F4FF}
+.pagehead.dark::after{color:#F2C45A;opacity:.14}
+.pagehead.dark h1{color:#fff}
+.pagehead.dark .lead{color:#C9CEF5}
+.wp .hero.card{background:linear-gradient(120deg,#1B2166,#2B2F9A);border-color:transparent;color:#F3F4FF;border-radius:20px;position:relative;overflow:hidden}
+.wp .hero.card::after{content:"ⵣ";font-family:var(--tif);position:absolute;inset-inline-end:-6px;bottom:-34px;font-size:11rem;line-height:1;color:#F2C45A;opacity:.14;pointer-events:none}
+.wp .hero h1.tif{color:#F2C45A}
+.wp .hero .latin{color:#F3F4FF}
+.wp .hero .eyebrow,.wp .hero .eyebrow a,.wp .hero .speaker{color:#C9CEF5}
+.wp>section.card{border-radius:14px;box-shadow:none;border-inline-start:4px solid var(--accent)}
+.wp>section.card h2{font-size:1.05rem;letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}
+.alpha-nav{display:flex;grid-template-columns:none}
+.alpha-nav a{min-width:42px;padding:9px 0;border-radius:10px}

@@ -116,7 +116,7 @@ export async function wordPage(ctx, lang) {
     const fRows = fl.filter(x => x.includes('|')).map(x => x.split('|').map(t => t.trim())), fFree = fl.filter(x => !x.includes('|')).join(' ');
     const dash = '<td class="ph">—</td>';
     const trs = [`<tr><td>${esc(W.singular)}</td><td>${esc(e.latin)}</td><td class="tif" lang="zgh">${esc(e.tif)}</td></tr>`]
-      .concat(fRows.length ? fRows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1] || '')}</td><td class="tif" lang="zgh">${esc(r[2] || '')}</td></tr>`) : [`<tr><td>${esc(W.plural)}</td>${dash}${dash}</tr>`, `<tr><td>${esc(W.construct)}</td>${dash}${dash}</tr>`]);
+      .concat(fRows.length ? fRows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1] || '')}</td><td class="tif" lang="zgh">${esc(r[2] || '')}</td></tr>`) : []);
     const dm = Object.fromEntries(e.dialects.map(d => [d.d, d]));
     const dcard = (k, label, latin, tif, audio) => `<div class="dcard"><small>${esc(label)}</small>${latin || tif ? `<b>${esc(latin)}</b>${tif ? `<span class="tif" lang="zgh">${esc(tif)}</span>` : ''}${audio ? clip(`/api/audio/d${id}_${k}`, label) : ''}` : '<span class="ph" data-nosnippet>—</span>'}</div>`;
     const dials = dcard('shi', W.d_shi, e.latin, e.tif, false) + ['tzm', 'rif', 'kab'].map(k => dcard(k, W['d_' + k], dm[k] && dm[k].latin, dm[k] && dm[k].tif, dm[k] && dm[k].audio)).join('');
@@ -171,7 +171,7 @@ export async function letterPage(ctx, lang) {
     if (page > pages) return notFound(env, request, lang);
     const base = letterPath(lang, key);
     const bc = crumbs(origin, [{ name: T.letter(L), path: base }].concat(page > 1 ? [{ name: T.page(page), path: `${base}${page}/` }] : []), lang);
-    const body = `${bc.html}<header class="pagehead"><h1>${esc(T.lH1(L))}</h1>
+    const body = `${bc.html}<header class="pagehead dark"><h1>${esc(T.lH1(L))}</h1>
 <p class="lead">${T.lLead(total, page, pages)}</p></header>
 ${alphabetNav(key, lang)}
 <div class="res">${rows.map(r => hitRow(r, lang)).join('')}</div>
@@ -202,7 +202,7 @@ export async function themePage(ctx, lang) {
     if (page > pages) return notFound(env, request, lang);
     const base = themePath(lang, key);
     const bc = crumbs(origin, [{ name: tn, path: base }].concat(page > 1 ? [{ name: T.page(page), path: `${base}${page}/` }] : []), lang);
-    const body = `${bc.html}<header class="pagehead"><h1>${esc(T.tH1(tn))}</h1>
+    const body = `${bc.html}<header class="pagehead dark"><h1>${esc(T.tH1(tn))}</h1>
 <p class="lead">${T.tLead(total, page, pages, th)}</p></header>
 <div class="res">${rows.map(r => hitRow(r, lang)).join('')}</div>
 ${pager(base, page, pages, lang)}
@@ -242,7 +242,7 @@ export async function dailyPage(ctx, lang) {
     const order = meaningOrder(lang), m0 = first(e[order[0]], 60);
     const boxes = ['en', 'fr', 'es', 'ar'].map(k => meaningBox(lang, k, e[k])).join('');
     const bc = crumbs(origin, [{ name: D.h1, path: dailyPath(lang) }], lang);
-    const body = `${bc.html}<header class="pagehead"><h1>${esc(D.h1)}</h1><p class="lead">${esc(D.lead)}</p></header>
+    const body = `${bc.html}<header class="pagehead dark"><h1>${esc(D.h1)}</h1><p class="lead">${esc(D.lead)}</p></header>
 <section class="card sec"><p class="muted">${esc(D.today)} · <time datetime="${iso}">${esc(label)}</time></p>
 <p class="tif big2" lang="zgh">${esc(e.tif)}</p><h2><a href="${wordPath(lang, e.slug)}">${esc(e.latin)}</a></h2>
 <div class="meanings">${boxes}</div>
