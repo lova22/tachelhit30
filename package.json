@@ -5,7 +5,7 @@
   "scripts": {
     "build:app": "node scripts/build-app.mjs",
     "dev": "npm run build:app && astro dev",
-    "build": "npm run build:app && astro build",
+    "build": "node scripts/record-lessons.mjs && npm run build:app && astro build",
     "preview": "wrangler pages dev dist",
     "db:create": "wrangler d1 create tachelhit30-db",
     "db:init:local": "wrangler d1 execute tachelhit30-db --local --file=db/schema.sql",

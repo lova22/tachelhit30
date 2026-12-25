@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Recording studio | Azul Amazigh" description="Content manager: record and confirm course and dictionary audio." noindex>
+  <h1>Recording studio</h1>
+  <p class="lead">Record, listen, then confirm. A new dictionary word appears on its page only after you confirm it. Re-recording a confirmed word replaces its audio straight away.</p>
+  <p><a class="btn btn-sm" href="/manage/dictionary/">Back to the dictionary manager</a></p>
+  <div id="gate" class="note">Checking your sign-in…</div>
+  <div id="app" hidden>
+    <div class="row" id="groups" role="tablist" aria-label="What to record"></div>
+    <div class="row">
+      <select id="set" aria-label="Level or theme"></select>
+      <select id="mission" aria-label="Mission"></select>
+      <select id="filter" aria-label="Status"><option value="">All statuses</option><option value="missing">Missing</option><option value="pending">Pending</option><option value="redo">Redo</option><option value="confirmed">Confirmed</option></select>
+      <button class="btn btn-sm" id="csv" type="button">Download this mission (CSV)</button>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <p class="sub" id="sum" aria-live="polite"></p>
+    <ol class="rec" id="list"></ol>
+    <div class="row"><button class="btn" id="prev" type="button">← Previous mission</button><button class="btn btn-primary" id="next" type="button">Next mission →</button></div>
+  </div>
+  <style is:global>
+    #app select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
+    .bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
+    .rec{list-style:none;padding:0;display:grid;gap:10px}
+    .rec li{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .2s}
+    .rec li.rc{border-color:#C0341D;animation:pulse 1.2s ease-in-out infinite}
+    .rec .w{font-family:var(--display);font-weight:700;font-size:1.3rem;margin:0}.rec .m{color:var(--muted);margin:2px 0 10px}
+    .rec .acts{display:flex;flex-wrap:wrap;gap:8px}
+    .st{float:right;font-size:.8rem;font-weight:700;border-radius:99px;padding:2px 10px;text-transform:capitalize}
+    .st.missing{background:var(--surface2);color:var(--muted)}.st.pending{background:var(--warn-bg);color:var(--warn)}.st.redo{background:var(--bad-bg);color:var(--bad)}.st.confirmed{background:var(--good-bg);color:var(--good)}
+    @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(192,52,29,.18)}}
+    @media (prefers-reduced-motion:reduce){.rec li.rc{animation:none}.bar i{transition:none}}
+  </style>
+  <script>
+    const $ = id => document.getElementById(id);
+    const state = { group: 'lessons', sets: [], set: '', mission: 1, missions: 1, items: [] };
+    const say = t => { $('sum').textContent = t; };
+    async function api(q, body) {
+      const r = await fetch('/api/record' + q, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+      if (!r.ok) { const e = new Error(); try { e.message = (await r.json()).error; } catch { e.message = 'Error ' + r.status; } e.status = r.status; throw e; }
+      return r.json();
+    }
+    const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+    let player = null, active = null;
+    function row(it, n) {
+      const li = el('li'), badge = el('span', 'st ' + it.state, it.state);
+      li.append(badge, el('p', 'w', `${n}. ${it.text}${it.tif ? '  ' + it.tif : ''}`), el('p', 'm', [it.meaning, it.label].filter(Boolean).join(' · ')));
+      const acts = el('div', 'acts'); li.append(acts);
+      const btn = (t, fn, cls) => { const b = el('button', 'btn btn-sm ' + (cls || ''), t); b.type = 'button'; b.addEventListener('click', fn); acts.append(b); return b; };
+      const upload = async blob => {
+        const type = (blob.type || 'audio/mp4').split(';')[0];
+        const r = await fetch('/api/audio/' + it.key, { method: 'PUT', headers: { 'Content-Type': type }, body: blob });
+        if (!r.ok) { say('Upload failed (' + r.status + '). Max 2 MB.'); return; }
+        await refresh();
+      };
+      const rec = btn('● Record', async () => {
+        if (active) { active.stop(); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mime = ['audio/mp4', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
+          const mr = new MediaRecorder(stream, mime ? { mimeType: mime } : {}), chunks = [];
+          mr.ondataavailable = e => chunks.push(e.data);
+          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); active = null; li.classList.remove('rc'); rec.textContent = '● Record'; await upload(new Blob(chunks, { type: mime || mr.mimeType })); };
+          mr.start(); active = mr; li.classList.add('rc'); rec.textContent = '■ Stop';
+        } catch (e) { say('Microphone not available: ' + e.message); }
+      }, 'btn-primary');
+      const mark = async action => { try { await api('', { action, key: it.key, v: it.v }); await refresh(); } catch (e) { say(e.message); } };
+      if (it.v) {
+        btn('▶ Play', () => { if (player) player.pause(); player = new Audio('/api/audio/' + it.key + '?v=' + it.v); player.play().catch(() => say('Could not play this file.')); });
+        if (it.state !== 'confirmed') btn('✓ Confirm', () => mark('confirm'));
+        if (it.state !== 'redo') btn('↻ Redo', () => mark('redo'), 'btn-quiet');
+      }
+      const lab = el('label', 'btn btn-sm btn-quiet', 'Upload file'), file = el('input'); file.type = 'file'; file.accept = 'audio/*'; file.hidden = true;
+      file.addEventListener('change', () => { if (file.files[0]) upload(file.files[0]); }); lab.append(file); acts.append(lab);
+      return li;
+    }
+    function draw() {
+      const f = $('filter').value, l = $('list'); l.textContent = '';
+      state.items.forEach((it, i) => { if (!f || it.state === f) l.append(row(it, (state.mission - 1) * 50 + i + 1)); });
+      const c = k => state.items.filter(i => i.state === k).length;
+      say(`Mission ${state.mission} of ${state.missions}: ${c('confirmed')} confirmed, ${c('pending')} pending, ${c('redo')} to redo, ${c('missing')} missing.`);
+      $('prev').disabled = state.mission <= 1; $('next').disabled = state.mission >= state.missions;
+    }
+    function drawSets() {
+      const s = $('set'); s.textContent = '';
+      state.sets.forEach(x => { const o = el('option', '', `${x.name} (${x.recorded}/${x.total})`); o.value = x.id; s.append(o); });
+      s.value = state.set;
+      const t = state.sets.reduce((a, x) => a + x.total, 0), r = state.sets.reduce((a, x) => a + x.recorded, 0);
+      $('fill').style.width = (t ? 100 * r / t : 0) + '%';
+    }
+    async function refresh() {
+      const j = await api(`?group=${state.group}&set=${encodeURIComponent(state.set)}&mission=${state.mission}`);
+      state.items = j.items; state.missions = j.missions;
+      const m = $('mission'); m.textContent = '';
+      for (let i = 1; i <= j.missions; i++) { const o = el('option', '', `Mission ${i} of ${j.missions}`); o.value = i; m.append(o); }
+      m.value = state.mission; draw();
+    }
+    async function loadSets() {
+      say('Loading…'); $('list').textContent = '';
+      state.sets = (await api('?group=' + state.group)).sets;
+      state.set = state.sets[0]?.id || ''; state.mission = 1; drawSets();
+      if (state.set) await refresh(); else say('Nothing here.');
+    }
+    [['lessons', 'Course phrases'], ['words', 'Dictionary words'], ['phrases', 'Dictionary phrases']].forEach(([k, name]) => {
+      const b = el('button', 'btn btn-sm' + (k === state.group ? ' btn-primary' : ''), name); b.type = 'button';
+      b.addEventListener('click', () => { if (active) return; state.group = k; [...$('groups').children].forEach(x => x.classList.toggle('btn-primary', x === b)); loadSets().catch(e => say(e.message)); });
+      $('groups').append(b);
+    });
+    const go = (fn) => () => { if (active) return; fn(); refresh().catch(e => say(e.message)); };
+    $('set').addEventListener('change', go(() => { state.set = $('set').value; state.mission = 1; }));
+    $('mission').addEventListener('change', go(() => { state.mission = Number($('mission').value); }));
+    $('prev').addEventListener('click', go(() => { state.mission--; }));
+    $('next').addEventListener('click', go(() => { state.mission++; }));
+    $('filter').addEventListener('change', () => { if (!active) draw(); });
+    $('csv').addEventListener('click', () => {
+      const q = s => '"' + String(s || '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+      const text = '\ufeffNumber,Text,Tifinagh,Meaning,Status\r\n' + state.items.map((i, n) => [(state.mission - 1) * 50 + n + 1, i.text, i.tif, i.meaning, i.state].map(q).join(',')).join('\r\n');
+      const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = `recording-${state.set.replace(':', '-')}-mission-${state.mission}.csv`; a.click();
+    });
+    loadSets().then(() => { $('gate').hidden = true; $('app').hidden = false; })
+      .catch(e => { $('gate').textContent = e.status === 401 ? 'Sign in with your content manager account in the course app, then reload this page.' : e.status === 403 ? 'This account is not a content manager.' : e.message; });
+  </script>
+</Base>
