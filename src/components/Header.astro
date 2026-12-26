@@ -16,6 +16,7 @@ const altList = Object.keys(alts);
       {nav.map(n => <a href={lp(lang, n.href)} aria-current={on(n) ? 'page' : undefined}><svg class="ic" aria-hidden="true"><use href={`/icons/ui.svg#i-${n.icon}`}></use></svg>{t.nav[n.key]}</a>)}
       <a class="nav-auth" id="navauth" href={lang === 'en' ? '/?signin=1' : `/?signin=1&lang=${lang}`} data-in={t.myspace} data-out={t.signin}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-user"></use></svg><span>{t.signin}</span></a>
       <a id="managelink" href="/manage/dictionary/" hidden><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-settings"></use></svg>{t.manage}</a>
+      <a id="recordlink" href="/manage/record/" hidden><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-settings"></use></svg>{t.record}</a>
     </nav>
     <div class="hdr-end">
       {altList.length > 1 && <details class="langsw"><summary class="iconbtn" aria-label={t.language}><svg class="ic" aria-hidden="true"><use href="/icons/ui.svg#i-globe"></use></svg><span class="lc">{lang.toUpperCase()}</span></summary>

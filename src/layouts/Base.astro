@@ -93,7 +93,7 @@ const blocks = [...site, ...jsonld, ...(crumbList ? [crumbList] : [])];
       fetch('/api/auth/get-session',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(s){
         var inn=!!(s&&s.user);show(inn);if(inn)a.setAttribute('title',s.user.email||'');
         try{inn?localStorage.setItem('t30_in','1'):localStorage.removeItem('t30_in');}catch(e){}
-        if(inn)return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.admin&&m)m.hidden=false;});
+        if(inn)return fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.admin){if(m)m.hidden=false;var rl=document.getElementById('recordlink');if(rl)rl.hidden=false;}});
       }).catch(function(){show(!!hint);});})();
   </script>
 </body>
