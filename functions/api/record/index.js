@@ -9,6 +9,10 @@ import LESSONS from '../../_lib/record-lessons.js';
 const SIZE = 50;
 const json = (b, status = 200) => Response.json(b, { status, headers: { 'Cache-Control': 'private, no-store' } });
 const WSET = "CASE WHEN theme = '' THEN 'letter:' || letter ELSE theme END";
+// Only finished text is recorded: published and not waiting for a correction. Drafts and flagged words stay in the dictionary manager.
+const READY = "status = 'published' AND COALESCE(needs_review, 0) = 0";
+// Dictionary phrases are all drafts for now, so they can be recorded before publishing.
+const ready = kind => kind === 'phrase' ? 'COALESCE(needs_review, 0) = 0' : READY;
 const KEY = /^[a-z0-9]{1,12}_[a-z0-9]{1,16}$/;
 
 async function recorded(env) {
@@ -41,8 +45,8 @@ export async function onRequestGet({ request, env }) {
       return json({ sets: [...m.values()] });
     }
     const ids = [...audio.keys()].map(k => /^d(\d+)_w$/.exec(k)).filter(Boolean).map(x => Number(x[1]));
-    const all = await env.DB.prepare(`SELECT ${expr} s, COUNT(*) n FROM dictionary_entries WHERE kind = ?1 GROUP BY s`).bind(kind).all();
-    const done = await env.DB.prepare(`SELECT ${expr} s, COUNT(*) n FROM dictionary_entries WHERE kind = ?1 AND id IN (SELECT value FROM json_each(?2)) GROUP BY s`).bind(kind, JSON.stringify(ids)).all();
+    const all = await env.DB.prepare(`SELECT ${expr} s, COUNT(*) n FROM dictionary_entries WHERE kind = ?1 AND ${ready(kind)} GROUP BY s`).bind(kind).all();
+    const done = await env.DB.prepare(`SELECT ${expr} s, COUNT(*) n FROM dictionary_entries WHERE kind = ?1 AND ${ready(kind)} AND id IN (SELECT value FROM json_each(?2)) GROUP BY s`).bind(kind, JSON.stringify(ids)).all();
     const d = Object.fromEntries(done.results.map(r => [r.s, r.n]));
     // Everyday themes first, then the other themes by size, then the words without a theme, letter by letter.
     const first = ['formules-de-politesse-et-salutations', 'les-nombres', 'la-famille-et-les-proches', 'les-aliments-et-denrees', 'la-maison-et-son-contenu', 'les-couleurs', 'le-temps-l-heure-la-duree', 'les-animaux'];
@@ -57,8 +61,8 @@ export async function onRequestGet({ request, env }) {
     const all = LESSONS.filter(l => l.set === set).flatMap(l => l.items.map(([key, text, meaning]) => ({ key, text, meaning, tif: '', label: l.title })));
     total = all.length; items = all.slice((mission - 1) * SIZE, mission * SIZE);
   } else {
-    total = (await env.DB.prepare(`SELECT COUNT(*) n FROM dictionary_entries WHERE kind = ?1 AND ${expr} = ?2`).bind(kind, set).first()).n;
-    const r = await env.DB.prepare(`SELECT id, latin, tif, en, fr, ar, status, has_audio FROM dictionary_entries WHERE kind = ?1 AND ${expr} = ?2 ORDER BY id LIMIT ${SIZE} OFFSET ${(mission - 1) * SIZE}`).bind(kind, set).all();
+    total = (await env.DB.prepare(`SELECT COUNT(*) n FROM dictionary_entries WHERE kind = ?1 AND ${ready(kind)} AND ${expr} = ?2`).bind(kind, set).first()).n;
+    const r = await env.DB.prepare(`SELECT id, latin, tif, en, fr, ar, status, has_audio FROM dictionary_entries WHERE kind = ?1 AND ${ready(kind)} AND ${expr} = ?2 ORDER BY id LIMIT ${SIZE} OFFSET ${(mission - 1) * SIZE}`).bind(kind, set).all();
     items = r.results.map(e => ({ key: `d${e.id}_w`, text: e.latin, tif: e.tif, meaning: [e.en, e.fr, e.ar].filter(Boolean).join(' · '), label: e.status === 'published' ? '' : e.status, shown: !!e.has_audio }));
   }
   const rv = await env.DB.prepare('SELECT key, v, state FROM audio_review WHERE key IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(items.map(i => i.key))).all();

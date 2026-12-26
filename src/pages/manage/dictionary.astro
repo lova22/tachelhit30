@@ -25,8 +25,11 @@ import Base from '../../layouts/Base.astro';
     <div class="res" id="list"></div>
     <p><button class="btn" id="more" type="button" hidden>Show more</button></p>
   </div>
-  <style>
+  <style is:global>
     .mrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+    .rowaud{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .rowaud small{color:var(--muted)}
+    .rowaud [hidden]{display:none}
     .mrow .w{font-family:var(--tif);font-size:1.6rem;line-height:1.2}
     .mrow .w small{font-family:var(--body);font-size:.92rem;color:var(--muted)}
     .mrow .m{color:var(--muted);font-size:.93rem}
@@ -76,7 +79,38 @@ import Base from '../../layouts/Base.astro';
       if (r.needs_review && r.flags) { const fl = document.createElement('div'); fl.className = 'miss'; fl.textContent = 'Flags from the source: ' + r.flags; mid.append(fl); }
       if (r.missing.length && r.status !== 'published') { const x = document.createElement('div'); x.className = 'miss'; x.textContent = 'Missing: ' + r.missing.map(k => MISS[k]).join(', '); mid.append(x); }
       const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'btn btn-sm'; ed.textContent = 'Edit'; ed.addEventListener('click', () => edit(r));
-      d.append(cb, mid, ed); return d;
+      d.append(cb, mid, ed);
+      if (r.kind === 'phrase' || (r.status === 'published' && !r.needs_review)) d.append(rowAudio(r));
+      return d;
+    }
+    // Record next to each word: record, listen, confirm. Confirming shows the speaker on the public page.
+    let recorded = new Set(), live = null, rowPlayer = null;
+    fetch('/api/audio', { cache: 'no-store' }).then(x => x.json()).then(j => { recorded = new Set(j.keys); if (state.rows.length) draw(); }).catch(() => {});
+    function rowAudio(r) {
+      const key = 'd' + r.id + '_w', box = document.createElement('div'); box.className = 'rowaud';
+      const st = document.createElement('small');
+      const mk = (t, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + (cls || ''); b.textContent = t; b.addEventListener('click', fn); box.append(b); return b; };
+      const show = () => { const has = recorded.has(key); play.hidden = !has; ok.hidden = !has || !!r.has_audio; st.textContent = r.has_audio ? 'Confirmed' : has ? 'Recorded, not confirmed' : 'No recording'; };
+      const send = async blob => {
+        st.textContent = 'Uploading…';
+        const res = await fetch('/api/audio/' + key, { method: 'PUT', headers: { 'Content-Type': (blob.type || 'audio/mp4').split(';')[0] }, body: blob });
+        if (!res.ok) { st.textContent = 'Upload failed (' + res.status + '). Max 2 MB.'; return; }
+        recorded.add(key); show();
+      };
+      const rec = mk('● Record', async () => {
+        if (live) { live.stop(); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mime = ['audio/mp4', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
+          const mr = new MediaRecorder(stream, mime ? { mimeType: mime } : {}), chunks = [];
+          mr.ondataavailable = ev => chunks.push(ev.data);
+          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); live = null; rec.textContent = '● Record'; await send(new Blob(chunks, { type: mime || mr.mimeType })); };
+          mr.start(); live = mr; rec.textContent = '■ Stop'; st.textContent = 'Recording…';
+        } catch (x) { st.textContent = 'Microphone not available: ' + x.message; }
+      }, 'btn-primary');
+      const play = mk('▶ Play', () => { if (rowPlayer) rowPlayer.pause(); rowPlayer = new Audio('/api/audio/' + key + '?t=' + Date.now()); rowPlayer.play().catch(() => { st.textContent = 'Could not play this file.'; }); });
+      const ok = mk('✓ Confirm', async () => { try { await api('/api/record', { action: 'confirm', key }); r.has_audio = 1; show(); } catch (x) { st.textContent = x.message; } });
+      box.append(st); show(); return box;
     }
     function draw() { tabs(); const l = $('list'); l.textContent = ''; state.rows.forEach(r => l.append(rowEl(r))); $('more').hidden = state.rows.length >= state.total; $('all').checked = false; if (!state.total) msg('Nothing here.'); }
     async function load(reset) {
