@@ -14,12 +14,14 @@ import Base from '../../layouts/Base.astro';
       <select id="filter" aria-label="Status"><option value="">All statuses</option><option value="missing">Missing</option><option value="pending">Pending</option><option value="redo">Redo</option><option value="confirmed">Confirmed</option></select>
       <button class="btn btn-sm" id="csv" type="button">Download this mission (CSV)</button>
     </div>
+    <p id="total"></p>
     <div class="bar" aria-hidden="true"><i id="fill"></i></div>
     <p class="sub" id="sum" aria-live="polite"></p>
     <ol class="rec" id="list"></ol>
     <div class="row"><button class="btn" id="prev" type="button">← Previous mission</button><button class="btn btn-primary" id="next" type="button">Next mission →</button></div>
   </div>
   <style is:global>
+    #total{font-weight:700;font-size:1.05rem;margin:14px 0 0}
     #app select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
     .bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
     .rec{list-style:none;padding:0;display:grid;gap:10px}
@@ -88,9 +90,13 @@ import Base from '../../layouts/Base.astro';
       s.value = state.set;
       const t = state.sets.reduce((a, x) => a + x.total, 0), r = state.sets.reduce((a, x) => a + x.recorded, 0);
       $('fill').style.width = (t ? 100 * r / t : 0) + '%';
+      const num = n => n.toLocaleString('en-US'), name = { lessons: 'Course phrases', words: 'Dictionary words', phrases: 'Dictionary phrases' }[state.group];
+      $('total').textContent = `${name}: ${num(t)} in total, ${num(r)} recorded, ${num(t - r)} still to record.`;
     }
     async function refresh() {
-      const j = await api(`?group=${state.group}&set=${encodeURIComponent(state.set)}&mission=${state.mission}`);
+      // Re-read the counts too, so the totals move as soon as something is recorded.
+      const [j, all] = await Promise.all([api(`?group=${state.group}&set=${encodeURIComponent(state.set)}&mission=${state.mission}`), api('?group=' + state.group)]);
+      state.sets = all.sets; drawSets();
       state.items = j.items; state.missions = j.missions;
       const m = $('mission'); m.textContent = '';
       for (let i = 1; i <= j.missions; i++) { const o = el('option', '', `Mission ${i} of ${j.missions}`); o.value = i; m.append(o); }
